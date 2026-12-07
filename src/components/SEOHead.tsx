@@ -15,6 +15,7 @@ interface SEOHeadProps {
 	author?: string;
 	section?: string;
 	tags?: string[];
+	noindex?: boolean;
 }
 
 const OG_BASE = "https://omniflow.id/og";
@@ -117,6 +118,7 @@ export default function SEOHead({
 	author,
 	section,
 	tags = NO_TAGS,
+	noindex = false,
 }: SEOHeadProps) {
 	const { t, i18n } = useTranslation();
 	const location = useLocation();
@@ -243,7 +245,9 @@ export default function SEOHead({
 		updateMetaTag("author", finalAuthor);
 		updateMetaTag(
 			"robots",
-			"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+			noindex
+				? "noindex, follow"
+				: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 		);
 		updateMetaTag("language", i18n.language);
 		updateMetaTag("content-language", i18n.language);
@@ -465,6 +469,7 @@ export default function SEOHead({
 		finalAuthor,
 		section,
 		tags,
+		noindex,
 		i18n.language,
 		langContent,
 		getLanguageUrls,

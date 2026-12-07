@@ -26,6 +26,7 @@ export default function NotFoundPage() {
 				description="The page you are looking for does not exist. Omniflow - Enterprise Business Solutions"
 				keywords="404, page not found, Omniflow"
 				type="website"
+				noindex
 			/>
 			<div className="min-h-screen bg-white flex flex-col">
 				<section className="flex-grow flex items-center justify-center section-enterprise gradient-secondary">

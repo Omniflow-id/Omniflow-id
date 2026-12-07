@@ -14,7 +14,19 @@
 	],
 	"rewrites": [
 		{
-			"source": "/(.*)",
+			"source": "/(en|id|zh)/blog/:slug",
+			"destination": "/index.html"
+		},
+		{
+			"source": "/(en|id|zh)/konsultasi",
+			"destination": "/index.html"
+		},
+		{
+			"source": "/(modules|integrations|industries|blog|contact|affiliate|consultation|konsultasi)",
+			"destination": "/index.html"
+		},
+		{
+			"source": "/(modules|blog)/:path*",
 			"destination": "/index.html"
 		}
 	]

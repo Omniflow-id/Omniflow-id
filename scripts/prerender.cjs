@@ -5,6 +5,9 @@ const puppeteer = require("puppeteer-core");
 const chromium = require("@sparticuz/chromium");
 const { getPrerenderPaths } = require("./routes.cjs");
 
+// Matches no route, so the app renders NotFoundPage; its HTML becomes dist/404.html.
+const NOT_FOUND_PATH = "/en/__not-found__";
+
 const DIST = path.join(__dirname, "..", "dist");
 const PORT = Number(process.env.PRERENDER_PORT) || 45678;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -62,6 +65,11 @@ function createServer(indexHtml) {
 }
 
 function writeHtml(routePath, html) {
+	// Vercel serves dist/404.html, with a 404 status, for any path it has no file for.
+	if (routePath === NOT_FOUND_PATH) {
+		fs.writeFileSync(path.join(DIST, "404.html"), html, "utf8");
+		return;
+	}
 	const outDir = path.join(DIST, routePath);
 	fs.mkdirSync(outDir, { recursive: true });
 	fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
@@ -105,7 +113,7 @@ async function main() {
 	}
 
 	const indexHtml = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
-	let routes = getPrerenderPaths();
+	let routes = [...getPrerenderPaths(), NOT_FOUND_PATH];
 	const limit = Number(process.env.PRERENDER_LIMIT) || 0;
 	if (limit > 0) {
 		routes = routes.slice(0, limit);
