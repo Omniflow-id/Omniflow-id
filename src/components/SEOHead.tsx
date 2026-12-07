@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
+import { SITE_ORIGIN } from "../lib/site";
 
 interface SEOHeadProps {
 	title?: string;
@@ -128,7 +129,7 @@ export default function SEOHead({
 	};
 
 	const baseUrl = getBaseUrl();
-	const currentUrl = url || `${window.location.origin}${location.pathname}`;
+	const currentUrl = url || `${SITE_ORIGIN}${location.pathname}`;
 
 	// Memoised: this object feeds the effect's dependency array, and rebuilding
 	// it every render made the effect re-run and rewrite the whole head on each
@@ -195,7 +196,7 @@ export default function SEOHead({
 
 	// Get language-specific URLs — also memoised, for the same reason.
 	const getLanguageUrls = useCallback(() => {
-		const origin = window.location.origin;
+		const origin = SITE_ORIGIN;
 		const suffix = baseUrl === "/" ? "" : baseUrl;
 		return {
 			en: `${origin}/en${suffix}`,
@@ -384,13 +385,13 @@ export default function SEOHead({
 			isPartOf: {
 				"@type": "WebSite",
 				name: langContent.siteName,
-				url: window.location.origin,
+				url: SITE_ORIGIN,
 				inLanguage: ["en", "id", "zh"],
 				potentialAction: {
 					"@type": "SearchAction",
 					target: {
 						"@type": "EntryPoint",
-						urlTemplate: `${window.location.origin}/${i18n.language}/search?q={search_term_string}`,
+						urlTemplate: `${SITE_ORIGIN}/${i18n.language}/search?q={search_term_string}`,
 					},
 					"query-input": "required name=search_term_string",
 				},
@@ -398,7 +399,7 @@ export default function SEOHead({
 			publisher: {
 				"@type": "Organization",
 				name: langContent.companyName,
-				url: window.location.origin,
+				url: SITE_ORIGIN,
 			},
 		});
 		document.head.appendChild(multilingualJsonLd);
@@ -419,8 +420,8 @@ export default function SEOHead({
 			"@type": "Organization",
 			name: langContent.companyName,
 			alternateName: "Omniflow",
-			url: `${window.location.origin}/${i18n.language}`,
-			logo: `${window.location.origin}/logo-blue.svg`,
+			url: `${SITE_ORIGIN}/${i18n.language}`,
+			logo: `${SITE_ORIGIN}/logo-blue.svg`,
 			description: finalDescription,
 			foundingDate: "2020",
 			address: {

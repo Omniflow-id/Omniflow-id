@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SITE_ORIGIN } from "../lib/site";
 
 interface StructuredDataProps {
 	type?:
@@ -48,8 +49,8 @@ export default function StructuredData({
 		"@type": "Organization",
 		name: langContent.companyName,
 		alternateName: "Omniflow",
-		url: `${window.location.origin}/${i18n.language}`,
-		logo: `${window.location.origin}/logo-blue.svg`,
+		url: `${SITE_ORIGIN}/${i18n.language}`,
+		logo: `${SITE_ORIGIN}/logo-blue.svg`,
 		description: langContent.description,
 		foundingDate: "2020",
 		inLanguage: i18n.language,
@@ -125,7 +126,7 @@ export default function StructuredData({
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: langContent.companyName,
-		url: `${window.location.origin}/${i18n.language}`,
+		url: `${SITE_ORIGIN}/${i18n.language}`,
 		description: langContent.description,
 		inLanguage: i18n.language,
 		publisher: {
@@ -136,7 +137,7 @@ export default function StructuredData({
 			"@type": "SearchAction",
 			target: {
 				"@type": "EntryPoint",
-				urlTemplate: `${window.location.origin}/${i18n.language}/search?q={search_term_string}`,
+				urlTemplate: `${SITE_ORIGIN}/${i18n.language}/search?q={search_term_string}`,
 			},
 			"query-input": "required name=search_term_string",
 		},
@@ -149,7 +150,7 @@ export default function StructuredData({
 		"@type": "SoftwareApplication",
 		name: "Omniflow ERP System",
 		description: langContent.description,
-		url: `${window.location.origin}/${i18n.language}`,
+		url: `${SITE_ORIGIN}/${i18n.language}`,
 		applicationCategory: "BusinessApplication",
 		operatingSystem: "Web Browser",
 		inLanguage: i18n.language,
@@ -177,9 +178,9 @@ export default function StructuredData({
 		softwareVersion: "2.0",
 		requirements: "Modern web browser",
 		fileSize: "N/A",
-		installUrl: `${window.location.origin}/${i18n.language}/contact`,
-		downloadUrl: `${window.location.origin}/${i18n.language}/contact`,
-		supportingData: `${window.location.origin}/${i18n.language}/contact`,
+		installUrl: `${SITE_ORIGIN}/${i18n.language}/contact`,
+		downloadUrl: `${SITE_ORIGIN}/${i18n.language}/contact`,
+		supportingData: `${SITE_ORIGIN}/${i18n.language}/contact`,
 		...data,
 	});
 
@@ -260,7 +261,7 @@ export default function StructuredData({
 			name: langContent.companyName,
 			logo: {
 				"@type": "ImageObject",
-				url: `${window.location.origin}/logo-blue.svg`,
+				url: `${SITE_ORIGIN}/logo-blue.svg`,
 			},
 		},
 		datePublished: data.publishedTime || new Date().toISOString(),
