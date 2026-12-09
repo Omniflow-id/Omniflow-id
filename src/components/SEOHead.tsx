@@ -422,11 +422,13 @@ export default function SEOHead({
 		orgJsonLd.textContent = JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "Organization",
-			name: langContent.companyName,
+			"@id": `${SITE_ORIGIN}/#organization`,
+			name: "Omniflow.id",
 			alternateName: "Omniflow",
-			url: `${SITE_ORIGIN}/${i18n.language}`,
+			url: `${SITE_ORIGIN}/`,
 			logo: `${SITE_ORIGIN}/logo-blue.svg`,
-			description: finalDescription,
+			description: "Integrated ERP solutions for enterprise success",
+			parentOrganization: { "@id": "https://algonetwork.id/#organization" },
 			foundingDate: "2020",
 			address: {
 				"@type": "PostalAddress",
