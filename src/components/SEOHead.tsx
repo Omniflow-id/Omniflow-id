@@ -454,8 +454,8 @@ export default function SEOHead({
 			sameAs: [
 				"https://www.facebook.com/omniflowid",
 				"https://www.twitter.com/omniflowid",
-				"https://www.linkedin.com/company/omniflowid",
-				"https://www.instagram.com/omniflowid",
+				"https://www.linkedin.com/company/omniflow-id",
+				"https://www.instagram.com/omniflow.id",
 			],
 		});
 		document.head.appendChild(orgJsonLd);

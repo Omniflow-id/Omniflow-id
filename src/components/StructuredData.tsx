@@ -92,8 +92,8 @@ export default function StructuredData({
 		sameAs: [
 			"https://www.facebook.com/omniflowid",
 			"https://www.twitter.com/omniflowid",
-			"https://www.linkedin.com/company/omniflowid",
-			"https://www.instagram.com/omniflowid",
+			"https://www.linkedin.com/company/omniflow-id",
+			"https://www.instagram.com/omniflow.id",
 		],
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
