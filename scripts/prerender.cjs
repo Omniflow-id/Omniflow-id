@@ -3,7 +3,7 @@ const http = require("node:http");
 const path = require("node:path");
 const puppeteer = require("puppeteer-core");
 const chromium = require("@sparticuz/chromium");
-const { getPrerenderPaths } = require("./routes.cjs");
+const { getPrerenderPaths, MODULE_SLUGS } = require("./routes.cjs");
 
 // Matches no route, so the app renders NotFoundPage; its HTML becomes dist/404.html.
 const NOT_FOUND_PATH = "/en/__not-found__";
@@ -113,6 +113,10 @@ async function main() {
 	}
 
 	const indexHtml = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+	// Keep browser-language detection for legacy module URLs, but only for known slugs.
+	for (const slug of MODULE_SLUGS) {
+		writeHtml(`/modules/${slug}`, indexHtml);
+	}
 	let routes = [...getPrerenderPaths(), NOT_FOUND_PATH];
 	const limit = Number(process.env.PRERENDER_LIMIT) || 0;
 	if (limit > 0) {

@@ -26,7 +26,7 @@
 			"destination": "/index.html"
 		},
 		{
-			"source": "/(modules|blog)/:path*",
+			"source": "/blog/:slug",
 			"destination": "/index.html"
 		}
 	]
