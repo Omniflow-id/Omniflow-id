@@ -1,29 +1,31 @@
-import i18n from "i18next";
+import i18n, { type BackendModule } from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
-// Import translation files
-import enTranslations from "./locales/en.json";
-import idTranslations from "./locales/id.json";
-import zhTranslations from "./locales/zh.json";
+import assets from "./assets";
 
-const resources = {
-	en: {
-		translation: enTranslations,
-	},
-	id: {
-		translation: idTranslations,
-	},
-	zh: {
-		translation: zhTranslations,
+const backend: BackendModule = {
+	type: "backend",
+	init() {},
+	read(language, namespace, callback) {
+		const url = assets[`${language}-${namespace}`];
+		if (!url) return callback(new Error("Unknown locale"), false);
+		fetch(url)
+			.then((response) => {
+				if (!response.ok) throw new Error("Cannot load translations");
+				return response.json();
+			})
+			.then((data) => callback(null, data))
+			.catch((error) => callback(error, false));
 	},
 };
 
-i18n
+export const ready = i18n
+	.use(backend)
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
-		resources,
+		fallbackNS: "pages",
 		fallbackLng: "en",
 		debug: false,
 

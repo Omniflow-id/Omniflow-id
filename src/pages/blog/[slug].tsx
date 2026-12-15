@@ -12,17 +12,20 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import remarkGfm from "remark-gfm";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
+import { publishedBlog } from "../../lib/blog";
+import { SITE_ORIGIN } from "../../lib/site";
 import {
-	fetchWebsiteBlogDetail,
+	blogDate,
 	getCurrentLocaleFromPath,
 	getLangPrefix,
 	trackCTAEvent,
 } from "../../lib/website";
-import type { BlogDetailResponse, BlogPost } from "../../types/blog";
+import type { BlogPost } from "../../types/blog";
+import NotFoundPage from "../NotFound";
 
 export default function BlogDetailPage() {
 	const { t } = useTranslation();
@@ -40,6 +43,7 @@ export default function BlogDetailPage() {
 	}, []);
 
 	useEffect(() => {
+		let active = true;
 		const fetchBlogDetail = async () => {
 			if (!slug) {
 				setLoading(false);
@@ -49,55 +53,27 @@ export default function BlogDetailPage() {
 			try {
 				setLoading(true);
 				setError(null);
+				setPost(null);
 
-				const data = (await fetchWebsiteBlogDetail(
-					currentLang,
-					slug
-				)) as BlogDetailResponse;
-
-				if (data.success && data.data && data.data.blog) {
-					setPost(data.data.blog);
-					return;
-				}
-
-				// If blog not found, redirect to blog list with message
-				setError("Article not available in this language");
-				// Auto redirect after 3 seconds
-				setTimeout(() => {
-					window.location.href = `${langPrefix}/blog`;
-				}, 3000);
-				return;
+				const blog = await publishedBlog(currentLang, slug);
+				if (active) setPost(blog);
 			} catch (err) {
+				if (!active) return;
 				const errorMessage =
 					err instanceof Error
 						? err.message
 						: "An error occurred while fetching the blog post";
 				setError(errorMessage);
 			} finally {
-				setLoading(false);
+				if (active) setLoading(false);
 			}
 		};
 
 		fetchBlogDetail();
-	}, [currentLang, slug, langPrefix]);
-
-	const formatDate = (dateString: string) => {
-		const [datePart] = dateString.split(", ");
-		const [day, month, year] = datePart.split("/");
-		const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-		return date.toLocaleDateString("en-US", {
-			year: "numeric",
-			month: "long",
-			day: "numeric",
-		});
-	};
-
-	const formatDateISO = (dateString: string) => {
-		const [datePart] = dateString.split(", ");
-		const [day, month, year] = datePart.split("/");
-		const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-		return date.toISOString();
-	};
+		return () => {
+			active = false;
+		};
+	}, [currentLang, slug]);
 
 	const shareUrl = window.location.href;
 	const shareTitle = post?.title || "";
@@ -158,17 +134,18 @@ export default function BlogDetailPage() {
 		);
 	}
 
-	if (error || !post) {
+	if (!post && !error) return <NotFoundPage />;
+
+	if (!post) {
 		return (
 			<>
 				<SEOHead
-					title={t("blog.articleNotFound.title")}
-					description={t("blog.articleNotFound.message")}
-					keywords="Blog Article, Not Found, Error"
-					type="article"
+					title={t("blog.error.title")}
+					description={t("blog.subtitle")}
+					noindex
 				/>
 
-				<div className="min-h-screen bg-white">
+				<div data-blog-unavailable className="min-h-screen bg-white">
 					<section className="section-hero">
 						<div className="container-enterprise">
 							<div className="text-center">
@@ -184,10 +161,10 @@ export default function BlogDetailPage() {
 										<BookOpen className="h-8 w-8 text-red-600" />
 									</div>
 									<h3 className="text-xl font-bold text-enterprise-primary mb-4">
-										{t("blog.articleNotFound.title")}
+										{t("blog.error.title")}
 									</h3>
 									<p className="text-enterprise-secondary mb-6">
-										{error || t("blog.articleNotFound.message")}
+										{error}
 									</p>
 									<Link to={`${langPrefix}/blog`} className="btn-primary">
 										{t("blog.backToBlog")}
@@ -201,19 +178,47 @@ export default function BlogDetailPage() {
 		);
 	}
 
+	// The old /blog/:slug route read the English feed. Only canonicalize
+	// after verifying the post, so nonexistent legacy links stay NotFound.
+	if (location.pathname.startsWith("/blog/")) {
+		return <Navigate to={`${langPrefix}/blog/${encodeURIComponent(post.slug)}`} replace />;
+	}
+
+	const published = blogDate(post.published_at) || blogDate(post.created_at);
+	const modified = blogDate(post.updated_at) || published;
+	// Some CMS entries repeat the hero title as the first Markdown heading.
+	const content = post.content.replace(/^# +([^\r\n]+)\r?\n/, (line, heading) =>
+		heading.trim() === post.title.trim() ? "" : line
+	);
+	const keywords = (post.meta_keywords || "").split(", ").filter(Boolean);
+	const home = `${SITE_ORIGIN}${langPrefix}`;
+	const breadcrumbs = {
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ name: "Omniflow.id", item: home },
+			{ name: t("common.blog"), item: `${home}/blog` },
+			{ name: post.title, item: `${home}/blog/${encodeURIComponent(post.slug)}` },
+		].map((entry, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			...entry,
+		})),
+	};
+
 	return (
 		<>
 			<SEOHead
-				title={post.title}
+				title={post.meta_title || post.title}
 				description={post.meta_description}
 				keywords={post.meta_keywords}
 				image={post.banner_url || undefined}
 				type="article"
-				publishedTime={formatDateISO(post.created_at)}
-				modifiedTime={formatDateISO(post.updated_at)}
+				publishedTime={published}
+				modifiedTime={modified}
 				author={post.author_name || "Omniflow.id Team"}
 				section="Business Technology"
-				tags={post.meta_keywords.split(", ")}
+				tags={keywords}
 			/>
 			<StructuredData
 				type="Article"
@@ -221,14 +226,17 @@ export default function BlogDetailPage() {
 					headline: post.title,
 					description: post.meta_description,
 					image: post.banner_url,
-					publishedTime: formatDateISO(post.created_at),
-					modifiedTime: formatDateISO(post.updated_at),
+					publishedTime: published,
+					modifiedTime: modified,
 					keywords: post.meta_keywords,
-					wordCount: post.content.split(" ").length,
-					content: post.content,
+					wordCount: content.trim().split(/\s+/).length,
+					content,
 					section: "Business Technology",
 				}}
 			/>
+			<script type="application/ld+json">
+				{JSON.stringify(breadcrumbs).replace(/</g, "\\u003c")}
+			</script>
 
 			<div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
 				{/* Hero Section with Banner Image as Background */}
@@ -257,7 +265,7 @@ export default function BlogDetailPage() {
 								<div className="flex items-center justify-center flex-wrap gap-6 text-white/90 text-sm">
 									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
 										<Calendar className="h-4 w-4 mr-2" />
-										<span>{formatDate(post.created_at)}</span>
+										<span>{published && new Date(published).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</span>
 									</div>
 									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
 										<Clock className="h-4 w-4 mr-2" />
@@ -268,7 +276,7 @@ export default function BlogDetailPage() {
 									</div>
 									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
 										<Tag className="h-4 w-4 mr-2" />
-										<span>{post.meta_keywords.split(", ")[0]}</span>
+										<span>{keywords[0]}</span>
 									</div>
 								</div>
 
@@ -301,7 +309,7 @@ export default function BlogDetailPage() {
 						<div className="max-w-5xl mx-auto">
 							{/* Tags Section */}
 							<div className="mb-8 flex flex-wrap gap-3">
-								{post.meta_keywords.split(", ").map((keyword) => (
+								{keywords.map((keyword) => (
 									<span
 										key={keyword}
 										className="inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold border border-blue-200"
@@ -336,7 +344,7 @@ export default function BlogDetailPage() {
 										"
 										>
 											<ReactMarkdown remarkPlugins={[remarkGfm]}>
-												{post.content}
+												{content}
 											</ReactMarkdown>
 										</div>
 									</div>

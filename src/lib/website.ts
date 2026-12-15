@@ -1,6 +1,8 @@
+import type { BlogDetailResponse, BlogPost, BlogResponse } from "../types/blog";
+
 export type WebsiteLocale = "en" | "id" | "zh";
 
-const DEFAULT_API_BASE_URL = "https://omniflow-api.syncloud.my.id";
+const DEFAULT_API_BASE_URL = "https://api.omniflow.id";
 
 export function getApiBaseUrl() {
 	const configured = import.meta.env.VITE_API_BASE_URL?.trim();
@@ -73,6 +75,32 @@ export function getLangPrefix(locale: WebsiteLocale) {
 	return `/${locale}`;
 }
 
+// Accept a single published CMS path segment, never another locale's fallback.
+export function isPublicBlog(blog: BlogPost, locale: WebsiteLocale): boolean {
+	return (
+		(!blog.locale || blog.locale === locale) &&
+		(!blog.status || blog.status === "published") &&
+		typeof blog.slug === "string" &&
+		/^[\p{L}\p{N}_-]+$/u.test(blog.slug)
+	);
+}
+
+// The CMS supplies local dates without a time zone. Keep the calendar date
+// for JSON-LD and lastmod instead of guessing an offset or parsing US dates.
+export function blogDate(value: string | null) {
+	const local = value?.trim().match(
+		/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,\s*\d{1,2}[.:]\d{2})?$/
+	);
+	const iso = local
+		? `${local[3]}-${local[2].padStart(2, "0")}-${local[1].padStart(2, "0")}`
+		: value?.slice(0, 10);
+	if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return undefined;
+	const date = new Date(iso);
+	return Number.isFinite(date.getTime()) && date.toISOString().startsWith(iso)
+		? iso
+		: undefined;
+}
+
 export async function fetchWebsiteBlogs(
 	locale: WebsiteLocale,
 	page = 1,
@@ -92,7 +120,7 @@ export async function fetchWebsiteBlogs(
 		}
 	);
 
-	return parseJsonResponse(response);
+	return parseJsonResponse<BlogResponse>(response);
 }
 
 export async function fetchWebsiteBlogDetail(
@@ -100,7 +128,7 @@ export async function fetchWebsiteBlogDetail(
 	slug: string
 ) {
 	const response = await fetch(
-		buildApiUrl(`/api/blogs/${slug}`, {
+		buildApiUrl(`/api/blogs/${encodeURIComponent(slug)}`, {
 			locale,
 		}),
 		{
@@ -111,7 +139,8 @@ export async function fetchWebsiteBlogDetail(
 		}
 	);
 
-	return parseJsonResponse(response);
+	if (response.status === 404) return null;
+	return parseJsonResponse<BlogDetailResponse>(response);
 }
 
 export interface ContactLeadRequest {

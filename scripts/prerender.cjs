@@ -3,7 +3,7 @@ const http = require("node:http");
 const path = require("node:path");
 const puppeteer = require("puppeteer-core");
 const chromium = require("@sparticuz/chromium");
-const { getPrerenderPaths } = require("./routes.cjs");
+const { getPrerenderPaths, LOCALES, MODULE_SLUGS } = require("./routes.cjs");
 
 // Matches no route, so the app renders NotFoundPage; its HTML becomes dist/404.html.
 const NOT_FOUND_PATH = "/en/__not-found__";
@@ -75,18 +75,161 @@ function writeHtml(routePath, html) {
 	fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
 }
 
-async function renderRoute(browser, routePath) {
+// Reuse the exact same public list pages for detail validation during this
+// build. A retry after a stale detail filters a fresh copy, never the cache.
+const blogLists = new Map();
+
+// Only relay the app's public CMS reads. The URL comes from the built client,
+// including its VITE_API_BASE_URL. No cookies or private headers are forwarded.
+async function readBlog(request, routePath, published) {
+	let status = 503;
+	let body = "{}";
+	let reason;
+	try {
+		const url = request.url();
+		const isList = new URL(url).pathname.endsWith("/api/blogs");
+		if (blogLists.has(url)) {
+			status = 200;
+			body = blogLists.get(url);
+		} else {
+			const response = await fetch(url, {
+				headers: { Accept: "application/json" },
+				signal: AbortSignal.timeout(8000),
+				redirect: "error",
+			});
+			status = response.status;
+			if (response.ok) {
+				const payload = await response.json();
+				if (payload?.success && payload.data) {
+					body = JSON.stringify(payload);
+					if (isList) blogLists.set(url, body);
+				} else {
+					status = 502;
+				}
+			}
+		}
+		if (published && isList && status === 200) {
+			const payload = JSON.parse(body);
+			payload.data.blogs = payload.data.blogs.filter((post) =>
+				published.has(`${routePath}/${post.slug}`)
+			);
+			body = JSON.stringify(payload);
+		}
+	} catch {
+		reason = "unreachable or invalid response";
+		status = 503;
+	}
+	if (status >= 400) {
+		console.warn(
+			`[CMS] ${routePath} ${reason || `HTTP ${status}`}`
+		);
+	}
+	if (reason) return request.abort();
+	return request.respond({
+		status,
+		headers: { "Access-Control-Allow-Origin": "*" },
+		contentType: "application/json",
+		body,
+	});
+}
+
+// Ask the same public CMS for translations. Sitemap annotations are optional:
+// only keep reciprocal pairs whose two detail pages rendered successfully.
+async function mappedRoutes(lang, slug) {
+	const list = blogLists.keys().next().value;
+	if (!list) return [];
+	const targets = LOCALES.filter((other) => other !== lang);
+	return Promise.all(
+		targets.map(async (other) => {
+			try {
+				const url = new URL(list);
+				url.search = "";
+				url.pathname += `/slug-mapping/${lang}/${encodeURIComponent(slug)}/${other}`;
+				const response = await fetch(url, {
+					signal: AbortSignal.timeout(3000),
+					redirect: "error",
+				});
+				if (!response.ok) return null;
+				const mapping = await response.json();
+				if (mapping?.success && mapping.data?.available) {
+					return `/${other}/blog/${mapping.data.targetSlug}`;
+				}
+			} catch {
+				console.warn(`[CMS] Skipping unavailable translation ${lang}/${slug} to ${other}`);
+			}
+			return null;
+		})
+	);
+}
+
+function addBlogSitemapEntries(posts) {
+	const translations = new Map(posts.map(({ route, mapped }) => [route, mapped]));
+	for (const lang of LOCALES) {
+		const entries = posts
+			.filter(({ route }) => route.startsWith(`/${lang}/blog/`))
+			.sort((a, b) => a.route.localeCompare(b.route))
+			.map(({ route, modified, mapped }) => {
+				const date = modified ? `<lastmod>${modified}</lastmod>` : "";
+				const verified = mapped.filter((target) =>
+					translations.get(target)?.includes(route)
+				);
+				const alternates = [];
+				if (verified.length) {
+					for (const target of [route, ...verified]) {
+						const locale = target.split("/")[1];
+						const href = `https://omniflow.id${encodeURI(target)}`;
+						for (const code of locale === "en" ? ["en", "x-default"] : [locale]) {
+							alternates.push(`<xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`);
+						}
+					}
+				}
+				return `  <url><loc>https://omniflow.id${encodeURI(route)}</loc>${date}${alternates.join("")}</url>`;
+			});
+		if (!entries.length) continue;
+		const file = `sitemap-${lang}.xml`;
+		const base = fs.readFileSync(
+			path.join(__dirname, "../public", file),
+			"utf8"
+		);
+		fs.writeFileSync(
+			path.join(DIST, file),
+			base.replace("</urlset>", `${entries.join("\n")}\n</urlset>`)
+		);
+	}
+}
+
+async function renderRoute(
+	browser,
+	routePath,
+	{ queue, posts, retry, fallback, published }
+) {
+	const blog = routePath.match(/^\/(en|id|zh)\/blog(?:\/([^/]+))?$/);
 	const page = await browser.newPage();
 	try {
 		await page.setViewport({ width: 1280, height: 800 });
 		// Skip external/analytics requests to keep rendering deterministic and fast.
 		await page.setRequestInterception(true);
-		page.on("request", (request) => {
-			const url = request.url();
-			if (url.startsWith(ORIGIN) || url.startsWith("data:")) {
-				request.continue();
-			} else {
-				request.abort();
+		page.on("request", async (request) => {
+			const url = new URL(request.url());
+			try {
+				if (url.origin === ORIGIN || url.protocol === "data:") {
+					await request.continue();
+				} else if (
+					blog &&
+					request.method() === "GET" &&
+					request.resourceType() === "fetch" &&
+					url.searchParams.get("locale") === blog[1] &&
+					(url.pathname.endsWith("/api/blogs") ||
+						(blog[2] &&
+							url.pathname.endsWith(`/api/blogs/${encodeURIComponent(blog[2])}`)))
+				) {
+					await readBlog(request, routePath, published);
+				} else {
+					await request.abort();
+				}
+			} catch {
+				// The tab may already have closed after a navigation timeout.
+				if (!page.isClosed()) await request.abort().catch(() => {});
 			}
 		});
 
@@ -94,10 +237,61 @@ async function renderRoute(browser, routePath) {
 			waitUntil: "networkidle0",
 			timeout: 45000,
 		});
-		await page.waitForSelector("#root > *", { timeout: 45000 });
+		await page.waitForSelector("main > :not([aria-busy])", { timeout: 45000 });
+
+		if (blog && !blog[2] && queue && !published) {
+			if (await page.$("main [data-blog-index]")) fallback.delete(routePath);
+			// BlogCard only links to published, single-segment slugs for this locale.
+			const slugs = await page.$$eval(
+				"main a[data-blog-post]",
+				(links, prefix) =>
+					links
+						.map((link) => link.getAttribute("href"))
+						.filter((href) => href.startsWith(prefix))
+						.map((href) => href.slice(prefix.length)),
+				`${routePath}/`
+			);
+			for (const slug of new Set(slugs)) {
+				if (/^[\p{L}\p{N}_-]+$/u.test(slug)) queue.push(`${routePath}/${slug}`);
+			}
+			if (!slugs.length)
+				console.warn(`[CMS] ${routePath} has no article links`);
+		}
+
+		let article;
+		if (blog?.[2]) {
+			article = await page.evaluate(() => {
+				const data = Array.from(
+					document.querySelectorAll('script[type="application/ld+json"]')
+				)
+					.map((script) => JSON.parse(script.textContent))
+					.find((item) => item["@type"] === "BlogPosting");
+				if (
+					!data ||
+					!document.querySelector("main article")?.textContent.trim() ||
+					data.headline !==
+						document.querySelector("main h1")?.textContent.trim() ||
+					data.mainEntityOfPage["@id"] !==
+						document.querySelector('link[rel="canonical"]')?.href
+				) {
+					return null;
+				}
+				return { modified: data.dateModified };
+			});
+			if (!article) {
+				if (await page.$("main [data-blog-unavailable]")) fallback.add(routePath);
+				console.warn(`[CMS] Excluding unavailable article ${routePath}`);
+				retry.add(`/${blog[1]}/blog`);
+				return false;
+			}
+		}
 
 		const html = await page.content();
 		writeHtml(routePath, html);
+		if (article) {
+			const mapped = await mappedRoutes(blog[1], blog[2]);
+			posts.push({ route: routePath, modified: article.modified, mapped });
+		}
 		return true;
 	} finally {
 		await page.close();
@@ -113,6 +307,10 @@ async function main() {
 	}
 
 	const indexHtml = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+	// Keep browser-language detection for legacy module URLs, but only for known slugs.
+	for (const slug of MODULE_SLUGS) {
+		writeHtml(`/modules/${slug}`, indexHtml);
+	}
 	let routes = [...getPrerenderPaths(), NOT_FOUND_PATH];
 	const limit = Number(process.env.PRERENDER_LIMIT) || 0;
 	if (limit > 0) {
@@ -131,15 +329,26 @@ async function main() {
 	let ok = 0;
 	let failed = 0;
 	const queue = [...routes];
+	const posts = [];
+	const retry = new Set();
+	const fallback = new Set(LOCALES.map((lang) => `/${lang}/blog`));
+	const state = { queue: limit ? null : queue, posts, retry, fallback };
 
 	async function worker() {
 		while (queue.length > 0) {
 			const routePath = queue.shift();
 			try {
-				await renderRoute(browser, routePath);
+				if (!(await renderRoute(browser, routePath, state))) continue;
 				ok += 1;
 				console.log(`  ✓ ${routePath}`);
 			} catch (error) {
+				const blog = routePath.match(/^(\/(en|id|zh)\/blog)(?:\/[^/]+)?$/);
+				if (blog) {
+					console.warn(`[CMS] Cannot render ${routePath}, falling back to CSR`);
+					fallback.add(routePath);
+					if (routePath !== blog[1]) retry.add(blog[1]);
+					continue;
+				}
 				failed += 1;
 				console.error(`  ✗ ${routePath} — ${error.message}`);
 			}
@@ -150,11 +359,38 @@ async function main() {
 		await Promise.all(
 			Array.from({ length: Math.min(CONCURRENCY, routes.length) }, worker)
 		);
+		// A stale listing can still advertise an unpublished or missing detail.
+		// Only repeat affected indexes, filtering their cards to confirmed pages.
+		const published = new Set(posts.map(({ route }) => route));
+		for (const route of retry) {
+			try {
+				await renderRoute(browser, route, { published });
+			} catch {
+				console.warn(`[CMS] Cannot refresh ${route}, falling back to CSR`);
+				writeHtml(route, indexHtml);
+			}
+		}
 	} finally {
 		await browser.close();
 		server.close();
 	}
 
+	// Vercel checks real pages before rewrites. Only emit the wildcard
+	// destination when the locale list could not be loaded. Otherwise an
+	// unknown slug gets the site's 404.html and an actual HTTP 404.
+	for (const route of fallback) {
+		writeHtml(route, indexHtml);
+		if (/^\/(en|id|zh)\/blog$/.test(route)) {
+			fs.writeFileSync(path.join(DIST, `${route}-fallback.html`), indexHtml);
+			console.warn(`[CMS] Enabled CSR fallback for ${route}`);
+		}
+	}
+	for (const { route } of posts) {
+		if (route.startsWith("/en/blog/")) writeHtml(route.slice(3), indexHtml);
+	}
+
+	addBlogSitemapEntries(posts);
+	console.log(`[CMS] Added ${posts.length} articles to locale sitemaps`);
 	console.log(`Done. ${ok} prerendered, ${failed} failed.`);
 	if (failed > 0) {
 		process.exit(1);
