@@ -111,6 +111,7 @@ export async function fetchWebsiteBlogDetail(
 		}
 	);
 
+	if (response.status === 404) return null;
 	return parseJsonResponse(response);
 }
 

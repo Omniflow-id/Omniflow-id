@@ -23,6 +23,7 @@ import {
 	trackCTAEvent,
 } from "../../lib/website";
 import type { BlogDetailResponse, BlogPost } from "../../types/blog";
+import NotFoundPage from "../NotFound";
 
 export default function BlogDetailPage() {
 	const { t } = useTranslation();
@@ -40,6 +41,7 @@ export default function BlogDetailPage() {
 	}, []);
 
 	useEffect(() => {
+		let active = true;
 		const fetchBlogDetail = async () => {
 			if (!slug) {
 				setLoading(false);
@@ -49,37 +51,38 @@ export default function BlogDetailPage() {
 			try {
 				setLoading(true);
 				setError(null);
+				setPost(null);
 
 				const data = (await fetchWebsiteBlogDetail(
 					currentLang,
 					slug
-				)) as BlogDetailResponse;
+				)) as BlogDetailResponse | null;
 
-				if (data.success && data.data && data.data.blog) {
-					setPost(data.data.blog);
-					return;
+				const blog = data?.success && data.data?.blog;
+				if (
+					active &&
+					blog &&
+					(!blog.locale || blog.locale === currentLang)
+				) {
+					setPost(blog);
 				}
-
-				// If blog not found, redirect to blog list with message
-				setError("Article not available in this language");
-				// Auto redirect after 3 seconds
-				setTimeout(() => {
-					window.location.href = `${langPrefix}/blog`;
-				}, 3000);
-				return;
 			} catch (err) {
+				if (!active) return;
 				const errorMessage =
 					err instanceof Error
 						? err.message
 						: "An error occurred while fetching the blog post";
 				setError(errorMessage);
 			} finally {
-				setLoading(false);
+				if (active) setLoading(false);
 			}
 		};
 
 		fetchBlogDetail();
-	}, [currentLang, slug, langPrefix]);
+		return () => {
+			active = false;
+		};
+	}, [currentLang, slug]);
 
 	const formatDate = (dateString: string) => {
 		const [datePart] = dateString.split(", ");
@@ -158,14 +161,15 @@ export default function BlogDetailPage() {
 		);
 	}
 
-	if (error || !post) {
+	if (!post && !error) return <NotFoundPage />;
+
+	if (!post) {
 		return (
 			<>
 				<SEOHead
-					title={t("blog.articleNotFound.title")}
-					description={t("blog.articleNotFound.message")}
-					keywords="Blog Article, Not Found, Error"
-					type="article"
+					title={t("blog.error.title")}
+					description={t("blog.subtitle")}
+					noindex
 				/>
 
 				<div className="min-h-screen bg-white">
@@ -184,10 +188,10 @@ export default function BlogDetailPage() {
 										<BookOpen className="h-8 w-8 text-red-600" />
 									</div>
 									<h3 className="text-xl font-bold text-enterprise-primary mb-4">
-										{t("blog.articleNotFound.title")}
+										{t("blog.error.title")}
 									</h3>
 									<p className="text-enterprise-secondary mb-6">
-										{error || t("blog.articleNotFound.message")}
+										{error}
 									</p>
 									<Link to={`${langPrefix}/blog`} className="btn-primary">
 										{t("blog.backToBlog")}

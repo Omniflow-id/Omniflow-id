@@ -283,7 +283,8 @@ export default function SEOHead({
 		updateMetaTag("og:site_name", langContent.siteName, true);
 		updateMetaTag("og:locale", langContent.locale, true);
 
-		// Add alternate locales
+		// The CMS maps translations to different slugs, so copying a blog path is unsafe.
+		const allowAlternates = !noindex && !baseUrl.startsWith("/blog/");
 		const localeMap = {
 			en: "en_US",
 			id: "id_ID",
@@ -293,11 +294,13 @@ export default function SEOHead({
 		// Remove existing alternate locale tags
 		document
 			.querySelectorAll('meta[property="og:locale:alternate"]')
-			.forEach((meta) => meta.remove());
+			.forEach((meta) => {
+				meta.remove();
+			});
 
 		// Add alternate locales
 		Object.entries(localeMap).forEach(([lang, locale]) => {
-			if (lang !== i18n.language) {
+			if (allowAlternates && lang !== i18n.language) {
 				const meta = document.createElement("meta");
 				meta.setAttribute("property", "og:locale:alternate");
 				meta.setAttribute("content", locale);
@@ -356,10 +359,13 @@ export default function SEOHead({
 		// Remove existing alternate language links
 		document
 			.querySelectorAll('link[rel="alternate"][hreflang]')
-			.forEach((link) => link.remove());
+			.forEach((link) => {
+				link.remove();
+			});
 
-		// Add language-specific alternate links
-		const languageUrls = getLanguageUrls();
+		const languageUrls: Record<string, string> = allowAlternates
+			? getLanguageUrls()
+			: {};
 		Object.entries(languageUrls).forEach(([lang, href]) => {
 			const alternate = document.createElement("link");
 			alternate.setAttribute("rel", "alternate");
@@ -466,6 +472,7 @@ export default function SEOHead({
 		noindex,
 		i18n.language,
 		langContent,
+		baseUrl,
 		getLanguageUrls,
 	]);
 
