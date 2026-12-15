@@ -391,14 +391,6 @@ export default function SEOHead({
 				name: langContent.siteName,
 				url: SITE_ORIGIN,
 				inLanguage: ["en", "id", "zh"],
-				potentialAction: {
-					"@type": "SearchAction",
-					target: {
-						"@type": "EntryPoint",
-						urlTemplate: `${SITE_ORIGIN}/${i18n.language}/search?q={search_term_string}`,
-					},
-					"query-input": "required name=search_term_string",
-				},
 			},
 			publisher: {
 				"@type": "Organization",
