@@ -237,7 +237,7 @@ async function renderRoute(
 			waitUntil: "networkidle0",
 			timeout: 45000,
 		});
-		await page.waitForSelector("#root > *", { timeout: 45000 });
+		await page.waitForSelector("main > :not([aria-busy])", { timeout: 45000 });
 
 		if (blog && !blog[2] && queue && !published) {
 			if (await page.$("main [data-blog-index]")) fallback.delete(routePath);

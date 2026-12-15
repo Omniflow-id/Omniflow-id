@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { type ReactNode, lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Navigate,
@@ -9,42 +9,61 @@ import {
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import LanguageRedirect from "./components/LanguageRedirect.tsx";
-import BlogPage from "./pages/blog";
-import BlogDetailPage from "./pages/blog/[slug]";
-import ContactPage from "./pages/Contact";
-import ConsultationPage from "./pages/Consultation";
 import HomePage from "./pages/Home";
-import AffiliatePage from "./pages/Affiliate";
-import IndustriesPage from "./pages/industries";
-import IntegrationsPage from "./pages/integrations";
-import ModulesPage from "./pages/modules";
-import AccountingPage from "./pages/modules/Accounting/index.tsx";
-import BizzcardPage from "./pages/modules/Bizzcard/index.tsx";
-import CommercePage from "./pages/modules/Commerce/index.tsx";
-import HRISPage from "./pages/modules/HRIS";
-import LMSPage from "./pages/modules/LMS/index.tsx";
-import PaymentGatewayPage from "./pages/modules/PaymentGateway/index.tsx";
-import PoSPage from "./pages/modules/PoS/index.tsx";
-import TelemarketingPage from "./pages/modules/Telemarketing/index.tsx";
-import URLsPage from "./pages/modules/URLs/index.tsx";
-import XRMPage from "./pages/modules/XRM/index.tsx";
-import AnalyticsPage from "./pages/modules/Analytics/index.tsx";
-import SalesPage from "./pages/modules/Sales/index.tsx";
-import PurchasingPage from "./pages/modules/Purchasing/index.tsx";
-import AssetManagementPage from "./pages/modules/AssetManagement/index.tsx";
-import InventoryPage from "./pages/modules/Inventory/index.tsx";
-import AIPage from "./pages/modules/AI/index.tsx";
-import BookingEnginePage from "./pages/modules/BookingEngine/index.tsx";
-import CustomersPage from "./pages/modules/Customers/index.tsx";
-import ECFPage from "./pages/modules/ECF/index.tsx";
-import EventTicketingPage from "./pages/modules/EventTicketing/index.tsx";
-import HabitatPage from "./pages/modules/Habitat/index.tsx";
-import HelpdeskPage from "./pages/modules/Helpdesk/index.tsx";
-import ProfilexPage from "./pages/modules/Profilex/index.tsx";
-import PropertyManagementPage from "./pages/modules/PropertyManagement/index.tsx";
-import SIMKlinikPage from "./pages/modules/SIMKlinik/index.tsx";
-import ModuleOverviewPage from "./pages/modules/ModuleOverviewPage";
-import NotFoundPage from "./pages/NotFound";
+import translations from "./i18n";
+
+function lazyPage<Props extends object>(load: () => Promise<{ default: React.ComponentType<Props> }>) {
+	return lazy(async () => {
+		const [page] = await Promise.all([load(), translations.loadNamespaces("pages")]);
+		return page;
+	});
+}
+
+const BlogPage = lazyPage(() => import("./pages/blog"));
+const BlogDetailPage = lazyPage(() => import("./pages/blog/[slug]"));
+const ContactPage = lazyPage(() => import("./pages/Contact"));
+const ConsultationPage = lazyPage(() => import("./pages/Consultation"));
+const AffiliatePage = lazyPage(() => import("./pages/Affiliate"));
+const IndustriesPage = lazyPage(() => import("./pages/industries"));
+const IntegrationsPage = lazyPage(() => import("./pages/integrations"));
+const ModulesPage = lazyPage(() => import("./pages/modules"));
+const AccountingPage = lazyPage(() => import("./pages/modules/Accounting/index.tsx"));
+const BizzcardPage = lazyPage(() => import("./pages/modules/Bizzcard/index.tsx"));
+const CommercePage = lazyPage(() => import("./pages/modules/Commerce/index.tsx"));
+const HRISPage = lazyPage(() => import("./pages/modules/HRIS"));
+const LMSPage = lazyPage(() => import("./pages/modules/LMS/index.tsx"));
+const PaymentGatewayPage = lazyPage(() => import("./pages/modules/PaymentGateway/index.tsx"));
+const PoSPage = lazyPage(() => import("./pages/modules/PoS/index.tsx"));
+const TelemarketingPage = lazyPage(() => import("./pages/modules/Telemarketing/index.tsx"));
+const URLsPage = lazyPage(() => import("./pages/modules/URLs/index.tsx"));
+const XRMPage = lazyPage(() => import("./pages/modules/XRM/index.tsx"));
+const AnalyticsPage = lazyPage(() => import("./pages/modules/Analytics/index.tsx"));
+const SalesPage = lazyPage(() => import("./pages/modules/Sales/index.tsx"));
+const PurchasingPage = lazyPage(() => import("./pages/modules/Purchasing/index.tsx"));
+const AssetManagementPage = lazyPage(() => import("./pages/modules/AssetManagement/index.tsx"));
+const InventoryPage = lazyPage(() => import("./pages/modules/Inventory/index.tsx"));
+const AIPage = lazyPage(() => import("./pages/modules/AI/index.tsx"));
+const BookingEnginePage = lazyPage(() => import("./pages/modules/BookingEngine/index.tsx"));
+const CustomersPage = lazyPage(() => import("./pages/modules/Customers/index.tsx"));
+const ECFPage = lazyPage(() => import("./pages/modules/ECF/index.tsx"));
+const EventTicketingPage = lazyPage(() => import("./pages/modules/EventTicketing/index.tsx"));
+const HabitatPage = lazyPage(() => import("./pages/modules/Habitat/index.tsx"));
+const HelpdeskPage = lazyPage(() => import("./pages/modules/Helpdesk/index.tsx"));
+const ProfilexPage = lazyPage(() => import("./pages/modules/Profilex/index.tsx"));
+const PropertyManagementPage = lazyPage(() => import("./pages/modules/PropertyManagement/index.tsx"));
+const SIMKlinikPage = lazyPage(() => import("./pages/modules/SIMKlinik/index.tsx"));
+const ModuleOverviewPage = lazyPage(() => import("./pages/modules/ModuleOverviewPage"));
+const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
+
+function PageContent({ children }: { children: ReactNode }) {
+	return (
+		<main>
+			<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+				{children}
+			</Suspense>
+		</main>
+	);
+}
 
 function App() {
 	const { i18n } = useTranslation();
@@ -58,7 +77,7 @@ function App() {
 		<Router>
 			<div className="min-h-screen bg-white">
 				<Header />
-				<main>
+				<PageContent>
 					<Routes>
 						{/* Root redirect */}
 						<Route path="/" element={<LanguageRedirect />} />
@@ -304,7 +323,7 @@ function App() {
 						{/* Catch-all route for 404 */}
 						<Route path="*" element={<NotFoundPage />} />
 					</Routes>
-				</main>
+				</PageContent>
 				<Footer />
 			</div>
 		</Router>
