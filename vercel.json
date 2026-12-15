@@ -14,8 +14,8 @@
 	],
 	"rewrites": [
 		{
-			"source": "/(en|id|zh)/blog/:slug",
-			"destination": "/index.html"
+			"source": "/:lang(en|id|zh)/blog/:slug",
+			"destination": "/:lang/blog-fallback.html"
 		},
 		{
 			"source": "/(en|id|zh)/konsultasi",
@@ -27,7 +27,7 @@
 		},
 		{
 			"source": "/blog/:slug",
-			"destination": "/index.html"
+			"destination": "/en/blog-fallback.html"
 		}
 	]
 }

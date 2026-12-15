@@ -1,7 +1,7 @@
 import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { getCurrentLocaleFromPath, getLangPrefix } from "../../../lib/website";
+import { blogDate, getCurrentLocaleFromPath, getLangPrefix } from "../../../lib/website";
 import type { BlogPost } from "../../../types/blog";
 
 interface BlogCardProps {
@@ -14,16 +14,8 @@ export default function BlogCard({ post }: BlogCardProps) {
 	const currentLang = getCurrentLocaleFromPath(location.pathname);
 	const langPrefix = getLangPrefix(currentLang);
 
-	const formatDate = (dateString: string) => {
-		const [datePart] = dateString.split(", ");
-		const [day, month, year] = datePart.split("/");
-		const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-		return date.toLocaleDateString("en-US", {
-			year: "numeric",
-			month: "short",
-			day: "numeric",
-		});
-	};
+	const published = blogDate(post.published_at) || blogDate(post.created_at);
+	const keywords = (post.meta_keywords || "").split(", ").filter(Boolean);
 
 	const getExcerpt = (content: string, maxLength = 120) => {
 		const plainText = content
@@ -46,7 +38,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 	};
 
 	return (
-		<Link to={`${langPrefix}/blog/${post.slug}`} className="group block">
+		<Link data-blog-post to={`${langPrefix}/blog/${post.slug}`} className="group block">
 			<article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-200 transform hover:-translate-y-2">
 				{/* Image Container */}
 				<div
@@ -67,7 +59,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 					<div className="absolute top-4 left-4">
 						<span className="inline-flex items-center bg-white/90 backdrop-blur-sm text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium shadow-lg">
 							<Tag className="h-3 w-3 mr-1.5" />
-							{post.meta_keywords.split(", ")[0]}
+							{keywords[0]}
 						</span>
 					</div>
 
@@ -75,7 +67,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 					<div className="absolute bottom-4 right-4">
 						<span className="inline-flex items-center bg-black/70 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-sm font-medium">
 							<Clock className="h-3 w-3 mr-1.5" />
-							{getReadingTime(post.content)} min
+							{getReadingTime(post.content || "")} min
 						</span>
 					</div>
 				</div>
@@ -85,7 +77,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 					{/* Date */}
 					<div className="flex items-center text-gray-500 text-sm mb-3">
 						<Calendar className="h-4 w-4 mr-2" />
-						<span>{formatDate(post.created_at)}</span>
+						<span>{published && new Date(published).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}</span>
 					</div>
 
 					{/* Title */}
@@ -95,15 +87,14 @@ export default function BlogCard({ post }: BlogCardProps) {
 
 					{/* Excerpt */}
 					<p className="text-gray-600 mb-6 leading-relaxed">
-						{post.meta_description || getExcerpt(post.content)}
+						{post.meta_description || getExcerpt(post.content || "")}
 					</p>
 
 					{/* Footer */}
 					<div className="space-y-3">
 						{/* Additional Tags */}
 						<div className="flex flex-wrap gap-2">
-							{post.meta_keywords
-								.split(", ")
+							{keywords
 								.slice(1, 4)
 								.map((keyword) => (
 									<span

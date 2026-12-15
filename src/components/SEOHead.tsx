@@ -181,9 +181,15 @@ export default function SEOHead({
 		);
 	}, [t, i18n.language]);
 
-	const finalTitle = title
-		? `${title} | ${langContent.siteName}`
-		: `${langContent.title} | ${langContent.siteName}`;
+	const pageTitle = title || langContent.title;
+	const fullTitle = `${pageTitle} | ${langContent.siteName}`;
+	const shortTitle = `${pageTitle} | ${langContent.companyName}`;
+	const finalTitle =
+		type === "article" && fullTitle.length > 60
+			? shortTitle.length <= 60
+				? shortTitle
+				: pageTitle
+			: fullTitle;
 	const finalDescription = description || langContent.description;
 	const finalKeywords = keywords
 		? `${keywords}, ${langContent.keywords}`
@@ -403,7 +409,7 @@ export default function SEOHead({
 				name: langContent.companyName,
 				url: SITE_ORIGIN,
 			},
-		});
+		}).replace(/</g, "\\u003c");
 		document.head.appendChild(multilingualJsonLd);
 
 		// Language-specific structured data for organization

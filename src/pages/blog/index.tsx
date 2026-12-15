@@ -2,15 +2,16 @@ import { BookOpen, Loader2, Search, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
+import { publishedBlogs } from "../../lib/blog";
+import { SITE_ORIGIN } from "../../lib/site";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
 import {
-	fetchWebsiteBlogs,
 	getCurrentLocaleFromPath,
 	getLangPrefix,
 	trackCTAEvent,
 } from "../../lib/website";
-import type { BlogPost, BlogResponse } from "../../types/blog";
+import type { BlogPost } from "../../types/blog";
 import BlogCard from "./components/BlogCard";
 
 export default function BlogPage() {
@@ -25,38 +26,29 @@ export default function BlogPage() {
 	// Scroll to top when component mounts or language changes
 	useEffect(() => {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
-	}, [location.pathname]);
-
-	useEffect(() => {
+		let active = true;
 		const fetchBlogs = async () => {
 			try {
 				setLoading(true);
 				setError(null);
-
-				const data = (await fetchWebsiteBlogs(
-					currentLang,
-					1,
-					9
-				)) as BlogResponse;
-
-				if (data.success && data.data && data.data.blogs) {
-					setPosts(data.data.blogs);
-					return;
-				}
-
-				throw new Error("Invalid API response structure");
+				const posts = await publishedBlogs(currentLang);
+				if (active) setPosts([...posts.values()]);
 			} catch (err) {
+				if (!active) return;
 				const errorMessage =
 					err instanceof Error
 						? err.message
 						: "An error occurred while fetching blogs";
 				setError(errorMessage);
 			} finally {
-				setLoading(false);
+				if (active) setLoading(false);
 			}
 		};
 
 		fetchBlogs();
+		return () => {
+			active = false;
+		};
 	}, [currentLang]);
 
 	const handleScheduleDemoClick = () => {
@@ -117,6 +109,7 @@ export default function BlogPage() {
 							</h3>
 							<p className="text-gray-600 mb-6">{error}</p>
 							<button
+								type="button"
 								onClick={() => window.location.reload()}
 								className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition-colors font-semibold"
 							>
@@ -144,7 +137,7 @@ export default function BlogPage() {
 						"@type": "Blog",
 						name: t("blog.title"),
 						description: t("blog.subtitle"),
-						url: window.location.href,
+						url: `${SITE_ORIGIN}${langPrefix}/blog`,
 						author: {
 							"@type": "Organization",
 							name: "Omniflow.id",
@@ -176,7 +169,7 @@ export default function BlogPage() {
 				</section>
 
 				{/* Blog Posts Section */}
-				<section className="py-16 px-6">
+				<section data-blog-index className="py-16 px-6">
 					<div className="max-w-7xl mx-auto">
 						{posts.length === 0 ? (
 							<div className="text-center py-20">

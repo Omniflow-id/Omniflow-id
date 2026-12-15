@@ -239,8 +239,8 @@ export default function StructuredData({
 
 	const getArticleData = () => ({
 		"@context": "https://schema.org",
-		"@type": "Article",
-		headline: data.title || "Enterprise Insights",
+		"@type": "BlogPosting",
+		headline: data.headline,
 		description: data.description || langContent.description,
 		image:
 			data.image ||
@@ -258,17 +258,16 @@ export default function StructuredData({
 				url: `${SITE_ORIGIN}/logo-blue.svg`,
 			},
 		},
-		datePublished: data.publishedTime || new Date().toISOString(),
-		dateModified: data.modifiedTime || new Date().toISOString(),
+		datePublished: data.publishedTime,
+		dateModified: data.modifiedTime,
 		mainEntityOfPage: {
 			"@type": "WebPage",
-			"@id": window.location.href,
+			"@id": `${SITE_ORIGIN}${window.location.pathname}`,
 		},
 		articleSection: data.section || "Business Technology",
 		keywords: data.keywords || "ERP, Business Management, Technology",
-		wordCount: data.wordCount || 1000,
-		articleBody: data.content || "",
-		...data,
+		wordCount: data.wordCount,
+		articleBody: data.content,
 	});
 
 	const getStructuredData = () => {
@@ -289,11 +288,8 @@ export default function StructuredData({
 	const structuredData = getStructuredData();
 
 	return (
-		<script
-			type="application/ld+json"
-			dangerouslySetInnerHTML={{
-				__html: JSON.stringify(structuredData, null, 2),
-			}}
-		/>
+		<script type="application/ld+json">
+			{JSON.stringify(structuredData, null, 2).replace(/</g, "\\u003c")}
+		</script>
 	);
 }
