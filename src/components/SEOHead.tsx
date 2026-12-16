@@ -320,8 +320,6 @@ export default function SEOHead({
 		updateMetaTag("twitter:description", finalDescription);
 		updateMetaTag("twitter:image", ogImage);
 		updateMetaTag("twitter:image:alt", finalTitle);
-		updateMetaTag("twitter:site", "@omniflowid");
-		updateMetaTag("twitter:creator", "@omniflowid");
 
 		// Article specific tags.
 		// Clear first, unconditionally: navigating from a blog post to a module
@@ -433,7 +431,7 @@ export default function SEOHead({
 			logo: `${SITE_ORIGIN}/logo-blue.svg`,
 			description: "Integrated ERP solutions for enterprise success",
 			parentOrganization: { "@id": "https://algonetwork.id/#organization" },
-			foundingDate: "2020",
+			foundingDate: "2024-12-04",
 			address: {
 				"@type": "PostalAddress",
 				streetAddress: "Jl. Letjen S. Parman No. 28",
@@ -456,8 +454,6 @@ export default function SEOHead({
 				},
 			],
 			sameAs: [
-				"https://www.facebook.com/omniflowid",
-				"https://www.twitter.com/omniflowid",
 				"https://www.linkedin.com/company/omniflow-id",
 				"https://www.instagram.com/omniflow.id",
 			],
