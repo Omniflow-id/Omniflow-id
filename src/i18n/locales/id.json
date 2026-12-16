@@ -467,7 +467,7 @@
     "badge": "Dipercaya oleh Pemimpin Enterprise",
     "form": {
       "title": "Mari Mulai Percakapan",
-      "subtitle": "Isi formulir di bawah ini dan tim kami akan menghubungi Anda dalam 24 jam.",
+      "subtitle": "Lengkapi formulir ini agar tim kami dapat menjawab pertanyaan Anda.",
       "name": "Nama Lengkap",
       "email": "Alamat Email",
       "company": "Nama Perusahaan",
@@ -485,6 +485,7 @@
       "messagePlaceholder": "Ceritakan tentang kebutuhan bisnis, tantangan, atau bagaimana kami dapat membantu Anda...",
       "selectSubject": "Pilih subjek",
       "selectCompanySize": "Pilih ukuran perusahaan",
+      "whatsapp": "Lanjutkan di WhatsApp",
       "sendMessage": "Kirim Pesan",
       "sending": "Mengirim Pesan...",
       "subjects": {
@@ -505,7 +506,7 @@
       },
       "success": {
         "title": "Pesan berhasil dikirim!",
-        "message": "Kami akan menghubungi Anda dalam 24 jam."
+        "message": "Terima kasih. Sistem kami sudah menerima pesan Anda."
       },
       "error": {
         "title": "Kesalahan mengirim pesan",
@@ -2611,6 +2612,113 @@
       }
     }
   },
+  "footerPages": {
+    "updated": "Terakhir diperbarui: 16 Desember 2026",
+    "contents": "Di halaman ini",
+    "questions": "Jika ada pertanyaan, tulis ke",
+    "form": "Formulir kontak",
+    "consultation": "Konsultasi",
+    "modules": "Pilih modul Omniflow",
+    "about": {
+      "title": "Tentang Omniflow",
+      "description": "Omniflow adalah platform ERP modular. Perusahaan dapat memilih modul sesuai pekerjaan tim, mulai dari mencatat stok dan penjualan hingga mengelola karyawan.",
+      "operator": "Pengelola Omniflow",
+      "company": "PT. Algonacci Sobat Nusantara mengelola Omniflow. Omniflow merupakan unit Algo Network Indonesia.",
+      "unit": "Lihat profil Omniflow di Algo Network Indonesia"
+    },
+    "careers": {
+      "title": "Karier di Omniflow",
+      "description": "Saat ini belum ada lowongan terbuka di Omniflow.",
+      "apply": "Ingin mengirim CV?",
+      "instructions": "Kirim CV melalui email dengan subjek “Lamaran – <posisi>”. Ganti <posisi> dengan nama pekerjaan yang Anda minati."
+    },
+    "support": {
+      "title": "Bantuan Omniflow",
+      "description": "Pilih cara menghubungi tim kami. Jika pertanyaan Anda terkait modul tertentu, buka halaman modul tersebut dari daftar di bawah.",
+      "whatsapp": "Sebutkan modul yang Anda gunakan dan kendala yang Anda temui.",
+      "email": "Gunakan email jika Anda ingin menjelaskan langkah yang sudah dicoba secara terperinci.",
+      "form": "Tinggalkan pertanyaan dan alamat email agar tim kami bisa membalas.",
+      "consultation": "Ceritakan kebutuhan perusahaan Anda dan lanjutkan percakapan melalui WhatsApp."
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "description": "PT. Algonacci Sobat Nusantara mengelola omniflow.id. Halaman ini menjelaskan data yang kami terima saat Anda menggunakan situs dan cara kami menanggapi pesan Anda.",
+      "sections": [
+        {
+          "heading": "Formulir kontak",
+          "text": "Kami meminta nama, email, subjek, dan pesan untuk memahami pertanyaan dan menghubungi Anda kembali. Perusahaan, nomor telepon, jabatan, dan ukuran perusahaan boleh dikosongkan. Jangan sertakan kata sandi atau data rahasia."
+        },
+        {
+          "heading": "Ke mana pesan dikirim",
+          "text": "Formulir mengirim data ke Cloudflare Worker di api.omniflow.id. Worker meneruskan isian, bahasa, dan halaman asal melalui BeepBot ke chat Telegram tim. Worker tidak menyimpan pesan dalam database. BeepBot mencatat setiap permintaan yang diterimanya, termasuk pesan duplikat dan permintaan yang ditolak, dalam log audit selama sekitar 90 hari. Masa simpan ini berlaku untuk log audit. Riwayat chat Telegram dikelola terpisah."
+        },
+        {
+          "heading": "Informasi asal kunjungan",
+          "text": "Saat Anda mengirim formulir, browser juga menyertakan jenis formulir, halaman perujuk jika tersedia, serta parameter utm_source, utm_medium, dan utm_campaign jika ada di URL. Worker menerima informasi ini tanpa meneruskannya ke BeepBot. Alamat IP dipakai untuk membatasi jumlah pengiriman."
+        },
+        {
+          "heading": "WhatsApp dan email",
+          "text": "Formulir konsultasi membuka WhatsApp dengan draf berisi nama, email, dan isian lain seperti perusahaan, telepon, modul, dan pesan. Jika pengiriman formulir kontak gagal, tombol WhatsApp juga membuka draf dari isian Anda. Anda sendiri yang memutuskan apakah akan mengirimnya di WhatsApp. Jika Anda mengirim email, termasuk CV untuk lamaran, kami menerima alamat pengirim, isi email, dan lampirannya."
+        },
+        {
+          "heading": "Penyimpanan dan log teknis",
+          "text": "Browser menyimpan pilihan bahasa dalam localStorage. Vercel dan Cloudflare dapat mencatat data teknis seperti alamat IP, waktu, halaman yang diminta, dan status respons untuk menjalankan situs dan memeriksa gangguan. Peta Google Maps, gambar Unsplash, dan pola latar Transparent Textures dimuat dari penyedianya. Saat dimuat, browser mengirim permintaan langsung ke penyedia tersebut."
+        },
+        {
+          "heading": "Permintaan terkait data",
+          "text": "Untuk menanyakan, memperbaiki, atau meminta penghapusan data, hubungi kami melalui email di bawah. Sebutkan alamat email yang Anda gunakan dan perkiraan waktu pengiriman agar kami dapat mencari pesan Anda."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Ketentuan Penggunaan Situs",
+      "description": "Ketentuan ini mengatur penggunaan omniflow.id, situs yang dikelola PT. Algonacci Sobat Nusantara. Ketentuan layanan dan langganan Omniflow diatur secara terpisah.",
+      "sections": [
+        {
+          "heading": "Informasi di situs",
+          "text": "Anda dapat membaca informasi modul dan artikel untuk menilai kebutuhan perusahaan Anda. Konfirmasikan ketersediaan fitur, harga, dan ruang lingkup pekerjaan kepada tim kami sebelum mengambil keputusan."
+        },
+        {
+          "heading": "Penggunaan yang wajar",
+          "text": "Gunakan formulir untuk pertanyaan atau permintaan yang relevan. Jangan mengirim spam, menyamar sebagai orang lain, atau mengganggu akses pengguna lain ke situs."
+        },
+        {
+          "heading": "Tautan ke situs lain",
+          "text": "Beberapa tautan membuka situs atau aplikasi pihak lain, termasuk WhatsApp. Pengelola masing-masing menentukan isi, ketentuan, dan kebijakan privasinya."
+        },
+        {
+          "heading": "Tanpa jaminan",
+          "text": "Kami menyediakan informasi sebagaimana adanya. Kami tidak menjamin semua informasi selalu lengkap dan mutakhir atau situs selalu dapat diakses tanpa gangguan."
+        },
+        {
+          "heading": "Hukum yang berlaku",
+          "text": "Penggunaan situs ini tunduk pada hukum Republik Indonesia. Anda dapat menghubungi kami untuk pertanyaan tentang ketentuan ini."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie dan Penyimpanan Browser",
+      "description": "Situs omniflow.id tidak memasang cookie pelacak atau menjalankan analitik pihak ketiga. Kami menggunakan penyimpanan lokal browser untuk mengingat bahasa pilihan Anda.",
+      "sections": [
+        {
+          "heading": "Pilihan bahasa",
+          "text": "Kunci i18nextLng di localStorage menyimpan kode bahasa id, en, atau zh. Saat Anda membuka alamat tanpa awalan bahasa, situs memeriksa pilihan ini sebelum memakai bahasa browser. Nilai ini tetap ada sampai Anda menggantinya atau menghapus data situs."
+        },
+        {
+          "heading": "Klik tombol",
+          "text": "Situs tidak mengirim data klik tombol dan tidak lagi membaca atau membuat ID sesi omniflow_cta_session_id. Jika Anda pernah membuka versi lama, kunci tersebut mungkin masih ada di browser."
+        },
+        {
+          "heading": "Konten pihak ketiga",
+          "text": "Google Maps, Unsplash, dan Transparent Textures menerima permintaan saat peta atau gambar mereka dimuat. Browser juga dapat menyiapkan koneksi ke Google Fonts. Penyedia konten dapat menggunakan cookie atau penyimpanan sendiri sesuai kebijakan mereka dan pengaturan browser Anda."
+        },
+        {
+          "heading": "Menghapus data situs",
+          "text": "Di pengaturan privasi browser, cari data situs omniflow.id lalu hapus. Anda mungkin perlu memilih bahasa lagi. Anda juga dapat langsung membuka /id, /en, atau /zh."
+        }
+      ]
+    }
+  },
   "footer": {
     "description": "Software ERP terbaik di Indonesia untuk perusahaan dan UMKM. Sistem ERP lengkap dengan modul akuntansi, inventory gudang, HR payroll, manufaktur, dan multi cabang. Solusi ERP murah dengan harga terjangkau untuk rumah sakit, sekolah, retail, distributor, kontraktor, dan F&B.",
     "seo": {
@@ -2621,10 +2729,10 @@
     "solutions": "Solusi",
     "company": "Perusahaan",
     "aboutUs": "Tentang Kami",
-    "careers": "Karir",
+    "careers": "Karier",
     "support": "Dukungan",
     "privacy": "Kebijakan Privasi",
-    "terms": "Syarat Layanan",
+    "terms": "Ketentuan Penggunaan",
     "cookies": "Kebijakan Cookie",
     "copyright": "Semua hak dilindungi. Dibangun dengan keunggulan untuk kesuksesan enterprise."
   },

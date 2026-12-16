@@ -467,7 +467,7 @@
     "badge": "受企业领导者信赖",
     "form": {
       "title": "让我们开始对话",
-      "subtitle": "填写下面的表格，我们的团队将在24小时内与您联系。",
+      "subtitle": "请填写表单，以便团队回复您的问题。",
       "name": "全名",
       "email": "电子邮件地址",
       "company": "公司名称",
@@ -485,6 +485,7 @@
       "messagePlaceholder": "告诉我们您的业务需求、挑战或我们如何帮助您...",
       "selectSubject": "选择主题",
       "selectCompanySize": "选择公司规模",
+      "whatsapp": "通过 WhatsApp 继续联系",
       "sendMessage": "发送消息",
       "sending": "发送消息中...",
       "subjects": {
@@ -505,7 +506,7 @@
       },
       "success": {
         "title": "消息发送成功！",
-        "message": "我们将在24小时内与您联系。"
+        "message": "谢谢，系统已收到您的留言。"
       },
       "error": {
         "title": "发送消息时出错",
@@ -2604,6 +2605,113 @@
       }
     }
   },
+  "footerPages": {
+    "updated": "最后更新：2026年12月16日",
+    "contents": "本页目录",
+    "questions": "如有疑问，请发邮件至",
+    "form": "联系表单",
+    "consultation": "业务咨询",
+    "modules": "选择 Omniflow 模块",
+    "about": {
+      "title": "关于 Omniflow",
+      "description": "Omniflow 是一个模块化 ERP 平台。企业可根据团队的工作需要选择模块，用于跟踪库存、记录销售或管理员工等。",
+      "operator": "运营方",
+      "company": "Omniflow 由 PT. Algonacci Sobat Nusantara 运营，是 Algo Network Indonesia 旗下的业务部门。",
+      "unit": "查看 Algo Network Indonesia 上的 Omniflow 介绍"
+    },
+    "careers": {
+      "title": "加入 Omniflow",
+      "description": "Omniflow 目前没有开放招聘的职位。",
+      "apply": "想投递简历？",
+      "instructions": "请通过电子邮件发送简历，邮件主题为“Lamaran – <职位>”。请将 <职位> 替换为您感兴趣的职位名称。"
+    },
+    "support": {
+      "title": "Omniflow 支持",
+      "description": "请选择适合您的联系方式。如果您对某个模块有疑问，可从下方列表打开该模块的介绍页面。",
+      "whatsapp": "请说明您正在使用哪个模块，以及遇到了什么问题。",
+      "email": "如需详细说明您已尝试过的操作步骤，请发送电子邮件。",
+      "form": "请留下您的问题和电子邮箱地址，以便团队回复。",
+      "consultation": "请说明您公司的需求，然后通过 WhatsApp 继续沟通。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "description": "omniflow.id 由 PT. Algonacci Sobat Nusantara 运营。本页说明您使用网站时我们会收到哪些数据，以及我们如何处理您的留言。",
+      "sections": [
+        {
+          "heading": "联系表单",
+          "text": "为了了解并回复您的问题，我们需要您填写姓名、电子邮箱、主题和留言。公司名称、电话号码、职位和公司规模为选填项。请勿填写密码或机密信息。"
+        },
+        {
+          "heading": "留言的发送流程",
+          "text": "表单将数据发送到 api.omniflow.id 上的 Cloudflare Worker。Worker 通过 BeepBot 将您填写的内容、语言和来源页面路径转发至团队的 Telegram 聊天。Worker 不会将留言存入数据库。BeepBot 会在审计日志中记录收到的每个请求，包括重复和被拒绝的请求，保存约 90 天。该期限适用于审计日志。Telegram 聊天记录单独管理。"
+        },
+        {
+          "heading": "访问来源",
+          "text": "提交表单时，浏览器还会发送表单类型、可用的引荐页面信息，以及网址中包含的 utm_source、utm_medium 和 utm_campaign 参数。Worker 接收这些信息，但不会将其转发给 BeepBot。Worker 会根据 IP 地址限制提交频率。"
+        },
+        {
+          "heading": "WhatsApp 和电子邮件",
+          "text": "咨询表单会打开 WhatsApp 并生成草稿，内容包括姓名、电子邮箱和您填写的其他信息，例如公司、电话、模块和留言。如果联系表单提交失败，WhatsApp 按钮也会根据您的填写内容生成草稿。您自行决定是否在 WhatsApp 中发送。如果您向我们发送电子邮件，包括投递简历，我们会收到您的邮箱地址、正文和附件。"
+        },
+        {
+          "heading": "存储和技术日志",
+          "text": "浏览器会在 localStorage 中保存您的语言偏好。为维护网站和排查故障，Vercel 和 Cloudflare 可能会记录 IP 地址、时间、请求页面和响应状态等技术数据。浏览器加载 Google Maps 地图、Unsplash 图片及 Transparent Textures 背景时，会直接向相应提供商发送请求。"
+        },
+        {
+          "heading": "个人数据相关请求",
+          "text": "如需查询、更正或删除您的数据，请发送邮件至下方地址。请注明您使用的电子邮箱和大致发送时间，以便我们查找您的留言。"
+        }
+      ]
+    },
+    "terms": {
+      "title": "网站使用条款",
+      "description": "本条款适用于您使用由 PT. Algonacci Sobat Nusantara 运营的 omniflow.id 网站。Omniflow 服务及订阅另有协议约定。",
+      "sections": [
+        {
+          "heading": "网站信息",
+          "text": "您可以查看模块介绍和文章来评估公司的需求。作出决定前，请向我们的团队确认功能是否可用、价格及工作范围。"
+        },
+        {
+          "heading": "合理使用",
+          "text": "请使用表单提交相关问题或请求。请勿发送垃圾信息、冒充他人或妨碍其他访客访问网站。"
+        },
+        {
+          "heading": "外部链接",
+          "text": "部分链接会打开第三方网站或应用，包括 WhatsApp。各提供商自行管理其内容、使用条款和隐私政策。"
+        },
+        {
+          "heading": "不作保证",
+          "text": "本站按现状提供信息。我们无法保证所有信息始终完整、及时更新，也无法保证网站访问永不中断。"
+        },
+        {
+          "heading": "适用法律",
+          "text": "本网站的使用受印度尼西亚共和国法律管辖。如对本条款有疑问，请联系我们。"
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie 与浏览器存储",
+      "description": "omniflow.id 不设置跟踪 Cookie，也不运行第三方分析工具。我们使用浏览器的本地存储来记住您的语言偏好。",
+      "sections": [
+        {
+          "heading": "语言偏好",
+          "text": "localStorage 中的 i18nextLng 键保存语言代码 id、en 或 zh。打开不带语言前缀的网址时，网站会先检查此设置，再考虑浏览器的语言。该值会保留至您更改语言或清除网站数据。"
+        },
+        {
+          "heading": "按钮点击",
+          "text": "网站不发送按钮点击数据，也不再读取或创建 omniflow_cta_session_id 会话标识。如果您访问过旧版网站，浏览器中可能仍保留这个键。"
+        },
+        {
+          "heading": "第三方内容",
+          "text": "加载地图或图片时，Google Maps、Unsplash 和 Transparent Textures 会收到相应的请求。浏览器还可能预先连接 Google Fonts。内容提供商可能会依据各自的政策和您的浏览器设置使用自己的 Cookie 或存储。"
+        },
+        {
+          "heading": "清除网站数据",
+          "text": "请在浏览器隐私设置中找到 omniflow.id 并清除其网站数据。之后您可能需要重新选择语言。您也可以直接访问 /id、/en 或 /zh。"
+        }
+      ]
+    }
+  },
   "footer": {
     "description": "通过集成ERP解决方案在全球范围内转型企业。加入数千家信任我们简化运营和加速增长的公司。",
     "seo": {
@@ -2614,10 +2722,10 @@
     "solutions": "解决方案",
     "company": "公司",
     "aboutUs": "关于我们",
-    "careers": "职业",
+    "careers": "加入我们",
     "support": "支持",
     "privacy": "隐私政策",
-    "terms": "服务条款",
+    "terms": "使用条款",
     "cookies": "Cookie政策",
     "copyright": "版权所有。为企业成功而精心打造。"
   },

@@ -2,6 +2,21 @@
 	"buildCommand": "npm run build:static",
 	"redirects": [
 		{
+			"source": "/privacy",
+			"destination": "/en/privacy",
+			"permanent": true
+		},
+		{
+			"source": "/terms",
+			"destination": "/en/terms",
+			"permanent": true
+		},
+		{
+			"source": "/cookies",
+			"destination": "/en/cookies",
+			"permanent": true
+		},
+		{
 			"source": "/modules/commerce",
 			"destination": "/modules/ecommerce",
 			"permanent": true

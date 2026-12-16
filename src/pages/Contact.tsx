@@ -14,18 +14,32 @@ import {
 	Users,
 } from "lucide-react";
 import type React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
 
+const subjectKeys = [
+	"general",
+	"demo",
+	"support",
+	"sales",
+	"partnership",
+	"enterprise",
+	"other",
+];
+
 export default function ContactPage() {
 	const { t } = useTranslation();
+	const { pathname } = useLocation();
+	const statusRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, []);
-	const [formData, setFormData] = useState({
+	const emptyForm = {
 		name: "",
 		email: "",
 		company: "",
@@ -34,7 +48,8 @@ export default function ContactPage() {
 		companySize: "",
 		subject: "",
 		message: "",
-	});
+	};
+	const [formData, setFormData] = useState(emptyForm);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [submitStatus, setSubmitStatus] = useState<
 		"idle" | "success" | "error"
@@ -46,34 +61,65 @@ export default function ContactPage() {
 		>
 	) => {
 		const { name, value } = e.target;
+		if (submitStatus === "success") setSubmitStatus("idle");
 		setFormData((prev) => ({
 			...prev,
 			[name]: value,
 		}));
 	};
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	useEffect(() => {
+		if (submitStatus !== "idle") {
+			statusRef.current?.focus({ preventScroll: true });
+			statusRef.current?.scrollIntoView({ block: "center" });
+		}
+	}, [submitStatus]);
+
+	const subjectLabel = formData.subject
+		? t(`contact.form.subjects.${formData.subject}`)
+		: "";
+
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		if (isSubmitting) return;
+		const website = String(new FormData(e.currentTarget).get("website") ?? "");
+		const { subject, ...fields } = formData;
 		setIsSubmitting(true);
-
-		// Simulate form submission
-		setTimeout(() => {
-			setIsSubmitting(false);
-			setSubmitStatus("success");
-			setFormData({
-				name: "",
-				email: "",
-				company: "",
-				phone: "",
-				jobTitle: "",
-				companySize: "",
-				subject: "",
-				message: "",
+		setSubmitStatus("idle");
+		try {
+			const result = await submitContactLead({
+				...fields,
+				website,
+				subjectKey: subject,
+				subjectLabel,
+				locale: getCurrentLocaleFromPath(pathname),
+				sourcePage: pathname,
+				sourceType: "contact_form",
 			});
+			if (result?.success !== true) {
+				setSubmitStatus("error");
+				return;
+			}
+			setFormData(emptyForm);
+			setSubmitStatus("success");
+		} catch {
+			setSubmitStatus("error");
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
 
-			// Reset success message after 5 seconds
-			setTimeout(() => setSubmitStatus("idle"), 5000);
-		}, 2000);
+	const sendViaWhatsApp = () => {
+		const details = { ...formData, subject: subjectLabel };
+		const message = Object.entries(details)
+			.filter(([, value]) => value.trim())
+			.map(([field, value]) => `*${t(`contact.form.${field}`)}:* ${value}`)
+			.join("\n");
+		window.open(
+			`https://wa.me/6282125609413?text=${encodeURIComponent(message)}`,
+			"_blank",
+			"noopener,noreferrer"
+		);
 	};
 
 	const contactInfo = [
@@ -105,16 +151,6 @@ export default function ContactPage() {
 			description: t("contact.info.support.description"),
 			color: "from-orange-500 to-orange-600",
 		},
-	];
-
-	const subjects = [
-		t("contact.form.subjects.general"),
-		t("contact.form.subjects.demo"),
-		t("contact.form.subjects.support"),
-		t("contact.form.subjects.sales"),
-		t("contact.form.subjects.partnership"),
-		t("contact.form.subjects.enterprise"),
-		t("contact.form.subjects.other"),
 	];
 
 	const companySizes = [
@@ -183,9 +219,9 @@ export default function ContactPage() {
 							</p>
 
 							<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-								{features.map((feature, index) => (
+								{features.map((feature) => (
 									<div
-										key={index}
+										key={feature.text}
 										className="flex flex-col items-center p-6 bg-white/60 backdrop-blur-md rounded-2xl shadow-lg border border-white/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
 									>
 										<div className="p-3 bg-blue-50 rounded-xl mb-4 text-blue-600">
@@ -204,9 +240,9 @@ export default function ContactPage() {
 				<section className="py-20 bg-white">
 					<div className="container-enterprise">
 						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
-							{contactInfo.map((info, index) => (
+							{contactInfo.map((info) => (
 								<div
-									key={index}
+									key={info.title}
 									className="group p-8 bg-white rounded-3xl shadow-xl hover:shadow-2xl border border-gray-100 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden text-center"
 								>
 									<div
@@ -237,7 +273,7 @@ export default function ContactPage() {
 						<div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 							{/* Contact Form */}
 							<div className="lg:col-span-2">
-								<div className="card-enterprise p-10">
+								<div className="card-enterprise p-5 sm:p-10">
 									<div className="mb-8">
 										<h2 className="text-3xl font-bold text-enterprise-primary mb-4">
 											{t("contact.form.title")}
@@ -248,7 +284,12 @@ export default function ContactPage() {
 									</div>
 
 									{submitStatus === "success" && (
-										<div className="mb-8 p-6 bg-green-50 border-2 border-green-200 rounded-2xl flex items-center">
+										<div
+											ref={statusRef}
+											tabIndex={-1}
+											aria-live="polite"
+											className="mb-8 p-5 bg-green-50 border-2 border-green-200 rounded-2xl flex items-center"
+										>
 											<CheckCircle className="h-6 w-6 text-green-600 mr-4" />
 											<div>
 												<p className="font-semibold text-green-800">
@@ -262,7 +303,12 @@ export default function ContactPage() {
 									)}
 
 									{submitStatus === "error" && (
-										<div className="mb-8 p-6 bg-red-50 border-2 border-red-200 rounded-2xl flex items-center">
+										<div
+											ref={statusRef}
+											tabIndex={-1}
+											role="alert"
+											className="mb-8 p-5 bg-red-50 border-2 border-red-200 rounded-2xl flex items-center"
+										>
 											<AlertCircle className="h-6 w-6 text-red-600 mr-4" />
 											<div>
 												<p className="font-semibold text-red-800">
@@ -271,6 +317,13 @@ export default function ContactPage() {
 												<p className="text-red-700">
 													{t("contact.form.error.message")}
 												</p>
+												<button
+													type="button"
+													onClick={sendViaWhatsApp}
+													className="mt-3 rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800"
+												>
+													{t("contact.form.whatsapp")}
+												</button>
 											</div>
 										</div>
 									)}
@@ -278,158 +331,212 @@ export default function ContactPage() {
 									<form
 										id="contact-form"
 										onSubmit={handleSubmit}
-										className="space-y-6"
+										aria-busy={isSubmitting}
 									>
-										<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.name")} {t("contact.form.required")}
-												</label>
-												<input
-													type="text"
-													name="name"
-													value={formData.name}
-													onChange={handleInputChange}
-													required
-													className="form-input"
-													placeholder={t("contact.form.namePlaceholder")}
-												/>
+										<input
+											name="website"
+											type="text"
+											hidden
+											tabIndex={-1}
+											autoComplete="off"
+										/>
+										<fieldset
+											disabled={isSubmitting}
+											className="min-w-0 space-y-6"
+										>
+											<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+												<div>
+													<label
+														htmlFor="contact-name"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.name")}{" "}
+														{t("contact.form.required")}
+													</label>
+													<input
+														type="text"
+														id="contact-name"
+														name="name"
+														maxLength={100}
+														value={formData.name}
+														onChange={handleInputChange}
+														required
+														className="form-input"
+														placeholder={t("contact.form.namePlaceholder")}
+													/>
+												</div>
+												<div>
+													<label
+														htmlFor="contact-email"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.email")}{" "}
+														{t("contact.form.required")}
+													</label>
+													<input
+														type="email"
+														id="contact-email"
+														name="email"
+														maxLength={254}
+														value={formData.email}
+														onChange={handleInputChange}
+														required
+														className="form-input"
+														placeholder={t("contact.form.emailPlaceholder")}
+													/>
+												</div>
 											</div>
-											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.email")} {t("contact.form.required")}
-												</label>
-												<input
-													type="email"
-													name="email"
-													value={formData.email}
-													onChange={handleInputChange}
-													required
-													className="form-input"
-													placeholder={t("contact.form.emailPlaceholder")}
-												/>
-											</div>
-										</div>
 
-										<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.company")}
-												</label>
-												<input
-													type="text"
-													name="company"
-													value={formData.company}
-													onChange={handleInputChange}
-													className="form-input"
-													placeholder={t("contact.form.companyPlaceholder")}
-												/>
+											<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+												<div>
+													<label
+														htmlFor="contact-company"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.company")}
+													</label>
+													<input
+														type="text"
+														id="contact-company"
+														name="company"
+														maxLength={150}
+														value={formData.company}
+														onChange={handleInputChange}
+														className="form-input"
+														placeholder={t("contact.form.companyPlaceholder")}
+													/>
+												</div>
+												<div>
+													<label
+														htmlFor="contact-phone"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.phone")}
+													</label>
+													<input
+														type="tel"
+														id="contact-phone"
+														name="phone"
+														maxLength={40}
+														value={formData.phone}
+														onChange={handleInputChange}
+														className="form-input"
+														placeholder={t("contact.form.phonePlaceholder")}
+													/>
+												</div>
 											</div>
-											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.phone")}
-												</label>
-												<input
-													type="tel"
-													name="phone"
-													value={formData.phone}
-													onChange={handleInputChange}
-													className="form-input"
-													placeholder={t("contact.form.phonePlaceholder")}
-												/>
-											</div>
-										</div>
 
-										<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.jobTitle")}
-												</label>
-												<input
-													type="text"
-													name="jobTitle"
-													value={formData.jobTitle}
-													onChange={handleInputChange}
-													className="form-input"
-													placeholder={t("contact.form.jobTitlePlaceholder")}
-												/>
+											<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+												<div>
+													<label
+														htmlFor="contact-jobTitle"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.jobTitle")}
+													</label>
+													<input
+														type="text"
+														id="contact-jobTitle"
+														name="jobTitle"
+														maxLength={100}
+														value={formData.jobTitle}
+														onChange={handleInputChange}
+														className="form-input"
+														placeholder={t("contact.form.jobTitlePlaceholder")}
+													/>
+												</div>
+												<div>
+													<label
+														htmlFor="contact-companySize"
+														className="block text-sm font-semibold text-enterprise-primary mb-3"
+													>
+														{t("contact.form.companySize")}
+													</label>
+													<select
+														id="contact-companySize"
+														name="companySize"
+														value={formData.companySize}
+														onChange={handleInputChange}
+														className="form-select"
+													>
+														<option value="">
+															{t("contact.form.selectCompanySize")}
+														</option>
+														{companySizes.map((size) => (
+															<option key={size} value={size}>
+																{size}
+															</option>
+														))}
+													</select>
+												</div>
 											</div>
+
 											<div>
-												<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-													{t("contact.form.companySize")}
+												<label
+													htmlFor="contact-subject"
+													className="block text-sm font-semibold text-enterprise-primary mb-3"
+												>
+													{t("contact.form.subject")}{" "}
+													{t("contact.form.required")}
 												</label>
 												<select
-													name="companySize"
-													value={formData.companySize}
+													id="contact-subject"
+													name="subject"
+													value={formData.subject}
 													onChange={handleInputChange}
+													required
 													className="form-select"
 												>
 													<option value="">
-														{t("contact.form.selectCompanySize")}
+														{t("contact.form.selectSubject")}
 													</option>
-													{companySizes.map((size) => (
-														<option key={size} value={size}>
-															{size}
+													{subjectKeys.map((subject) => (
+														<option key={subject} value={subject}>
+															{t(`contact.form.subjects.${subject}`)}
 														</option>
 													))}
 												</select>
 											</div>
-										</div>
 
-										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-												{t("contact.form.subject")} {t("contact.form.required")}
-											</label>
-											<select
-												name="subject"
-												value={formData.subject}
-												onChange={handleInputChange}
-												required
-												className="form-select"
+											<div>
+												<label
+													htmlFor="contact-message"
+													className="block text-sm font-semibold text-enterprise-primary mb-3"
+												>
+													{t("contact.form.message")}{" "}
+													{t("contact.form.required")}
+												</label>
+												<textarea
+													id="contact-message"
+													name="message"
+													maxLength={1500}
+													value={formData.message}
+													onChange={handleInputChange}
+													required
+													rows={6}
+													className="form-textarea"
+													placeholder={t("contact.form.messagePlaceholder")}
+												></textarea>
+											</div>
+
+											<button
+												type="submit"
+												disabled={isSubmitting}
+												className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
 											>
-												<option value="">
-													{t("contact.form.selectSubject")}
-												</option>
-												{subjects.map((subject) => (
-													<option key={subject} value={subject}>
-														{subject}
-													</option>
-												))}
-											</select>
-										</div>
-
-										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
-												{t("contact.form.message")} {t("contact.form.required")}
-											</label>
-											<textarea
-												name="message"
-												value={formData.message}
-												onChange={handleInputChange}
-												required
-												rows={6}
-												className="form-textarea"
-												placeholder={t("contact.form.messagePlaceholder")}
-											></textarea>
-										</div>
-
-										<button
-											type="submit"
-											disabled={isSubmitting}
-											className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
-										>
-											{isSubmitting ? (
-												<>
-													<div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
-													{t("contact.form.sending")}
-												</>
-											) : (
-												<>
-													{t("contact.form.sendMessage")}
-													<Send className="ml-3 h-5 w-5" />
-												</>
-											)}
-										</button>
+												{isSubmitting ? (
+													<>
+														<div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
+														{t("contact.form.sending")}
+													</>
+												) : (
+													<>
+														{t("contact.form.sendMessage")}
+														<Send className="ml-3 h-5 w-5" />
+													</>
+												)}
+											</button>
+										</fieldset>
 									</form>
 								</div>
 							</div>
@@ -541,10 +648,10 @@ export default function ContactPage() {
 							{t("contact.cta.subtitle")}
 						</p>
 						<div className="flex flex-col sm:flex-row gap-6 justify-center">
-							<button className="btn-cta-light">
+							<button type="button" className="btn-cta-light">
 								{t("contact.cta.scheduleDemo")}
 							</button>
-							<button className="btn-cta-outline">
+							<button type="button" className="btn-cta-outline">
 								{t("contact.cta.viewPricing")}
 							</button>
 						</div>

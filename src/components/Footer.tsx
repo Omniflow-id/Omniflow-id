@@ -157,13 +157,13 @@ export default function Footer() {
 							</div>
 
 							<div className="flex items-center space-x-6 text-sm text-blue-100">
-								<a href="/privacy" className="hover:text-white transition-colors">
+								<a href={`${langPrefix}/privacy`} className="hover:text-white transition-colors">
 									{t("footer.privacy")}
 								</a>
-								<a href="/terms" className="hover:text-white transition-colors">
+								<a href={`${langPrefix}/terms`} className="hover:text-white transition-colors">
 									{t("footer.terms")}
 								</a>
-								<a href="/cookies" className="hover:text-white transition-colors">
+								<a href={`${langPrefix}/cookies`} className="hover:text-white transition-colors">
 									{t("footer.cookies")}
 								</a>
 							</div>

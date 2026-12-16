@@ -467,7 +467,7 @@
     "badge": "Trusted by Enterprise Leaders",
     "form": {
       "title": "Let's Start a Conversation",
-      "subtitle": "Fill out the form below and our team will get back to you within 24 hours.",
+      "subtitle": "Fill in the form so our team can answer your question.",
       "name": "Full Name",
       "email": "Email Address",
       "company": "Company Name",
@@ -485,6 +485,7 @@
       "messagePlaceholder": "Tell us about your business needs, challenges, or how we can help you...",
       "selectSubject": "Select a subject",
       "selectCompanySize": "Select company size",
+      "whatsapp": "Continue on WhatsApp",
       "sendMessage": "Send Message",
       "sending": "Sending Message...",
       "subjects": {
@@ -505,7 +506,7 @@
       },
       "success": {
         "title": "Message sent successfully!",
-        "message": "We'll get back to you within 24 hours."
+        "message": "Thank you. Our system has received your message."
       },
       "error": {
         "title": "Error sending message",
@@ -2602,6 +2603,113 @@
       }
     }
   },
+  "footerPages": {
+    "updated": "Last updated: 16 December 2026",
+    "contents": "On this page",
+    "questions": "For questions, email",
+    "form": "Contact form",
+    "consultation": "Consultation",
+    "modules": "Choose an Omniflow module",
+    "about": {
+      "title": "About Omniflow",
+      "description": "Omniflow is a modular ERP platform. Companies can choose modules to match their teams’ work, from tracking stock and sales to managing employees.",
+      "operator": "Who runs Omniflow",
+      "company": "PT. Algonacci Sobat Nusantara operates Omniflow. Omniflow is a unit of Algo Network Indonesia.",
+      "unit": "View Omniflow’s profile at Algo Network Indonesia"
+    },
+    "careers": {
+      "title": "Careers at Omniflow",
+      "description": "There are currently no open positions at Omniflow.",
+      "apply": "Want to send us your CV?",
+      "instructions": "Email your CV with the subject “Lamaran – <position>”. Replace <position> with the role you are interested in."
+    },
+    "support": {
+      "title": "Omniflow support",
+      "description": "Choose how to contact our team. If your question is about a specific module, open its page from the list below.",
+      "whatsapp": "Tell us which module you use and what went wrong.",
+      "email": "Use email to describe the steps you have already tried in detail.",
+      "form": "Leave your question and email address so our team can reply.",
+      "consultation": "Describe your company’s needs and continue the conversation on WhatsApp."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "PT. Algonacci Sobat Nusantara operates omniflow.id. This page explains what data we receive when you use the site and how we respond to your messages.",
+      "sections": [
+        {
+          "heading": "Contact form",
+          "text": "We ask for your name, email address, subject and message to understand your question and reply. Company, phone number, job title and company size are optional. Please leave out passwords and confidential information."
+        },
+        {
+          "heading": "Where your message goes",
+          "text": "The form sends data to a Cloudflare Worker at api.omniflow.id. The Worker forwards your entries, language and page path through BeepBot to our team’s Telegram chat. The Worker does not store messages in a database. BeepBot keeps an audit log of every request it receives, including duplicates and rejected requests, for about 90 days. This period applies to the audit log. Telegram chat history is managed separately."
+        },
+        {
+          "heading": "Referral information",
+          "text": "When you submit the form, your browser also sends the form type, the referring page if available, and any utm_source, utm_medium and utm_campaign parameters in the URL. The Worker receives these details without forwarding them to BeepBot. It uses your IP address to limit submissions."
+        },
+        {
+          "heading": "WhatsApp and email",
+          "text": "The consultation form opens WhatsApp with a draft containing your name, email address and other entries such as company, phone number, module and message. If the contact form fails, the WhatsApp button also opens a draft using your entries. You decide whether to send it in WhatsApp. If you email us, including when you send a CV, we receive your email address, message and attachments."
+        },
+        {
+          "heading": "Storage and technical logs",
+          "text": "Your browser saves your language choice in localStorage. Vercel and Cloudflare may log technical data such as IP address, time, requested page and response status to operate the site and investigate problems. Maps from Google Maps, photos from Unsplash and backgrounds from Transparent Textures load directly from their providers. Your browser contacts those providers when it loads that content."
+        },
+        {
+          "heading": "Requests about your data",
+          "text": "To ask about your data or request a correction or deletion, email us below. Include the email address you used and the approximate time you sent your message so we can find it."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Website Terms of Use",
+      "description": "These terms cover your use of omniflow.id, operated by PT. Algonacci Sobat Nusantara. Separate agreements govern Omniflow services and subscriptions.",
+      "sections": [
+        {
+          "heading": "Information on this site",
+          "text": "You may use module descriptions and articles to assess your company’s needs. Before making a decision, confirm feature availability, pricing and scope of work with our team."
+        },
+        {
+          "heading": "Acceptable use",
+          "text": "Use the forms for relevant questions or requests. Do not send spam, impersonate anyone or interfere with other visitors’ access to the site."
+        },
+        {
+          "heading": "External links",
+          "text": "Some links open third-party websites or apps, including WhatsApp. Each provider controls its own content, terms and privacy policy."
+        },
+        {
+          "heading": "No warranty",
+          "text": "We provide the information as is. We cannot guarantee that all information is always complete and current or that access to the site will be uninterrupted."
+        },
+        {
+          "heading": "Governing law",
+          "text": "The laws of the Republic of Indonesia govern use of this site. Contact us if you have questions about these terms."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and Browser Storage",
+      "description": "Omniflow.id does not set tracking cookies or run third-party analytics. We use your browser’s local storage to remember your language preference.",
+      "sections": [
+        {
+          "heading": "Language preference",
+          "text": "The i18nextLng key in localStorage holds the language code id, en or zh. When you open a URL without a language prefix, the site checks this choice before using your browser language. The value remains until you change it or clear site data."
+        },
+        {
+          "heading": "Button clicks",
+          "text": "The site does not send button click data and no longer reads or creates the omniflow_cta_session_id session identifier. That key may still be present if you visited an earlier version."
+        },
+        {
+          "heading": "Third-party content",
+          "text": "Google Maps, Unsplash and Transparent Textures receive requests when their maps or images load. Your browser may also prepare a connection to Google Fonts. Content providers may use their own cookies or storage according to their policies and your browser settings."
+        },
+        {
+          "heading": "Clearing site data",
+          "text": "Find omniflow.id in your browser’s privacy settings and clear its site data. You may need to choose your language again. You can also open /id, /en or /zh directly."
+        }
+      ]
+    }
+  },
   "footer": {
     "description": "Transforming businesses worldwide with integrated ERP solutions. Join thousands of companies that trust us to streamline their operations and accelerate growth.",
     "seo": {
@@ -2615,7 +2723,7 @@
     "careers": "Careers",
     "support": "Support",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
+    "terms": "Terms of Use",
     "cookies": "Cookie Policy",
     "copyright": "All rights reserved. Built with excellence for enterprise success."
   },
