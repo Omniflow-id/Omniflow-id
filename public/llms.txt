@@ -100,8 +100,6 @@ Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designe
 
 ## Social Media
 
-- [Facebook](https://www.facebook.com/omniflowid)
-- [Twitter/X](https://www.twitter.com/omniflowid)
 - [LinkedIn](https://www.linkedin.com/company/omniflow-id)
 - [Instagram](https://www.instagram.com/omniflow.id)
 
