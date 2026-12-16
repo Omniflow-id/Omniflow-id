@@ -54,7 +54,7 @@ export default function StructuredData({
 		logo: `${SITE_ORIGIN}/logo-blue.svg`,
 		description: "Integrated ERP solutions for enterprise success",
 		parentOrganization: { "@id": "https://algonetwork.id/#organization" },
-		foundingDate: "2020",
+		foundingDate: "2024-12-04",
 		inLanguage: i18n.language,
 		founders: [
 			{
@@ -90,8 +90,6 @@ export default function StructuredData({
 			},
 		],
 		sameAs: [
-			"https://www.facebook.com/omniflowid",
-			"https://www.twitter.com/omniflowid",
 			"https://www.linkedin.com/company/omniflow-id",
 			"https://www.instagram.com/omniflow.id",
 		],

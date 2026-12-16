@@ -1,11 +1,9 @@
 import {
-	Facebook,
 	Instagram,
 	Linkedin,
 	Mail,
 	MapPin,
 	Phone,
-	Twitter,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -131,28 +129,22 @@ export default function Footer() {
 						<div className="flex flex-col md:flex-row items-center justify-between">
 							<div className="flex items-center space-x-6 mb-4 md:mb-0">
 								<a
-									href="#"
+									href="https://www.linkedin.com/company/omniflow-id/"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="Omniflow LinkedIn"
 									className="text-blue-100 hover:text-white transition-colors"
 								>
-									<Facebook className="h-6 w-6" />
+									<Linkedin className="h-6 w-6" aria-hidden="true" />
 								</a>
 								<a
-									href="#"
+									href="https://www.instagram.com/omniflow.id/"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="Omniflow Instagram"
 									className="text-blue-100 hover:text-white transition-colors"
 								>
-									<Twitter className="h-6 w-6" />
-								</a>
-								<a
-									href="#"
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									<Linkedin className="h-6 w-6" />
-								</a>
-								<a
-									href="#"
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									<Instagram className="h-6 w-6" />
+									<Instagram className="h-6 w-6" aria-hidden="true" />
 								</a>
 							</div>
 
