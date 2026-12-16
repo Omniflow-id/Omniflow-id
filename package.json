@@ -6,7 +6,6 @@
 	"scripts": {
 		"dev": "vite",
 		"sitemaps": "node scripts/generate_sitemaps.cjs",
-		"prebuild": "node scripts/generate_sitemaps.cjs",
 		"build": "tsc -b && vite build",
 		"prerender": "node scripts/prerender.cjs",
 		"build:static": "npm run build && npm run prerender",

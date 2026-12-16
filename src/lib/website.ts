@@ -22,25 +22,6 @@ function getQueryParams(search: string) {
 	};
 }
 
-function getCTAEventSessionId() {
-	if (typeof window === "undefined") {
-		return undefined;
-	}
-
-	const storageKey = "omniflow_cta_session_id";
-	const existing = window.localStorage.getItem(storageKey);
-	if (existing) {
-		return existing;
-	}
-
-	const generated =
-		typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-			? crypto.randomUUID()
-			: `cta_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-	window.localStorage.setItem(storageKey, generated);
-	return generated;
-}
-
 async function parseJsonResponse<T>(response: Response): Promise<T> {
 	if (!response.ok) {
 		throw new Error(`HTTP error! status: ${response.status}`);
@@ -144,6 +125,7 @@ export async function fetchWebsiteBlogDetail(
 }
 
 export interface ContactLeadRequest {
+	website?: string;
 	name: string;
 	email: string;
 	company?: string;
@@ -164,13 +146,14 @@ export async function submitContactLead(payload: ContactLeadRequest) {
 
 	const response = await fetch(buildApiUrl("/api/contact-leads"), {
 		method: "POST",
+		signal: AbortSignal.timeout(15000),
 		headers: {
 			Accept: "application/json",
 			"Content-Type": "application/json",
 		},
 		body: JSON.stringify({
 			...payload,
-			website: "",
+			website: payload.website ?? "",
 			referrer:
 				typeof document !== "undefined"
 					? document.referrer || undefined
@@ -179,7 +162,7 @@ export async function submitContactLead(payload: ContactLeadRequest) {
 		}),
 	});
 
-	return parseJsonResponse(response);
+	return parseJsonResponse<{ success: boolean }>(response);
 }
 
 export interface CTAEventRequest {
@@ -189,34 +172,6 @@ export interface CTAEventRequest {
 	pagePath?: string;
 }
 
-export async function trackCTAEvent(payload: CTAEventRequest) {
-	const currentPath =
-		typeof window !== "undefined"
-			? `${window.location.pathname}${window.location.search}`
-			: payload.pagePath || "/";
-	const query =
-		typeof window !== "undefined" ? getQueryParams(window.location.search) : {};
-
-	const response = await fetch(buildApiUrl("/api/cta-events"), {
-		method: "POST",
-		keepalive: true,
-		headers: {
-			Accept: "application/json",
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({
-			sessionId: getCTAEventSessionId(),
-			locale: payload.locale,
-			pagePath: payload.pagePath || currentPath,
-			ctaKey: payload.ctaKey,
-			moduleKey: payload.moduleKey,
-			referrer:
-				typeof document !== "undefined"
-					? document.referrer || undefined
-					: undefined,
-			...query,
-		}),
-	});
-
-	return parseJsonResponse(response);
+export async function trackCTAEvent(_payload: CTAEventRequest): Promise<void> {
+	// CTA events are not collected. Keep existing callers without storing a session ID.
 }

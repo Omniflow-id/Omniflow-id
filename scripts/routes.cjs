@@ -41,6 +41,12 @@ const STATIC_PAGES = [
 	{ path: "/integrations", priority: "0.8", changefreq: "monthly" },
 	{ path: "/blog", priority: "0.7", changefreq: "daily" },
 	{ path: "/contact", priority: "0.6", changefreq: "monthly" },
+	{ path: "/about", priority: "0.6", changefreq: "monthly" },
+	{ path: "/careers", priority: "0.4", changefreq: "monthly" },
+	{ path: "/support", priority: "0.6", changefreq: "monthly" },
+	{ path: "/privacy", priority: "0.4", changefreq: "monthly" },
+	{ path: "/terms", priority: "0.4", changefreq: "monthly" },
+	{ path: "/cookies", priority: "0.4", changefreq: "monthly" },
 	{ path: "/affiliate", priority: "0.6", changefreq: "monthly" },
 	{ path: "/consultation", priority: "0.7", changefreq: "monthly" },
 ];

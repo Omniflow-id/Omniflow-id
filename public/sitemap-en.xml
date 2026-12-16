@@ -67,6 +67,83 @@
   </url>
 
   <url>
+    <loc>https://omniflow.id/en/consultation</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/consultation"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/consultation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/consultation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/consultation"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/about</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/about"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/about"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/about"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/careers</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/careers"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/careers"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/careers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/careers"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/support</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/support"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/support"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/support"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/privacy</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/privacy"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/terms</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/terms"/>
+  </url>
+
+  <url>
+    <loc>https://omniflow.id/en/cookies</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/cookies"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://omniflow.id/id/cookies"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://omniflow.id/zh/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omniflow.id/en/cookies"/>
+  </url>
+
+  <url>
     <loc>https://omniflow.id/en/affiliate</loc>
     <lastmod>2026-07-16</lastmod>
     <changefreq>monthly</changefreq>

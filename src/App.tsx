@@ -21,6 +21,7 @@ function lazyPage<Props extends object>(load: () => Promise<{ default: React.Com
 
 const BlogPage = lazyPage(() => import("./pages/blog"));
 const BlogDetailPage = lazyPage(() => import("./pages/blog/[slug]"));
+const FooterPage = lazyPage(() => import("./pages/FooterPage"));
 const ContactPage = lazyPage(() => import("./pages/Contact"));
 const ConsultationPage = lazyPage(() => import("./pages/Consultation"));
 const AffiliatePage = lazyPage(() => import("./pages/Affiliate"));
@@ -141,6 +142,12 @@ function App() {
 						<Route path="/en/blog" element={<BlogPage />} />
 						<Route path="/en/blog/:slug" element={<BlogDetailPage />} />
 						<Route path="/en/contact" element={<ContactPage />} />
+						<Route path="/en/about" element={<FooterPage page="about" />} />
+						<Route path="/en/careers" element={<FooterPage page="careers" />} />
+						<Route path="/en/support" element={<FooterPage page="support" />} />
+						<Route path="/en/privacy" element={<FooterPage page="privacy" />} />
+						<Route path="/en/terms" element={<FooterPage page="terms" />} />
+						<Route path="/en/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/en/affiliate" element={<AffiliatePage />} />
 						<Route path="/en/consultation" element={<ConsultationPage />} />
 						<Route path="/en/konsultasi" element={<Navigate to="/en/consultation" replace />} />
@@ -204,6 +211,12 @@ function App() {
 						<Route path="/id/blog" element={<BlogPage />} />
 						<Route path="/id/blog/:slug" element={<BlogDetailPage />} />
 						<Route path="/id/contact" element={<ContactPage />} />
+						<Route path="/id/about" element={<FooterPage page="about" />} />
+						<Route path="/id/careers" element={<FooterPage page="careers" />} />
+						<Route path="/id/support" element={<FooterPage page="support" />} />
+						<Route path="/id/privacy" element={<FooterPage page="privacy" />} />
+						<Route path="/id/terms" element={<FooterPage page="terms" />} />
+						<Route path="/id/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/id/affiliate" element={<AffiliatePage />} />
 						<Route path="/id/consultation" element={<ConsultationPage />} />
 						<Route path="/id/konsultasi" element={<Navigate to="/id/consultation" replace />} />
@@ -267,6 +280,12 @@ function App() {
 						<Route path="/zh/blog" element={<BlogPage />} />
 						<Route path="/zh/blog/:slug" element={<BlogDetailPage />} />
 						<Route path="/zh/contact" element={<ContactPage />} />
+						<Route path="/zh/about" element={<FooterPage page="about" />} />
+						<Route path="/zh/careers" element={<FooterPage page="careers" />} />
+						<Route path="/zh/support" element={<FooterPage page="support" />} />
+						<Route path="/zh/privacy" element={<FooterPage page="privacy" />} />
+						<Route path="/zh/terms" element={<FooterPage page="terms" />} />
+						<Route path="/zh/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/zh/affiliate" element={<AffiliatePage />} />
 						<Route path="/zh/consultation" element={<ConsultationPage />} />
 						<Route path="/zh/konsultasi" element={<Navigate to="/zh/consultation" replace />} />
