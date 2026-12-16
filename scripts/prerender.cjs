@@ -4,6 +4,7 @@ const path = require("node:path");
 const puppeteer = require("puppeteer-core");
 const chromium = require("@sparticuz/chromium");
 const { getPrerenderPaths, LOCALES, MODULE_SLUGS } = require("./routes.cjs");
+const { buildLocaleSitemap } = require("./generate_sitemaps.cjs");
 
 // Matches no route, so the app renders NotFoundPage; its HTML becomes dist/404.html.
 const NOT_FOUND_PATH = "/en/__not-found__";
@@ -185,16 +186,15 @@ function addBlogSitemapEntries(posts) {
 				}
 				return `  <url><loc>https://omniflow.id${encodeURI(route)}</loc>${date}${alternates.join("")}</url>`;
 			});
-		if (!entries.length) continue;
+		// Start from static routes on every run, even when the CMS is unavailable.
+		// Reusing the last snapshot would duplicate or retain stale article URLs.
 		const file = `sitemap-${lang}.xml`;
-		const base = fs.readFileSync(
-			path.join(__dirname, "../public", file),
-			"utf8"
-		);
-		fs.writeFileSync(
-			path.join(DIST, file),
-			base.replace("</urlset>", `${entries.join("\n")}\n</urlset>`)
-		);
+		const base = buildLocaleSitemap(lang);
+		const sitemap = entries.length
+			? base.replace("</urlset>", `${entries.join("\n")}\n</urlset>`)
+			: base;
+		fs.writeFileSync(path.join(DIST, file), sitemap);
+		fs.writeFileSync(path.join(__dirname, "../public", file), sitemap);
 	}
 }
 
