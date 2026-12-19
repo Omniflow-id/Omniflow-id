@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { LOCALES, ALL_PAGES } = require("./routes.cjs");
+const { LOCALES, ALL_PAGES, ID_ONLY_PAGES } = require("./routes.cjs");
 
 const SITE = "https://omniflow.id";
 const X_DEFAULT = "en";
@@ -31,8 +31,26 @@ function buildUrlEntry(lang, page) {
 	].join("\n");
 }
 
+function buildLocaleOnlyEntry(lang, page) {
+	const loc = `${SITE}/${lang}${page.path}`;
+	return [
+		"  <url>",
+		`    <loc>${loc}</loc>`,
+		`    <lastmod>${TODAY}</lastmod>`,
+		`    <changefreq>${page.changefreq}</changefreq>`,
+		`    <priority>${page.priority}</priority>`,
+		"  </url>",
+	].join("\n");
+}
+
 function buildLocaleSitemap(lang) {
-	const urls = ALL_PAGES.map((page) => buildUrlEntry(lang, page)).join("\n\n");
+	const entries = ALL_PAGES.map((page) => buildUrlEntry(lang, page));
+	if (lang === "id") {
+		for (const page of ID_ONLY_PAGES) {
+			entries.push(buildLocaleOnlyEntry(lang, page));
+		}
+	}
+	const urls = entries.join("\n\n");
 	return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
@@ -74,7 +92,7 @@ function main() {
 		writeFile(`sitemap-${lang}.xml`, buildLocaleSitemap(lang));
 	}
 	console.log(
-		`Done. ${LOCALES.length} locales × ${ALL_PAGES.length} pages = ${LOCALES.length * ALL_PAGES.length} URLs total.`
+		`Done. ${LOCALES.length} locales × ${ALL_PAGES.length} pages + ${ID_ONLY_PAGES.length} id-only pages = ${LOCALES.length * ALL_PAGES.length + ID_ONLY_PAGES.length} URLs total.`
 	);
 }
 

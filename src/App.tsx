@@ -54,6 +54,11 @@ const ProfilexPage = lazyPage(() => import("./pages/modules/Profilex/index.tsx")
 const PropertyManagementPage = lazyPage(() => import("./pages/modules/PropertyManagement/index.tsx"));
 const SIMKlinikPage = lazyPage(() => import("./pages/modules/SIMKlinik/index.tsx"));
 const ModuleOverviewPage = lazyPage(() => import("./pages/modules/ModuleOverviewPage"));
+const ToolsHubPage = lazyPage(() => import("./pages/tools"));
+const ThrCalculatorPage = lazyPage(() => import("./pages/tools/ThrCalculator"));
+const PayslipGeneratorPage = lazyPage(
+	() => import("./pages/tools/PayslipGenerator")
+);
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
 function PageContent({ children }: { children: ReactNode }) {
@@ -220,6 +225,15 @@ function App() {
 						<Route path="/id/affiliate" element={<AffiliatePage />} />
 						<Route path="/id/consultation" element={<ConsultationPage />} />
 						<Route path="/id/konsultasi" element={<Navigate to="/id/consultation" replace />} />
+						<Route path="/id/tools" element={<ToolsHubPage />} />
+						<Route
+							path="/id/tools/kalkulator-thr"
+							element={<ThrCalculatorPage />}
+						/>
+						<Route
+							path="/id/tools/slip-gaji-online"
+							element={<PayslipGeneratorPage />}
+						/>
 
 						{/* Chinese routes */}
 						<Route path="/zh" element={<HomePage />} />

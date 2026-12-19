@@ -289,8 +289,9 @@ export default function SEOHead({
 		updateMetaTag("og:site_name", langContent.siteName, true);
 		updateMetaTag("og:locale", langContent.locale, true);
 
-		// The CMS maps translations to different slugs, so copying a blog path is unsafe.
-		const allowAlternates = !noindex && !baseUrl.startsWith("/blog/");
+		// The CMS maps translations to different slugs, and `/tools` is Indonesian-only.
+		const allowAlternates =
+			!noindex && !baseUrl.startsWith("/blog/") && !baseUrl.startsWith("/tools");
 		const localeMap = {
 			en: "en_US",
 			id: "id_ID",

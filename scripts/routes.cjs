@@ -59,6 +59,13 @@ const MODULE_PAGES = MODULE_SLUGS.map((slug) => ({
 
 const ALL_PAGES = [...STATIC_PAGES, ...MODULE_PAGES];
 
+// Indonesian-only pages (no /en or /zh equivalent; emitted only in sitemap-id.xml).
+const ID_ONLY_PAGES = [
+	{ path: "/tools", priority: "0.8", changefreq: "monthly" },
+	{ path: "/tools/kalkulator-thr", priority: "0.8", changefreq: "monthly" },
+	{ path: "/tools/slip-gaji-online", priority: "0.8", changefreq: "monthly" },
+];
+
 // Concrete, locale-prefixed application paths to prerender (e.g. "/en/modules/hris").
 function getPrerenderPaths() {
 	const paths = [];
@@ -66,6 +73,9 @@ function getPrerenderPaths() {
 		for (const page of ALL_PAGES) {
 			paths.push(`/${lang}${page.path}`);
 		}
+	}
+	for (const page of ID_ONLY_PAGES) {
+		paths.push(`/id${page.path}`);
 	}
 	return paths;
 }
@@ -76,5 +86,6 @@ module.exports = {
 	STATIC_PAGES,
 	MODULE_PAGES,
 	ALL_PAGES,
+	ID_ONLY_PAGES,
 	getPrerenderPaths,
 };
