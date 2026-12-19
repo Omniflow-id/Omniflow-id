@@ -22,7 +22,7 @@ export default function Footer() {
 	const langPrefix = `/${currentLang}`;
 
 	return (
-		<footer className="gradient-dark text-white">
+		<footer className="print:hidden gradient-dark text-white">
 			<div className="container-enterprise py-16">
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 					<div className="lg:col-span-2">
@@ -57,6 +57,16 @@ export default function Footer() {
 							{t("footer.solutions")}
 						</h3>
 						<ul className="space-y-3">
+							{currentLang === "id" && (
+								<li>
+									<a
+										href="/id/tools"
+										className="text-blue-100 hover:text-white transition-colors"
+									>
+										Alat HR Gratis
+									</a>
+								</li>
+							)}
 							<li>
 								<a
 									href={`${langPrefix}/affiliate`}

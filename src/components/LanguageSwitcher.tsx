@@ -41,6 +41,12 @@ export default function LanguageSwitcher() {
 			if (window.location.pathname !== currentPath) return;
 		}
 
+		if (pathWithoutLang.startsWith("/tools")) {
+			if (getCurrentLocaleFromPath(currentPath) === languageCode) return;
+			// Free HR tools are Indonesian-only; fall back to target locale home.
+			target = "";
+		}
+
 		await i18n.changeLanguage(languageCode);
 		navigate(`/${languageCode}${target}`);
 	};

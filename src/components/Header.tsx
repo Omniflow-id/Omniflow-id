@@ -62,7 +62,7 @@ export default function Header() {
 	}, [isMenuOpen]);
 
 	return (
-		<header className="fixed w-full backdrop-enterprise shadow-enterprise z-50">
+		<header className="print:hidden fixed w-full backdrop-enterprise shadow-enterprise z-50">
 			<nav className="container-enterprise py-6">
 				<div className="flex items-center justify-between">
 					<Link to={langPrefix} className="flex items-center group">
