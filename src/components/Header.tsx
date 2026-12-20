@@ -65,15 +65,15 @@ export default function Header() {
 		<header className="print:hidden fixed w-full backdrop-enterprise shadow-enterprise z-50">
 			<nav className="container-enterprise py-6">
 				<div className="flex items-center justify-between">
-					<Link to={langPrefix} className="flex items-center group">
+					<Link to={langPrefix} className="flex shrink-0 items-center group">
 						<img
 							src="/logo-blue.svg"
 							alt="Omniflow.id Logo"
-							className="h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+							className="h-10 xl:h-12 w-auto transition-transform duration-300 group-hover:scale-105"
 						/>
 					</Link>
 
-					<div className="hidden md:flex items-center space-x-8">
+					<div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
 						<Link
 							to={`${langPrefix}/integrations`}
 							className={getNavLinkClass(`${langPrefix}/integrations`)}
@@ -93,7 +93,7 @@ export default function Header() {
 						>
 							<button
 								type="button"
-								className={`nav-link inline-flex items-center gap-1 ${currentPath.startsWith(`${langPrefix}/modules`) ? "active" : ""}`}
+								className={`nav-link inline-flex items-center gap-1 whitespace-nowrap ${currentPath.startsWith(`${langPrefix}/modules`) ? "active" : ""}`}
 								onClick={() => setIsModulesOpen((prev) => !prev)}
 								aria-expanded={isModulesOpen}
 							>
@@ -259,18 +259,22 @@ export default function Header() {
 						</Link>
 						<Link
 							to={`${langPrefix}/contact`}
-							className={getNavLinkClass(`${langPrefix}/contact`)}
+							className={`${getNavLinkClass(`${langPrefix}/contact`)} hidden xl:inline`}
 						>
 							{t("common.contact")}
 						</Link>
-						<LanguageSwitcher />
-						<Link to={`${langPrefix}/contact`} className="btn-primary ml-4">
+						<LanguageSwitcher compact />
+						<Link
+							to={`${langPrefix}/contact`}
+							className="btn-primary ml-2 whitespace-nowrap"
+						>
 							{t("common.getStarted")}
 						</Link>
 					</div>
 
 					<button
-						className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
+						type="button"
+						className="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
 						onClick={() => setIsMenuOpen(!isMenuOpen)}
 					>
 						{isMenuOpen ? (
@@ -282,7 +286,7 @@ export default function Header() {
 				</div>
 
 				{isMenuOpen && (
-					<div className="md:hidden mt-6 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white p-6 shadow-enterprise-lg">
+					<div className="lg:hidden mt-6 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white p-6 shadow-enterprise-lg">
 						<div className="space-y-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
 							<Link
 								to={`${langPrefix}/integrations`}
