@@ -104,6 +104,9 @@ const Pph21CalculatorPage = lazyPage(
 const SuratKeteranganKerjaPage = lazyPage(
 	() => import("./pages/tools/SuratKeteranganKerja")
 );
+const SuratPengunduranDiriPage = lazyPage(
+	() => import("./pages/tools/SuratPengunduranDiri")
+);
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
 function PageContent({ children }: { children: ReactNode }) {
@@ -292,6 +295,10 @@ function App() {
 						<Route
 							path="/id/tools/surat-keterangan-kerja"
 							element={<SuratKeteranganKerjaPage />}
+						/>
+						<Route
+							path="/id/tools/surat-pengunduran-diri"
+							element={<SuratPengunduranDiriPage />}
 						/>
 
 						{/* Chinese routes */}

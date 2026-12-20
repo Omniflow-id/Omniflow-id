@@ -70,6 +70,11 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+	{
+		path: "/tools/surat-pengunduran-diri",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
 ];
 
 // Concrete, locale-prefixed application paths to prerender (e.g. "/en/modules/hris").
