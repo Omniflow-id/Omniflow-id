@@ -8,6 +8,7 @@ import {
 	Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 const featureKeys = [
 	"mobileApp",
@@ -28,7 +29,7 @@ const featureColors = [
 ];
 
 export default function Features() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 
 	return (
 		<section className="section-enterprise bg-white">
@@ -44,6 +45,16 @@ export default function Features() {
 					<p className="text-xl text-enterprise-secondary max-w-3xl mx-auto">
 						{t("xrm.features.subtitle")}
 					</p>
+					{i18n.language === "id" && (
+						<p className="mt-6 text-enterprise-secondary">
+							<Link
+								to="/id/blog/crm-adalah"
+								className="font-semibold text-blue-700 underline hover:text-blue-800"
+							>
+								{t("xrm.crmGuide")}
+							</Link>
+						</p>
+					)}
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

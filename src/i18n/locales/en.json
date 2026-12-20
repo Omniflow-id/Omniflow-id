@@ -903,124 +903,81 @@
     }
   },
   "xrm": {
-    "hero": {
-      "badge": "Extended Relationship Management",
-      "title": "Advanced XRM & Client Relations",
-      "subtitle": "Next-level CRM with role-based access control, activity tracking, and enterprise security.",
-      "productivityBoost": "Performance Boost",
-      "stats": {
-        "users": "Active Users",
-        "uptime": "SLA Uptime",
-        "saved": "Hours Saved",
-        "reduction": "Cost Reduction"
-      }
+    "seo": {
+      "title": "CRM Software",
+      "description": "Omniflow CRM software for managing users, access permissions, and team activity. Book a demo to explore its web and mobile features."
     },
+    "hero": {
+      "badge": "Omniflow CRM for B2B teams",
+      "title": "CRM Software for Customer Relationship Management",
+      "subtitle": "Manage users, role-based access, and team activity in one CRM application, with activity logs and two-factor authentication."
+    },
+    "crmGuide": "Learn what CRM is and how it helps businesses",
     "features": {
-      "title": "Comprehensive XRM Features",
-      "subtitle": "Enterprise-grade relationship management with advanced security, performance optimization, and flexible access control.",
-      "badge": "Enterprise Security Features",
+      "title": "Core Omniflow CRM features",
+      "subtitle": "Manage user access, record activity, and process background jobs in one CRM system.",
+      "badge": "CRM functions for your team",
       "mobileApp": {
         "title": "Mobile App",
-        "description": "Native Flutter mobile application for iOS and Android. Access your XRM anywhere, anytime with full feature support on mobile devices."
+        "description": "Native Flutter mobile application for iOS and Android. Access Omniflow CRM with feature support on mobile devices."
       },
       "users": {
         "title": "User Management",
-        "description": "Complete user account management with role-based access control, account status control, and bulk user operations."
+        "description": "User account management with role-based access control, account status control, and bulk user operations."
       },
       "rbac": {
         "title": "Role-Based Access Control",
-        "description": "Flexible RBAC system with granular permissions, user-specific overrides, and dynamic menu visibility."
+        "description": "RBAC system with granular permissions, user-specific overrides, and dynamic menu visibility."
       },
       "activityLogs": {
         "title": "Activity Logging",
-        "description": "Comprehensive audit trail with data change tracking, device fingerprinting, and sensitive data masking."
+        "description": "Audit trail with data change tracking, device fingerprinting, and sensitive data masking."
       },
       "twofa": {
         "title": "Two-Factor Authentication",
-        "description": "Enterprise-grade 2FA with email OTP, sliding session timeout, and automatic session management."
+        "description": "Two-factor authentication with email OTP, sliding session timeout, and automatic session management."
       },
       "caching": {
         "title": "Redis Caching",
-        "description": "High-performance caching with automatic fallback, smart invalidation, and real-time performance metrics."
+        "description": "Caching with automatic fallback, invalidation, and real-time performance metrics."
       },
       "queue": {
         "title": "Job Queue System",
-        "description": "RabbitMQ-powered job queue with circuit breaker pattern, dead letter queue, and comprehensive monitoring."
+        "description": "RabbitMQ-powered job queue with circuit breaker pattern, dead letter queue, and monitoring."
       }
     },
     "screenshots": {
       "badge": "Platform Overview",
-      "title": "See XRM in Action",
-      "subtitle": "Experience the power of our intuitive interface designed for administrators and users across all devices."
+      "title": "CRM system interface overview",
+      "subtitle": "Review the mobile app, user management, activity logging, and access permission interfaces."
     },
     "benefits": {
-      "badge": "Why XRM?",
-      "title": "Platform Advantages",
-      "subtitle": "Transform your relationship management with superior features of Omniflow XRM.",
+      "badge": "Why Omniflow CRM?",
+      "title": "Control and visibility for your team",
+      "subtitle": "Use access control, activity logging, caching, and job queues for your operational needs.",
       "security": {
-        "title": "Enterprise Security",
-        "description": "Multi-layer security with 2FA, role-based access control, and comprehensive audit trails."
+        "title": "Account security controls",
+        "description": "Two-factor authentication, role-based access control, and audit trails help your team manage account security."
       },
       "scalable": {
-        "title": "Highly Scalable",
-        "description": "Designed for growth with Redis caching and efficient database connection pooling.",
-        "stat": "100K+"
+        "title": "Infrastructure that can grow",
+        "description": "Redis caching and database connection pooling support the application as your organization grows."
       },
       "performance": {
-        "title": "Optimized Performance",
-        "description": "Redis caching, job queue processing, and automatic fallback ensure sub-millisecond response times.",
-        "stat": "99.9%"
+        "title": "Request and background job processing",
+        "description": "Redis caching, job queues, and automatic fallback help process requests and background jobs."
       },
       "flexible": {
-        "title": "Flexible Permissions",
+        "title": "Configurable permissions",
         "description": "User-specific permission overrides allow granular access control tailored to your organization."
-      },
-      "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options increase the likelihood of customers completing transactions by up to 40%.",
-        "stat": "+40%"
-      },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations.",
-        "stat": "1-2 Days"
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions.",
-        "stat": "99.9%"
-      },
-      "compliance": {
-        "title": "Regulation & Compliance",
-        "description": "Meets PCI DSS security standards and Bank Indonesia regulations for safe and legal transactions.",
-        "stat": "ISO 27001"
-      },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
-      "support": "Expert Support"
-    },
-    "testimonials": {
-      "badge": "Our Clients",
-      "title": "What They Say",
-      "subtitle": "Trusted businesses have chosen Omniflow XRM to manage their relationship operations. Join them and see how our platform can help transform your business.",
-      "joinSuccess": {
-        "title": "Ready to Start?",
-        "description": "Join thousands of companies that have transformed their XRM operations with Omniflow. Schedule a demo to see how our platform can help your business.",
-        "scheduleDemo": "Schedule Your Demo"
-      },
-      "scheduleDemo": "Schedule Demo"
+      }
     },
     "cta": {
-      "badge": "Start Transformation",
-      "title": "Ready to Start?",
-      "subtitle": "Migrate to Omniflow XRM today and experience the difference. Our platform integrates seamlessly with Omniflow ERP system for superior business management.",
-      "getStarted": "Start Free",
-      "scheduleDemo": "Schedule Demo",
-      "stats": {
-        "users": "99.9%",
-        "uptime": "15hrs",
-        "security": "ISO 27001"
-      }
+      "badge": "Omniflow CRM demo",
+      "title": "Discuss your company's CRM needs",
+      "subtitle": "See how Omniflow CRM manages users, access permissions, and team activity in a demo with our team.",
+      "getStarted": "Discuss your CRM needs",
+      "scheduleDemo": "Schedule a demo"
     }
   },
   "accounting": {
@@ -4087,24 +4044,21 @@
     }
   },
   "profilex": {
+    "seo": {
+      "title": "Assessment Center",
+      "description": "Profilex is assessment software for assessment centers and employee assessments, with automated scoring and reports for HR and recruitment teams."
+    },
     "title": "Psychological Assessment Platform",
     "subtitle": "Run MBTI, DISC, and custom psychological assessments with auto-grading, versioned configurations, and team analytics built for HR and talent teams.",
-    "badge": "Trusted by 4,000+ HR Teams",
+    "badge": "Employee assessments for companies",
     "hero": {
       "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Psychological Assessment Dashboard",
-      "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "assessments": "Assessments Completed",
-        "accuracy": "Scoring Accuracy"
-      },
-      "assessmentBoost": "Assessment Efficiency"
+      "watchOverview": "Discuss your assessment needs",
+      "imageAlt": "Psychological Assessment Dashboard"
     },
     "features": {
       "title": "Complete Assessment Engine",
-      "subtitle": "A flexible, extensible platform for any psychological or competency assessment — without rebuilding the engine every time.",
+      "subtitle": "A flexible, extensible platform for psychological or competency assessments without rebuilding the engine each time.",
       "badge": "Profilex Features",
       "mbti": {
         "title": "MBTI Assessment",
@@ -4135,7 +4089,7 @@
       },
       "grading": {
         "title": "Auto-grading Engine",
-        "description": "Automated scoring and interpretation for all assessment types — zero manual calculation.",
+        "description": "Automated scoring and interpretation for all assessment types, without manual calculation.",
         "benefits": [
           "Instant results",
           "Norm-based scoring",
@@ -4162,10 +4116,9 @@
       }
     },
     "screenshots": {
-      "title": "Profilex Excellence",
-      "subtitle": "Clean, science-backed assessment interfaces for HR professionals and participants.",
+      "title": "Profilex Assessment Interface",
+      "subtitle": "Assessment interfaces for HR professionals and participants.",
       "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
       "dashboard": {
         "title": "HR Dashboard",
         "description": "Overview of all assessments, completion rates, and team personality distribution.",
@@ -4199,84 +4152,31 @@
     },
     "benefits": {
       "title": "Why Choose Omniflow Profilex",
-      "subtitle": "The assessment platform that grows with your organization — from startup hiring to enterprise talent development.",
+      "subtitle": "Assessment tools for recruitment and employee development.",
       "badge": "HR Benefits",
       "speed": {
-        "title": "Assessment Speed",
-        "description": "Complete and score assessments in minutes, not days, with automated processing.",
-        "stat": "10x"
+        "title": "Assessment Processing",
+        "description": "Automated scoring processes results after participants complete their assessments."
       },
       "accuracy": {
-        "title": "Scoring Accuracy",
-        "description": "Norm-based auto-scoring eliminates human error and ensures consistent results.",
-        "stat": "100%"
+        "title": "Scoring Consistency",
+        "description": "Norm-based scoring rules and versioned configurations help HR apply consistent calculations."
       },
       "insights": {
-        "title": "Hiring Quality",
-        "description": "Data-driven personality insights help HR teams make better hiring and placement decisions.",
-        "stat": "45%"
+        "title": "Hiring Insights",
+        "description": "Individual reports and team analytics help HR review assessment results for recruitment and employee development."
       },
       "cost": {
-        "title": "Cost Reduction",
-        "description": "Eliminate manual scoring, paper forms, and external assessment vendors entirely.",
-        "stat": "70%"
-      },
-      "organizations": "HR Teams Active",
-      "uptime": "Uptime Guarantee",
-      "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "HR Success",
-      "title": "HR Teams Love Omniflow Profilex",
-      "subtitle": "Companies use Profilex to hire smarter, build better teams, and develop talent.",
-      "items": [
-        {
-          "quote": "We now run MBTI and DISC for every new hire. Results are instant and the reports are beautifully detailed.",
-          "author": "Wulandari Putri",
-          "position": "HR Director",
-          "company": "Konsultan Maju",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Team personality heatmaps helped us identify cultural gaps in our product team. Very insightful.",
-          "author": "Yusuf Ramadhan",
-          "position": "People & Culture Lead",
-          "company": "Startup Digital",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Replacing external assessment vendors with Profilex saved us 70% annually. Highly recommended.",
-          "author": "Kartika Dewi",
-          "position": "Talent Manager",
-          "company": "Grup Industri Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Assess Smarter?",
-        "description": "Join thousands of HR teams running science-backed assessments with Omniflow Profilex.",
-        "scheduleDemo": "Schedule a Demo"
+        "title": "Less Manual Work",
+        "description": "Automated scoring and digital reports reduce manual calculation and result preparation."
       }
     },
     "cta": {
-      "badge": "Assess Your Team",
-      "title": "Ready to Build a Data-Driven HR Practice?",
-      "subtitle": "See how Omniflow Profilex makes running MBTI, DISC, and custom assessments effortless.",
+      "badge": "Demo for HR Teams",
+      "title": "Discuss your company's assessment needs",
+      "subtitle": "See how Omniflow Profilex supports assessment centers, candidate selection, and employee assessments in a demo with our team.",
       "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
-      "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Assessments ready in minutes",
-        "support": "24/7 support"
-      },
-      "stats": {
-        "users": "HR Teams",
-        "uptime": "Uptime SLA",
-        "reduction": "Cost Savings"
-      }
+      "contactSales": "Contact Sales"
     }
   },
   "propertyManagement": {

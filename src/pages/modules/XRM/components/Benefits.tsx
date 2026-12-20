@@ -53,37 +53,6 @@ export default function Benefits() {
 						);
 					})}
 				</div>
-
-				<div className="mt-16 text-center">
-					<div className="card-enterprise p-12 max-w-4xl mx-auto">
-						<div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-							<div className="text-center">
-								<div className="text-4xl font-bold text-blue-600 mb-2">
-									10,000+
-								</div>
-								<p className="text-enterprise-muted">
-									{t("xrm.benefits.customers")}
-								</p>
-							</div>
-							<div className="text-center">
-								<div className="text-4xl font-bold text-emerald-600 mb-2">
-									99.9%
-								</div>
-								<p className="text-enterprise-muted">
-									{t("xrm.benefits.uptime")}
-								</p>
-							</div>
-							<div className="text-center">
-								<div className="text-4xl font-bold text-purple-600 mb-2">
-									24/7
-								</div>
-								<p className="text-enterprise-muted">
-									{t("xrm.benefits.support")}
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
 			</div>
 		</section>
 	);

@@ -1,16 +1,15 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
-import StructuredData from "../../../components/StructuredData";
+import { SITE_ORIGIN } from "../../../lib/site";
 import Benefits from "./components/Benefits";
 import CTASection from "./components/CTASection";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
 import Screenshots from "./components/Screenshots";
-import Testimonials from "./components/Testimonials";
 
 export default function ProfilexPage() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -19,24 +18,21 @@ export default function ProfilexPage() {
 	return (
 		<>
 			<SEOHead
-				title={t("profilex.title")}
-				description={t("profilex.subtitle")}
-				keywords="Psychological Assessment, MBTI, DISC, HR Assessment, Personality Test, Indonesia HR, asesmen psikologi, tes kepribadian"
+				title={t("profilex.seo.title")}
+				description={t("profilex.seo.description")}
+				keywords="assessment center, aplikasi rekrutmen, asesmen karyawan, aplikasi assessment, tes kepribadian karyawan, Profilex, MBTI, DISC, HR assessment"
 				type="website"
 			/>
-			<StructuredData
-				type="SoftwareApplication"
-				data={{
+			<script type="application/ld+json">
+				{JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "SoftwareApplication",
 					name: "Omniflow Profilex",
-					description: t("profilex.subtitle"),
+					url: `${SITE_ORIGIN}/${i18n.language}/modules/profilex`,
+					description: t("profilex.seo.description"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("profilex.cta.features.trial"),
-					},
+					inLanguage: i18n.language,
 					featureList: [
 						t("profilex.features.mbti.title"),
 						t("profilex.features.disc.title"),
@@ -45,15 +41,14 @@ export default function ProfilexPage() {
 						t("profilex.features.analytics.title"),
 						t("profilex.features.reports.title"),
 					],
-				}}
-			/>
+				}).replace(/</g, "\\u003c")}
+			</script>
 
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
 				<Screenshots />
 				<Benefits />
-				<Testimonials />
 				<CTASection />
 			</div>
 		</>
