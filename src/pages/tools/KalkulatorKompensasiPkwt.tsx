@@ -659,6 +659,17 @@ export default function KalkulatorKompensasiPkwtPage() {
 								seluruh upah. Kalkulator ini menghitung bulan yang tidak genap
 								sebagai pecahan hari terhadap panjang bulan itu.
 							</p>
+							<p>
+								Pasal PKWT lain yang berubah, seperti pencatatan kontrak dan
+								larangan masa percobaan, dirangkum di artikel{" "}
+								<Link
+									to="/id/blog/aturan-pkwt-uu-27-2026"
+									className="font-semibold text-blue-700 hover:underline"
+								>
+									aturan PKWT terbaru UU 27/2026
+								</Link>
+								.
+							</p>
 						</div>
 
 						<h2 className="mt-10 text-2xl font-bold text-slate-900">
