@@ -86,7 +86,7 @@ export default function ThrCalculatorPage() {
 						className="print:hidden inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
 					>
 						<ArrowLeft className="h-4 w-4" />
-						Kembali ke Alat HR Gratis
+						Kembali ke Tools Gratis
 					</Link>
 
 					<div className="mt-6 max-w-3xl">

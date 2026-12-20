@@ -243,6 +243,14 @@ export default function Header() {
 								</div>
 							</div>
 						</div>
+						{currentLang === "id" && (
+							<Link
+								to="/id/tools"
+								className={`${getNavLinkClass("/id/tools")} whitespace-nowrap`}
+							>
+								Tools Gratis
+							</Link>
+						)}
 						<Link
 							to={`${langPrefix}/blog`}
 							className={getNavLinkClass(`${langPrefix}/blog`)}
@@ -376,6 +384,14 @@ export default function Header() {
 									})}
 								</div>
 							</div>
+							{currentLang === "id" && (
+								<Link
+									to="/id/tools"
+									className={getNavLinkClass("/id/tools", false, true)}
+								>
+									Tools Gratis
+								</Link>
+							)}
 							<Link
 								to={`${langPrefix}/blog`}
 								className={getNavLinkClass(`${langPrefix}/blog`, false, true)}
