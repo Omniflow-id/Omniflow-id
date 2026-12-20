@@ -124,6 +124,12 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 		"src/pages/tools/PayslipGenerator.tsx",
 		"src/pages/tools/SuratKeteranganKerja.tsx",
 		"src/pages/tools/SuratPengunduranDiri.tsx",
+		"src/lib/tools/umk.ts",
+		"src/pages/tools/UmkShared.tsx",
+		"src/pages/tools/UmkList.tsx",
+		"src/pages/tools/UmkRegion.tsx",
+		"scripts/umk-data.cjs",
+		"src/data/upah-minimum/2027.json",
 	];
 	for (const rel of files) {
 		const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -154,6 +160,25 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 		"https://omniflow.id/id/tools/slip-gaji-online",
 		"https://omniflow.id/id/tools/surat-keterangan-kerja",
 		"https://omniflow.id/id/tools/surat-pengunduran-diri",
+		"https://omniflow.id/id/tools/kalkulator-pph-21",
+		"https://omniflow.id/id/tools/umk",
+		"https://omniflow.id/id/tools/umk/kota-batam",
+		"https://omniflow.id/id/tools/umk/kabupaten-bekasi",
+		"https://omniflow.id/id/tools/umk/kabupaten-bogor",
+		"https://omniflow.id/id/tools/umk/kabupaten-karawang",
+		"https://omniflow.id/id/tools/umk/kota-bandung",
+		"https://omniflow.id/id/tools/umk/kota-bekasi",
+		"https://omniflow.id/id/tools/umk/kota-bogor",
+		"https://omniflow.id/id/tools/umk/kota-depok",
+		"https://omniflow.id/id/tools/umk/kota-tangerang",
+		"https://omniflow.id/id/tools/umk/kota-semarang",
+		"https://omniflow.id/id/tools/umk/kota-surabaya",
+		"https://omniflow.id/id/tools/umk/kabupaten-badung",
+		"https://omniflow.id/id/tools/umk/kabupaten-gianyar",
+		"https://omniflow.id/id/tools/umk/kabupaten-tabanan",
+		"https://omniflow.id/id/tools/umk/kota-denpasar",
+		"https://omniflow.id/id/tools/umk/dki-jakarta",
+		"https://omniflow.id/id/tools/umk/bali",
 	]) {
 		assert.ok(idMap.includes(`<loc>${toolPath}</loc>`), `Missing ${toolPath}`);
 		assert.ok(
