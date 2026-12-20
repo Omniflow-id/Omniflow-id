@@ -10,7 +10,11 @@ const languages = [
 	{ code: "zh", name: "中文", flag: "🇨🇳" },
 ] as const;
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({
+	compact = false,
+}: {
+	compact?: boolean;
+}) {
 	const { i18n, t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
@@ -64,7 +68,9 @@ export default function LanguageSwitcher() {
 				<span className="text-sm font-medium text-gray-700">
 					{currentLanguage.flag}
 				</span>
-				<span className="hidden sm:inline text-sm font-medium text-gray-700">
+				<span
+					className={`${compact ? "hidden 2xl:inline" : "hidden sm:inline"} whitespace-nowrap text-sm font-medium text-gray-700`}
+				>
 					{currentLanguage.name}
 				</span>
 				<ChevronDown
