@@ -253,7 +253,7 @@ description="Buat surat perpanjangan kontrak kerja, surat kontrak tidak diperpan
 				}).replace(/</g, "\\u003c")}
 			</script>
 
-			<div className="min-h-screen bg-slate-50 pt-28 pb-20 lg:pt-36 print:bg-white print:pt-0 print:pb-0">
+			<div className="min-h-screen bg-slate-50 pt-20 pb-20 lg:pt-24 print:bg-white print:pt-0 print:pb-0">
 				<div className="container-enterprise print:max-w-none print:px-0">
 					<div className="print:hidden">
 						<Link

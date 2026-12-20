@@ -246,7 +246,7 @@ export default function KalkulatorPesangonPage() {
 				}).replace(/</g, "\\u003c")}
 			</script>
 
-			<div className="min-h-screen bg-slate-50 pt-28 pb-20 lg:pt-36">
+			<div className="min-h-screen bg-slate-50 pt-20 pb-20 lg:pt-24">
 				<div className="container-enterprise">
 					<Link
 						to="/id/tools"
