@@ -10,7 +10,7 @@ import * as umk from "../src/lib/tools/umk.ts";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const require = createRequire(import.meta.url);
 const routes = require("../scripts/routes.cjs");
-const { generateData, serialize } = umkScript;
+const { generateData, serialize, normalizeNewlines } = umkScript;
 
 const csvText = fs.readFileSync(path.join(ROOT, "src/data/upah-minimum/2027.csv"), "utf8");
 const jsonText = fs.readFileSync(path.join(ROOT, "src/data/upah-minimum/2027.json"), "utf8");
@@ -223,7 +223,7 @@ test("UMK-002: slug tanpa tahun, title dan H1 memuat nama serta 2027", () => {
 
 test("UMK-003: 2027.json sama dengan 2027.csv dan regenerate identik", () => {
 	const regenerated = generateData(csvText);
-	assert.equal(serialize(regenerated), jsonText);
+	assert.equal(normalizeNewlines(serialize(regenerated)), normalizeNewlines(jsonText));
 	assert.deepEqual(dataset, regenerated);
 	assert.equal(dataset.baris.length, 116);
 	assert.equal(dataset.tanggal_data, "2026-12-20");

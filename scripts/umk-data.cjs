@@ -105,6 +105,10 @@ function generateData(csvText) {
 	};
 }
 
+function normalizeNewlines(text) {
+	return text.replace(/\r\n/g, "\n");
+}
+
 function serialize(data) {
 	return `${JSON.stringify(data, null, 2)}\n`;
 }
@@ -117,7 +121,7 @@ function main() {
 		const current = fs.existsSync(JSON_PATH)
 			? fs.readFileSync(JSON_PATH, "utf8")
 			: "";
-		if (current !== json) {
+		if (normalizeNewlines(current) !== normalizeNewlines(json)) {
 			console.error("src/data/upah-minimum/2027.json tidak sama dengan hasil generate.");
 			process.exit(1);
 		}
@@ -131,4 +135,12 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { CSV_PATH, JSON_PATH, COLUMNS, generateData, serialize, parseCsv };
+module.exports = {
+	CSV_PATH,
+	JSON_PATH,
+	COLUMNS,
+	generateData,
+	serialize,
+	parseCsv,
+	normalizeNewlines,
+};
