@@ -75,7 +75,17 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
-{
+	{
+		path: "/tools/kalkulator-lembur",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/kalkulator-cuti",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
 		path: "/tools/kalkulator-pesangon",
 		priority: "0.8",
 		changefreq: "monthly",
