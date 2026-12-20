@@ -59,6 +59,9 @@ const ThrCalculatorPage = lazyPage(() => import("./pages/tools/ThrCalculator"));
 const PayslipGeneratorPage = lazyPage(
 	() => import("./pages/tools/PayslipGenerator")
 );
+const Pph21CalculatorPage = lazyPage(
+	() => import("./pages/tools/Pph21Calculator")
+);
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
 function PageContent({ children }: { children: ReactNode }) {
@@ -233,6 +236,10 @@ function App() {
 						<Route
 							path="/id/tools/slip-gaji-online"
 							element={<PayslipGeneratorPage />}
+						/>
+						<Route
+							path="/id/tools/kalkulator-pph-21"
+							element={<Pph21CalculatorPage />}
 						/>
 
 						{/* Chinese routes */}

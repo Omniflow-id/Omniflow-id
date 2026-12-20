@@ -1,4 +1,10 @@
-import { ArrowRight, Calculator, FileText, ShieldCheck } from "lucide-react";
+import {
+	ArrowRight,
+	Calculator,
+	FileText,
+	Receipt,
+	ShieldCheck,
+} from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "../../components/SEOHead";
@@ -22,6 +28,15 @@ const TOOLS = [
 		badge: "Gratis · Siap Cetak PDF",
 		icon: FileText,
 	},
+	{
+		slug: "/id/tools/kalkulator-pph-21",
+		category: "HR & Payroll",
+		title: "Kalkulator PPh 21",
+		description:
+			"Hitung PPh 21 karyawan tetap dengan tarif TER PP 58/2023, termasuk potongan Desember dan lebih potong sesuai PMK 168/2023.",
+		badge: "Gratis · TER 2026",
+		icon: Receipt,
+	},
 ];
 
 export default function ToolsHubPage() {
@@ -34,7 +49,7 @@ export default function ToolsHubPage() {
 			<SEOHead
 				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
 				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
-				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis"
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21"
 				type="website"
 			/>
 
