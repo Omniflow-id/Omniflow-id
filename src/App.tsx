@@ -107,6 +107,9 @@ const SuratKeteranganKerjaPage = lazyPage(
 const SuratPengunduranDiriPage = lazyPage(
 	() => import("./pages/tools/SuratPengunduranDiri")
 );
+const KalkulatorKompensasiPkwtPage = lazyPage(
+	() => import("./pages/tools/KalkulatorKompensasiPkwt")
+);
 const UmkListPage = lazyPage(() => import("./pages/tools/UmkList"));
 const UmkRegionPage = lazyPage(() => import("./pages/tools/UmkRegion"));
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
@@ -301,6 +304,10 @@ function App() {
 						<Route
 							path="/id/tools/surat-pengunduran-diri"
 							element={<SuratPengunduranDiriPage />}
+						/>
+						<Route
+							path="/id/tools/kalkulator-kompensasi-pkwt"
+							element={<KalkulatorKompensasiPkwtPage />}
 						/>
 						<Route path="/id/tools/umk" element={<UmkListPage />} />
 						<Route path="/id/tools/umk/:slug" element={<UmkRegionPage />} />

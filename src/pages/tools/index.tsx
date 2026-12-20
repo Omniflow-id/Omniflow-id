@@ -65,6 +65,15 @@ const TOOLS = [
 		badge: "Gratis · Cek Upah Minimum",
 		icon: Landmark,
 	},
+	{
+		slug: "/id/tools/kalkulator-kompensasi-pkwt",
+		category: "HR & Payroll",
+		title: "Kalkulator Kompensasi PKWT",
+		description:
+			"Hitung uang kompensasi karyawan kontrak per periode PKWT dan cek batas 2 tahun plus 2 kali perpanjangan menurut UU 27/2026.",
+		badge: "Gratis · UU 27/2026",
+		icon: Calculator,
+	},
 ];
 
 export default function ToolsHubPage() {
@@ -77,7 +86,7 @@ export default function ToolsHubPage() {
 			<SEOHead
 				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
 				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
-				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, surat keterangan kerja, paklaring, umk 2027, umr 2027"
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, kalkulator kompensasi pkwt, surat keterangan kerja, paklaring, umk 2027, umr 2027"
 				type="website"
 			/>
 

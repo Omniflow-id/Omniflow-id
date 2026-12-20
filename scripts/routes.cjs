@@ -75,6 +75,11 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+	{
+		path: "/tools/kalkulator-kompensasi-pkwt",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
 	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
 	...[
 		"kota-batam",
