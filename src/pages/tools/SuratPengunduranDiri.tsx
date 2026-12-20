@@ -237,7 +237,7 @@ export default function SuratPengunduranDiriPage() {
 									/>
 									<TextField
 										id="employee-id"
-										label="NIK Karyawan"
+										label="Nomor Induk Karyawan"
 										optional
 										value={form.nomorIndukKaryawan ?? ""}
 										onChange={(event) =>
@@ -395,18 +395,15 @@ export default function SuratPengunduranDiriPage() {
 							)}
 
 							{letter && (
-								<div
-									role="status"
-									className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-700 print:hidden"
-								>
-									<p className="font-semibold text-slate-900">
+								<output className="mb-4 block rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-700 print:hidden">
+									<span className="block font-semibold text-slate-900">
 										Jarak pemberitahuan: {letter.jarakPemberitahuanHari} hari
-									</p>
-									<p className="mt-1">
+									</span>
+									<span className="mt-1 block">
 										Periksa masa pemberitahuan di perjanjian kerja atau
 										peraturan perusahaan Anda.
-									</p>
-								</div>
+									</span>
+								</output>
 							)}
 
 							<div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">

@@ -161,7 +161,10 @@ export function buildResignationLetter(
 	const isi = [
 		`Dengan ini saya mengajukan pengunduran diri dari jabatan ${jabatan} di ${namaPerusahaan}, dengan hari kerja terakhir pada ${tanggalTerakhir}.`,
 	];
-	if (alasan) isi.push(`Alasan pengunduran diri: ${alasan}`);
+	if (alasan) {
+		const titik = /[.!?]$/.test(alasan) ? "" : ".";
+		isi.push(`Alasan pengunduran diri: ${alasan}${titik}`);
+	}
 	if (input.bersediaSerahTerima) {
 		isi.push(
 			"Saya bersedia melakukan serah terima pekerjaan kepada pihak yang ditunjuk sebelum hari kerja terakhir."
@@ -183,7 +186,6 @@ export function buildResignationLetter(
 		`${jabatan}${divisi ? `, Divisi ${divisi}` : ""}`,
 		namaPerusahaan,
 		...(alamatPerusahaan ? [alamatPerusahaan] : []),
-		...(nomorInduk ? [`NIK: ${nomorInduk}`] : []),
 		"",
 		tempatTanggalSurat,
 		"",
