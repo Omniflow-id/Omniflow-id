@@ -1,4 +1,4 @@
-import { type ReactNode, lazy, Suspense, useEffect } from "react";
+import { lazy, type ReactNode, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Navigate,
@@ -9,12 +9,17 @@ import {
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import LanguageRedirect from "./components/LanguageRedirect.tsx";
-import HomePage from "./pages/Home";
 import translations from "./i18n";
+import HomePage from "./pages/Home";
 
-function lazyPage<Props extends object>(load: () => Promise<{ default: React.ComponentType<Props> }>) {
+function lazyPage<Props extends object>(
+	load: () => Promise<{ default: React.ComponentType<Props> }>
+) {
 	return lazy(async () => {
-		const [page] = await Promise.all([load(), translations.loadNamespaces("pages")]);
+		const [page] = await Promise.all([
+			load(),
+			translations.loadNamespaces("pages"),
+		]);
 		return page;
 	});
 }
@@ -28,32 +33,66 @@ const AffiliatePage = lazyPage(() => import("./pages/Affiliate"));
 const IndustriesPage = lazyPage(() => import("./pages/industries"));
 const IntegrationsPage = lazyPage(() => import("./pages/integrations"));
 const ModulesPage = lazyPage(() => import("./pages/modules"));
-const AccountingPage = lazyPage(() => import("./pages/modules/Accounting/index.tsx"));
-const BizzcardPage = lazyPage(() => import("./pages/modules/Bizzcard/index.tsx"));
-const CommercePage = lazyPage(() => import("./pages/modules/Commerce/index.tsx"));
+const AccountingPage = lazyPage(
+	() => import("./pages/modules/Accounting/index.tsx")
+);
+const BizzcardPage = lazyPage(
+	() => import("./pages/modules/Bizzcard/index.tsx")
+);
+const CommercePage = lazyPage(
+	() => import("./pages/modules/Commerce/index.tsx")
+);
 const HRISPage = lazyPage(() => import("./pages/modules/HRIS"));
 const LMSPage = lazyPage(() => import("./pages/modules/LMS/index.tsx"));
-const PaymentGatewayPage = lazyPage(() => import("./pages/modules/PaymentGateway/index.tsx"));
+const PaymentGatewayPage = lazyPage(
+	() => import("./pages/modules/PaymentGateway/index.tsx")
+);
 const PoSPage = lazyPage(() => import("./pages/modules/PoS/index.tsx"));
-const TelemarketingPage = lazyPage(() => import("./pages/modules/Telemarketing/index.tsx"));
+const TelemarketingPage = lazyPage(
+	() => import("./pages/modules/Telemarketing/index.tsx")
+);
 const URLsPage = lazyPage(() => import("./pages/modules/URLs/index.tsx"));
 const XRMPage = lazyPage(() => import("./pages/modules/XRM/index.tsx"));
-const AnalyticsPage = lazyPage(() => import("./pages/modules/Analytics/index.tsx"));
+const AnalyticsPage = lazyPage(
+	() => import("./pages/modules/Analytics/index.tsx")
+);
 const SalesPage = lazyPage(() => import("./pages/modules/Sales/index.tsx"));
-const PurchasingPage = lazyPage(() => import("./pages/modules/Purchasing/index.tsx"));
-const AssetManagementPage = lazyPage(() => import("./pages/modules/AssetManagement/index.tsx"));
-const InventoryPage = lazyPage(() => import("./pages/modules/Inventory/index.tsx"));
+const PurchasingPage = lazyPage(
+	() => import("./pages/modules/Purchasing/index.tsx")
+);
+const AssetManagementPage = lazyPage(
+	() => import("./pages/modules/AssetManagement/index.tsx")
+);
+const InventoryPage = lazyPage(
+	() => import("./pages/modules/Inventory/index.tsx")
+);
 const AIPage = lazyPage(() => import("./pages/modules/AI/index.tsx"));
-const BookingEnginePage = lazyPage(() => import("./pages/modules/BookingEngine/index.tsx"));
-const CustomersPage = lazyPage(() => import("./pages/modules/Customers/index.tsx"));
+const BookingEnginePage = lazyPage(
+	() => import("./pages/modules/BookingEngine/index.tsx")
+);
+const CustomersPage = lazyPage(
+	() => import("./pages/modules/Customers/index.tsx")
+);
 const ECFPage = lazyPage(() => import("./pages/modules/ECF/index.tsx"));
-const EventTicketingPage = lazyPage(() => import("./pages/modules/EventTicketing/index.tsx"));
+const EventTicketingPage = lazyPage(
+	() => import("./pages/modules/EventTicketing/index.tsx")
+);
 const HabitatPage = lazyPage(() => import("./pages/modules/Habitat/index.tsx"));
-const HelpdeskPage = lazyPage(() => import("./pages/modules/Helpdesk/index.tsx"));
-const ProfilexPage = lazyPage(() => import("./pages/modules/Profilex/index.tsx"));
-const PropertyManagementPage = lazyPage(() => import("./pages/modules/PropertyManagement/index.tsx"));
-const SIMKlinikPage = lazyPage(() => import("./pages/modules/SIMKlinik/index.tsx"));
-const ModuleOverviewPage = lazyPage(() => import("./pages/modules/ModuleOverviewPage"));
+const HelpdeskPage = lazyPage(
+	() => import("./pages/modules/Helpdesk/index.tsx")
+);
+const ProfilexPage = lazyPage(
+	() => import("./pages/modules/Profilex/index.tsx")
+);
+const PropertyManagementPage = lazyPage(
+	() => import("./pages/modules/PropertyManagement/index.tsx")
+);
+const SIMKlinikPage = lazyPage(
+	() => import("./pages/modules/SIMKlinik/index.tsx")
+);
+const ModuleOverviewPage = lazyPage(
+	() => import("./pages/modules/ModuleOverviewPage")
+);
 const ToolsHubPage = lazyPage(() => import("./pages/tools"));
 const ThrCalculatorPage = lazyPage(() => import("./pages/tools/ThrCalculator"));
 const PayslipGeneratorPage = lazyPage(
@@ -61,6 +100,9 @@ const PayslipGeneratorPage = lazyPage(
 );
 const Pph21CalculatorPage = lazyPage(
 	() => import("./pages/tools/Pph21Calculator")
+);
+const SuratKeteranganKerjaPage = lazyPage(
+	() => import("./pages/tools/SuratKeteranganKerja")
 );
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
@@ -158,7 +200,10 @@ function App() {
 						<Route path="/en/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/en/affiliate" element={<AffiliatePage />} />
 						<Route path="/en/consultation" element={<ConsultationPage />} />
-						<Route path="/en/konsultasi" element={<Navigate to="/en/consultation" replace />} />
+						<Route
+							path="/en/konsultasi"
+							element={<Navigate to="/en/consultation" replace />}
+						/>
 
 						{/* Indonesian routes */}
 						<Route path="/id" element={<HomePage />} />
@@ -227,7 +272,10 @@ function App() {
 						<Route path="/id/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/id/affiliate" element={<AffiliatePage />} />
 						<Route path="/id/consultation" element={<ConsultationPage />} />
-						<Route path="/id/konsultasi" element={<Navigate to="/id/consultation" replace />} />
+						<Route
+							path="/id/konsultasi"
+							element={<Navigate to="/id/consultation" replace />}
+						/>
 						<Route path="/id/tools" element={<ToolsHubPage />} />
 						<Route
 							path="/id/tools/kalkulator-thr"
@@ -240,6 +288,10 @@ function App() {
 						<Route
 							path="/id/tools/kalkulator-pph-21"
 							element={<Pph21CalculatorPage />}
+						/>
+						<Route
+							path="/id/tools/surat-keterangan-kerja"
+							element={<SuratKeteranganKerjaPage />}
 						/>
 
 						{/* Chinese routes */}
@@ -309,7 +361,10 @@ function App() {
 						<Route path="/zh/cookies" element={<FooterPage page="cookies" />} />
 						<Route path="/zh/affiliate" element={<AffiliatePage />} />
 						<Route path="/zh/consultation" element={<ConsultationPage />} />
-						<Route path="/zh/konsultasi" element={<Navigate to="/zh/consultation" replace />} />
+						<Route
+							path="/zh/konsultasi"
+							element={<Navigate to="/zh/consultation" replace />}
+						/>
 
 						{/* Legacy routes (redirect to language-specific) */}
 						<Route path="/" element={<HomePage />} />
@@ -358,7 +413,10 @@ function App() {
 						<Route path="/contact" element={<ContactPage />} />
 						<Route path="/affiliate" element={<AffiliatePage />} />
 						<Route path="/consultation" element={<ConsultationPage />} />
-						<Route path="/konsultasi" element={<Navigate to="/id/konsultasi" replace />} />
+						<Route
+							path="/konsultasi"
+							element={<Navigate to="/id/konsultasi" replace />}
+						/>
 
 						{/* Catch-all route for 404 */}
 						<Route path="*" element={<NotFoundPage />} />
