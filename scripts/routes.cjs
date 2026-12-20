@@ -75,6 +75,11 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+{
+		path: "/tools/kalkulator-pesangon",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
 	{
 		path: "/tools/surat-perpanjangan-kontrak",
 		priority: "0.8",

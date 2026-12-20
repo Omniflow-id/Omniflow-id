@@ -62,14 +62,14 @@ export default function Header() {
 	}, [isMenuOpen]);
 
 	return (
-		<header className="print:hidden fixed w-full backdrop-enterprise shadow-enterprise z-50">
-			<nav className="container-enterprise py-6">
+<header className="print:hidden absolute inset-x-0 top-0 backdrop-enterprise shadow-enterprise z-50">
+			<nav className="container-enterprise py-3">
 				<div className="flex items-center justify-between">
 					<Link to={langPrefix} className="flex shrink-0 items-center group">
 						<img
 							src="/logo-blue.svg"
 							alt="Omniflow.id Logo"
-							className="h-10 xl:h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+className="h-8 xl:h-9 w-auto transition-transform duration-300 group-hover:scale-105"
 						/>
 					</Link>
 
@@ -266,7 +266,7 @@ export default function Header() {
 						<LanguageSwitcher compact />
 						<Link
 							to={`${langPrefix}/contact`}
-							className="btn-primary ml-2 whitespace-nowrap"
+className="btn-primary ml-2 whitespace-nowrap !px-5 !py-2.5 text-sm"
 						>
 							{t("common.getStarted")}
 						</Link>
@@ -286,7 +286,7 @@ export default function Header() {
 				</div>
 
 				{isMenuOpen && (
-					<div className="lg:hidden mt-6 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white p-6 shadow-enterprise-lg">
+<div className="lg:hidden mt-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white p-6 shadow-enterprise-lg">
 						<div className="space-y-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
 							<Link
 								to={`${langPrefix}/integrations`}

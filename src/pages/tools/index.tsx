@@ -80,8 +80,17 @@ const TOOLS = [
 		title: "Surat Perpanjangan Kontrak Kerja",
 		description:
 			"Buat surat pemberitahuan perpanjangan PKWT atau kontrak tidak diperpanjang, dengan cek batas pemberitahuan 7 hari.",
-		badge: "Gratis · UU 27/2026",
+badge: "Gratis · UU 27/2026",
 		icon: FileText,
+	},
+	{
+		slug: "/id/tools/kalkulator-pesangon",
+		category: "HR & Payroll",
+		title: "Kalkulator Pesangon",
+		description:
+			"Hitung pesangon, penghargaan masa kerja, uang penggantian hak, dan uang pisah sesuai alasan PHK.",
+		badge: "Gratis · UU 27/2026",
+		icon: Calculator,
 	},
 ];
 

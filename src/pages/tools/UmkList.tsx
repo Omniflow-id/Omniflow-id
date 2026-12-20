@@ -86,7 +86,7 @@ export default function UmkListPage() {
 
 			<div
 				data-umk-page="list"
-				className="min-h-screen bg-slate-50 pt-28 pb-20 lg:pt-36"
+				className="min-h-screen bg-slate-50 pt-20 pb-20 lg:pt-24"
 			>
 				<div className="container-enterprise">
 					<Link

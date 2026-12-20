@@ -1,7 +1,7 @@
 import { formatTanggalIndonesia } from "./employment-letter.ts";
 import { akhirSetelahBulan } from "./pkwt.ts";
 
-export type JenisSuratKontrak = "perpanjang" | "tidak-diperpanjang";
+export type JenisSuratKontrak = "perpanjang" | "tidak-diperpanjang" | "lamaran";
 
 export interface ContractExtensionInput {
 	jenis: JenisSuratKontrak;
@@ -39,7 +39,12 @@ export interface ContractExtensionLetter {
 	tempatTanggalSurat: string;
 	perihal: string;
 	penerima: { nama: string; jabatan: string; nomorInduk: string | null };
+	penerimaBaris: string[];
+	kopSurat: boolean;
+	salamPembuka: string | null;
 	isi: string[];
+	salamPenutup: string;
+	organisasiPenutup: string | null;
 	penandatangan: { nama: string; jabatan: string };
 	teks: string;
 }
@@ -118,11 +123,17 @@ export function buildContractExtensionLetter(
 ): ContractExtensionResult {
 	const errors: string[] = [];
 	const trimmed = (value: string | undefined) => (value ?? "").trim();
-	const perpanjang = input.jenis === "perpanjang";
+	const lamaran = input.jenis === "lamaran";
+	const perpanjang = input.jenis === "perpanjang" || lamaran;
 
 	for (const field of REQUIRED_FIELDS) {
+		if (lamaran && field.key === "namaPenandatangan") continue;
 		if (trimmed(input[field.key] as string | undefined) === "") {
-			errors.push(`${field.label} wajib diisi.`);
+			const label =
+				lamaran && field.key === "jabatanPenandatangan"
+					? "Jabatan penerima surat"
+					: field.label;
+			errors.push(`${label} wajib diisi.`);
 		}
 	}
 	if (perpanjang && trimmed(input.perpanjanganBerakhir) === "") {
@@ -134,7 +145,8 @@ export function buildContractExtensionLetter(
 	const perpanjanganDay = perpanjang
 		? toDayNumber(input.perpanjanganBerakhir)
 		: null;
-	const konfirmasiRaw = perpanjang ? trimmed(input.batasKonfirmasi) : "";
+	const konfirmasiRaw =
+		input.jenis === "perpanjang" ? trimmed(input.batasKonfirmasi) : "";
 	const konfirmasiDay = konfirmasiRaw ? toDayNumber(konfirmasiRaw) : null;
 
 	if (trimmed(input.tanggalSurat) !== "" && suratDay === null) {
@@ -187,7 +199,7 @@ export function buildContractExtensionLetter(
 	const perpanjanganMulai = perpanjang ? fromDayNumber(berakhirDay + 1) : null;
 	const warnings: ContractExtensionWarning[] = [];
 
-	if (perpanjang && hariSebelumBerakhir < 7) {
+	if (input.jenis === "perpanjang" && hariSebelumBerakhir < 7) {
 		warnings.push({
 			code: "pemberitahuan",
 			message: `Surat ini bertanggal ${hariSebelumBerakhir} hari sebelum PKWT berakhir. Rencana perpanjangan wajib diberitahukan tertulis paling lambat 7 hari sebelumnya, yaitu ${formatTanggalIndonesia(batasPemberitahuan)}.`,
@@ -218,6 +230,79 @@ export function buildContractExtensionLetter(
 	const tglBerakhir = formatTanggalIndonesia(input.tanggalBerakhir.trim());
 	const tempatTanggalSurat = `${trimmed(input.tempatSurat)}, ${formatTanggalIndonesia(input.tanggalSurat.trim())}`;
 
+	const ke = input.perpanjanganKe === 2 ? "kedua" : "pertama";
+
+	if (lamaran && perpanjanganMulai) {
+		const namaPenerima = trimmed(input.namaPenandatangan);
+		const jabatanPenerima = trimmed(input.jabatanPenandatangan);
+		const penerimaBaris = [
+			...(namaPenerima ? [namaPenerima] : []),
+			jabatanPenerima,
+			perusahaan,
+			...(alamatPerusahaan ? [alamatPerusahaan] : []),
+		];
+		const perihal = "Permohonan Perpanjangan Perjanjian Kerja Waktu Tertentu";
+		const isiLamaran = [
+			`Saya yang bertanda tangan di bawah ini, ${nama}, ${jabatan} di ${perusahaan}${nomorInduk ? ` dengan Nomor Induk Karyawan ${nomorInduk}` : ""}, bekerja berdasarkan perjanjian kerja waktu tertentu (PKWT) yang akan berakhir pada ${tglBerakhir}.`,
+			`Dengan surat ini saya mengajukan permohonan perpanjangan ${ke} PKWT tersebut untuk jangka waktu ${formatTanggalIndonesia(perpanjanganMulai)} sampai ${formatTanggalIndonesia(input.perpanjanganBerakhir.trim())}. Saya bersedia melanjutkan pekerjaan sebagai ${jabatan} sesuai perjanjian kerja yang akan disepakati.`,
+		];
+		if (input.sertakanKompensasi) {
+			isiLamaran.push(
+				`Saya juga memohon agar uang kompensasi untuk jangka waktu PKWT yang berakhir pada ${tglBerakhir} dibayarkan sesuai ketentuan peraturan perundang-undangan.`
+			);
+		}
+		isiLamaran.push(
+			"Demikian permohonan ini saya sampaikan. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih."
+		);
+		const pengirim = { nama, jabatan };
+		const teksLamaran = [
+			tempatTanggalSurat,
+			"",
+			`Perihal: ${perihal}`,
+			"",
+			"Kepada Yth.",
+			...penerimaBaris,
+			"",
+			"Dengan hormat,",
+			"",
+			...isiLamaran,
+			"",
+			"Hormat saya,",
+			"",
+			"",
+			pengirim.nama,
+			pengirim.jabatan,
+		];
+		return {
+			status: "valid",
+			errors: [],
+			warnings,
+			hariSebelumBerakhir,
+			batasPemberitahuan,
+			perpanjanganMulai,
+			letter: {
+				perusahaan,
+				alamatPerusahaan,
+				nomorSurat: null,
+				tempatTanggalSurat,
+				perihal,
+				penerima: {
+					nama: namaPenerima || jabatanPenerima,
+					jabatan: jabatanPenerima,
+					nomorInduk: null,
+				},
+				penerimaBaris,
+				kopSurat: false,
+				salamPembuka: "Dengan hormat,",
+				isi: isiLamaran,
+				salamPenutup: "Hormat saya,",
+				organisasiPenutup: null,
+				penandatangan: pengirim,
+				teks: teksLamaran.join("\n"),
+			},
+		};
+	}
+
 	const isi = [
 		`Perjanjian kerja waktu tertentu (PKWT) Saudara sebagai ${jabatan} di ${perusahaan} akan berakhir pada ${tglBerakhir}.`,
 	];
@@ -225,7 +310,6 @@ export function buildContractExtensionLetter(
 
 	if (perpanjang && perpanjanganMulai) {
 		perihal = "Pemberitahuan Perpanjangan Perjanjian Kerja Waktu Tertentu";
-		const ke = input.perpanjanganKe === 2 ? "kedua" : "pertama";
 		isi.push(
 			`Dengan surat ini kami memberitahukan rencana perpanjangan ${ke} PKWT tersebut untuk jangka waktu ${formatTanggalIndonesia(perpanjanganMulai)} sampai ${formatTanggalIndonesia(input.perpanjanganBerakhir.trim())}. Perpanjangan akan dituangkan dalam perjanjian kerja tertulis yang ditandatangani kedua belah pihak.`
 		);
@@ -302,7 +386,16 @@ export function buildContractExtensionLetter(
 			tempatTanggalSurat,
 			perihal,
 			penerima: { nama, jabatan, nomorInduk },
+			penerimaBaris: [
+				nama,
+				jabatan,
+				...(nomorInduk ? [`Nomor Induk Karyawan: ${nomorInduk}`] : []),
+			],
+			kopSurat: true,
+			salamPembuka: null,
 			isi,
+			salamPenutup: "Hormat kami,",
+			organisasiPenutup: perusahaan,
 			penandatangan,
 			teks: lines.join("\n"),
 		},

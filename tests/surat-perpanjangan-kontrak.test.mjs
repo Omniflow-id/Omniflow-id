@@ -87,6 +87,30 @@ test("SPK-003: urutan tanggal yang salah jadi galat, bukan surat", () => {
 	}
 });
 
+test("SPK-005: permohonan karyawan ditulis dari pihak karyawan", () => {
+	const r = surat({
+		jenis: "lamaran",
+		namaPenandatangan: "",
+		tanggalSurat: "2027-01-28",
+		batasKonfirmasi: "2027-02-15",
+	});
+	assert.equal(r.status, "valid");
+	assert.deepEqual(kode(r), []);
+	assert.equal(r.letter.kopSurat, false);
+	assert.equal(r.letter.penandatangan.nama, "Budi");
+	assert.deepEqual(r.letter.penerimaBaris, ["Manajer HRD", "PT Uji"]);
+	assert.match(r.letter.teks, /Hormat saya,/);
+	assert.doesNotMatch(r.letter.teks, /Hormat kami|Mohon sampaikan persetujuan/);
+	assert.deepEqual(
+		kode(surat({ jenis: "lamaran", perpanjanganBerakhir: "2028-02-01" })),
+		["lama-perpanjangan"]
+	);
+	assert.match(
+		surat({ jenis: "lamaran", jabatanPenandatangan: "" }).message ?? "",
+		/Jabatan penerima surat wajib diisi/
+	);
+});
+
 test("SPK-004: rute, sitemap, hub, dan HTML prerender", () => {
 	const count = (s, needle) => s.split(needle).length - 1;
 	const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -121,8 +145,9 @@ test("SPK-004: rute, sitemap, hub, dan HTML prerender", () => {
 	);
 	assert.match(
 		html,
-		/Pemberitahuan Berakhirnya Perjanjian Kerja Waktu Tertentu/
+/Pemberitahuan Berakhirnya Perjanjian Kerja Waktu Tertentu/
 	);
+	assert.match(html, /Permohonan Perpanjangan Perjanjian Kerja Waktu Tertentu/);
 	for (const href of [
 		"/id/tools/kalkulator-kompensasi-pkwt",
 		"/id/blog/aturan-pkwt-uu-27-2026",

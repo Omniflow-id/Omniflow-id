@@ -134,6 +134,8 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 		"src/pages/tools/KalkulatorKompensasiPkwt.tsx",
 		"src/lib/tools/contract-extension-letter.ts",
 		"src/pages/tools/SuratPerpanjanganKontrak.tsx",
+		"src/lib/tools/pesangon.ts",
+		"src/pages/tools/KalkulatorPesangon.tsx",
 	];
 	for (const rel of files) {
 		const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -185,6 +187,7 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 		"https://omniflow.id/id/tools/umk/bali",
 		"https://omniflow.id/id/tools/kalkulator-kompensasi-pkwt",
 		"https://omniflow.id/id/tools/surat-perpanjangan-kontrak",
+		"https://omniflow.id/id/tools/kalkulator-pesangon",
 	]) {
 		assert.ok(idMap.includes(`<loc>${toolPath}</loc>`), `Missing ${toolPath}`);
 		assert.ok(

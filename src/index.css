@@ -83,7 +83,7 @@
 	}
 
 	.section-hero {
-		@apply pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50;
+@apply pt-24 pb-20 lg:pt-28 lg:pb-28 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50;
 	}
 
 	.section-dark {
