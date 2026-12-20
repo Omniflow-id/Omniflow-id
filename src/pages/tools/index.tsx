@@ -2,6 +2,7 @@ import {
 	ArrowRight,
 	Calculator,
 	FileText,
+	Landmark,
 	Receipt,
 	ShieldCheck,
 } from "lucide-react";
@@ -46,6 +47,24 @@ const TOOLS = [
 		badge: "Gratis · Siap Cetak PDF",
 		icon: FileText,
 	},
+	{
+		slug: "/id/tools/surat-pengunduran-diri",
+		category: "HR & Payroll",
+		title: "Surat Pengunduran Diri",
+		description:
+			"Buat surat resign dengan contoh dan pratinjau langsung, lalu cetak atau simpan sebagai PDF di browser.",
+		badge: "Gratis · Siap Cetak PDF",
+		icon: FileText,
+	},
+	{
+		slug: "/id/tools/umk",
+		category: "HR & Payroll",
+		title: "UMK & UMP 2027",
+		description:
+			"Daftar UMP 2027 38 provinsi dan UMK 2027 wilayah prioritas, lengkap dengan nomor SK, tautan sumber, status verifikasi, dan tanggal data.",
+		badge: "Gratis · Cek Upah Minimum",
+		icon: Landmark,
+	},
 ];
 
 export default function ToolsHubPage() {
@@ -58,7 +77,7 @@ export default function ToolsHubPage() {
 			<SEOHead
 				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
 				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
-				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, surat keterangan kerja, paklaring"
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, surat keterangan kerja, paklaring, umk 2027, umr 2027"
 				type="website"
 			/>
 

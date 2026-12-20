@@ -70,6 +70,35 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+	{
+		path: "/tools/surat-pengunduran-diri",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
+	...[
+		"kota-batam",
+		"kabupaten-bekasi",
+		"kabupaten-bogor",
+		"kabupaten-karawang",
+		"kota-bandung",
+		"kota-bekasi",
+		"kota-bogor",
+		"kota-depok",
+		"kota-tangerang",
+		"kota-semarang",
+		"kota-surabaya",
+		"kabupaten-badung",
+		"kabupaten-gianyar",
+		"kabupaten-tabanan",
+		"kota-denpasar",
+		"dki-jakarta",
+		"bali",
+	].map((slug) => ({
+		path: `/tools/umk/${slug}`,
+		priority: "0.8",
+		changefreq: "monthly",
+	})),
 ];
 
 // Concrete, locale-prefixed application paths to prerender (e.g. "/en/modules/hris").

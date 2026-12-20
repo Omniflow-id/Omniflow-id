@@ -104,6 +104,11 @@ const Pph21CalculatorPage = lazyPage(
 const SuratKeteranganKerjaPage = lazyPage(
 	() => import("./pages/tools/SuratKeteranganKerja")
 );
+const SuratPengunduranDiriPage = lazyPage(
+	() => import("./pages/tools/SuratPengunduranDiri")
+);
+const UmkListPage = lazyPage(() => import("./pages/tools/UmkList"));
+const UmkRegionPage = lazyPage(() => import("./pages/tools/UmkRegion"));
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
 function PageContent({ children }: { children: ReactNode }) {
@@ -293,6 +298,12 @@ function App() {
 							path="/id/tools/surat-keterangan-kerja"
 							element={<SuratKeteranganKerjaPage />}
 						/>
+						<Route
+							path="/id/tools/surat-pengunduran-diri"
+							element={<SuratPengunduranDiriPage />}
+						/>
+						<Route path="/id/tools/umk" element={<UmkListPage />} />
+						<Route path="/id/tools/umk/:slug" element={<UmkRegionPage />} />
 
 						{/* Chinese routes */}
 						<Route path="/zh" element={<HomePage />} />
