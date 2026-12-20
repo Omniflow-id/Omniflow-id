@@ -70,6 +70,11 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+	{
+		path: "/tools/surat-pengunduran-diri",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
 	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
 	...[
 		"kota-batam",

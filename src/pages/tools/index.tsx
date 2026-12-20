@@ -48,6 +48,15 @@ const TOOLS = [
 		icon: FileText,
 	},
 	{
+		slug: "/id/tools/surat-pengunduran-diri",
+		category: "HR & Payroll",
+		title: "Surat Pengunduran Diri",
+		description:
+			"Buat surat resign dengan contoh dan pratinjau langsung, lalu cetak atau simpan sebagai PDF di browser.",
+		badge: "Gratis · Siap Cetak PDF",
+		icon: FileText,
+	},
+	{
 		slug: "/id/tools/umk",
 		category: "HR & Payroll",
 		title: "UMK & UMP 2027",

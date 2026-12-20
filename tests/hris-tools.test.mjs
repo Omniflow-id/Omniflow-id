@@ -7,6 +7,7 @@ import {
 	formatTanggalIndonesia,
 } from "../src/lib/tools/employment-letter.ts";
 import { calculatePayslip } from "../src/lib/tools/payslip.ts";
+import { buildResignationLetter } from "../src/lib/tools/resignation-letter.ts";
 import { calculateThr, parseIdrInput } from "../src/lib/tools/thr.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -117,10 +118,12 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 		"src/lib/tools/thr.ts",
 		"src/lib/tools/payslip.ts",
 		"src/lib/tools/employment-letter.ts",
+		"src/lib/tools/resignation-letter.ts",
 		"src/pages/tools/index.tsx",
 		"src/pages/tools/ThrCalculator.tsx",
 		"src/pages/tools/PayslipGenerator.tsx",
 		"src/pages/tools/SuratKeteranganKerja.tsx",
+		"src/pages/tools/SuratPengunduranDiri.tsx",
 		"src/lib/tools/umk.ts",
 		"src/pages/tools/UmkShared.tsx",
 		"src/pages/tools/UmkList.tsx",
@@ -156,6 +159,7 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 		"https://omniflow.id/id/tools/kalkulator-thr",
 		"https://omniflow.id/id/tools/slip-gaji-online",
 		"https://omniflow.id/id/tools/surat-keterangan-kerja",
+		"https://omniflow.id/id/tools/surat-pengunduran-diri",
 		"https://omniflow.id/id/tools/kalkulator-pph-21",
 		"https://omniflow.id/id/tools/umk",
 		"https://omniflow.id/id/tools/umk/kota-batam",
@@ -302,4 +306,115 @@ test("TOOLS-011: format tanggal Indonesia dan dua varian surat", () => {
 	assert.match(stopped.letter?.teks ?? "", /telah berhenti bekerja/);
 	assert.match(stopped.letter?.teks ?? "", /30 November 2026/);
 	assert.match(stopped.letter?.teks ?? "", /keperluan pengajuan kredit/);
+});
+
+const BASE_RESIGNATION = {
+	namaKaryawan: "Budi Santoso",
+	jabatan: "Staf Operasional",
+	namaPerusahaan: "PT Contoh Maju Bersama",
+	penerimaSurat: "Manajer HRD",
+	tempatSurat: "Jakarta",
+	tanggalSurat: "2026-12-20",
+	hariKerjaTerakhir: "2027-01-20",
+	divisi: "Operasional",
+	nomorIndukKaryawan: "EMP-001",
+	alamatPerusahaan: "Jl. Contoh Raya No. 10",
+	alasan: "pengembangan karier",
+	bersediaSerahTerima: true,
+	kontakPribadi: "budi.santoso@example.com",
+};
+
+test("TOOLS-012: hari kerja terakhir sebelum tanggal surat invalid", () => {
+	const invalid = buildResignationLetter({
+		...BASE_RESIGNATION,
+		tanggalSurat: "2027-01-20",
+		hariKerjaTerakhir: "2027-01-19",
+	});
+	assert.equal(invalid.status, "invalid");
+	assert.equal(invalid.letter, null);
+	assert.match(invalid.message ?? "", /tidak boleh lebih awal/i);
+
+	const sameDay = buildResignationLetter({
+		...BASE_RESIGNATION,
+		tanggalSurat: "2027-01-20",
+		hariKerjaTerakhir: "2027-01-20",
+	});
+	assert.equal(sameDay.status, "valid");
+	assert.equal(sameDay.letter?.jarakPemberitahuanHari, 0);
+});
+
+test("TOOLS-013: field wajib kosong dan alasan kosong ditangani dengan benar", () => {
+	for (const key of [
+		"namaKaryawan",
+		"jabatan",
+		"namaPerusahaan",
+		"penerimaSurat",
+		"tempatSurat",
+		"tanggalSurat",
+		"hariKerjaTerakhir",
+	]) {
+		for (const value of ["", "   "]) {
+			const result = buildResignationLetter({
+				...BASE_RESIGNATION,
+				[key]: value,
+			});
+			assert.equal(result.status, "invalid", `${key} kosong`);
+			assert.equal(result.letter, null, `${key} tidak boleh menghasilkan surat`);
+			assert.ok((result.message ?? "").trim().length > 0, `${key} pesan`);
+		}
+	}
+
+	const withoutReason = buildResignationLetter({
+		...BASE_RESIGNATION,
+		alasan: "   ",
+	});
+	assert.equal(withoutReason.status, "valid");
+	assert.ok(withoutReason.letter);
+	assert.doesNotMatch(
+		withoutReason.letter.teks,
+		/Alasan pengunduran diri:/i
+	);
+	assert.doesNotMatch(withoutReason.letter.teks, /undefined/);
+	assert.match(withoutReason.letter.teks, /serah terima pekerjaan/i);
+});
+
+test("TOOLS-014: jarak pemberitahuan melewati bulan dan tahun kabisat", () => {
+	for (const [tanggalSurat, hariKerjaTerakhir, expected] of [
+		["2026-12-20", "2027-01-20", 31],
+		["2027-01-31", "2027-03-01", 29],
+		["2028-02-01", "2028-03-01", 29],
+	]) {
+		const result = buildResignationLetter({
+			...BASE_RESIGNATION,
+			tanggalSurat,
+			hariKerjaTerakhir,
+		});
+		assert.equal(result.status, "valid");
+		assert.equal(
+			result.letter?.jarakPemberitahuanHari,
+			expected,
+			`${tanggalSurat} ke ${hariKerjaTerakhir}`
+		);
+	}
+});
+
+test("TOOLS-015: sumber dan prerender bebas klaim hukum serta em dash", () => {
+	const source = fs.readFileSync(
+		path.join(ROOT, "src/pages/tools/SuratPengunduranDiri.tsx"),
+		"utf8"
+	);
+	const prerenderPath = path.join(
+		ROOT,
+		"dist/id/tools/surat-pengunduran-diri/index.html"
+	);
+	const prerender = fs.existsSync(prerenderPath)
+		? fs.readFileSync(prerenderPath, "utf8")
+		: "";
+
+	for (const content of [source, prerender]) {
+		assert.doesNotMatch(content, /\u2014/);
+		assert.doesNotMatch(content, /\bUU\b|undang-undang|\bpasal\b/i);
+		assert.doesNotMatch(content, /kurang dari 30 hari/i);
+	}
+	assert.doesNotMatch(source, /FAQPage|dangerouslySetInnerHTML/);
 });
