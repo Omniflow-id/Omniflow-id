@@ -538,6 +538,12 @@ export default function SuratKeteranganKerjaPage() {
 									>
 										Buka Kalkulator THR
 									</Link>
+									<Link
+										to="/id/tools/surat-pengunduran-diri"
+										className="text-slate-600 hover:text-blue-700 hover:underline"
+									>
+										Buat Surat Pengunduran Diri
+									</Link>
 								</div>
 								<p className="mt-4 text-xs leading-6 text-slate-500">
 									Surat ini disusun otomatis dari data yang Anda isi. Isi surat
