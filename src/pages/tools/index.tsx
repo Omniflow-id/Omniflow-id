@@ -37,6 +37,15 @@ const TOOLS = [
 		badge: "Gratis · TER 2026",
 		icon: Receipt,
 	},
+	{
+		slug: "/id/tools/surat-keterangan-kerja",
+		category: "HR & Payroll",
+		title: "Surat Keterangan Kerja",
+		description:
+			"Buat surat keterangan kerja untuk karyawan aktif atau paklaring untuk karyawan yang sudah berhenti, lalu cetak atau simpan sebagai PDF di browser.",
+		badge: "Gratis · Siap Cetak PDF",
+		icon: FileText,
+	},
 ];
 
 export default function ToolsHubPage() {
@@ -49,7 +58,7 @@ export default function ToolsHubPage() {
 			<SEOHead
 				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
 				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
-				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21"
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, surat keterangan kerja, paklaring"
 				type="website"
 			/>
 
@@ -117,9 +126,9 @@ export default function ToolsHubPage() {
 									Butuh sistem bisnis yang terhubung otomatis?
 								</h2>
 								<p className="mt-2 max-w-2xl text-slate-600">
-									Jelajahi modul Omniflow untuk menyatukan CRM, HRIS,
-									asesmen karyawan, dan operasional perusahaan dalam satu
-									platform terintegrasi.
+									Jelajahi modul Omniflow untuk menyatukan CRM, HRIS, asesmen
+									karyawan, dan operasional perusahaan dalam satu platform
+									terintegrasi.
 								</p>
 							</div>
 							<div className="mt-6 flex flex-wrap gap-3 md:mt-0 md:shrink-0">

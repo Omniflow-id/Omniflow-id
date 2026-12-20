@@ -69,8 +69,9 @@ export default function HRISPage() {
 									Coba alat HR gratis dari Omniflow
 								</h2>
 								<p className="mt-1 text-sm text-slate-600">
-									Hitung THR proporsional dan PPh 21, atau buat slip gaji PDF
-									langsung di browser, gratis tanpa login.
+									Hitung THR proporsional dan PPh 21, buat slip gaji, atau susun
+									surat keterangan kerja PDF langsung di browser, gratis tanpa
+									login.
 								</p>
 							</div>
 							<div className="flex flex-wrap gap-3">
@@ -85,6 +86,12 @@ export default function HRISPage() {
 									className="btn-secondary !px-5 !py-2.5 text-sm"
 								>
 									Kalkulator PPh 21
+								</Link>
+								<Link
+									to="/id/tools/surat-keterangan-kerja"
+									className="btn-secondary !px-5 !py-2.5 text-sm"
+								>
+									Surat Keterangan Kerja
 								</Link>
 								<Link
 									to="/id/tools/slip-gaji-online"

@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import {
+	buildEmploymentLetter,
+	formatTanggalIndonesia,
+} from "../src/lib/tools/employment-letter.ts";
 import { calculatePayslip } from "../src/lib/tools/payslip.ts";
 import { calculateThr, parseIdrInput } from "../src/lib/tools/thr.ts";
 
@@ -68,7 +72,11 @@ test("TOOLS-004: Input THR negatif atau invalid tidak menghasilkan NaN", () => {
 		{ gajiPokok: 5_000_000, tunjanganTetap: -100, masaKerjaBulan: 6 },
 		{ gajiPokok: 5_000_000, tunjanganTetap: 0, masaKerjaBulan: -1 },
 		{ gajiPokok: Number.NaN, tunjanganTetap: 0, masaKerjaBulan: 12 },
-		{ gajiPokok: Number.POSITIVE_INFINITY, tunjanganTetap: 0, masaKerjaBulan: 6 },
+		{
+			gajiPokok: Number.POSITIVE_INFINITY,
+			tunjanganTetap: 0,
+			masaKerjaBulan: 6,
+		},
 	]) {
 		const res = calculateThr(input);
 		assert.equal(res.status, "invalid");
@@ -108,25 +116,40 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 	const files = [
 		"src/lib/tools/thr.ts",
 		"src/lib/tools/payslip.ts",
+		"src/lib/tools/employment-letter.ts",
 		"src/pages/tools/index.tsx",
 		"src/pages/tools/ThrCalculator.tsx",
 		"src/pages/tools/PayslipGenerator.tsx",
+		"src/pages/tools/SuratKeteranganKerja.tsx",
 	];
 	for (const rel of files) {
 		const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
-		assert.doesNotMatch(content, /\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/);
+		assert.doesNotMatch(
+			content,
+			/\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/
+		);
 	}
 });
 
 test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hreflang EN/ZH", () => {
-	const idMap = fs.readFileSync(path.join(ROOT, "public/sitemap-id.xml"), "utf8");
-	const enMap = fs.readFileSync(path.join(ROOT, "public/sitemap-en.xml"), "utf8");
-	const zhMap = fs.readFileSync(path.join(ROOT, "public/sitemap-zh.xml"), "utf8");
+	const idMap = fs.readFileSync(
+		path.join(ROOT, "public/sitemap-id.xml"),
+		"utf8"
+	);
+	const enMap = fs.readFileSync(
+		path.join(ROOT, "public/sitemap-en.xml"),
+		"utf8"
+	);
+	const zhMap = fs.readFileSync(
+		path.join(ROOT, "public/sitemap-zh.xml"),
+		"utf8"
+	);
 
 	for (const toolPath of [
 		"https://omniflow.id/id/tools",
 		"https://omniflow.id/id/tools/kalkulator-thr",
 		"https://omniflow.id/id/tools/slip-gaji-online",
+		"https://omniflow.id/id/tools/surat-keterangan-kerja",
 	]) {
 		assert.ok(idMap.includes(`<loc>${toolPath}</loc>`), `Missing ${toolPath}`);
 		assert.ok(
@@ -141,4 +164,117 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 
 	assert.ok(!enMap.includes("/tools"));
 	assert.ok(!zhMap.includes("/tools"));
+});
+
+const BASE_LETTER = {
+	namaPerusahaan: "PT Contoh Maju Bersama",
+	alamatPerusahaan: "Jl. Contoh Raya No. 10",
+	kotaPerusahaan: "Jakarta Barat",
+	namaPenandatangan: "Rina Kartika",
+	jabatanPenandatangan: "Manager HRD",
+	namaKaryawan: "Budi Santoso",
+	jabatanKaryawan: "Staf Operasional",
+	nomorIndukKaryawan: "EMP-001",
+	tanggalMulaiKerja: "2024-02-01",
+	status: "masih-bekerja",
+	tanggalBerhenti: "2026-11-30",
+	keperluan: "",
+	nomorSurat: "001/SK/VII/2026",
+	tempatSurat: "Jakarta",
+	tanggalSurat: "2026-12-20",
+};
+
+test("TOOLS-008: tanggal berhenti sebelum tanggal mulai kerja invalid", () => {
+	const invalid = buildEmploymentLetter({
+		...BASE_LETTER,
+		status: "sudah-berhenti",
+		tanggalBerhenti: "2024-01-31",
+	});
+	assert.equal(invalid.status, "invalid");
+	assert.equal(invalid.letter, null);
+	assert.match(invalid.message ?? "", /lebih awal/i);
+
+	const sameDay = buildEmploymentLetter({
+		...BASE_LETTER,
+		status: "sudah-berhenti",
+		tanggalBerhenti: "2024-02-01",
+	});
+	assert.equal(sameDay.status, "valid");
+});
+
+test("TOOLS-009: status sudah berhenti tanpa tanggal berhenti invalid", () => {
+	for (const tanggalBerhenti of [undefined, "", "   "]) {
+		const result = buildEmploymentLetter({
+			...BASE_LETTER,
+			status: "sudah-berhenti",
+			tanggalBerhenti,
+		});
+		assert.equal(result.status, "invalid");
+		assert.equal(result.letter, null);
+		assert.match(result.message ?? "", /tanggal berhenti kerja wajib diisi/i);
+	}
+});
+
+test("TOOLS-010: field wajib kosong menghasilkan pesan, bukan surat bolong", () => {
+	for (const key of [
+		"namaPerusahaan",
+		"alamatPerusahaan",
+		"kotaPerusahaan",
+		"namaPenandatangan",
+		"jabatanPenandatangan",
+		"namaKaryawan",
+		"jabatanKaryawan",
+		"tanggalMulaiKerja",
+		"tempatSurat",
+		"tanggalSurat",
+	]) {
+		for (const value of ["", "   "]) {
+			const result = buildEmploymentLetter({
+				...BASE_LETTER,
+				[key]: value,
+			});
+			assert.equal(result.status, "invalid", `${key} kosong`);
+			assert.equal(
+				result.letter,
+				null,
+				`${key} tidak boleh menghasilkan surat`
+			);
+			assert.ok((result.message ?? "").trim().length > 0, `${key} pesan`);
+		}
+	}
+
+	const optionalEmpty = buildEmploymentLetter({
+		...BASE_LETTER,
+		nomorIndukKaryawan: "",
+		nomorSurat: "",
+		keperluan: "",
+	});
+	assert.equal(optionalEmpty.status, "valid");
+	assert.ok(optionalEmpty.letter);
+	assert.doesNotMatch(optionalEmpty.letter.teks, /undefined/);
+	assert.doesNotMatch(optionalEmpty.letter.teks, /Nomor Induk Karyawan/);
+	assert.doesNotMatch(optionalEmpty.letter.teks, /Nomor:/);
+});
+
+test("TOOLS-011: format tanggal Indonesia dan dua varian surat", () => {
+	assert.equal(formatTanggalIndonesia("2026-12-20"), "20 Desember 2026");
+	assert.equal(formatTanggalIndonesia("2024-02-01"), "1 Februari 2024");
+
+	const active = buildEmploymentLetter(BASE_LETTER);
+	assert.equal(active.status, "valid");
+	assert.equal(active.letter?.judul, "SURAT KETERANGAN KERJA");
+	assert.match(active.letter?.teks ?? "", /masih bekerja/);
+	assert.match(active.letter?.teks ?? "", /1 Februari 2024/);
+	assert.match(active.letter?.teks ?? "", /Jakarta, 20 Desember 2026/);
+
+	const stopped = buildEmploymentLetter({
+		...BASE_LETTER,
+		status: "sudah-berhenti",
+		keperluan: "pengajuan kredit",
+	});
+	assert.equal(stopped.status, "valid");
+	assert.match(stopped.letter?.judul ?? "", /PAKLARING/);
+	assert.match(stopped.letter?.teks ?? "", /telah berhenti bekerja/);
+	assert.match(stopped.letter?.teks ?? "", /30 November 2026/);
+	assert.match(stopped.letter?.teks ?? "", /keperluan pengajuan kredit/);
 });
