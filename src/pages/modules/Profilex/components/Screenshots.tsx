@@ -1,15 +1,21 @@
 import { Monitor, Smartphone, Tablet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-const screenshotKeys = ["dashboard","assessment","reports"];
+const screenshotKeys = ["dashboard", "assessment", "reports"];
 
 export default function Screenshots() {
 	const { t } = useTranslation();
 
 	const screenshots = [
-		{ image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=800" },
-		{ image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800" },
-		{ image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" }
+		{
+			image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=800",
+		},
+		{
+			image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800",
+		},
+		{
+			image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+		},
 	];
 
 	return (
@@ -37,7 +43,7 @@ export default function Screenshots() {
 
 						return (
 							<div
-								key={index}
+								key={screenshotKey}
 								className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}
 							>
 								<div className={`${index % 2 === 1 ? "lg:col-start-2" : ""}`}>
@@ -47,6 +53,9 @@ export default function Screenshots() {
 											src={screenshots[index].image}
 											alt={t(`profilex.screenshots.${screenshotKey}.title`)}
 											className="relative rounded-3xl shadow-enterprise-lg w-full"
+											width={800}
+											height={533}
+											loading="lazy"
 										/>
 										<div className="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-enterprise">
 											<div className="flex space-x-2">
@@ -69,8 +78,8 @@ export default function Screenshots() {
 										</p>
 									</div>
 									<div className="grid grid-cols-2 gap-4">
-										{featuresArray.map((feature: string, idx: number) => (
-											<div key={idx} className="flex items-center space-x-3">
+										{featuresArray.map((feature: string) => (
+											<div key={feature} className="flex items-center space-x-3">
 												<div className="w-2 h-2 bg-blue-600 rounded-full"></div>
 												<span className="text-enterprise-muted font-medium">
 													{feature}
@@ -78,9 +87,6 @@ export default function Screenshots() {
 											</div>
 										))}
 									</div>
-									<button className="btn-primary">
-										{t("profilex.screenshots.exploreFeature")}
-									</button>
 								</div>
 							</div>
 						);

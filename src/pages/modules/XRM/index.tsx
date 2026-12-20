@@ -1,16 +1,15 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
-import StructuredData from "../../../components/StructuredData";
+import { SITE_ORIGIN } from "../../../lib/site";
 import Benefits from "./components/Benefits";
 import CTASection from "./components/CTASection";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
 import Screenshots from "./components/Screenshots";
-import Testimonials from "./components/Testimonials";
 
 export default function XRMPage() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -19,24 +18,21 @@ export default function XRMPage() {
 	return (
 		<>
 			<SEOHead
-				title={t("xrm.hero.title")}
-				description={t("xrm.hero.subtitle")}
-				keywords="XRM, Extended Relationship Management, CRM++, User Management, RBAC, Activity Logging, Two-Factor Authentication, Job Queue, Redis Caching, Mobile App, Flutter, iOS, Android, software manajemen pengguna, sistem CRM Indonesia, aplikasi manajemen relasi pelanggan, software kontrol akses, sistem audit trail, aplikasi CRM multi cabang"
+				title={t("xrm.seo.title")}
+				description={t("xrm.seo.description")}
+				keywords="software CRM, aplikasi CRM, sistem CRM, aplikasi sales, aplikasi CRM Indonesia, Omniflow CRM, XRM, manajemen pengguna, RBAC, activity logging"
 				type="website"
 			/>
-			<StructuredData
-				type="SoftwareApplication"
-				data={{
-					name: "Omniflow XRM",
-					description: t("xrm.hero.subtitle"),
+			<script type="application/ld+json">
+				{JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "SoftwareApplication",
+					name: "Omniflow CRM",
+					url: `${SITE_ORIGIN}/${i18n.language}/modules/xrm`,
+					description: t("xrm.seo.description"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser, iOS, Android",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("xrm.cta.getStarted"),
-					},
+					inLanguage: i18n.language,
 					featureList: [
 						t("xrm.features.mobileApp.title"),
 						t("xrm.features.users.title"),
@@ -46,23 +42,14 @@ export default function XRMPage() {
 						t("xrm.features.caching.title"),
 						t("xrm.features.queue.title"),
 					],
-				}}
-			/>
-			<StructuredData
-				type="Service"
-				data={{
-					name: "XRM Implementation Services",
-					description: t("xrm.hero.subtitle"),
-					serviceType: "Extended Relationship Management",
-				}}
-			/>
+				}).replace(/</g, "\\u003c")}
+			</script>
 
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
 				<Screenshots />
 				<Benefits />
-				<Testimonials />
 				<CTASection />
 			</div>
 		</>
