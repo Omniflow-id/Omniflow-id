@@ -107,6 +107,9 @@ const SuratKeteranganKerjaPage = lazyPage(
 const SuratPengunduranDiriPage = lazyPage(
 	() => import("./pages/tools/SuratPengunduranDiri")
 );
+const SuratPerpanjanganKontrakPage = lazyPage(
+	() => import("./pages/tools/SuratPerpanjanganKontrak")
+);
 const KalkulatorKompensasiPkwtPage = lazyPage(
 	() => import("./pages/tools/KalkulatorKompensasiPkwt")
 );
@@ -304,6 +307,10 @@ function App() {
 						<Route
 							path="/id/tools/surat-pengunduran-diri"
 							element={<SuratPengunduranDiriPage />}
+						/>
+						<Route
+							path="/id/tools/surat-perpanjangan-kontrak"
+							element={<SuratPerpanjanganKontrakPage />}
 						/>
 						<Route
 							path="/id/tools/kalkulator-kompensasi-pkwt"

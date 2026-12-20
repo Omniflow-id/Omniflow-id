@@ -74,6 +74,15 @@ const TOOLS = [
 		badge: "Gratis · UU 27/2026",
 		icon: Calculator,
 	},
+	{
+		slug: "/id/tools/surat-perpanjangan-kontrak",
+		category: "HR & Payroll",
+		title: "Surat Perpanjangan Kontrak Kerja",
+		description:
+			"Buat surat pemberitahuan perpanjangan PKWT atau kontrak tidak diperpanjang, dengan cek batas pemberitahuan 7 hari.",
+		badge: "Gratis · UU 27/2026",
+		icon: FileText,
+	},
 ];
 
 export default function ToolsHubPage() {
