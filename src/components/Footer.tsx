@@ -63,7 +63,7 @@ export default function Footer() {
 										href="/id/tools"
 										className="text-blue-100 hover:text-white transition-colors"
 									>
-										Alat HR Gratis
+										Tools Gratis
 									</a>
 								</li>
 							)}

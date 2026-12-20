@@ -6,6 +6,7 @@ import SEOHead from "../../components/SEOHead";
 const TOOLS = [
 	{
 		slug: "/id/tools/kalkulator-thr",
+		category: "HR & Payroll",
 		title: "Kalkulator THR",
 		description:
 			"Hitung Tunjangan Hari Raya penuh maupun proporsional sesuai Permenaker No. 6 Tahun 2016 lengkap dengan rincian rumus.",
@@ -14,6 +15,7 @@ const TOOLS = [
 	},
 	{
 		slug: "/id/tools/slip-gaji-online",
+		category: "HR & Payroll",
 		title: "Slip Gaji Online",
 		description:
 			"Buat dan cetak slip gaji karyawan ke PDF secara instan. Tambah komponen pendapatan dan potongan sesuai kebutuhan perusahaan.",
@@ -30,9 +32,9 @@ export default function ToolsHubPage() {
 	return (
 		<>
 			<SEOHead
-				title="Alat HR Gratis — Kalkulator THR & Slip Gaji Online"
-				description="Kumpulan alat HR gratis dari Omniflow untuk pemilik bisnis, UMKM, dan tim HR Indonesia. Hitung THR proporsional dan buat slip gaji online langsung di browser tanpa login."
-				keywords="alat hr gratis, kalkulator thr online, slip gaji online gratis, generator slip gaji, tool payroll indonesia"
+				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
+				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis"
 				type="website"
 			/>
 
@@ -45,12 +47,13 @@ export default function ToolsHubPage() {
 								100% di browser · Data tidak dikirim ke server
 							</span>
 							<h1 className="mt-6 text-slate-900">
-								Alat HR Gratis untuk Bisnis Indonesia
+								Tools Gratis untuk Operasional Bisnis
 							</h1>
 							<p className="mt-5 text-lg text-slate-600">
-								Hitung THR sesuai regulasi ketenagakerjaan dan susun slip gaji
-								rapi dalam hitungan detik. Gratis, tanpa daftar, dan privasi
-								data karyawan tetap di perangkat Anda.
+								Kumpulan kalkulator dan alat bantu praktis dari Omniflow untuk
+								mempermudah pekerjaan harian tim Anda—mulai dari HR &amp;
+								payroll hingga penjualan dan operasional. Gratis, tanpa daftar,
+								dan privasi data tetap di perangkat Anda.
 							</p>
 						</div>
 					</div>
@@ -75,7 +78,10 @@ export default function ToolsHubPage() {
 												{tool.badge}
 											</span>
 										</div>
-										<h2 className="mt-6 text-2xl font-bold text-slate-900">
+										<p className="mt-6 text-xs font-semibold uppercase tracking-wide text-blue-700">
+											{tool.category}
+										</p>
+										<h2 className="mt-1 text-2xl font-bold text-slate-900">
 											{tool.title}
 										</h2>
 										<p className="mt-3 flex-1 text-slate-600">
@@ -93,17 +99,17 @@ export default function ToolsHubPage() {
 						<div className="mt-16 rounded-2xl border border-blue-100 bg-blue-50 p-8 md:flex md:items-center md:justify-between md:gap-8">
 							<div>
 								<h2 className="text-2xl font-bold text-slate-900">
-									Butuh payroll, absensi, dan cuti yang otomatis?
+									Butuh sistem bisnis yang terhubung otomatis?
 								</h2>
 								<p className="mt-2 max-w-2xl text-slate-600">
-									Omniflow HRIS menyatukan data karyawan, kehadiran, lembur, dan
-									penggajian dalam satu platform untuk tim yang terus
-									berkembang.
+									Jelajahi modul Omniflow untuk menyatukan CRM, HRIS,
+									asesmen karyawan, dan operasional perusahaan dalam satu
+									platform terintegrasi.
 								</p>
 							</div>
 							<div className="mt-6 flex flex-wrap gap-3 md:mt-0 md:shrink-0">
-								<Link to="/id/modules/hris" className="btn-primary">
-									Lihat Omniflow HRIS
+								<Link to="/id/modules" className="btn-primary">
+									Jelajahi Modul
 								</Link>
 								<Link to="/id/contact" className="btn-secondary">
 									Jadwalkan Demo
