@@ -44,13 +44,20 @@ const EXAMPLES: Record<JenisSuratKontrak, ContractExtensionLetter | null> = {
 	"tidak-diperpanjang": buildContractExtensionLetter({
 		...EXAMPLE_INPUT,
 		jenis: "tidak-diperpanjang",
-		nomorSurat: "013/HRD/I/2027",
+nomorSurat: "013/HRD/I/2027",
+	}).letter,
+	lamaran: buildContractExtensionLetter({
+		...EXAMPLE_INPUT,
+		jenis: "lamaran",
+		tanggalSurat: "2027-01-10",
+		namaPenandatangan: "",
 	}).letter,
 };
 
 const JENIS_LABEL: Record<JenisSuratKontrak, string> = {
 	perpanjang: "Kontrak diperpanjang",
 	"tidak-diperpanjang": "Kontrak tidak diperpanjang",
+	lamaran: "Permohonan dari karyawan",
 };
 
 interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -91,18 +98,20 @@ function LetterDocument({
 			data-testid={testId}
 			className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg sm:p-8 print:rounded-none print:border-0 print:p-0 print:shadow-none"
 		>
-			<header className="border-b-2 border-slate-900 pb-4">
-				<p className="break-words text-lg font-bold uppercase tracking-wide [overflow-wrap:anywhere]">
-					{letter.perusahaan}
-				</p>
-				{letter.alamatPerusahaan && (
-					<p className="mt-1 break-words text-sm text-slate-600 [overflow-wrap:anywhere]">
-						{letter.alamatPerusahaan}
+{letter.kopSurat && (
+				<header className="mb-6 border-b-2 border-slate-900 pb-4">
+					<p className="break-words text-lg font-bold uppercase tracking-wide [overflow-wrap:anywhere]">
+						{letter.perusahaan}
 					</p>
-				)}
-			</header>
+					{letter.alamatPerusahaan && (
+						<p className="mt-1 break-words text-sm text-slate-600 [overflow-wrap:anywhere]">
+							{letter.alamatPerusahaan}
+						</p>
+					)}
+				</header>
+			)}
 
-			<p className="mt-6 text-sm text-slate-700 sm:text-right">
+			<p className="text-sm text-slate-700 sm:text-right">
 				{letter.tempatTanggalSurat}
 			</p>
 			<div className="mt-6 text-sm leading-7 text-slate-800">
@@ -111,13 +120,19 @@ function LetterDocument({
 			</div>
 
 			<div className="mt-5 break-words text-sm leading-7 text-slate-800 [overflow-wrap:anywhere]">
-				<p>Kepada Yth.</p>
-				<p className="font-semibold">{letter.penerima.nama}</p>
-				<p>{letter.penerima.jabatan}</p>
-				{letter.penerima.nomorInduk && (
-					<p>Nomor Induk Karyawan: {letter.penerima.nomorInduk}</p>
-				)}
+<p>Kepada Yth.</p>
+				{letter.penerimaBaris.map((baris, index) => (
+					<p key={baris} className={index === 0 ? "font-semibold" : undefined}>
+						{baris}
+					</p>
+				))}
 			</div>
+
+			{letter.salamPembuka && (
+				<p className="mt-5 text-sm leading-7 text-slate-800">
+					{letter.salamPembuka}
+				</p>
+			)}
 
 			{letter.isi.map((paragraph, index) => (
 				<p
@@ -129,8 +144,8 @@ function LetterDocument({
 			))}
 
 			<div className="mt-10 w-full break-words text-sm text-slate-800 sm:ml-auto sm:w-64 [overflow-wrap:anywhere]">
-				<p>Hormat kami,</p>
-				<p>{letter.perusahaan}</p>
+<p>{letter.salamPenutup}</p>
+				{letter.organisasiPenutup && <p>{letter.organisasiPenutup}</p>}
 				<div className="mt-16 border-t border-slate-300 pt-1">
 					<p className="font-semibold">{letter.penandatangan.nama}</p>
 					<p>{letter.penandatangan.jabatan}</p>
@@ -180,7 +195,9 @@ export default function SuratPerpanjanganKontrakPage() {
 	});
 	const result = useMemo(() => buildContractExtensionLetter(form), [form]);
 	const letter = result.letter;
-	const perpanjang = form.jenis === "perpanjang";
+const perpanjang = form.jenis === "perpanjang";
+	const lamaran = form.jenis === "lamaran";
+	const adaPerpanjangan = perpanjang || lamaran;
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -213,8 +230,8 @@ export default function SuratPerpanjanganKontrakPage() {
 		<>
 			<SEOHead
 				title="Surat Perpanjangan Kontrak Kerja PKWT | Generator Gratis"
-				description="Buat surat perpanjangan kontrak kerja atau surat kontrak tidak diperpanjang untuk karyawan PKWT. Cek batas pemberitahuan 7 hari, lalu cetak atau simpan PDF."
-				keywords="surat perpanjang kontrak kerja, surat perpanjangan kontrak kerja, contoh surat perpanjangan kontrak, surat tidak perpanjang kontrak kerja, perpanjangan pkwt"
+description="Buat surat perpanjangan kontrak kerja, surat kontrak tidak diperpanjang, atau surat permohonan perpanjang kontrak dari karyawan PKWT. Cek batas 7 hari, lalu cetak atau simpan PDF."
+				keywords="surat perpanjang kontrak kerja, surat perpanjangan kontrak kerja, contoh surat perpanjangan kontrak, surat tidak perpanjang kontrak kerja, surat lamaran perpanjang kontrak, surat permohonan perpanjangan kontrak kerja, perpanjangan pkwt"
 				type="website"
 			/>
 			<script type="application/ld+json">
@@ -225,7 +242,7 @@ export default function SuratPerpanjanganKontrakPage() {
 					url: `https://omniflow.id${ROUTE}`,
 					inLanguage: "id",
 					description:
-						"Generator surat pemberitahuan perpanjangan atau berakhirnya PKWT berbasis browser, dengan pengecekan batas pemberitahuan dan pilihan cetak atau simpan PDF.",
+"Generator surat pemberitahuan perpanjangan atau berakhirnya PKWT dan surat permohonan perpanjangan dari karyawan, dengan pengecekan batas pemberitahuan dan pilihan cetak atau simpan PDF.",
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
 					offers: {
@@ -256,8 +273,9 @@ export default function SuratPerpanjanganKontrakPage() {
 								Surat Perpanjangan Kontrak Kerja (PKWT)
 							</h1>
 							<p className="mt-4 text-lg text-slate-600">
-								Buat surat pemberitahuan perpanjangan kontrak atau surat kontrak
-								tidak diperpanjang untuk karyawan PKWT. Generator ini mengecek
+Buat surat pemberitahuan perpanjangan kontrak, surat kontrak
+								tidak diperpanjang, atau surat permohonan perpanjangan dari
+								karyawan PKWT. Generator ini mengecek
 								batas pemberitahuan 7 hari dan batas 1 tahun per perpanjangan,
 								lalu surat bisa dicetak atau disimpan sebagai PDF.
 							</p>
@@ -273,7 +291,7 @@ export default function SuratPerpanjanganKontrakPage() {
 								>
 									Jenis Surat
 								</h2>
-								<fieldset className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+<fieldset className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
 									<legend className="sr-only">Jenis surat</legend>
 									{(Object.keys(JENIS_LABEL) as JenisSuratKontrak[]).map(
 										(jenis) => (
@@ -325,6 +343,7 @@ export default function SuratPerpanjanganKontrakPage() {
 											}
 										/>
 									</div>
+{!lamaran && (
 									<div className="sm:col-span-2">
 										<TextField
 											id="letter-number"
@@ -332,10 +351,11 @@ export default function SuratPerpanjanganKontrakPage() {
 											optional
 											value={form.nomorSurat ?? ""}
 											onChange={(event) =>
-												updateField("nomorSurat", event.target.value)
+updateField("nomorSurat", event.target.value)
 											}
 										/>
 									</div>
+									)}
 									<TextField
 										id="letter-place"
 										label="Tempat Surat"
@@ -352,7 +372,8 @@ export default function SuratPerpanjanganKontrakPage() {
 									/>
 									<TextField
 										id="signer-name"
-										label="Nama Penanda Tangan"
+label={lamaran ? "Nama Penerima Surat" : "Nama Penanda Tangan"}
+										optional={lamaran}
 										value={form.namaPenandatangan}
 										onChange={(event) =>
 											updateField("namaPenandatangan", event.target.value)
@@ -360,7 +381,9 @@ export default function SuratPerpanjanganKontrakPage() {
 									/>
 									<TextField
 										id="signer-title"
-										label="Jabatan Penanda Tangan"
+label={
+											lamaran ? "Jabatan Penerima Surat" : "Jabatan Penanda Tangan"
+										}
 										value={form.jabatanPenandatangan}
 										onChange={(event) =>
 											updateField("jabatanPenandatangan", event.target.value)
@@ -408,7 +431,7 @@ export default function SuratPerpanjanganKontrakPage() {
 										value={form.tanggalBerakhir}
 										onChange={updateTanggalBerakhir}
 									/>
-									{perpanjang && (
+{adaPerpanjangan && (
 										<>
 											<div>
 												<label
@@ -440,6 +463,7 @@ export default function SuratPerpanjanganKontrakPage() {
 													updateField("perpanjanganBerakhir", value)
 												}
 											/>
+{perpanjang && (
 											<div className="sm:col-span-2">
 												<DateField
 													id="confirmation-deadline"
@@ -447,10 +471,11 @@ export default function SuratPerpanjanganKontrakPage() {
 													optional
 													value={form.batasKonfirmasi ?? ""}
 													onChange={(value) =>
-														updateField("batasKonfirmasi", value)
+updateField("batasKonfirmasi", value)
 													}
 												/>
 											</div>
+											)}
 										</>
 									)}
 									<label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-slate-700 sm:col-span-2">
@@ -462,9 +487,13 @@ export default function SuratPerpanjanganKontrakPage() {
 											}
 											className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
 										/>
-										<span>Sertakan kalimat pembayaran uang kompensasi</span>
+<span>
+											{lamaran
+												? "Sertakan permohonan pembayaran uang kompensasi"
+												: "Sertakan kalimat pembayaran uang kompensasi"}
+										</span>
 									</label>
-									{!perpanjang && (
+{form.jenis === "tidak-diperpanjang" && (
 										<label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-slate-700 sm:col-span-2">
 											<input
 												type="checkbox"
@@ -504,8 +533,16 @@ export default function SuratPerpanjanganKontrakPage() {
 									</span>
 									{perpanjang && (
 										<span className="mt-1 block">
-											Batas pemberitahuan rencana perpanjangan:{" "}
+Batas pemberitahuan rencana perpanjangan:{" "}
 											{formatTanggalIndonesia(result.batasPemberitahuan)}.
+										</span>
+									)}
+									{lamaran && (
+										<span className="mt-1 block">
+											Kirim sebelum{" "}
+											{formatTanggalIndonesia(result.batasPemberitahuan)} agar
+											perusahaan sempat memberi pemberitahuan tertulis 7 hari
+											sebelum PKWT berakhir (Pasal 82 ayat 3).
 										</span>
 									)}
 								</output>
@@ -597,6 +634,30 @@ export default function SuratPerpanjanganKontrakPage() {
 							</div>
 						</section>
 
+<section aria-labelledby="request-example">
+							<div className="max-w-3xl">
+								<h2
+									id="request-example"
+									className="text-2xl font-bold text-slate-900"
+								>
+									Contoh surat permohonan perpanjangan kontrak dari karyawan
+								</h2>
+								<p className="mt-3 text-slate-600">
+									Karyawan PKWT yang ingin kontraknya diperpanjang dapat
+									mengajukan surat permohonan kepada HRD. Surat ini juga dikenal
+									sebagai surat lamaran perpanjang kontrak.
+								</p>
+							</div>
+							<div className="mt-6">
+								{EXAMPLES.lamaran && (
+									<LetterDocument
+										letter={EXAMPLES.lamaran}
+										testId="contract-request-example"
+									/>
+								)}
+							</div>
+						</section>
+
 						<section className="max-w-3xl" aria-labelledby="extension-rules">
 							<h2
 								id="extension-rules"
@@ -683,9 +744,20 @@ export default function SuratPerpanjanganKontrakPage() {
 										.
 									</p>
 								</article>
-								<article>
-									<h3 className="text-lg font-semibold text-slate-900">
-										Apakah surat ini sudah menjadi perjanjian perpanjangan?
+<article>
+								<h3 className="text-lg font-semibold text-slate-900">
+									Bagaimana karyawan mengajukan perpanjangan kontrak?
+								</h3>
+								<p className="mt-2 leading-7 text-slate-600">
+									Pilih jenis surat Permohonan dari karyawan, lalu isi tanggal
+									berakhir PKWT dan jangka waktu perpanjangan yang diminta.
+									Keputusan tetap ada pada perusahaan, dan perpanjangan paling
+									lama 1 tahun setiap kali.
+								</p>
+							</article>
+							<article>
+								<h3 className="text-lg font-semibold text-slate-900">
+									Apakah surat ini sudah menjadi perjanjian perpanjangan?
 									</h3>
 									<p className="mt-2 leading-7 text-slate-600">
 										Belum. Surat ini memberitahukan rencana perpanjangan.
