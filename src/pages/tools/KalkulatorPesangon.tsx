@@ -222,9 +222,9 @@ export default function KalkulatorPesangonPage() {
 	return (
 		<>
 			<SEOHead
-				title="Kalkulator Pesangon UU 27/2026: Hitung Pesangon PHK"
+				title="Kalkulator Pesangon PHK: Perhitungan Pesangon UU 27/2026"
 				description="Hitung uang pesangon, penghargaan masa kerja, uang penggantian hak, dan uang pisah sesuai alasan PHK menurut UU 27/2026 Pasal 232 sampai 249. Gratis dan dihitung di browser."
-				keywords="kalkulator pesangon, hitung pesangon, pesangon uu 27 2026, pesangon phk, uang penghargaan masa kerja, uang pisah"
+				keywords="perhitungan pesangon phk, pesangon phk, hitung pesangon, kalkulator pesangon, pesangon uu 27 2026, uang penghargaan masa kerja, uang pisah karyawan resign"
 				type="website"
 			/>
 			<script type="application/ld+json">
@@ -648,6 +648,22 @@ export default function KalkulatorPesangonPage() {
 									</li>
 									<li>
 										<Link
+											to="/id/tools/kalkulator-cuti"
+											className="font-semibold text-blue-700 hover:underline"
+										>
+											Kalkulator cuti dan uang pengganti cuti
+										</Link>
+									</li>
+									<li>
+										<Link
+											to="/id/tools/kalkulator-lembur"
+											className="font-semibold text-blue-700 hover:underline"
+										>
+											Kalkulator lembur
+										</Link>
+									</li>
+									<li>
+										<Link
 											to="/id/tools/umk"
 											className="font-semibold text-blue-700 hover:underline"
 										>
@@ -856,6 +872,18 @@ export default function KalkulatorPesangonPage() {
 										sebulan sama dengan 30 kali upah sehari. Untuk upah satuan
 										hasil, dipakai rata-rata 12 bulan terakhir, dan bila lebih
 										rendah dari upah minimum, dipakai upah minimum (Pasal 234).
+									</p>
+								</article>
+								<article>
+									<h3 className="text-lg font-semibold text-slate-900">
+										Apakah perhitungan pesangon UU Cipta Kerja masih berlaku?
+									</h3>
+									<p className="mt-2 leading-7 text-slate-600">
+										Untuk PHK sejak 28 Oktober 2026, tidak. UU 27/2026 mencabut
+										ketentuan ketenagakerjaan dalam UU 6/2023 tentang Cipta
+										Kerja (Pasal 311). Gugatan perselisihan hubungan industrial
+										yang sudah didaftarkan sebelum UU 27/2026 berlaku tetap
+										diselesaikan dengan aturan lama (Pasal 300).
 									</p>
 								</article>
 								<article>

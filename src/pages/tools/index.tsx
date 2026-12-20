@@ -80,7 +80,25 @@ const TOOLS = [
 		title: "Surat Perpanjangan Kontrak Kerja",
 		description:
 			"Buat surat pemberitahuan perpanjangan PKWT atau kontrak tidak diperpanjang, dengan cek batas pemberitahuan 7 hari.",
-badge: "Gratis · UU 27/2026",
+		badge: "Gratis · UU 27/2026",
+		icon: FileText,
+	},
+	{
+		slug: "/id/tools/kalkulator-lembur",
+		category: "HR & Payroll",
+		title: "Kalkulator Lembur",
+		description:
+			"Hitung upah lembur per jam di hari kerja, hari istirahat, dan hari libur resmi untuk 5 atau 6 hari kerja.",
+		badge: "Gratis · UU 27/2026",
+		icon: Calculator,
+	},
+	{
+		slug: "/id/tools/kalkulator-cuti",
+		category: "HR & Payroll",
+		title: "Kalkulator Cuti Karyawan",
+		description:
+			"Cek hak dan sisa cuti tahunan, jadwal istirahat panjang, akhir cuti melahirkan, dan uang pengganti cuti.",
+		badge: "Gratis · UU 27/2026",
 		icon: FileText,
 	},
 	{
@@ -102,7 +120,7 @@ export default function ToolsHubPage() {
 	return (
 		<>
 			<SEOHead
-				title="Tools Gratis Omniflow — Kalkulator & Alat Bisnis Online"
+				title="Tools Gratis Omniflow: Kalkulator dan Alat Bisnis Online"
 				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
 				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, kalkulator kompensasi pkwt, surat keterangan kerja, paklaring, umk 2027, umr 2027"
 				type="website"
@@ -121,7 +139,7 @@ export default function ToolsHubPage() {
 							</h1>
 							<p className="mt-5 text-lg text-slate-600">
 								Kumpulan kalkulator dan alat bantu praktis dari Omniflow untuk
-								mempermudah pekerjaan harian tim Anda—mulai dari HR &amp;
+								mempermudah pekerjaan harian tim Anda, mulai dari HR &amp;
 								payroll hingga penjualan dan operasional. Gratis, tanpa daftar,
 								dan privasi data tetap di perangkat Anda.
 							</p>

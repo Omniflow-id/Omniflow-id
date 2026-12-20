@@ -107,6 +107,12 @@ const SuratKeteranganKerjaPage = lazyPage(
 const SuratPengunduranDiriPage = lazyPage(
 	() => import("./pages/tools/SuratPengunduranDiri")
 );
+const KalkulatorLemburPage = lazyPage(
+	() => import("./pages/tools/KalkulatorLembur")
+);
+const KalkulatorCutiPage = lazyPage(
+	() => import("./pages/tools/KalkulatorCuti")
+);
 const KalkulatorPesangonPage = lazyPage(
 	() => import("./pages/tools/KalkulatorPesangon")
 );
@@ -311,7 +317,15 @@ function App() {
 							path="/id/tools/surat-pengunduran-diri"
 							element={<SuratPengunduranDiriPage />}
 						/>
-<Route
+						<Route
+							path="/id/tools/kalkulator-lembur"
+							element={<KalkulatorLemburPage />}
+						/>
+						<Route
+							path="/id/tools/kalkulator-cuti"
+							element={<KalkulatorCutiPage />}
+						/>
+						<Route
 							path="/id/tools/kalkulator-pesangon"
 							element={<KalkulatorPesangonPage />}
 						/>

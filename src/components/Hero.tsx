@@ -5,7 +5,7 @@ export default function Hero() {
 	const { t } = useTranslation();
 
 	return (
-		<section className="section-hero">
+		<section className="section-hero overflow-x-clip">
 			<div className="container-enterprise">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 					<div className="space-y-8 animate-fade-in-left">

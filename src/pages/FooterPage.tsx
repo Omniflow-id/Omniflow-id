@@ -88,7 +88,7 @@ function Policy({
 					<section
 						key={heading}
 						id={`section-${index + 1}`}
-						className="scroll-mt-28"
+						className="scroll-mt-6"
 					>
 						<h2 className="mb-3 text-2xl text-slate-900">{heading}</h2>
 						<p className="leading-7">{text}</p>

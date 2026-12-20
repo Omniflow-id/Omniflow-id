@@ -136,6 +136,10 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 		"src/pages/tools/SuratPerpanjanganKontrak.tsx",
 		"src/lib/tools/pesangon.ts",
 		"src/pages/tools/KalkulatorPesangon.tsx",
+		"src/lib/tools/lembur.ts",
+		"src/pages/tools/KalkulatorLembur.tsx",
+		"src/lib/tools/cuti.ts",
+		"src/pages/tools/KalkulatorCuti.tsx",
 	];
 	for (const rel of files) {
 		const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -188,6 +192,8 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 		"https://omniflow.id/id/tools/kalkulator-kompensasi-pkwt",
 		"https://omniflow.id/id/tools/surat-perpanjangan-kontrak",
 		"https://omniflow.id/id/tools/kalkulator-pesangon",
+		"https://omniflow.id/id/tools/kalkulator-lembur",
+		"https://omniflow.id/id/tools/kalkulator-cuti",
 	]) {
 		assert.ok(idMap.includes(`<loc>${toolPath}</loc>`), `Missing ${toolPath}`);
 		assert.ok(
@@ -368,7 +374,11 @@ test("TOOLS-013: field wajib kosong dan alasan kosong ditangani dengan benar", (
 				[key]: value,
 			});
 			assert.equal(result.status, "invalid", `${key} kosong`);
-			assert.equal(result.letter, null, `${key} tidak boleh menghasilkan surat`);
+			assert.equal(
+				result.letter,
+				null,
+				`${key} tidak boleh menghasilkan surat`
+			);
 			assert.ok((result.message ?? "").trim().length > 0, `${key} pesan`);
 		}
 	}
@@ -379,10 +389,7 @@ test("TOOLS-013: field wajib kosong dan alasan kosong ditangani dengan benar", (
 	});
 	assert.equal(withoutReason.status, "valid");
 	assert.ok(withoutReason.letter);
-	assert.doesNotMatch(
-		withoutReason.letter.teks,
-		/Alasan pengunduran diri:/i
-	);
+	assert.doesNotMatch(withoutReason.letter.teks, /Alasan pengunduran diri:/i);
 	assert.doesNotMatch(withoutReason.letter.teks, /undefined/);
 	assert.match(withoutReason.letter.teks, /serah terima pekerjaan/i);
 });
