@@ -221,7 +221,7 @@ export default function KalkulatorKompensasiPkwtPage() {
 	return (
 		<>
 			<SEOHead
-				title="Kalkulator Kompensasi PKWT 2027 sesuai UU 27/2026"
+				title="Kalkulator Kompensasi PKWT: Cara Menghitung sesuai UU 27/2026"
 				description="Hitung uang kompensasi PKWT per periode kontrak dengan rumus PP 35/2021, lalu cek batas kontrak 2 tahun dan 2 kali perpanjangan menurut UU 27/2026 Pasal 82. Gratis dan dihitung di browser."
 				keywords="kalkulator kompensasi pkwt, kompensasi pkwt, uang kompensasi karyawan kontrak, kontrak kerja maksimal berapa tahun, pkwt uu 27 2026"
 				type="website"
@@ -604,6 +604,14 @@ export default function KalkulatorKompensasiPkwtPage() {
 								<ul className="mt-3 space-y-2 text-sm">
 									<li>
 										<Link
+											to="/id/tools/surat-perpanjangan-kontrak"
+											className="font-semibold text-blue-700 hover:underline"
+										>
+											Surat perpanjangan kontrak kerja
+										</Link>
+									</li>
+									<li>
+										<Link
 											to="/id/tools/kalkulator-thr"
 											className="font-semibold text-blue-700 hover:underline"
 										>
@@ -667,6 +675,14 @@ export default function KalkulatorKompensasiPkwtPage() {
 									className="font-semibold text-blue-700 hover:underline"
 								>
 									aturan PKWT terbaru UU 27/2026
+								</Link>
+								. Untuk pemberitahuan perpanjangan 7 hari sebelum kontrak
+								berakhir, pakai{" "}
+								<Link
+									to="/id/tools/surat-perpanjangan-kontrak"
+									className="font-semibold text-blue-700 hover:underline"
+								>
+									generator surat perpanjangan kontrak kerja
 								</Link>
 								.
 							</p>
