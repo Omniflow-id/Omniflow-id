@@ -87,7 +87,7 @@ export default function Screenshots() {
 											</div>
 										))}
 									</div>
-									<button className="btn-primary">
+									<button type="button" className="btn-primary">
 										{t("assetManagement.screenshots.exploreFeature")}
 									</button>
 								</div>

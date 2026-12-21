@@ -31,11 +31,11 @@ export default function HeroSection() {
 						</p>
 
 						<div className="flex flex-col sm:flex-row gap-4">
-							<button className="btn-primary group">
+							<button type="button" className="btn-primary group">
 								{t("paymentGateway.cta.getStarted")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</button>
-							<button className="btn-secondary group">
+							<button type="button" className="btn-secondary group">
 								<Play className="mr-2 h-5 w-5" />
 								{t("paymentGateway.cta.scheduleDemo")}
 							</button>

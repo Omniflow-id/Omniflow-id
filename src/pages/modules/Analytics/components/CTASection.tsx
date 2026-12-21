@@ -20,11 +20,11 @@ export default function CTASection() {
 							{t("analytics.cta.subtitle", "Start integrating your favorite tools with Omniflow Analytics today.")}
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 mb-8">
-							<button id="cta-schedule-demo-analytics" className="btn-cta-light group">
+							<button type="button" id="cta-schedule-demo-analytics" className="btn-cta-light group">
 								{t("common.scheduleDemo")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
 							</button>
-							<button id="cta-contact-sales-analytics" className="btn-cta-outline">
+							<button type="button" id="cta-contact-sales-analytics" className="btn-cta-outline">
 								{t("common.contactSales")}
 							</button>
 						</div>

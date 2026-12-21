@@ -80,7 +80,7 @@ export default function Testimonials() {
 						<p className="text-enterprise-secondary mb-6">
 							{t("sales.testimonials.joinSuccess.description")}
 						</p>
-						<button className="btn-primary">
+						<button type="button" className="btn-primary">
 							{t("sales.testimonials.joinSuccess.scheduleDemo")}
 						</button>
 					</div>
