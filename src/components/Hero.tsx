@@ -25,7 +25,7 @@ export default function Hero() {
 								{t("hero.startJourney")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</a>
-							<button className="btn-secondary group">
+							<button type="button" className="btn-secondary group">
 								<Play className="mr-2 h-5 w-5" />
 								{t("hero.watchDemo")}
 							</button>

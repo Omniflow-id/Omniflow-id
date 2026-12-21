@@ -18,11 +18,11 @@ export default function CTASection() {
 							{t("lmsModule.cta.subtitle")}
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 mb-8">
-							<button className="btn-cta-light group">
+							<button type="button" className="btn-cta-light group">
 								{t("lmsModule.cta.getStarted")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</button>
-							<button className="btn-cta-outline">
+							<button type="button" className="btn-cta-outline">
 								{t("lmsModule.cta.scheduleDemo")}
 							</button>
 						</div>
