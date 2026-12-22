@@ -48,8 +48,8 @@ export default function Testimonials() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-					{testimonials.map((testimonial, index) => (
-						<div key={index} className="card-enterprise p-8 relative">
+					{testimonials.map((testimonial) => (
+						<div key={testimonial.author} className="card-enterprise p-8 relative">
 							<div className="absolute top-6 right-6 text-blue-200">
 								<Quote className="h-8 w-8" />
 							</div>

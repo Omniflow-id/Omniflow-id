@@ -51,10 +51,10 @@ export default function Benefits() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-					{benefits.map((benefit, idx) => {
+					{benefits.map((benefit) => {
 						const Icon = benefit.icon;
 						return (
-							<div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all hover:-translate-y-1">
+							<div key={benefit.title} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all hover:-translate-y-1">
 								<div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${benefit.color}`}>
 									<Icon className="h-7 w-7" />
 								</div>

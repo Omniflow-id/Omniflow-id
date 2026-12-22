@@ -33,9 +33,9 @@ export default function Header() {
 
 	const isLinkActive = (path: string, exact = false) => {
 		if (exact) {
-			return currentPath === path || currentPath === path + "/";
+			return currentPath === path || currentPath === `${path}/`;
 		}
-		return currentPath === path || currentPath.startsWith(path + "/");
+		return currentPath === path || currentPath.startsWith(`${path}/`);
 	};
 
 	const getNavLinkClass = (path: string, exact = false, isMobile = false) => {
@@ -43,6 +43,7 @@ export default function Header() {
 		return `${baseClass} ${isLinkActive(path, exact) ? "active" : ""}`;
 	};
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: menu ditutup setiap kali rute berganti
 	React.useEffect(() => {
 		setIsModulesOpen(false);
 		setIsMenuOpen(false);
@@ -87,6 +88,7 @@ className="h-8 xl:h-9 w-auto transition-transform duration-300 group-hover:scale
 						>
 							{t("navigation.industries")}
 						</Link>
+						{/* biome-ignore lint/a11y/noStaticElementInteractions: hover hanya pintasan, tombol di dalamnya tetap bisa dipakai keyboard */}
 						<div
 							className="relative"
 							onMouseEnter={() => setIsModulesOpen(true)}
