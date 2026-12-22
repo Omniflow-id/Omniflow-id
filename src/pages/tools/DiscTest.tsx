@@ -29,7 +29,7 @@ import {
 	startDisc,
 	submitDisc,
 } from "../../lib/tools/disc-api";
-import { mountTurnstile, TURNSTILE_SITE_KEY } from "../../lib/turnstile";
+import { mountTurnstile } from "../../lib/turnstile";
 import { ToolForm, ToolResult, ToolWorkspace } from "./ToolLayout";
 
 const STORAGE_KEY = "omniflow-tes-disc";
@@ -283,7 +283,7 @@ function DiscForm({
 	const widget = useRef<ReturnType<typeof mountTurnstile> | null>(null);
 
 	useEffect(() => {
-		if (!box.current || !TURNSTILE_SITE_KEY) return;
+		if (!box.current) return;
 		const mounted = mountTurnstile(box.current, setChallenge, () =>
 			setError(
 				"Verifikasi keamanan tidak bisa dimuat. Matikan pemblokir skrip untuk halaman ini, lalu muat ulang."
@@ -391,13 +391,7 @@ function DiscForm({
 							</span>
 						</label>
 					</div>
-					{TURNSTILE_SITE_KEY ? (
-						<div ref={box} className="mt-3 min-h-[65px] max-sm:-mx-3" />
-					) : (
-						<p className="tool-note tool-note-warning">
-							Tes DISC belum dibuka. Silakan kembali lagi nanti.
-						</p>
-					)}
+					<div ref={box} className="mt-3 min-h-[65px] max-sm:-mx-3" />
 					{error && (
 						<p role="alert" className="tool-note tool-note-error">
 							{error}
@@ -406,7 +400,7 @@ function DiscForm({
 					<button
 						type="submit"
 						className="tool-btn-primary mt-4 w-full sm:w-auto"
-						disabled={!consent || sending || !TURNSTILE_SITE_KEY}
+						disabled={!consent || sending}
 					>
 						{sending ? "Menyiapkan tes" : "Lanjut ke tes"}
 					</button>

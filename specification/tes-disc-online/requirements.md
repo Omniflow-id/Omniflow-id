@@ -60,9 +60,9 @@ Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-013`).
 
 ## Kesiapan yang sudah dicek (22 Desember 2026)
 
-- API ujian eksternal menjawab di `profilex.omniflow.id` dan menolak permintaan tanpa key (`401`). Alur lengkap dengan key belum diuji.
+- API ujian eksternal menjawab di `profilex.omniflow.id` dan menolak permintaan tanpa key (`401`). Alur lengkap lolos dengan key asli dan peserta uji: 24 soal, 30 menit, hasil dua gaya, webhook dibalas `204`.
 - Profilex membatasi 120 permintaan per menit per API client (`middlewares/integrationAuth.js`). Semua pengunjung omniflow.id memakai satu client, jadi batas ini dibagi bersama.
-- Worker `Omniflow-Blog-v2` belum punya binding D1, Turnstile, atau secret Profilex. Rate limiter bawaannya memakai periode 60 detik, jadi batas per jam dan per hari harus dihitung di D1.
+- Worker `Omniflow-Blog-v2` sudah live dengan D1 `omniflow-tools`, Turnstile, dan secret Profilex. Rate limiter bawaannya memakai periode 60 detik, jadi batas per jam dan per hari harus dihitung di D1.
 - Form kontak hanya mengirim notifikasi ke BeepBot dan tidak menyimpan lead di D1.
 
 ## Keputusan terbuka

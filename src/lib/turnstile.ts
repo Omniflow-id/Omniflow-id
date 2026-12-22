@@ -2,9 +2,9 @@ const SCRIPT_URL =
 	"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 // Kunci uji publik Cloudflare, hanya untuk server pengembangan.
-export const TURNSTILE_SITE_KEY: string =
-	import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ||
-	(import.meta.env.DEV ? "1x00000000000000000000AA" : "");
+const TURNSTILE_SITE_KEY = import.meta.env.DEV
+	? "1x00000000000000000000AA"
+	: "0x4AAAAAAG8LHKX30LqAEoIR";
 
 interface Turnstile {
 	render(element: HTMLElement, options: Record<string, unknown>): string;
