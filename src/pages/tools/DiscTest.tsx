@@ -10,7 +10,6 @@ import { Link } from "../../components/Link";
 import {
 	createAnswerSync,
 	createCountdown,
-	DISC_TRAITS,
 	type DiscAnswer,
 	type DiscAnswers,
 	DiscApiError,
@@ -30,6 +29,7 @@ import {
 	submitDisc,
 } from "../../lib/tools/disc-api";
 import { mountTurnstile } from "../../lib/turnstile";
+import { DiscReport, DiscScoring } from "./DiscReport";
 import { ToolForm, ToolResult, ToolWorkspace } from "./ToolLayout";
 
 const STORAGE_KEY = "omniflow-tes-disc";
@@ -189,15 +189,14 @@ export default function DiscTest() {
 			);
 		case "scoring":
 			return (
-				<Panel title="Jawaban terkirim">
-					<output className="block">
-						Profilex sedang menghitung hasil Anda. Biasanya kurang dari satu
-						menit, dan hasilnya muncul di halaman ini.
-					</output>
+				<Panel title="Jawaban terkirim" wide>
+					<DiscScoring />
 				</Panel>
 			);
 		case "completed":
-			return <DiscResultView result={session.result} onReset={reset} />;
+			return (
+				<DiscResultView token={token} result={session.result} onReset={reset} />
+			);
 		case "expired":
 			return (
 				<Panel title="Sesi tes sudah berakhir">
@@ -221,7 +220,15 @@ export default function DiscTest() {
 	}
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({
+	title,
+	wide = false,
+	children,
+}: {
+	title: string;
+	wide?: boolean;
+	children: ReactNode;
+}) {
 	const heading = useRef<HTMLHeadingElement>(null);
 	useEffect(() => heading.current?.focus(), []);
 	return (
@@ -229,7 +236,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 			<h2 ref={heading} tabIndex={-1} className="outline-none">
 				{title}
 			</h2>
-			<div className="mt-2 max-w-2xl">{children}</div>
+			<div className={`mt-2 ${wide ? "" : "max-w-2xl"}`}>{children}</div>
 		</section>
 	);
 }
@@ -694,9 +701,11 @@ function DiscExamView({
 }
 
 function DiscResultView({
+	token,
 	result,
 	onReset,
 }: {
+	token: string;
 	result: DiscResult;
 	onReset: () => void;
 }) {
@@ -710,22 +719,17 @@ function DiscResultView({
 				<ResetButton onReset={onReset}>Ulangi tes</ResetButton>
 			</Panel>
 		);
-	const dominant = DISC_TRAITS[result.dominant];
-	const secondary = DISC_TRAITS[result.secondary];
 	return (
-		<Panel title="Gaya dominan Anda">
-			<p className="tool-figure" data-testid="disc-dominan">
-				{dominant.name}
-			</p>
-			<p className="font-medium text-slate-900">{dominant.focus}</p>
-			<p className="mt-1">{dominant.description}</p>
-			<h3 className="mt-5">Gaya kedua: {secondary.name}</h3>
-			<p className="mt-1">{secondary.description}</p>
-			<p className="tool-note">
-				DISC menggambarkan kecenderungan gaya kerja, bukan kemampuan. Jangan
-				jadikan hasil ini satu-satunya dasar keputusan kerja.
-			</p>
-			<ResetButton onReset={onReset}>Hapus hasil dari browser ini</ResetButton>
+		<Panel title="Gaya dominan Anda" wide>
+			<DiscReport
+				token={token}
+				result={result}
+				actions={
+					<button type="button" className="tool-btn" onClick={() => onReset()}>
+						Hapus hasil dari browser ini
+					</button>
+				}
+			/>
 		</Panel>
 	);
 }

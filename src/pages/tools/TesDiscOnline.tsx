@@ -44,12 +44,14 @@ export default function TesDiscOnlinePage() {
 					},
 				}}
 			>
-				<DiscTest />
+				<div className="disc-page">
+					<DiscTest />
+				</div>
 
 				<ToolSection
 					id="empat-gaya-disc"
 					title="Empat gaya dalam tes DISC"
-					lead="Setiap orang punya keempatnya dengan kadar berbeda. Hasil tes menampilkan dua yang paling menonjol."
+					lead="Setiap orang punya keempatnya dengan kadar berbeda. Hasil tes menampilkan skor keempatnya dan dua yang paling menonjol."
 				>
 					<dl className="tool-cells md:grid-cols-2">
 						{Object.values(DISC_TRAITS).map((trait) => (
@@ -77,7 +79,7 @@ export default function TesDiscOnlinePage() {
 						},
 						{
 							q: "Kapan hasilnya keluar?",
-							a: "Biasanya kurang dari satu menit setelah jawaban dikirim. Hasil tampil di halaman ini dan tidak dikirim lewat email.",
+							a: "Biasanya kurang dari satu menit setelah jawaban dikirim. Hasil tampil di halaman ini, bisa diunduh sebagai PDF, dan tidak dikirim lewat email.",
 						},
 						{
 							q: "Siapa yang bisa melihat hasil saya?",

@@ -2566,7 +2566,7 @@
     }
   },
   "footerPages": {
-    "updated": "最后更新：2026年12月16日",
+    "updated": "最后更新：2026年12月22日",
     "contents": "本页目录",
     "questions": "如有疑问，请发邮件至",
     "form": "联系表单",
@@ -2611,7 +2611,7 @@
         },
         {
           "heading": "免费 DISC 测试",
-          "text": "DISC 测试页面目前仅提供印尼语版本，会要求填写姓名和电子邮件。这些信息和您的答案经由 api.omniflow.id 的 Cloudflare Worker 发送到我们的测评应用 Profilex，并与结果一起最多保存 12 个月。Worker 将会话代码、邀请编号和同意选项保存约 30 天，并将经过编码的 IP 地址最多保存两天，用于限制测试次数。Cloudflare Turnstile 用于确认表单由真人填写。浏览器会在 localStorage 中保存会话代码和尚未发送的答案。如果您允许我们与您联系，姓名和电子邮件也会像联系表单一样通过 BeepBot 发送给团队。"
+          "text": "DISC 测试页面目前仅提供印尼语版本，会要求填写姓名和电子邮件。这些信息和您的答案经由 api.omniflow.id 的 Cloudflare Worker 发送到我们的测评应用 Profilex，并与结果一起最多保存 12 个月。Worker 将会话代码、邀请编号和同意选项保存约 30 天，并将经过编码的 IP 地址最多保存两天，用于限制测试次数。为撰写结果分析，Profilex 会将您的 DISC 分数发送给 AI 模型提供商，不包含您的姓名、电子邮件和答案。Cloudflare Turnstile 用于确认表单由真人填写。浏览器会在 localStorage 中保存会话代码和尚未发送的答案。如果您允许我们与您联系，姓名和电子邮件也会像联系表单一样通过 BeepBot 发送给团队。"
         },
         {
           "heading": "WhatsApp 和电子邮件",
