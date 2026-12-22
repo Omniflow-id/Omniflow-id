@@ -1,6 +1,6 @@
 # Tes DISC gratis di omniflow.id
 
-Status: draf untuk review owner, 20 Des 2026. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
+Status: draf untuk review owner, 20 Des 2026, K1 dan K2 diperbarui 22 Des 2026. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
 
 ## Tujuan
 
@@ -50,8 +50,16 @@ Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-012`).
 
 ## Keputusan terbuka
 
-1. **K1 Hak cipta instrumen (penghalang rilis publik).** Repo Profilex punya dua DISC: bawaan `db/seeders/data/assessment/disc_questions.json` (24 soal) dan `imported/disc.json` (25 soal, "DISC (Imported)") dari commit `7fa5177` (26 Sep) yang juga mengimpor MMPI, 16PF, EPPS, PAPI, CFIT, APM, dll. Catatan second-brain `Profilex/2026_09_26-hak-cipta-dan-colagio.md` justru memutuskan instrumen penerbit tidak diimpor. Rekomendasi: halaman publik hanya memakai DISC yang hak pakainya jelas milik Omniflow; cek dulu kode `disc` mana yang dilayani API di produksi sebelum membangun.
-2. **K2 "Mini" atau penuh.** API melayani tes `disc` apa adanya (24/25 soal, timer dari konfigurasi Profilex). Rekomendasi: pakai versi penuh dan beri nama "Tes DISC Gratis", karena memotong soal mengubah validitas skor dan butuh kerja di Profilex.
+1. **K1 Hak cipta instrumen (penghalang rilis publik).** Dicek 22 Des 2026 di Profilex `94bd9f0`:
+   - API ujian eksternal melayani DISC bawaan, `db/seeders/data/assessment/disc_questions.json` (24 soal). Seeder melewati `imported/disc.json` karena kode `disc` milik asesmen bawaan. Isi DB produksi belum dicek.
+   - Ke-24 soal bawaan isinya sama, berurutan, dengan 24 soal di `imported/disc.json` yang berasal dari dump Colagio. Yang berbeda hanya terjemahannya. Jadi keduanya bersumber dari instrumen yang sama, dan asal maupun izin pakainya tidak tercatat di repo.
+   - Memakai DISC bawaan karena itu tidak menyelesaikan soal hak cipta.
+
+   Pilihan:
+   - **A (rekomendasi).** Tulis 24 kelompok pernyataan sendiri untuk model DISC, simpan sebagai versi baru di Profilex, dan minta psikolog meninjaunya sebelum rilis. Butuh spec dan pekerjaan terpisah di Profilex.
+   - **B.** Rilis tes Big Five dulu. API eksternal sudah mendukung `bigfive` 50 soal, dan catatan Profilex menyebut sumbernya IPIP. Halaman mengejar `psikotes online`, bukan `tes disc online`. Spec ini harus diubah karena Big Five sekarang di luar scope.
+   - **C.** Owner menunjukkan bukti hak pakai untuk 24 soal yang ada, lalu spec ini jalan tanpa perubahan.
+2. **K2 "Mini" atau penuh.** API melayani tes `disc` apa adanya (24 soal, timer dari konfigurasi Profilex). Rekomendasi: pakai versi penuh dan beri nama "Tes DISC Gratis", karena memotong soal mengubah validitas skor dan butuh kerja di Profilex.
 3. **K3 Hasil yang ditampilkan.** Rekomendasi: gaya dominan + gaya pendukung + penjelasan dari konten diagnostik Profilex (commit `94bd9f0`), tanpa angka skor mentah. Ini juga keputusan terbuka #3 di spec API Profilex.
 4. **K4 Data dan retensi.** Nama dan email tersimpan di Profilex (undangan) dan D1 (lead). Rekomendasi: lead dengan persetujuan "boleh dihubungi" masuk alur lead yang sama dengan form kontak; tanpa centang itu tidak di-follow-up. Tentukan masa simpan data (usulan 12 bulan) dan siapa pemilik org Profilex tempat undangan ini dibuat.
 5. **K5 Batas laju.** Usulan 3 tes per IP per jam dan 200 tes per hari total; sesuaikan setelah cek kuota Cloudflare gratis (skill `cloudflare-free-quota`) dan kapasitas Profilex di Lentera.
