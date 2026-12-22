@@ -103,6 +103,331 @@
 		@apply w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300 bg-white shadow-sm hover:shadow-md;
 	}
 
+	/* Tools gratis (/id/tools): satu kerangka padat untuk semua kalkulator dan surat */
+	.tool-page {
+		@apply bg-slate-50 pt-20 pb-10 text-sm text-slate-600 lg:pt-24 print:bg-white print:p-[15mm];
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.tool-page :is(h1, h2, h3) {
+		@apply font-semibold text-slate-900;
+	}
+
+	.tool-page h1 {
+		@apply text-2xl font-bold lg:text-3xl;
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	.tool-page h2 {
+		@apply text-base;
+		line-height: 1.4;
+	}
+
+	.tool-page h3 {
+		@apply text-sm tracking-normal;
+		line-height: 1.45;
+	}
+
+	.tool-page p {
+		line-height: 1.6;
+	}
+
+	.tool-crumbs {
+		@apply mb-1 flex items-center gap-2 text-xs text-slate-500;
+	}
+
+	.tool-crumbs a {
+		@apply py-1 font-medium text-blue-700 hover:underline;
+	}
+
+	.tool-header {
+		@apply pt-2 pb-4;
+	}
+
+	.tool-header-grid {
+		@apply grid gap-x-12 gap-y-2 lg:grid-cols-2 lg:items-start;
+	}
+
+	.tool-basis {
+		@apply mt-1 text-xs text-slate-500;
+	}
+
+	.tool-intro {
+		text-wrap: pretty;
+	}
+
+	/* Panel berbagi garis tepi, bukan kartu terpisah dengan bayangan */
+	.tool-workspace,
+	.tool-panel {
+		@apply rounded-lg border border-slate-200 bg-white;
+	}
+
+	.tool-workspace {
+		@apply grid grid-cols-1 lg:grid-cols-2 print:block print:border-0;
+	}
+
+	.tool-form,
+	.tool-result {
+		@apply flex min-w-0 flex-col p-4 sm:p-5;
+	}
+
+	.tool-form {
+		@apply print:p-0 print:pb-4;
+	}
+
+	.tool-form > section + section,
+	.tool-form > .tool-group {
+		@apply mt-3 border-t border-slate-200 pt-4;
+	}
+
+	.tool-result {
+		@apply rounded-b-lg border-t border-slate-200 bg-slate-50 lg:rounded-r-lg lg:rounded-bl-none lg:border-t-0 lg:border-l print:border-0 print:bg-white print:p-0;
+	}
+
+	.tool-privacy,
+	.tool-legal {
+		@apply mt-4 border-t border-slate-200 pt-3 text-xs text-slate-500;
+	}
+
+	.tool-privacy {
+		@apply mt-auto flex items-center gap-2;
+	}
+
+	.tool-form > :nth-last-child(2) {
+		@apply mb-3;
+	}
+
+	/* Penjelasan rumus di bawah hasil */
+	.tool-explain {
+		@apply mt-4 border-t border-slate-200 pt-4;
+	}
+
+	.tool-explain > :is(h3, p) {
+		@apply mt-2 text-xs;
+	}
+
+	.tool-explain > h3 + p {
+		@apply mt-0.5;
+	}
+
+	/* Lembar pratinjau mengisi tinggi panel */
+	.tool-result > .tool-sheet {
+		@apply flex-1;
+	}
+
+	.tool-figure {
+		@apply mt-1 text-3xl font-bold tracking-tight text-blue-700 tabular-nums;
+	}
+
+	.tool-page p.tool-figure {
+		line-height: 1.25;
+	}
+
+	.tool-rows {
+		@apply mt-3 border-t border-slate-200;
+	}
+
+	.tool-rows > div {
+		@apply flex items-baseline justify-between gap-4 border-b border-slate-200 py-2 last:border-b-0;
+	}
+
+	.tool-rows > div > :last-child {
+		@apply text-right font-medium text-slate-900 tabular-nums;
+	}
+
+	.tool-rows > div small {
+		@apply block text-xs font-normal text-slate-500;
+	}
+
+	/* Label, isian, petunjuk, dan galat sejajar antar kolom walau labelnya dua baris */
+	.tool-fields {
+		@apply mt-3 grid grid-cols-1 gap-x-4 sm:grid-cols-2;
+	}
+
+	.tool-fields > div {
+		@apply grid min-w-0 pb-3;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+	}
+
+	/* Isian terakhir melebar bila jumlahnya ganjil */
+	.tool-fields:not(:has(> [class*="col-span"])) > div:last-child:nth-child(odd) {
+		@apply sm:col-span-2;
+	}
+
+	.tool-label {
+		@apply block self-end text-xs font-medium text-slate-700;
+	}
+
+	.tool-input {
+		@apply mt-1 block h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-base text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none sm:h-10 sm:text-sm;
+	}
+
+	textarea.tool-input {
+		@apply h-auto py-2 sm:h-auto;
+	}
+
+	.tool-hint {
+		@apply mt-1 text-xs text-slate-500;
+	}
+
+	.tool-error {
+		@apply mt-1 text-xs font-medium text-red-700;
+	}
+
+	.tool-check {
+		@apply flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-slate-700 sm:min-h-8;
+	}
+
+	.tool-check input {
+		@apply h-4 w-4 shrink-0 accent-blue-700;
+	}
+
+	.tool-note {
+		@apply mt-3 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600;
+	}
+
+	.tool-note-warning {
+		@apply border-amber-300 bg-amber-50 text-amber-900;
+	}
+
+	.tool-note-error {
+		@apply border-red-200 bg-red-50 text-sm text-red-700;
+	}
+
+	.tool-btn-primary,
+	.tool-btn {
+		@apply inline-flex h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 sm:h-9;
+	}
+
+	.tool-btn-primary {
+		@apply bg-blue-700 text-white hover:bg-blue-800;
+	}
+
+	.tool-btn {
+		@apply border border-slate-300 bg-white text-slate-700 hover:border-blue-600 hover:text-blue-700;
+	}
+
+	.tool-link {
+		@apply font-semibold text-blue-700 hover:underline;
+	}
+
+	.tool-section {
+		@apply mt-8;
+	}
+
+	.tool-lead {
+		@apply mt-1 max-w-3xl;
+	}
+
+	/* Grid sel dengan garis bersama */
+	.tool-cells {
+		@apply mt-3 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200;
+	}
+
+	.tool-cell {
+		@apply bg-white p-4;
+	}
+
+	.tool-cell p {
+		@apply mt-1;
+	}
+
+	.tool-cell-link {
+		@apply flex h-full min-h-11 items-center bg-white px-4 py-2 font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600;
+	}
+
+	.tool-hub-cell {
+		@apply flex gap-3 bg-white p-4 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600;
+	}
+
+	.tool-table {
+		@apply w-full text-left text-sm tabular-nums;
+	}
+
+	.tool-table caption {
+		@apply px-4 py-2.5 text-left font-semibold text-slate-900;
+	}
+
+	.tool-table :is(th, td) {
+		@apply border-t border-slate-200 px-4 py-2 align-top;
+	}
+
+	.tool-table td:nth-child(2):last-child {
+		@apply text-right font-medium whitespace-nowrap text-slate-900;
+	}
+
+	/* Tabel empat kolom: semua kolom tetap terlihat di layar ponsel */
+	.tool-table-fit {
+		@apply max-sm:text-xs;
+	}
+
+	.tool-table-fit :is(th, td) {
+		@apply max-sm:px-1.5 max-sm:first:pl-4 max-sm:last:pr-4;
+	}
+
+	.tool-table thead th {
+		@apply bg-slate-50 text-xs font-semibold text-slate-600;
+	}
+
+	.tool-table thead:first-child th {
+		@apply border-t-0;
+	}
+
+	.tool-promo {
+		@apply mt-4 flex flex-col gap-x-8 gap-y-3 rounded-lg border border-blue-200 bg-blue-50 p-4 sm:px-5 md:flex-row md:items-center md:justify-between;
+	}
+
+	.tool-promo-links {
+		@apply flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2;
+	}
+
+	/* Lembar surat dan slip */
+	.tool-sheet {
+		@apply rounded-md border border-slate-200 bg-white p-5 text-slate-900 shadow-sm sm:p-7 print:rounded-none print:border-0 print:p-0 print:shadow-none;
+	}
+
+	/* Contoh surat: lembar yang sama, diperkecil supaya bisa berdampingan */
+	.tool-sheet-sm {
+		@apply flex-1 p-6 shadow-none;
+		zoom: 0.85;
+	}
+
+	.tool-examples {
+		@apply mt-8 grid gap-x-4 gap-y-8;
+	}
+
+	.tool-examples > section {
+		@apply grid min-w-0 gap-y-1 lg:row-span-3 lg:grid-rows-subgrid;
+	}
+
+	.tool-examples > section > p {
+		@apply mb-2;
+	}
+
+	/* Dua kolom; sel terakhir melebar bila jumlahnya ganjil */
+	.tool-pairs > :last-child:nth-child(odd) {
+		@apply md:col-span-full;
+	}
+
+	.tool-page p.umk-figure {
+		@apply mt-0 text-lg font-bold text-slate-900 tabular-nums;
+	}
+
+	.umk-region p.umk-figure {
+		@apply mt-1 text-2xl;
+	}
+
+	.umk-region [data-umk-main] p.umk-figure {
+		@apply text-blue-700;
+	}
+
+	.tool-icon-btn {
+		@apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-blue-600 sm:h-9 sm:w-9;
+	}
+
 	/* Enterprise Navigation */
 	.nav-link {
 		@apply text-slate-700 hover:text-blue-700 font-medium transition-all duration-300 relative;
