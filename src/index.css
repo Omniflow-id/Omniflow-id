@@ -412,6 +412,27 @@
 		@apply md:col-span-full;
 	}
 
+	/* Empat kolom (dua di ponsel); sel terakhir menutup sisa baris */
+	.tool-quads {
+		@apply grid-cols-2 lg:grid-cols-4;
+	}
+
+	.tool-quads > :last-child:nth-child(odd) {
+		@apply max-lg:col-span-2;
+	}
+
+	.tool-quads > :last-child:nth-child(4n + 1) {
+		@apply lg:col-span-4;
+	}
+
+	.tool-quads > :last-child:nth-child(4n + 2) {
+		@apply lg:col-span-3;
+	}
+
+	.tool-quads > :last-child:nth-child(4n + 3) {
+		@apply lg:col-span-2;
+	}
+
 	.tool-page p.umk-figure {
 		@apply mt-0 text-lg font-bold text-slate-900 tabular-nums;
 	}

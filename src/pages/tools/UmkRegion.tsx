@@ -1,18 +1,18 @@
 import { useParams } from "react-router";
 import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
-import rawDataset from "../../data/upah-minimum/2027.json";
 import {
 	buildRegionView,
 	getRegionPage,
+	getSiblingPages,
+	provinceAnchor,
+	UMK_DATASET,
 	UMK_LIST_PATH,
-	type UmkDataset,
 } from "../../lib/tools/umk";
 import NotFoundPage from "../NotFound";
-import { ToolPage } from "./ToolLayout";
+import { ToolPage, ToolSection } from "./ToolLayout";
 import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
-
-const dataset = rawDataset as unknown as UmkDataset;
 
 export default function UmkRegionPage() {
 	const { slug } = useParams<{ slug: string }>();
@@ -20,9 +20,10 @@ export default function UmkRegionPage() {
 
 	if (!page) return <NotFoundPage />;
 
-	const view = buildRegionView(dataset, page);
+	const view = buildRegionView(UMK_DATASET, page);
 	if (!view.row2027 || !view.display2027) return <NotFoundPage />;
 
+	const siblings = getSiblingPages(page);
 	const isProvince = page.jenis === "UMP";
 	const umrName = isProvince
 		? page.label
@@ -121,6 +122,37 @@ export default function UmkRegionPage() {
 						Pembanding 2026 tidak ditampilkan karena data 2026 belum berstatus
 						ok.
 					</p>
+				)}
+				{siblings.length > 0 && (
+					<ToolSection
+						id="umk-provinsi-title"
+						title={
+							isProvince
+								? `UMK 2027 di ${page.provinsi}`
+								: `UMK 2027 lain di ${page.provinsi}`
+						}
+						lead={
+							<Link
+								to={`${UMK_LIST_PATH}#${provinceAnchor(page.provinsi)}`}
+								className="tool-link"
+							>
+								Bandingkan angka semua wilayah {page.provinsi}
+							</Link>
+						}
+					>
+						<ul data-umk-siblings className="tool-cells tool-quads">
+							{siblings.map((other) => (
+								<li key={other.slug}>
+									<Link
+										to={`${UMK_LIST_PATH}/${other.slug}`}
+										className="tool-cell-link"
+									>
+										{other.label}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</ToolSection>
 				)}
 				<UmkLegalNote />
 			</ToolPage>

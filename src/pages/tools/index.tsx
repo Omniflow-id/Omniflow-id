@@ -13,13 +13,12 @@ import {
 } from "lucide-react";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
-import rawDataset from "../../data/upah-minimum/2027.json";
 import {
 	describeNominal,
 	getRegionPage,
 	getRegionRow,
+	UMK_DATASET,
 	UMK_LIST_PATH,
-	type UmkDataset,
 } from "../../lib/tools/umk";
 import { ToolPromoStrip } from "./ToolLayout";
 
@@ -107,8 +106,6 @@ const DOCUMENTS: ToolEntry[] = [
 	},
 ];
 
-const dataset = rawDataset as unknown as UmkDataset;
-
 const WAGE_PREVIEW = [
 	"dki-jakarta",
 	"kabupaten-bekasi",
@@ -117,8 +114,8 @@ const WAGE_PREVIEW = [
 	"kota-batam",
 ].flatMap((slug) => {
 	const page = getRegionPage(slug);
-	const row = page && getRegionRow(dataset, page, 2027);
-	const nominal = row && describeNominal(dataset, row).formatted;
+	const row = page && getRegionRow(UMK_DATASET, page, 2027);
+	const nominal = row && describeNominal(UMK_DATASET, row).formatted;
 	return page && nominal ? [{ page, nominal }] : [];
 });
 

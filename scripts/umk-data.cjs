@@ -95,14 +95,27 @@ function generateData(csvText) {
 	return {
 		sumber: {
 			repo: "algonacci/riset-panggil-net",
-			commit: "7b44f4c",
-			file: "hasil/upah-minimum-2027-2026-12-20.csv",
+			commit: "e2e7d96",
+			file: "hasil/upah-minimum-2027-2026-12-22.csv",
 			csv_lokal: "src/data/upah-minimum/2027.csv",
-			tanggal_akses: "2026-12-20",
+			tanggal_akses: "2026-12-22",
 		},
-		tanggal_data: "2026-12-20",
+		tanggal_data: "2026-12-22",
 		baris,
 	};
+}
+
+const UMP_PAGE_PROVINCES = ["DKI Jakarta", "Bali"];
+
+function regionSlugs(data) {
+	return data.baris
+		.filter(
+			(row) =>
+				row.tahun === 2027 &&
+				row.verifikasi === "ok" &&
+				(row.jenis === "UMK" || UMP_PAGE_PROVINCES.includes(row.wilayah))
+		)
+		.map((row) => row.wilayah.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
 }
 
 function normalizeNewlines(text) {
@@ -140,6 +153,7 @@ module.exports = {
 	JSON_PATH,
 	COLUMNS,
 	generateData,
+	regionSlugs,
 	serialize,
 	parseCsv,
 	normalizeNewlines,
