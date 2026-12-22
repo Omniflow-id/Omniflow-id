@@ -14,3 +14,4 @@
 | DISC-TOOL-010 | Lead hanya ditandai "boleh dihubungi" bila centang opsional dicentang; default tidak. | unit test Worker |
 | DISC-TOOL-011 | `/id/tools/tes-disc-online` ada di `sitemap-id.xml` dan prerender tanpa `hreflang` EN/ZH; title ≤60, description ≤155 karakter. | perluas `tests/hris-tools.test.mjs` (pola TOOLS-007) |
 | DISC-TOOL-012 | Kartu tes DISC di hub `/id/tools` tidak membawa klaim "100% di browser"/"data tidak dikirim ke server"; kalkulator THR dan slip gaji tetap lolos TOOLS-001–007. | test hub + `node --test tests/` |
+| DISC-TOOL-013 | `429` atau `503` dari Profilex diteruskan dengan `Retry-After`; jawaban yang belum tersimpan tetap ada di halaman dan dikirim ulang. | unit test Worker + unit test logika sinkronisasi di `src/lib/tools/` |

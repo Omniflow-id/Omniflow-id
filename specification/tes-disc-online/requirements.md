@@ -1,6 +1,6 @@
 # Tes DISC gratis di omniflow.id
 
-Status: draf untuk review owner, 20 Des 2026, K1 dan K2 diperbarui 22 Des 2026. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
+Status: draf untuk review owner, 20 Des 2026, K1 dan K2 diputuskan owner 22 Des 2026. K3 sampai K7 menunggu konfirmasi. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
 
 ## Tujuan
 
@@ -22,7 +22,7 @@ Pengunjung omniflow.id bisa mengerjakan tes DISC gratis di `/id/tools/tes-disc-o
 2. **Halaman** mengirim form ke **api.omniflow.id** (Worker `Omniflow-Blog-v2`). Worker memeriksa Turnstile, batas laju per IP, dan persetujuan, lalu membuat undangan Profilex `delivery_mode: external` dengan API key milik Worker. Worker membuat `external_id` acak, menyimpan pemetaan sesi → `invitation_id` di D1, dan mengembalikan token sesi ke browser.
 3. **Pengunjung** menekan Mulai. Worker memanggil `exam/start`; halaman menampilkan soal `most_least` dan hitung mundur dari `server_now` dan `deadline_at`.
 4. Setiap pasangan jawaban lengkap disimpan otomatis lewat Worker (`PATCH exam/answers` dengan `expected_revision` dan `Idempotency-Key`). Muat ulang halaman atau tutup tab lalu kembali: sesi dilanjutkan dari snapshot Profilex.
-5. **Pengunjung** menekan Kirim. Halaman menunggu status `completed` (polling lewat Worker), lalu menampilkan hasil: gaya dominan dan penjelasan dari konten diagnostik Profilex, plus CTA "Pakai tes ini untuk rekrutmen" ke `/id/modules/profilex`.
+5. **Pengunjung** menekan Kirim. Halaman menunggu status `completed` (polling lewat Worker), lalu menampilkan hasil: gaya dominan, penjelasan, kekuatan, dan area pengembangan dari konten diagnostik Profilex, plus CTA "Pakai tes ini untuk rekrutmen" ke `/id/modules/profilex`.
 6. Kalau waktu habis, Profilex memfinalisasi jawaban tersimpan; halaman menampilkan hasil atau pesan `timed_out_empty`.
 
 ## Contoh konkret
@@ -42,26 +42,28 @@ Pengunjung omniflow.id bisa mengerjakan tes DISC gratis di `/id/tools/tes-disc-o
 
 - **omniflow.id** (repo Omniflow-id): halaman React di `src/pages/tools/`, kartu di hub `/id/tools`, sitemap `sitemap-id.xml`, prerender. Halaman ini memanggil api.omniflow.id, jadi kartu dan badge hub "Data tidak dikirim ke server" tidak berlaku untuknya.
 - **api.omniflow.id** (repo Omniflow-Blog-v2, Hono + Cloudflare Workers): route baru `/api/tools/disc/*` (start, exam, answers, submit, result), tabel D1 sesi, secret `PROFILEX_API_KEY` lewat `wrangler secret`, Turnstile, rate limit. Pola mengikuti `src/routes/contact-leads.ts`.
-- **Profilex** (`profilex.omniflow.id`): API ujian eksternal yang sudah ada (`specification/requirements.md` di repo Profilex, EXAM-001–016). Satu API client khusus "omniflow.id tools" dengan scope `invitations` + `exams:take` dan `callback_url` terdaftar. Tidak ada perubahan kode Profilex di pekerjaan ini kecuali keputusan K3/K4 menuntutnya.
+- **Profilex** (`profilex.omniflow.id`): API ujian eksternal yang sudah ada (`specification/requirements.md` di repo Profilex, EXAM-001–016). Satu API client khusus "omniflow.id tools" dengan scope `invitations` + `exams:take` dan `callback_url` terdaftar. Tidak ada perubahan kode Profilex di pekerjaan ini.
 
 ## Aturan
 
-Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-012`).
+Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-013`).
+
+## Keputusan owner (22 Desember 2026)
+
+- **K1 Soal.** Pakai DISC yang sudah ada di Profilex, yaitu asesmen bawaan `disc` dari `db/seeders/data/assessment/disc_questions.json`. Tidak ada soal baru dan tidak ada perubahan di Profilex. Owner memutuskan ini setelah diberi tahu bahwa ke-24 soalnya isinya sama dengan soal dari dump Colagio dan izin pakainya tidak tercatat di repo.
+- **K2 Panjang tes.** Versi penuh apa adanya: 24 soal, 30 menit. Nama halaman "Tes DISC Gratis".
+
+## Kesiapan yang sudah dicek (22 Desember 2026)
+
+- API ujian eksternal menjawab di `profilex.omniflow.id` dan menolak permintaan tanpa key (`401`). Alur lengkap dengan key belum diuji.
+- Profilex membatasi 120 permintaan per menit per API client (`middlewares/integrationAuth.js`). Semua pengunjung omniflow.id memakai satu client, jadi batas ini dibagi bersama.
+- Worker `Omniflow-Blog-v2` belum punya binding D1, Turnstile, atau secret Profilex. Rate limiter bawaannya memakai periode 60 detik, jadi batas per jam dan per hari harus dihitung di D1.
+- Form kontak hanya mengirim notifikasi ke BeepBot dan tidak menyimpan lead di D1.
 
 ## Keputusan terbuka
 
-1. **K1 Hak cipta instrumen (penghalang rilis publik).** Dicek 22 Des 2026 di Profilex `94bd9f0`:
-   - API ujian eksternal melayani DISC bawaan, `db/seeders/data/assessment/disc_questions.json` (24 soal). Seeder melewati `imported/disc.json` karena kode `disc` milik asesmen bawaan. Isi DB produksi belum dicek.
-   - Ke-24 soal bawaan isinya sama, berurutan, dengan 24 soal di `imported/disc.json` yang berasal dari dump Colagio. Yang berbeda hanya terjemahannya. Jadi keduanya bersumber dari instrumen yang sama, dan asal maupun izin pakainya tidak tercatat di repo.
-   - Memakai DISC bawaan karena itu tidak menyelesaikan soal hak cipta.
-
-   Pilihan:
-   - **A (rekomendasi).** Tulis 24 kelompok pernyataan sendiri untuk model DISC, simpan sebagai versi baru di Profilex, dan minta psikolog meninjaunya sebelum rilis. Butuh spec dan pekerjaan terpisah di Profilex.
-   - **B.** Rilis tes Big Five dulu. API eksternal sudah mendukung `bigfive` 50 soal, dan catatan Profilex menyebut sumbernya IPIP. Halaman mengejar `psikotes online`, bukan `tes disc online`. Spec ini harus diubah karena Big Five sekarang di luar scope.
-   - **C.** Owner menunjukkan bukti hak pakai untuk 24 soal yang ada, lalu spec ini jalan tanpa perubahan.
-2. **K2 "Mini" atau penuh.** API melayani tes `disc` apa adanya (24 soal, timer dari konfigurasi Profilex). Rekomendasi: pakai versi penuh dan beri nama "Tes DISC Gratis", karena memotong soal mengubah validitas skor dan butuh kerja di Profilex.
-3. **K3 Hasil yang ditampilkan.** Rekomendasi: gaya dominan + gaya pendukung + penjelasan dari konten diagnostik Profilex (commit `94bd9f0`), tanpa angka skor mentah. Ini juga keputusan terbuka #3 di spec API Profilex.
-4. **K4 Data dan retensi.** Nama dan email tersimpan di Profilex (undangan) dan D1 (lead). Rekomendasi: lead dengan persetujuan "boleh dihubungi" masuk alur lead yang sama dengan form kontak; tanpa centang itu tidak di-follow-up. Tentukan masa simpan data (usulan 12 bulan) dan siapa pemilik org Profilex tempat undangan ini dibuat.
-5. **K5 Batas laju.** Usulan 3 tes per IP per jam dan 200 tes per hari total; sesuaikan setelah cek kuota Cloudflare gratis (skill `cloudflare-free-quota`) dan kapasitas Profilex di Lentera.
-6. **K6 Webhook atau polling.** `callback_url` wajib saat membuat undangan. Rekomendasi: daftarkan `https://api.omniflow.id/webhooks/profilex` (verifikasi tanda tangan), tetapi halaman tetap membaca hasil lewat polling agar tidak bergantung pada webhook.
-7. **K7 API key.** Owner membuat API client Profilex dan memasang key sebagai secret Worker. Agent tidak melihat nilainya.
+1. **K3 Hasil yang ditampilkan.** Rekomendasi: gaya dominan, penjelasan, kekuatan, dan area pengembangan dari `diagnostic` Profilex, tanpa skor mentah. Profilex tidak mengirim gaya pendukung. Bila waktu habis sebelum semua soal terisi, Profilex tidak mengirim penjelasan, jadi halaman menampilkan pesan bahwa tes belum lengkap.
+2. **K4 Data dan retensi.** Rekomendasi: D1 menyimpan token sesi, `invitation_id`, dan persetujuan, dihapus otomatis setelah 30 hari. Nama dan email dikirim ke Profilex. Peserta yang mencentang "boleh dihubungi" juga dikirim ke BeepBot seperti form kontak. Masa simpan di Profilex 12 bulan, dan owner menentukan organisasi Profilex pemilik undangan.
+3. **K5 Batas laju.** Rekomendasi: 3 tes per IP per jam dan 100 tes per hari. Perkiraan 24 simpan, 10 polling, dan 6 permintaan lain per tes, jadi sekitar 4.000 permintaan Worker per hari dari jatah gratis 100.000 per akun. Pemakaian akun saat ini harus dicek ulang sebelum deploy. Saat Profilex membalas `429`, Worker meneruskan `Retry-After` dan halaman mencoba lagi tanpa kehilangan jawaban.
+4. **K6 Webhook atau polling.** `callback_url` wajib saat membuat undangan. Rekomendasi: daftarkan `https://api.omniflow.id/webhooks/profilex` yang memverifikasi tanda tangan lalu membalas `200`, dan halaman membaca hasil lewat polling.
+5. **K7 API key dan Turnstile.** Owner membuat API client Profilex (scope `invitations` dan `exams:take`) serta widget Turnstile, lalu memasang keduanya sebagai secret Worker. Agent tidak melihat nilainya. Pekerjaan kode bisa mulai dengan Profilex tiruan sebelum key ada.
