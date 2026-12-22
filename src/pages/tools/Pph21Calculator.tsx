@@ -1,6 +1,5 @@
-import { ArrowLeft, Plus, Receipt, ShieldCheck, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
 import SEOHead from "../../components/SEOHead";
 import {
 	calculateAnnual,
@@ -11,6 +10,7 @@ import {
 	ptkpAmount,
 } from "../../lib/tools/pph21";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
+import { ToolForm, ToolPage, ToolWorkspace } from "./ToolLayout";
 
 const MONTHS = [
 	"Januari",
@@ -61,7 +61,7 @@ function MoneyInput({
 }) {
 	return (
 		<div>
-			<label htmlFor={id} className="block text-sm font-semibold text-slate-700">
+			<label htmlFor={id} className="tool-label">
 				{label}
 			</label>
 			<input
@@ -71,9 +71,9 @@ function MoneyInput({
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
 				placeholder="0"
-				className="form-input mt-2"
+				className="tool-input"
 			/>
-			{hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>}
+			{hint && <p className="tool-hint">{hint}</p>}
 		</div>
 	);
 }
@@ -88,7 +88,7 @@ function Row({
 	strong?: boolean;
 }) {
 	return (
-		<div className="flex items-center justify-between gap-4">
+		<div>
 			<span className="text-slate-500">{label}</span>
 			<span
 				className={`text-right ${strong ? "font-bold text-slate-900" : "font-semibold text-slate-900"}`}
@@ -113,10 +113,6 @@ export default function Pph21CalculatorPage() {
 	const [pensiunRaw, setPensiunRaw] = useState("0");
 	const [zakatRaw, setZakatRaw] = useState("0");
 	const [irregular, setIrregular] = useState<IrregularItem[]>([]);
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	const monthlyBase = useMemo(() => {
 		const parts = [gajiRaw, tunjanganRaw, premiRaw].map(parseIdrInput);
@@ -175,9 +171,7 @@ export default function Pph21CalculatorPage() {
 		);
 
 	const tabClass = (active: boolean) =>
-		`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
-			active ? "bg-white text-blue-700 shadow" : "text-slate-600 hover:text-slate-900"
-		}`;
+		`flex-1 rounded-sm px-3 py-2.5 font-semibold transition-colors sm:py-1.5 ${active ? "bg-blue-700 text-white" : "text-slate-600 hover:text-blue-700"}`;
 
 	return (
 		<>
@@ -202,440 +196,380 @@ export default function Pph21CalculatorPage() {
 				}).replace(/</g, "\\u003c")}
 			</script>
 
-			<div className="min-h-screen bg-slate-50 pt-20 pb-20 lg:pt-24">
-				<div className="container-enterprise">
-					<Link
-						to="/id/tools"
-						className="print:hidden inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
-					>
-						<ArrowLeft className="h-4 w-4" />
-						Kembali ke Tools Gratis
-					</Link>
+			<ToolPage
+				path="/id/tools/kalkulator-pph-21"
+				title="Kalkulator PPh 21"
+				basis="PP 58/2023 dan PMK 168/2023"
+				intro="Hitung potongan PPh 21 karyawan tetap per bulan dengan tarif efektif rata-rata (TER), atau hitung setahun penuh termasuk potongan Desember."
+				promo={{
+					title: "Hitung PPh 21 untuk semua karyawan sekaligus?",
+					text: "Omniflow HRIS menyimpan status PTKP dan komponen gaji tiap karyawan untuk payroll bulanan.",
+				}}
+			>
+				<ToolWorkspace>
+					<ToolForm>
+						<div className="flex gap-1 rounded-md border border-slate-300 p-0.5 print:hidden">
+							<button
+								type="button"
+								className={tabClass(mode === "monthly")}
+								onClick={() => setMode("monthly")}
+								aria-pressed={mode === "monthly"}
+							>
+								Per bulan (Jan–Nov)
+							</button>
+							<button
+								type="button"
+								className={tabClass(mode === "annual")}
+								onClick={() => setMode("annual")}
+								aria-pressed={mode === "annual"}
+							>
+								Setahun &amp; Desember
+							</button>
+						</div>
+						<div className="tool-fields">
+							<div>
+								<label htmlFor="status-ptkp" className="tool-label">
+									Status PTKP awal tahun
+								</label>
+								<select
+									id="status-ptkp"
+									value={status}
+									onChange={(e) => setStatus(e.target.value as PtkpStatus)}
+									className="tool-input"
+								>
+									{PTKP_STATUSES.map((s) => (
+										<option key={s} value={s}>
+											{STATUS_LABELS[s]}
+										</option>
+									))}
+								</select>
+								<p className="tool-hint">
+									Karyawati kawin memakai TK/0, kecuali ada surat keterangan
+									suami tidak berpenghasilan.
+								</p>
+							</div>
 
-					<div className="mt-6 max-w-3xl">
-						<span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold text-blue-700">
-							<Receipt className="h-3.5 w-3.5" />
-							PP 58/2023 · PMK 168/2023
-						</span>
-						<h1 className="mt-4 text-slate-900">Kalkulator PPh 21</h1>
-						<p className="mt-4 text-lg text-slate-600">
-							Hitung potongan PPh 21 karyawan tetap per bulan dengan tarif
-							efektif rata-rata (TER), atau hitung setahun penuh termasuk
-							potongan Desember.
-						</p>
-					</div>
+							<MoneyInput
+								id="gaji"
+								label="Gaji pokok per bulan (Rp)"
+								value={gajiRaw}
+								onChange={setGajiRaw}
+							/>
+							<MoneyInput
+								id="tunjangan"
+								label="Tunjangan tetap per bulan (Rp)"
+								value={tunjanganRaw}
+								onChange={setTunjanganRaw}
+							/>
+							<MoneyInput
+								id="premi"
+								label="Premi BPJS/asuransi dibayar perusahaan per bulan (Rp)"
+								value={premiRaw}
+								onChange={setPremiRaw}
+								hint="JKK, JKM, BPJS Kesehatan bagian perusahaan, dan premi asuransi lain yang dibayar perusahaan ikut dihitung sebagai penghasilan bruto."
+							/>
 
-					<div className="print:hidden mt-8 flex max-w-md gap-1 rounded-xl bg-slate-200/70 p-1">
-						<button
-							type="button"
-							className={tabClass(mode === "monthly")}
-							onClick={() => setMode("monthly")}
-							aria-pressed={mode === "monthly"}
-						>
-							Per bulan (Jan–Nov)
-						</button>
-						<button
-							type="button"
-							className={tabClass(mode === "annual")}
-							onClick={() => setMode("annual")}
-							aria-pressed={mode === "annual"}
-						>
-							Setahun &amp; Desember
-						</button>
-					</div>
-
-					<div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-						<div className="card-feature lg:col-span-7">
-							<div className="space-y-5">
-								<div>
-									<label
-										htmlFor="status-ptkp"
-										className="block text-sm font-semibold text-slate-700"
-									>
-										Status PTKP awal tahun
-									</label>
-									<select
-										id="status-ptkp"
-										value={status}
-										onChange={(e) => setStatus(e.target.value as PtkpStatus)}
-										className="form-input mt-2"
-									>
-										{PTKP_STATUSES.map((s) => (
-											<option key={s} value={s}>
-												{STATUS_LABELS[s]}
-											</option>
-										))}
-									</select>
-									<p className="mt-1.5 text-xs text-slate-500">
-										Karyawati kawin memakai TK/0, kecuali ada surat keterangan
-										suami tidak berpenghasilan.
-									</p>
-								</div>
-
+							{mode === "monthly" ? (
 								<MoneyInput
-									id="gaji"
-									label="Gaji pokok per bulan (Rp)"
-									value={gajiRaw}
-									onChange={setGajiRaw}
+									id="tidak-teratur"
+									label="Penghasilan tidak teratur bulan ini (Rp)"
+									value={tidakTeraturRaw}
+									onChange={setTidakTeraturRaw}
+									hint="Bonus, THR, atau lembur yang dibayar bulan ini. Digabung ke bruto bulan tersebut."
 								/>
-								<MoneyInput
-									id="tunjangan"
-									label="Tunjangan tetap per bulan (Rp)"
-									value={tunjanganRaw}
-									onChange={setTunjanganRaw}
-								/>
-								<MoneyInput
-									id="premi"
-									label="Premi BPJS/asuransi dibayar perusahaan per bulan (Rp)"
-									value={premiRaw}
-									onChange={setPremiRaw}
-									hint="JKK, JKM, BPJS Kesehatan bagian perusahaan, dan premi asuransi lain yang dibayar perusahaan ikut dihitung sebagai penghasilan bruto."
-								/>
-
-								{mode === "monthly" ? (
+							) : (
+								<>
+									<div>
+										<label htmlFor="bulan-mulai" className="tool-label">
+											Mulai bekerja
+										</label>
+										<select
+											id="bulan-mulai"
+											value={startMonth}
+											onChange={(e) => setStartMonth(Number(e.target.value))}
+											className="tool-input"
+										>
+											{MONTHS.map((m, i) => (
+												<option key={m} value={i + 1}>
+													{m}
+												</option>
+											))}
+										</select>
+									</div>
+									<div>
+										<label htmlFor="bulan-akhir" className="tool-label">
+											Bulan terakhir
+										</label>
+										<select
+											id="bulan-akhir"
+											value={endMonth}
+											onChange={(e) => setEndMonth(Number(e.target.value))}
+											className="tool-input"
+										>
+											{MONTHS.map((m, i) => (
+												<option key={m} value={i + 1}>
+													{m}
+												</option>
+											))}
+										</select>
+									</div>
 									<MoneyInput
-										id="tidak-teratur"
-										label="Penghasilan tidak teratur bulan ini (Rp)"
-										value={tidakTeraturRaw}
-										onChange={setTidakTeraturRaw}
-										hint="Bonus, THR, atau lembur yang dibayar bulan ini. Digabung ke bruto bulan tersebut."
+										id="pensiun"
+										label="Iuran JHT/JP/pensiun dibayar karyawan per bulan (Rp)"
+										value={pensiunRaw}
+										onChange={setPensiunRaw}
+										hint="Mengurangi penghasilan neto di perhitungan bulan terakhir."
 									/>
-								) : (
-									<>
-										<div className="grid grid-cols-2 gap-4">
-											<div>
-												<label
-													htmlFor="bulan-mulai"
-													className="block text-sm font-semibold text-slate-700"
-												>
-													Mulai bekerja
-												</label>
-												<select
-													id="bulan-mulai"
-													value={startMonth}
-													onChange={(e) => setStartMonth(Number(e.target.value))}
-													className="form-input mt-2"
-												>
-													{MONTHS.map((m, i) => (
-														<option key={m} value={i + 1}>
-															{m}
-														</option>
-													))}
-												</select>
-											</div>
-											<div>
-												<label
-													htmlFor="bulan-akhir"
-													className="block text-sm font-semibold text-slate-700"
-												>
-													Bulan terakhir
-												</label>
-												<select
-													id="bulan-akhir"
-													value={endMonth}
-													onChange={(e) => setEndMonth(Number(e.target.value))}
-													className="form-input mt-2"
-												>
-													{MONTHS.map((m, i) => (
-														<option key={m} value={i + 1}>
-															{m}
-														</option>
-													))}
-												</select>
-											</div>
-										</div>
-										<MoneyInput
-											id="pensiun"
-											label="Iuran JHT/JP/pensiun dibayar karyawan per bulan (Rp)"
-											value={pensiunRaw}
-											onChange={setPensiunRaw}
-											hint="Mengurangi penghasilan neto di perhitungan bulan terakhir."
-										/>
-										<MoneyInput
-											id="zakat"
-											label="Zakat lewat perusahaan per bulan (Rp)"
-											value={zakatRaw}
-											onChange={setZakatRaw}
-										/>
+									<MoneyInput
+										id="zakat"
+										label="Zakat lewat perusahaan per bulan (Rp)"
+										value={zakatRaw}
+										onChange={setZakatRaw}
+									/>
 
-										<div>
-											<p className="text-sm font-semibold text-slate-700">
-												Penghasilan tidak teratur
+									<div className="!block sm:col-span-2">
+										<p className="text-sm font-semibold text-slate-700">
+											Penghasilan tidak teratur
+										</p>
+										<p className="tool-hint">
+											Bonus, THR, atau lembur beserta bulan dibayarnya.
+										</p>
+										<div className="mt-1 space-y-2">
+											{irregular.map((item) => (
+												<div key={item.id} className="flex items-center gap-3">
+													<select
+														aria-label="Bulan dibayar"
+														value={item.month}
+														onChange={(e) =>
+															updateIrregular(item.id, {
+																month: Number(e.target.value),
+															})
+														}
+														className="tool-input !w-32 shrink-0"
+													>
+														{MONTHS.map((m, i) => (
+															<option key={m} value={i + 1}>
+																{m}
+															</option>
+														))}
+													</select>
+													<input
+														type="text"
+														inputMode="numeric"
+														aria-label="Nominal"
+														value={item.amountRaw}
+														onChange={(e) =>
+															updateIrregular(item.id, {
+																amountRaw: e.target.value,
+															})
+														}
+														placeholder="Nominal"
+														className="tool-input"
+													/>
+													<button
+														type="button"
+														aria-label="Hapus baris"
+														onClick={() =>
+															setIrregular((items) =>
+																items.filter((x) => x.id !== item.id)
+															)
+														}
+														className="tool-icon-btn"
+													>
+														<Trash2 className="h-4 w-4" />
+													</button>
+												</div>
+											))}
+										</div>
+										<button
+											type="button"
+											onClick={addIrregular}
+											className="tool-btn mt-2"
+										>
+											<Plus className="h-4 w-4" />
+											Tambah penghasilan tidak teratur
+										</button>
+										{outOfRangeItems.length > 0 && (
+											<p className="mt-2 text-xs text-amber-700">
+												{outOfRangeItems.length} baris di luar masa kerja dan
+												tidak dihitung.
 											</p>
-											<p className="mt-1 text-xs text-slate-500">
-												Bonus, THR, atau lembur beserta bulan dibayarnya.
+										)}
+									</div>
+								</>
+							)}
+						</div>
+					</ToolForm>
+
+					<div className="tool-result">
+						<div className="flex-1">
+							{mode === "monthly" ? (
+								<>
+									<h2>PPh 21 bulan ini</h2>
+									{monthly.status === "invalid" ? (
+										<div className="tool-note tool-note-error">
+											Isi nominal dengan angka, misalnya 10.000.000.
+										</div>
+									) : (
+										<>
+											<p className="tool-figure" data-testid="pph21-monthly">
+												{formatIdr(monthly.tax)}
 											</p>
-											<div className="mt-3 space-y-3">
-												{irregular.map((item) => (
-													<div key={item.id} className="flex items-center gap-3">
-														<select
-															aria-label="Bulan dibayar"
-															value={item.month}
-															onChange={(e) =>
-																updateIrregular(item.id, {
-																	month: Number(e.target.value),
-																})
-															}
-															className="form-input w-40 shrink-0"
-														>
-															{MONTHS.map((m, i) => (
-																<option key={m} value={i + 1}>
-																	{m}
-																</option>
-															))}
-														</select>
-														<input
-															type="text"
-															inputMode="numeric"
-															aria-label="Nominal"
-															value={item.amountRaw}
-															onChange={(e) =>
-																updateIrregular(item.id, {
-																	amountRaw: e.target.value,
-																})
-															}
-															placeholder="Nominal"
-															className="form-input min-w-0 flex-1"
-														/>
-														<button
-															type="button"
-															aria-label="Hapus baris"
-															onClick={() =>
-																setIrregular((items) =>
-																	items.filter((x) => x.id !== item.id)
-																)
-															}
-															className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600"
-														>
-															<Trash2 className="h-4 w-4" />
-														</button>
-													</div>
-												))}
+											<div className="tool-rows">
+												<Row
+													label="Penghasilan bruto"
+													value={formatIdr(monthly.bruto)}
+												/>
+												<Row label="Kategori TER" value={monthly.category} />
+												<Row
+													label="Tarif TER"
+													value={formatTerRate(monthly.rateBasisPoints)}
+												/>
 											</div>
-											<button
-												type="button"
-												onClick={addIrregular}
-												className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline"
-											>
-												<Plus className="h-4 w-4" />
-												Tambah penghasilan tidak teratur
-											</button>
-											{outOfRangeItems.length > 0 && (
-												<p className="mt-2 text-xs text-amber-700">
-													{outOfRangeItems.length} baris di luar masa kerja dan
-													tidak dihitung.
+											<p className="mt-3">
+												Berlaku untuk Januari sampai November. Potongan Desember
+												dihitung ulang setahun di tab Setahun &amp; Desember.
+											</p>
+										</>
+									)}
+								</>
+							) : (
+								<>
+									<h2>PPh 21 {MONTHS[endMonth - 1]}</h2>
+									{!annual || annual.status === "invalid" ? (
+										<div className="tool-note tool-note-error">
+											{annual?.message ??
+												"Bulan terakhir harus sama atau setelah bulan mulai."}
+										</div>
+									) : (
+										<>
+											<p className="tool-figure" data-testid="pph21-final">
+												{formatIdr(Math.abs(annual.finalPeriodTax))}
+											</p>
+											{annual.finalPeriodTax < 0 && (
+												<p className="tool-note border-emerald-200 bg-emerald-50 font-medium text-emerald-800">
+													Lebih potong: dikembalikan ke karyawan paling lambat
+													akhir bulan berikutnya.
 												</p>
 											)}
-										</div>
-									</>
-								)}
-							</div>
-
-							<p className="mt-6 flex items-center gap-2 text-xs text-slate-500">
-								<ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-								Seluruh perhitungan dilakukan di browser Anda. Tidak ada data
-								yang disimpan atau dikirim ke server.
-							</p>
-						</div>
-
-						<div className="lg:col-span-5">
-							<div className="rounded-2xl border border-blue-200 bg-white p-8 shadow-lg">
-								{mode === "monthly" ? (
-									<>
-										<p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
-											PPh 21 bulan ini
-										</p>
-										{monthly.status === "invalid" ? (
-											<div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-												Isi nominal dengan angka, misalnya 10.000.000.
+											<div className="tool-rows">
+												<Row
+													label="Bruto setahun"
+													value={formatIdr(annual.totalBruto)}
+												/>
+												<Row
+													label="Biaya jabatan"
+													value={`− ${formatIdr(annual.biayaJabatan)}`}
+												/>
+												<Row
+													label="Iuran pensiun/JHT/JP"
+													value={`− ${formatIdr(annual.pensionContribution)}`}
+												/>
+												<Row
+													label="Zakat"
+													value={`− ${formatIdr(annual.zakat)}`}
+												/>
+												<Row
+													label="Penghasilan neto"
+													value={formatIdr(annual.neto)}
+												/>
+												<Row
+													label={`PTKP ${status}`}
+													value={`− ${formatIdr(ptkpAmount(status))}`}
+												/>
+												<Row
+													label="Penghasilan kena pajak"
+													value={formatIdr(annual.pkp)}
+												/>
+												<Row
+													label="PPh 21 setahun (Pasal 17)"
+													value={formatIdr(annual.annualTax)}
+												/>
+												<Row
+													label="Sudah dipotong bulan sebelumnya"
+													value={`− ${formatIdr(annual.withheldBeforeFinal)}`}
+												/>
+												<Row
+													label={`PPh 21 ${MONTHS[endMonth - 1]}`}
+													value={
+														annual.finalPeriodTax < 0
+															? `− ${formatIdr(-annual.finalPeriodTax)}`
+															: formatIdr(annual.finalPeriodTax)
+													}
+													strong
+												/>
 											</div>
-										) : (
-											<>
-												<p
-													className="mt-3 text-4xl font-bold tracking-tight text-slate-900"
-													data-testid="pph21-monthly"
-												>
-													{formatIdr(monthly.tax)}
-												</p>
-												<div className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-sm">
-													<Row label="Penghasilan bruto" value={formatIdr(monthly.bruto)} />
-													<Row label="Kategori TER" value={monthly.category} />
-													<Row
-														label="Tarif TER"
-														value={formatTerRate(monthly.rateBasisPoints)}
-													/>
-												</div>
-												<p className="mt-5 text-sm text-slate-600">
-													Berlaku untuk Januari sampai November. Potongan Desember
-													dihitung ulang setahun di tab Setahun &amp; Desember.
-												</p>
-											</>
-										)}
-									</>
-								) : (
-									<>
-										<p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
-											PPh 21 {MONTHS[endMonth - 1]}
-										</p>
-										{!annual || annual.status === "invalid" ? (
-											<div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-												{annual?.message ??
-													"Bulan terakhir harus sama atau setelah bulan mulai."}
-											</div>
-										) : (
-											<>
-												<p
-													className="mt-3 text-4xl font-bold tracking-tight text-slate-900"
-													data-testid="pph21-final"
-												>
-													{formatIdr(Math.abs(annual.finalPeriodTax))}
-												</p>
-												{annual.finalPeriodTax < 0 && (
-													<p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
-														Lebih potong: dikembalikan ke karyawan paling lambat
-														akhir bulan berikutnya.
-													</p>
-												)}
-												<div className="mt-6 space-y-3 border-t border-slate-100 pt-5 text-sm">
-													<Row label="Bruto setahun" value={formatIdr(annual.totalBruto)} />
-													<Row
-														label="Biaya jabatan"
-														value={`− ${formatIdr(annual.biayaJabatan)}`}
-													/>
-													<Row
-														label="Iuran pensiun/JHT/JP"
-														value={`− ${formatIdr(annual.pensionContribution)}`}
-													/>
-													<Row label="Zakat" value={`− ${formatIdr(annual.zakat)}`} />
-													<Row label="Penghasilan neto" value={formatIdr(annual.neto)} />
-													<Row
-														label={`PTKP ${status}`}
-														value={`− ${formatIdr(ptkpAmount(status))}`}
-													/>
-													<Row label="Penghasilan kena pajak" value={formatIdr(annual.pkp)} />
-													<Row
-														label="PPh 21 setahun (Pasal 17)"
-														value={formatIdr(annual.annualTax)}
-													/>
-													<Row
-														label="Sudah dipotong bulan sebelumnya"
-														value={`− ${formatIdr(annual.withheldBeforeFinal)}`}
-													/>
-													<Row
-														label={`PPh 21 ${MONTHS[endMonth - 1]}`}
-														value={
-															annual.finalPeriodTax < 0
-																? `− ${formatIdr(-annual.finalPeriodTax)}`
-																: formatIdr(annual.finalPeriodTax)
-														}
-														strong
-													/>
-												</div>
-											</>
-										)}
-									</>
-								)}
-							</div>
-
-							<div className="print:hidden mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-								<h2 className="text-base font-bold text-slate-900">
-									Hitung PPh 21 untuk semua karyawan sekaligus?
-								</h2>
-								<p className="mt-2 text-sm text-slate-600">
-									Omniflow HRIS menyimpan status PTKP dan komponen gaji tiap
-									karyawan untuk payroll bulanan.
+										</>
+									)}
+								</>
+							)}
+							<section className="tool-explain">
+								<h2>Cara menghitung PPh 21 dengan TER</h2>
+								<h3>Januari sampai November</h3>
+								<p>
+									PPh 21 = tarif TER × penghasilan bruto bulan itu. Kategori A,
+									B, atau C ditentukan dari status PTKP awal tahun.
 								</p>
-								<Link
-									to="/id/modules/hris"
-									className="mt-4 inline-flex text-sm font-semibold text-blue-700 hover:underline"
-								>
-									Pelajari Omniflow HRIS →
-								</Link>
-							</div>
+								<h3>Desember atau bulan berhenti kerja</h3>
+								<p>
+									Pajak setahun dihitung dengan tarif Pasal 17 atas penghasilan
+									kena pajak, lalu dikurangi PPh 21 yang sudah dipotong.
+								</p>
+								<h3>Pengurang di bulan terakhir</h3>
+								<p>
+									Biaya jabatan 5% (maksimal Rp500.000 per bulan), iuran
+									pensiun/JHT/JP karyawan, zakat lewat perusahaan, dan PTKP.
+								</p>
+							</section>
 						</div>
 					</div>
+				</ToolWorkspace>
+				<p className="mt-2 text-xs text-slate-500">
+					Kalkulator ini untuk karyawan tetap dan memberikan estimasi
+					informasional, bukan nasihat pajak. Belum mencakup pegawai tidak
+					tetap, pensiunan, ekspatriat yang datang atau pergi di tengah tahun,
+					natura, dan insentif PPh 21 ditanggung pemerintah. PPh per bulan
+					dibulatkan ke bawah ke rupiah penuh.
+				</p>
 
-					{mode === "annual" && annual && annual.status === "valid" && (
-						<section className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-6">
-							<h2 className="text-lg font-bold text-slate-900">Rincian per bulan</h2>
-							<table className="mt-4 w-full min-w-[480px] text-sm">
+				{mode === "annual" && annual && annual.status === "valid" && (
+					<section className="tool-section">
+						<h2>Rincian per bulan</h2>
+						<div className="tool-panel mt-3 overflow-x-auto">
+							<table className="tool-table tool-table-fit sm:min-w-[480px]">
 								<thead>
-									<tr className="border-b border-slate-200 text-left text-slate-500">
-										<th className="py-2 font-semibold">Bulan</th>
-										<th className="py-2 text-right font-semibold">Bruto</th>
-										<th className="py-2 text-right font-semibold">Tarif</th>
-										<th className="py-2 text-right font-semibold">PPh 21</th>
+									<tr>
+										<th>Bulan</th>
+										<th className="text-right">Bruto</th>
+										<th className="text-right">Tarif</th>
+										<th className="text-right">PPh 21</th>
 									</tr>
 								</thead>
 								<tbody>
 									{annual.rows.map((row) => (
-										<tr key={row.index} className="border-b border-slate-100">
-											<td className="py-2 text-slate-700">
-												{MONTHS[startMonth - 1 + row.index]}
-											</td>
-											<td className="py-2 text-right text-slate-900">
+										<tr key={row.index}>
+											<td>{MONTHS[startMonth - 1 + row.index]}</td>
+											<td className="text-right whitespace-nowrap text-slate-900">
 												{formatIdr(row.bruto)}
 											</td>
-											<td className="py-2 text-right text-slate-600">
+											<td className="text-right">
 												{row.rateBasisPoints === null
 													? "Pasal 17"
 													: formatTerRate(row.rateBasisPoints)}
 											</td>
-											<td className="py-2 text-right font-semibold text-slate-900">
+											<td className="text-right font-medium whitespace-nowrap text-slate-900">
 												{row.tax < 0
-													? `− ${formatIdr(-row.tax)}`
+													? `− ${formatIdr(-row.tax)}`
 													: formatIdr(row.tax)}
 											</td>
 										</tr>
 									))}
 								</tbody>
 							</table>
-						</section>
-					)}
-
-					<section className="mt-14 rounded-2xl border border-slate-200 bg-white p-8">
-						<h2 className="text-2xl font-bold text-slate-900">
-							Cara menghitung PPh 21 dengan TER
-						</h2>
-						<div className="mt-4 grid grid-cols-1 gap-6 text-sm text-slate-600 md:grid-cols-3">
-							<div className="rounded-xl bg-slate-50 p-5">
-								<h3 className="text-base font-semibold text-slate-900">
-									Januari sampai November
-								</h3>
-								<p className="mt-2">
-									PPh 21 = tarif TER × penghasilan bruto bulan itu. Kategori A,
-									B, atau C ditentukan dari status PTKP awal tahun.
-								</p>
-							</div>
-							<div className="rounded-xl bg-slate-50 p-5">
-								<h3 className="text-base font-semibold text-slate-900">
-									Desember atau bulan berhenti kerja
-								</h3>
-								<p className="mt-2">
-									Pajak setahun dihitung dengan tarif Pasal 17 atas penghasilan
-									kena pajak, lalu dikurangi PPh 21 yang sudah dipotong.
-								</p>
-							</div>
-							<div className="rounded-xl bg-slate-50 p-5">
-								<h3 className="text-base font-semibold text-slate-900">
-									Pengurang di bulan terakhir
-								</h3>
-								<p className="mt-2">
-									Biaya jabatan 5% (maksimal Rp500.000 per bulan), iuran
-									pensiun/JHT/JP karyawan, zakat lewat perusahaan, dan PTKP.
-								</p>
-							</div>
 						</div>
-						<p className="mt-6 text-xs text-slate-500">
-							Kalkulator ini untuk karyawan tetap dan memberikan estimasi
-							informasional, bukan nasihat pajak. Belum mencakup pegawai tidak
-							tetap, pensiunan, ekspatriat yang datang atau pergi di tengah
-							tahun, natura, dan insentif PPh 21 ditanggung pemerintah. PPh per
-							bulan dibulatkan ke bawah ke rupiah penuh.
-						</p>
 					</section>
-				</div>
-			</div>
+				)}
+			</ToolPage>
 		</>
 	);
 }

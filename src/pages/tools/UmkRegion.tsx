@@ -1,6 +1,4 @@
-import { ArrowLeft } from "lucide-react";
-import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import SEOHead from "../../components/SEOHead";
 import rawDataset from "../../data/upah-minimum/2027.json";
 import {
@@ -10,17 +8,14 @@ import {
 	type UmkDataset,
 } from "../../lib/tools/umk";
 import NotFoundPage from "../NotFound";
-import { UmkCta, UmkLegalNote, UmkNominalCard } from "./UmkShared";
+import { ToolPage } from "./ToolLayout";
+import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
 
 const dataset = rawDataset as unknown as UmkDataset;
 
 export default function UmkRegionPage() {
 	const { slug } = useParams<{ slug: string }>();
 	const page = slug ? getRegionPage(slug) : null;
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	if (!page) return <NotFoundPage />;
 
@@ -67,108 +62,67 @@ export default function UmkRegionPage() {
 				}).replace(/</g, "\\u003c")}
 			</script>
 
-			<div
+			<ToolPage
 				data-umk-page="region"
 				data-umk-slug={page.slug}
-				className="min-h-screen bg-slate-50 pt-20 pb-20 lg:pt-24"
+				path={`${UMK_LIST_PATH}/${page.slug}`}
+				parent={{ to: UMK_LIST_PATH, label: "UMK & UMP 2027" }}
+				title={`${page.jenis} ${page.label} 2027`}
+				basis={isProvince ? undefined : `Provinsi ${page.provinsi}`}
+				intro={`Angka ${page.jenis} ${page.label} 2027 beserta nomor SK, sumber, dan pembanding 2026. Sering dicari sebagai UMR ${umrName}.`}
+				promo={{
+					title: "Hitung komponen gaji dan administrasi karyawan",
+					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
+				}}
 			>
-				<div className="container-enterprise">
-					<Link
-						to={UMK_LIST_PATH}
-						className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
+				<div className="umk-region tool-cells !mt-0 lg:auto-cols-fr lg:grid-flow-col">
+					<section
+						data-umk-main
+						aria-labelledby="umk-main-title"
+						className="tool-cell"
 					>
-						<ArrowLeft className="h-4 w-4" />
-						Kembali ke daftar UMK &amp; UMP 2027
-					</Link>
-
-					<header className="mt-6 max-w-3xl">
-						<p className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold text-blue-700">
-							{page.jenis} {page.provinsi} · 2027
-						</p>
-						<h1 className="mt-4 text-slate-900">
+						<h2 id="umk-main-title">
 							{page.jenis} {page.label} 2027
-						</h1>
-						<p className="mt-4 text-lg text-slate-600">
-							{isProvince
-								? `Angka UMP ${page.label} 2027 beserta nomor SK, sumber, dan pembanding 2026. Sering dicari sebagai UMR ${umrName}.`
-								: `Angka UMK ${page.label} 2027 beserta nomor SK, sumber, dan pembanding 2026. Sering dicari sebagai UMR ${umrName}.`}
-						</p>
-					</header>
+						</h2>
+						<UmkNominalCard row={view.row2027} display={view.display2027} />
+					</section>
 
-					<div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+					{view.row2026 && view.display2026 && (
 						<section
-							data-umk-main
-							aria-labelledby="umk-main-title"
-							className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+							data-umk-comparison
+							aria-labelledby="umk-comparison-title"
+							className="tool-cell"
 						>
-							<h2
-								id="umk-main-title"
-								className="text-xl font-bold text-slate-900"
-							>
-								{page.jenis} {page.label} 2027
-							</h2>
-							<UmkNominalCard
-								row={view.row2027}
-								display={view.display2027}
-							/>
+							<h2 id="umk-comparison-title">Pembanding 2026</h2>
+							<UmkNominalCard row={view.row2026} display={view.display2026} />
 						</section>
-
-						{view.row2026 && view.display2026 && (
-							<section
-								data-umk-comparison
-								aria-labelledby="umk-comparison-title"
-								className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-							>
-								<h2
-									id="umk-comparison-title"
-									className="text-xl font-bold text-slate-900"
-								>
-									Pembanding 2026
-								</h2>
-								<UmkNominalCard
-									row={view.row2026}
-									display={view.display2026}
-								/>
-							</section>
-						)}
-					</div>
+					)}
 
 					{view.kenaikan && (
 						<section
 							data-umk-increase
 							aria-labelledby="umk-increase-title"
-							className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-6"
+							className="tool-cell"
 						>
-							<h2
-								id="umk-increase-title"
-								className="text-xl font-bold text-slate-900"
-							>
-								Kenaikan 2026 ke 2027
-							</h2>
-							<p data-umk-increase-value className="mt-2 text-lg text-slate-800">
-								Kenaikan 2026 ke 2027:{" "}
-								<strong>
-									{view.kenaikan.rupiah} ({view.kenaikan.persen})
-								</strong>
+							<h2 id="umk-increase-title">Kenaikan 2026 ke 2027</h2>
+							<p data-umk-increase-value className="umk-figure">
+								{view.kenaikan.rupiah} ({view.kenaikan.persen})
 							</p>
-							<p className="mt-1 text-sm leading-7 text-slate-600">
+							<p className="text-xs text-slate-500">
 								Dihitung dari nominal 2027 dan pembanding 2026 pada halaman ini.
 							</p>
 						</section>
 					)}
-
-					<div className="mt-8 space-y-6">
-						{!view.row2026 && (
-							<p className="text-sm text-slate-500">
-								Pembanding 2026 tidak ditampilkan karena data 2026 belum
-								berstatus ok.
-							</p>
-						)}
-						<UmkLegalNote />
-						<UmkCta />
-					</div>
 				</div>
-			</div>
+
+				{!view.row2026 && (
+					<p className="tool-hint">
+						Pembanding 2026 tidak ditampilkan karena data 2026 belum berstatus
+						ok.
+					</p>
+				)}
+				<UmkLegalNote />
+			</ToolPage>
 		</>
 	);
 }
