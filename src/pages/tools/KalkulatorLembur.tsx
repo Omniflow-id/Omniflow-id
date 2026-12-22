@@ -1,5 +1,6 @@
 import { AlertTriangle, Plus, Trash2 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { type ReactNode, useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import {
 	hitungLembur,
@@ -180,8 +181,8 @@ export default function KalkulatorLemburPage() {
 				keywords="kalkulator lembur, perhitungan lembur, hitung lembur, cara hitung lembur per jam, rumus lembur, lembur hari libur"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator Lembur Omniflow",
@@ -197,7 +198,7 @@ export default function KalkulatorLemburPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path={ROUTE}

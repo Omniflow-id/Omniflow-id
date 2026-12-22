@@ -110,7 +110,7 @@ test("KP-004: usaha mikro kecil tanpa total, input salah jadi galat", () => {
 test("KP-005: rute, sitemap, hub, dan HTML prerender", () => {
 	const count = (s, needle) => s.split(needle).length - 1;
 	const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
-	assert.equal(count(read("src/App.tsx"), `path="${ROUTE}"`), 1);
+	assert.equal(count(read("src/routes.ts"), `"${ROUTE}"`), 1);
 	assert.equal(
 		count(read("scripts/routes.cjs"), '"/tools/kalkulator-pesangon"'),
 		1

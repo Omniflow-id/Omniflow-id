@@ -1,4 +1,4 @@
-import type { BlogPost } from "../types/blog";
+import type { BlogPost, BlogSummary } from "../types/blog";
 import {
 	fetchWebsiteBlogDetail,
 	fetchWebsiteBlogs,
@@ -36,6 +36,11 @@ export async function publishedBlogs(locale: WebsiteLocale) {
 
 export async function publishedBlog(locale: WebsiteLocale, slug: string) {
 	if (!(await publishedBlogs(locale)).has(slug)) return null;
+	return readPublishedPost(locale, slug);
+}
+
+/** For a slug that is already known to be in the public list. */
+export async function readPublishedPost(locale: WebsiteLocale, slug: string) {
 	const response = await fetchWebsiteBlogDetail(locale, slug);
 	const post = response?.success && response.data?.blog;
 	if (
@@ -50,16 +55,55 @@ export async function publishedBlog(locale: WebsiteLocale, slug: string) {
 	return post;
 }
 
+export async function translationSlug(
+	from: WebsiteLocale,
+	slug: string,
+	to: WebsiteLocale
+): Promise<string | null> {
+	const url = `${getApiBaseUrl()}/api/blogs/slug-mapping/${from}/${encodeURIComponent(slug)}/${to}`;
+	const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+	if (!response.ok) return null;
+	const mapping = await response.json();
+	const target = mapping?.data?.targetSlug;
+	return mapping?.success && mapping.data?.available && target ? target : null;
+}
+
 export async function translatedSlug(
 	from: WebsiteLocale,
 	slug: string,
 	to: WebsiteLocale
 ) {
-	const url = `${getApiBaseUrl()}/api/blogs/slug-mapping/${from}/${encodeURIComponent(slug)}/${to}`;
-	const response = await fetch(url);
-	if (!response.ok) return null;
-	const mapping = await response.json();
-	const target = mapping?.data?.targetSlug;
-	if (!mapping?.success || !mapping.data?.available || !target) return null;
+	const target = await translationSlug(from, slug, to);
+	if (!target) return null;
 	return (await publishedBlogs(to)).has(target) ? target : null;
+}
+
+function getExcerpt(content: string, maxLength = 120) {
+	const plainText = content
+		.replace(/#{1,6}\s+/g, "")
+		.replace(/\*\*(.*?)\*\*/g, "$1")
+		.replace(/\*(.*?)\*/g, "$1")
+		.replace(/\[(.*?)\]\(.*?\)/g, "$1")
+		.replace(/\n/g, " ")
+		.trim();
+
+	return plainText.length > maxLength
+		? `${plainText.substring(0, maxLength)}...`
+		: plainText;
+}
+
+export function summarize(post: BlogPost): BlogSummary {
+	const content = post.content || "";
+	return {
+		id: post.id,
+		slug: post.slug,
+		title: post.title,
+		meta_description: post.meta_description,
+		meta_keywords: post.meta_keywords,
+		banner_url: post.banner_url,
+		created_at: post.created_at,
+		published_at: post.published_at,
+		excerpt: getExcerpt(content),
+		reading_minutes: Math.ceil(content.split(" ").length / 200),
+	};
 }

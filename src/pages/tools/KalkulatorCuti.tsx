@@ -1,6 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
 	akhirCutiMelahirkan,
@@ -184,8 +185,8 @@ export default function KalkulatorCutiPage() {
 				keywords="cuti tahunan, cuti tahunan berapa hari, cuti melahirkan berapa lama, hak cuti karyawan, istirahat panjang, uang pengganti cuti"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator Cuti Karyawan Omniflow",
@@ -201,7 +202,7 @@ export default function KalkulatorCutiPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path={ROUTE}

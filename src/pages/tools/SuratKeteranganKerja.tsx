@@ -1,5 +1,6 @@
 import { Printer } from "lucide-react";
 import { useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import {
 	buildEmploymentLetter,
@@ -95,8 +96,8 @@ export default function SuratKeteranganKerjaPage() {
 				keywords="surat keterangan kerja, contoh surat keterangan kerja, paklaring"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Generator Surat Keterangan Kerja Gratis Omniflow",
@@ -112,7 +113,7 @@ export default function SuratKeteranganKerjaPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/surat-keterangan-kerja"

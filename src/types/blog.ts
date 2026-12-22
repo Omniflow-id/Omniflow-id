@@ -19,6 +19,19 @@ export interface BlogPost {
 	status: "draft" | "published" | "archived";
 }
 
+/** What a card shows; the list pages do not carry whole articles. */
+export type BlogSummary = Pick<
+	BlogPost,
+	| "id"
+	| "slug"
+	| "title"
+	| "meta_description"
+	| "meta_keywords"
+	| "banner_url"
+	| "created_at"
+	| "published_at"
+> & { excerpt: string; reading_minutes: number };
+
 export interface BlogResponse {
 	success: boolean;
 	message: string;

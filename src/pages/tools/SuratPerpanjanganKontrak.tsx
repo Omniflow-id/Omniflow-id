@@ -1,6 +1,7 @@
 import { AlertTriangle, Printer } from "lucide-react";
-import { useMemo, useState, type InputHTMLAttributes } from "react";
-import { Link } from "react-router-dom";
+import { type InputHTMLAttributes, useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
 	akhirPerpanjanganSatuTahun,
@@ -216,8 +217,8 @@ export default function SuratPerpanjanganKontrakPage() {
 				keywords="surat perpanjang kontrak kerja, surat perpanjangan kontrak kerja, contoh surat perpanjangan kontrak, surat tidak perpanjang kontrak kerja, surat lamaran perpanjang kontrak, surat permohonan perpanjangan kontrak kerja, perpanjangan pkwt"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Generator Surat Perpanjangan Kontrak Kerja Omniflow",
@@ -233,7 +234,7 @@ export default function SuratPerpanjanganKontrakPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/surat-perpanjangan-kontrak"

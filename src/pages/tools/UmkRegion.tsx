@@ -1,4 +1,5 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import rawDataset from "../../data/upah-minimum/2027.json";
 import {
@@ -48,8 +49,8 @@ export default function UmkRegionPage() {
 				keywords={`umk ${umrName.toLowerCase()} 2027, umr ${umrSearchName.toLowerCase()} 2027, ${page.jenis.toLowerCase()} ${page.label.toLowerCase()} 2027, upah minimum 2027`}
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: `${page.jenis} ${page.label} 2027 Omniflow`,
@@ -60,7 +61,7 @@ export default function UmkRegionPage() {
 					operatingSystem: "Web Browser",
 					offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				data-umk-page="region"

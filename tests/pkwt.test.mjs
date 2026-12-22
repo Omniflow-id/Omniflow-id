@@ -314,7 +314,7 @@ test("PKWT-010: input tidak valid jadi galat per field, jeda jadi catatan", () =
 });
 
 test("PKWT-012: rute, sitemap, hub, dan HTML prerender", () => {
-	const app = fs.readFileSync(path.join(ROOT, "src/App.tsx"), "utf8");
+	const app = fs.readFileSync(path.join(ROOT, "src/routes.ts"), "utf8");
 	const routes = fs.readFileSync(path.join(ROOT, "scripts/routes.cjs"), "utf8");
 	const idMap = fs.readFileSync(
 		path.join(ROOT, "public/sitemap-id.xml"),
@@ -325,7 +325,7 @@ test("PKWT-012: rute, sitemap, hub, dan HTML prerender", () => {
 		"utf8"
 	);
 	const count = (s, needle) => s.split(needle).length - 1;
-	assert.equal(count(app, `path="${ROUTE}"`), 1);
+	assert.equal(count(app, `"${ROUTE}"`), 1);
 	assert.equal(count(routes, '"/tools/kalkulator-kompensasi-pkwt"'), 1);
 	assert.equal(count(idMap, `<loc>https://omniflow.id${ROUTE}</loc>`), 1);
 	assert.ok(hub.includes(`slug: "${ROUTE}"`));

@@ -114,7 +114,7 @@ test("SPK-005: permohonan karyawan ditulis dari pihak karyawan", () => {
 test("SPK-004: rute, sitemap, hub, dan HTML prerender", () => {
 	const count = (s, needle) => s.split(needle).length - 1;
 	const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
-	assert.equal(count(read("src/App.tsx"), `path="${ROUTE}"`), 1);
+	assert.equal(count(read("src/routes.ts"), `"${ROUTE}"`), 1);
 	assert.equal(
 		count(read("scripts/routes.cjs"), '"/tools/surat-perpanjangan-kontrak"'),
 		1

@@ -9,17 +9,16 @@ import {
 	Users,
 } from "lucide-react";
 import type React from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+import { getCurrentLocaleFromPath } from "../lib/website";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
 
 export default function ConsultationPage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
+	const { pathname } = useLocation();
 
 	const [formData, setFormData] = useState({
 		name: "",
@@ -314,7 +313,7 @@ export default function ConsultationPage() {
 							{t("consultation.cta.subtitle")}
 						</p>
 						<a
-							href={`/${window.location.pathname.split("/")[1] || "id"}/modules`}
+							href={`/${getCurrentLocaleFromPath(pathname)}/modules`}
 							className="btn-cta-light inline-flex items-center"
 						>
 							{t("consultation.cta.explore")}

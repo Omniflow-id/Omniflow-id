@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Advantages from "../components/Advantages";
 import Contact from "../components/Contact";
@@ -10,10 +9,6 @@ import StructuredData from "../components/StructuredData";
 
 export default function HomePage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

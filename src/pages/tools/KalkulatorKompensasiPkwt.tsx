@@ -1,6 +1,7 @@
 import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import { formatTanggalIndonesia } from "../../lib/tools/employment-letter";
 import {
@@ -220,8 +221,8 @@ export default function KalkulatorKompensasiPkwtPage() {
 				keywords="kalkulator kompensasi pkwt, kompensasi pkwt, uang kompensasi karyawan kontrak, kontrak kerja maksimal berapa tahun, pkwt uu 27 2026"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator Kompensasi PKWT Omniflow",
@@ -237,7 +238,7 @@ export default function KalkulatorKompensasiPkwtPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/kalkulator-kompensasi-pkwt"

@@ -1,35 +1,6 @@
-import { Component, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-interface Props {
-	children: ReactNode;
-	/** The error is cleared when this changes, so other pages stay reachable. */
-	resetKey: string;
-}
-
-export default class PageErrorBoundary extends Component<
-	Props,
-	{ failed: boolean }
-> {
-	state = { failed: false };
-
-	static getDerivedStateFromError() {
-		return { failed: true };
-	}
-
-	componentDidUpdate(previous: Props) {
-		if (this.state.failed && previous.resetKey !== this.props.resetKey) {
-			this.setState({ failed: false });
-		}
-	}
-
-	render() {
-		return this.state.failed ? <PageError /> : this.props.children;
-	}
-}
-
-// The prerender script treats data-page-error as a failed page.
-function PageError() {
+export default function PageError() {
 	const { t, i18n } = useTranslation();
 
 	return (

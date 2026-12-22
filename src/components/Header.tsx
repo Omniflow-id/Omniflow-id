@@ -1,7 +1,8 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "./Link";
+import { useLocation } from "react-router";
 import { moduleCategories, type ModuleCategoryKey } from "../lib/modules";
 import LanguageSwitcher from "./LanguageSwitcher";
 

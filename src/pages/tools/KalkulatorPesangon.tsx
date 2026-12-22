@@ -1,9 +1,10 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { type ReactNode, useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
-	ATURAN_ALASAN,
 	type AlasanPhk,
+	ATURAN_ALASAN,
 	hitungPesangon,
 	type JenisUpahPesangon,
 	type PesangonError,
@@ -222,8 +223,8 @@ export default function KalkulatorPesangonPage() {
 				keywords="perhitungan pesangon phk, pesangon phk, hitung pesangon, kalkulator pesangon, pesangon uu 27 2026, uang penghargaan masa kerja, uang pisah karyawan resign"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator Pesangon Omniflow",
@@ -239,7 +240,7 @@ export default function KalkulatorPesangonPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path={ROUTE}

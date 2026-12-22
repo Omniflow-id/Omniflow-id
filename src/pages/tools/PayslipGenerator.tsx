@@ -1,5 +1,6 @@
 import { Plus, Printer, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import { calculatePayslip } from "../../lib/tools/payslip";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
@@ -98,8 +99,8 @@ export default function PayslipGeneratorPage() {
 				keywords="slip gaji online, buat slip gaji gratis, contoh slip gaji karyawan, template slip gaji pdf, generator slip gaji"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Slip Gaji Online Gratis Omniflow",
@@ -115,7 +116,7 @@ export default function PayslipGeneratorPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/slip-gaji-online"

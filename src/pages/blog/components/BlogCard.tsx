@@ -1,11 +1,12 @@
 import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "../../../components/Link";
+import { useLocation } from "react-router";
 import { blogDate, getCurrentLocaleFromPath, getLangPrefix } from "../../../lib/website";
-import type { BlogPost } from "../../../types/blog";
+import type { BlogSummary } from "../../../types/blog";
 
 interface BlogCardProps {
-	post: BlogPost;
+	post: BlogSummary;
 }
 
 export default function BlogCard({ post }: BlogCardProps) {
@@ -16,26 +17,6 @@ export default function BlogCard({ post }: BlogCardProps) {
 
 	const published = blogDate(post.published_at) || blogDate(post.created_at);
 	const keywords = (post.meta_keywords || "").split(", ").filter(Boolean);
-
-	const getExcerpt = (content: string, maxLength = 120) => {
-		const plainText = content
-			.replace(/#{1,6}\s+/g, "")
-			.replace(/\*\*(.*?)\*\*/g, "$1")
-			.replace(/\*(.*?)\*/g, "$1")
-			.replace(/\[(.*?)\]\(.*?\)/g, "$1")
-			.replace(/\n/g, " ")
-			.trim();
-
-		return plainText.length > maxLength
-			? `${plainText.substring(0, maxLength)}...`
-			: plainText;
-	};
-
-	const getReadingTime = (content: string) => {
-		const wordsPerMinute = 200;
-		const wordCount = content.split(" ").length;
-		return Math.ceil(wordCount / wordsPerMinute);
-	};
 
 	return (
 		<Link data-blog-post to={`${langPrefix}/blog/${post.slug}`} className="group block">
@@ -67,7 +48,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 					<div className="absolute bottom-4 right-4">
 						<span className="inline-flex items-center bg-black/70 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-sm font-medium">
 							<Clock className="h-3 w-3 mr-1.5" />
-							{getReadingTime(post.content || "")} min
+							{post.reading_minutes} min
 						</span>
 					</div>
 				</div>
@@ -87,7 +68,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 
 					{/* Excerpt */}
 					<p className="text-gray-600 mb-6 leading-relaxed">
-						{post.meta_description || getExcerpt(post.content || "")}
+						{post.meta_description || post.excerpt}
 					</p>
 
 					{/* Footer */}

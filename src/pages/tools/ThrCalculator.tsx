@@ -1,5 +1,6 @@
 import { Check, Copy, Printer } from "lucide-react";
 import { useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import { calculateThr, formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import { ToolForm, ToolPage, ToolResult, ToolWorkspace } from "./ToolLayout";
@@ -45,8 +46,8 @@ export default function ThrCalculatorPage() {
 				keywords="kalkulator thr, hitung thr proporsional, rumus thr permenaker 6 2016, thr karyawan baru, kalkulator thr online"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator THR Online Omniflow",
@@ -62,7 +63,7 @@ export default function ThrCalculatorPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/kalkulator-thr"

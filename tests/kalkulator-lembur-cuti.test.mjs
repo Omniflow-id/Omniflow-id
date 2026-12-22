@@ -166,7 +166,7 @@ test("LC-006: rute, sitemap, hub, dan HTML prerender", () => {
 			],
 		],
 	]) {
-		assert.equal(count(read("src/App.tsx"), `path="${route}"`), 1);
+		assert.equal(count(read("src/routes.ts"), `"${route}"`), 1);
 		assert.equal(count(read("scripts/routes.cjs"), `"${route.slice(3)}"`), 1);
 		assert.equal(
 			count(

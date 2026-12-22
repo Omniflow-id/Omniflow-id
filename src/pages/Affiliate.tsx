@@ -1,15 +1,10 @@
 import { Award, BadgePercent, Globe, Infinity, Shield, Star, TrendingUp, Users, Zap } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
 
 export default function AffiliatePage() {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const tiers: Array<{ name: string; mods: string; pct: string; desc: string; featured?: boolean }> = t("affiliate.tiers.items", { returnObjects: true }) as any;
   const schemes: Array<{ icon: string; title: string; desc: string; audience: string }> = t("affiliate.schemes.items", { returnObjects: true }) as any;

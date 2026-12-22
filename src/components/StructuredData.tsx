@@ -1,4 +1,6 @@
+import JsonLd from "./JsonLd";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 import { SITE_ORIGIN } from "../lib/site";
 
 interface StructuredDataProps {
@@ -16,6 +18,7 @@ export default function StructuredData({
 	data = {},
 }: StructuredDataProps) {
 	const { t, i18n } = useTranslation();
+	const { pathname } = useLocation();
 
 	// Language-specific content
 	const getLanguageSpecificContent = () => {
@@ -260,7 +263,7 @@ export default function StructuredData({
 		dateModified: data.modifiedTime,
 		mainEntityOfPage: {
 			"@type": "WebPage",
-			"@id": `${SITE_ORIGIN}${window.location.pathname}`,
+			"@id": `${SITE_ORIGIN}${pathname}`,
 		},
 		articleSection: data.section || "Business Technology",
 		keywords: data.keywords || "ERP, Business Management, Technology",
@@ -286,8 +289,6 @@ export default function StructuredData({
 	const structuredData = getStructuredData();
 
 	return (
-		<script type="application/ld+json">
-			{JSON.stringify(structuredData, null, 2).replace(/</g, "\\u003c")}
-		</script>
+		<JsonLd json={JSON.stringify(structuredData, null, 2).replace(/</g, "\\u003c")} />
 	);
 }

@@ -1,15 +1,10 @@
 import { ArrowLeft, Home, Search } from "lucide-react";
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import SEOHead from "../components/SEOHead";
 
 export default function NotFoundPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	const getCurrentLang = () => {
 		const match = location.pathname.match(/^\/(en|id|zh)/);
