@@ -17,13 +17,20 @@ const TOOL_LINKS = [
 		label: "Surat Perpanjangan Kontrak",
 	},
 	{ to: "/id/tools/umk", label: "UMK & UMP 2027" },
+	{ to: "/id/tools/tes-disc-online", label: "Tes DISC Gratis" },
 ];
 
 interface ToolPromo {
 	title: string;
 	text: string;
 	links?: { to: string; label: string }[];
+	primary?: { to: string; label: string };
 }
+
+const HRIS_LINK = {
+	to: "/id/modules/hris",
+	label: "Pelajari Omniflow HRIS",
+};
 
 const DEFAULT_PROMO: ToolPromo = {
 	title: "Kelola data HR di satu tempat",
@@ -99,7 +106,7 @@ function ToolFooter({
 		<div className="print:hidden">
 			<section className="tool-section" aria-labelledby="tools-lain">
 				<h2 id="tools-lain">Tools lain</h2>
-				<ul className="tool-cells grid-cols-2 lg:grid-cols-5">
+				<ul className="tool-cells tool-quads">
 					{TOOL_LINKS.filter((link) => !current.includes(link.to)).map(
 						(link) => (
 							<li key={link.to}>
@@ -117,6 +124,7 @@ function ToolFooter({
 }
 
 export function ToolPromoStrip({ promo }: { promo: ToolPromo }) {
+	const primary = promo.primary ?? HRIS_LINK;
 	return (
 		<aside className="tool-promo">
 			<div>
@@ -129,8 +137,8 @@ export function ToolPromoStrip({ promo }: { promo: ToolPromo }) {
 						{link.label}
 					</Link>
 				))}
-				<Link to="/id/modules/hris" className="tool-btn-primary">
-					Pelajari Omniflow HRIS
+				<Link to={primary.to} className="tool-btn-primary">
+					{primary.label}
 				</Link>
 			</div>
 		</aside>
@@ -145,16 +153,18 @@ export function ToolWorkspace({ children }: { children: ReactNode }) {
 export function ToolForm({
 	children,
 	printable = false,
+	privacy = "Data hanya diproses di browser Anda dan tidak dikirim ke server.",
 }: {
 	children: ReactNode;
 	printable?: boolean;
+	privacy?: ReactNode;
 }) {
 	return (
 		<div className={`tool-form ${printable ? "print:hidden" : ""}`}>
 			{children}
 			<p className="tool-privacy">
 				<ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-				Data hanya diproses di browser Anda dan tidak dikirim ke server.
+				<span>{privacy}</span>
 			</p>
 		</div>
 	);

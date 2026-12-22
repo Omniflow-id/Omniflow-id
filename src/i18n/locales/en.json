@@ -2608,6 +2608,10 @@
           "text": "When you submit the form, your browser also sends the form type, the referring page if available, and any utm_source, utm_medium and utm_campaign parameters in the URL. The Worker receives these details without forwarding them to BeepBot. It uses your IP address to limit submissions."
         },
         {
+          "heading": "Free DISC test",
+          "text": "The DISC test page, available in Indonesian, asks for your name and email. These details and your answers go through a Cloudflare Worker at api.omniflow.id to Profilex, our assessment app, and are kept with your result for up to 12 months. The Worker keeps a session code, an invitation number and your consent choices for about 30 days, and a coded form of your IP address for up to two days to limit the number of tests. Cloudflare Turnstile checks that a person filled in the form. Your browser keeps the session code and unsent answers in localStorage. If you allow us to contact you, your name and email also go to our team through BeepBot, like the contact form."
+        },
+        {
           "heading": "WhatsApp and email",
           "text": "The consultation form opens WhatsApp with a draft containing your name, email address and other entries such as company, phone number, module and message. If the contact form fails, the WhatsApp button also opens a draft using your entries. You decide whether to send it in WhatsApp. If you email us, including when you send a CV, we receive your email address, message and attachments."
         },
@@ -2658,6 +2662,10 @@
         {
           "heading": "Button clicks",
           "text": "The site does not send button click data and no longer reads or creates the omniflow_cta_session_id session identifier. That key may still be present if you visited an earlier version."
+        },
+        {
+          "heading": "DISC test",
+          "text": "The omniflow-tes-disc key in localStorage keeps the session code and unsent answers so you can resume the test. The delete button on the result page removes it. The test form loads Cloudflare Turnstile to check that a person filled it in, and Cloudflare may use its own cookies or storage."
         },
         {
           "heading": "Third-party content",

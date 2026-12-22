@@ -1,6 +1,7 @@
 import {
 	Briefcase,
 	CalendarDays,
+	ClipboardCheck,
 	Clock,
 	FileBadge,
 	FileClock,
@@ -106,6 +107,15 @@ const DOCUMENTS: ToolEntry[] = [
 	},
 ];
 
+const DISC_TEST: ToolEntry = {
+	slug: "/id/tools/tes-disc-online",
+	title: "Tes DISC Gratis",
+	description:
+		"Kenali gaya kerja dominan Anda dari 24 soal. Hasil tampil setelah jawaban dikirim.",
+	basis: "30 menit, perlu nama dan email",
+	icon: ClipboardCheck,
+};
+
 const WAGE_PREVIEW = [
 	"dki-jakarta",
 	"kabupaten-bekasi",
@@ -140,8 +150,8 @@ export default function ToolsHubPage() {
 		<>
 			<SEOHead
 				title="Tools Gratis Omniflow: Kalkulator dan Alat Bisnis Online"
-				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Langsung pakai di browser tanpa login dan tanpa menyimpan data di server."
-				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, kalkulator kompensasi pkwt, surat keterangan kerja, paklaring, umk 2027, umr 2027"
+				description="Kumpulan tools gratis dari Omniflow untuk membantu operasional bisnis, UMKM, dan tim kerja Indonesia. Kalkulator dan surat langsung dipakai di browser tanpa login."
+				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, kalkulator kompensasi pkwt, surat keterangan kerja, paklaring, umk 2027, umr 2027, tes disc online"
 				type="website"
 			/>
 
@@ -151,8 +161,9 @@ export default function ToolsHubPage() {
 						<div className="tool-header-grid">
 							<h1>Tools Gratis untuk Operasional Bisnis</h1>
 							<p className="tool-intro">
-								Kalkulator dan dokumen HR yang langsung dipakai di browser,
-								tanpa daftar. Data yang Anda isi tidak dikirim ke server.
+								Kalkulator dan dokumen HR langsung dipakai di browser, tanpa
+								daftar, dan isiannya tidak dikirim ke server. Tes DISC meminta
+								nama dan email.
 							</p>
 						</div>
 					</header>
@@ -211,6 +222,13 @@ export default function ToolsHubPage() {
 							</div>
 						</section>
 					</div>
+
+					<section className="mt-6" aria-labelledby="tools-tes">
+						<h2 id="tools-tes">Kenali gaya kerja</h2>
+						<div className="tool-cells">
+							<ToolCell tool={DISC_TEST} />
+						</div>
+					</section>
 
 					<ToolPromoStrip
 						promo={{

@@ -103,6 +103,7 @@ const ID_ONLY_PAGES = [
 		priority: "0.8",
 		changefreq: "monthly",
 	},
+	{ path: "/tools/tes-disc-online", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
 	...regionSlugs(umkData).map((slug) => ({
 		path: `/tools/umk/${slug}`,
