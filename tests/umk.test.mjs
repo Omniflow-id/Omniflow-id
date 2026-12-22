@@ -126,16 +126,30 @@ function rowKey(row) {
 }
 
 function parseListEntries(html) {
-	return extractBlocks(html, "article", "data-umk-entry").map((block) => {
+	const provinces = new Map(
+		extractBlocks(html, "section", "data-umk-province").map((block) => [
+			getAttr(openingTag(block), "data-umk-province"),
+			block,
+		])
+	);
+	return [
+		...extractBlocks(html, "article", "data-umk-entry"),
+		...extractBlocks(html, "li", "data-umk-entry"),
+	].map((block) => {
 		const tag = openingTag(block);
+		const jenis = getAttr(tag, "data-jenis");
+		// Sumber UMK ditulis sekali di kepala provinsi.
+		const sourceBlock =
+			jenis === "UMK" ? provinces.get(getAttr(tag, "data-provinsi")) : block;
 		return {
 			block,
-			jenis: getAttr(tag, "data-jenis"),
+			sourceText: textOf(sourceBlock),
+			sourceHrefs: hrefsIn(sourceBlock),
+			jenis,
 			wilayah: getAttr(tag, "data-wilayah"),
 			provinsi: getAttr(tag, "data-provinsi"),
 			tahun: Number(getAttr(tag, "data-tahun")),
 			text: textOf(block),
-			hrefs: hrefsIn(block),
 		};
 	});
 }
@@ -168,10 +182,10 @@ function hiddenFormattedValues() {
 		.map((row) => umk.formatRupiah(row.nominal));
 }
 
-test("UMK-001: daftar dan 17 halaman wilayah tahap 1 cocok dengan CSV", () => {
+test("UMK-001: daftar dan 142 halaman wilayah cocok dengan CSV", () => {
 	const expectedPages = umk.UMK_REGION_PAGES;
-	assert.equal(expectedPages.length, 17);
-	assert.equal(new Set(expectedPages.map((page) => page.slug)).size, 17);
+	assert.equal(expectedPages.length, 142);
+	assert.equal(new Set(expectedPages.map((page) => page.slug)).size, 142);
 	for (const page of expectedPages) {
 		assert.doesNotMatch(page.slug, /20\d{2}/);
 		const row = umk.getRegionRow(dataset, page, 2027);
@@ -187,7 +201,7 @@ test("UMK-001: daftar dan 17 halaman wilayah tahap 1 cocok dengan CSV", () => {
 				(row.jenis === "UMP" &&
 					(row.provinsi === "DKI Jakarta" || row.provinsi === "Bali")))
 	);
-	assert.equal(expectedFromCsv.length, 17);
+	assert.equal(expectedFromCsv.length, 142);
 	assert.deepEqual(
 		new Set(
 			expectedFromCsv.map(
@@ -209,7 +223,7 @@ test("UMK-001: daftar dan 17 halaman wilayah tahap 1 cocok dengan CSV", () => {
 		...expectedPages.map((page) => `/tools/umk/${page.slug}`),
 	];
 	assert.deepEqual(umkRoutes.slice().sort(), expectedRoutePaths.slice().sort());
-	assert.equal(umkRoutes.length, 18);
+	assert.equal(umkRoutes.length, 143);
 	const prerender = routes.getPrerenderPaths();
 	for (const routePath of expectedRoutePaths)
 		assert.ok(prerender.includes(`/id${routePath}`));
@@ -253,25 +267,25 @@ test("UMK-003: 2027.json sama dengan 2027.csv dan regenerate identik", () => {
 		normalizeNewlines(jsonText)
 	);
 	assert.deepEqual(dataset, regenerated);
-	assert.equal(dataset.baris.length, 116);
-	assert.equal(dataset.tanggal_data, "2026-12-20");
+	assert.equal(dataset.baris.length, 376);
+	assert.equal(dataset.tanggal_data, "2026-12-22");
 	assert.equal(dataset.sumber.repo, "algonacci/riset-panggil-net");
-	assert.equal(dataset.sumber.commit, "7b44f4c");
-	assert.equal(dataset.sumber.file, "hasil/upah-minimum-2027-2026-12-20.csv");
+	assert.match(dataset.sumber.commit, /^[0-9a-f]{7}$/);
+	assert.equal(dataset.sumber.file, "hasil/upah-minimum-2027-2026-12-22.csv");
 	assert.equal(dataset.sumber.csv_lokal, "src/data/upah-minimum/2027.csv");
-	assert.equal(dataset.sumber.tanggal_akses, "2026-12-20");
+	assert.equal(dataset.sumber.tanggal_akses, "2026-12-22");
 	const statusCounts = {};
 	for (const row of dataset.baris) {
 		statusCounts[row.verifikasi] = (statusCounts[row.verifikasi] ?? 0) + 1;
 	}
 	assert.deepEqual(statusCounts, {
-		ok: 94,
+		ok: 349,
 		konflik_sumber: 7,
 		diragukan: 5,
-		ikut_ump: 10,
+		ikut_ump: 15,
 	});
 	const keys = new Set(dataset.baris.map(rowKey));
-	assert.equal(keys.size, 116);
+	assert.equal(keys.size, 376);
 	const check = spawnSync(
 		process.execPath,
 		[path.join(ROOT, "scripts/umk-data.cjs"), "--check"],
@@ -344,20 +358,19 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 	const ikutRows = dataset.baris.filter(
 		(row) => row.tahun === 2027 && row.verifikasi === "ikut_ump"
 	);
-	assert.equal(ikutRows.length, 5);
+	assert.equal(ikutRows.length, 10);
 	const listHtml = readRouteHtml(listRoute);
 	const entries = parseListEntries(listHtml);
 	for (const row of ikutRows) {
 		const display = umk.describeNominal(dataset, row);
 		assert.equal(display.kind, "ikut-ump");
-		const expected = `Tidak menetapkan UMK, berlaku UMP ${row.provinsi} Rp4.559.287`;
+		const ump = umk.findUmpRow(dataset, row.provinsi, 2027);
+		assert.equal(ump.verifikasi, "ok");
+		const nominal = umk.formatRupiah(ump.nominal);
+		const expected = `Tidak menetapkan UMK, berlaku UMP ${row.provinsi} ${nominal}`;
 		assert.equal(display.label, expected);
-		assert.equal(display.formatted, "Rp4.559.287");
-		assert.ok(display.referencedRow);
-		assert.equal(
-			display.referencedRow.dasar_hukum,
-			"Kepgub Bali No. 995/03-M/HK/2026"
-		);
+		assert.equal(display.formatted, nominal);
+		assert.equal(display.referencedRow, ump);
 		const entry = entries.find(
 			(item) =>
 				item.jenis === row.jenis &&
@@ -368,20 +381,23 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 		assert.ok(entry, `baris ${row.wilayah} tidak ada di daftar`);
 		assert.ok(entry.text.includes(expected), `${row.wilayah}: pesan`);
 		assert.ok(
-			entry.text.includes(normalize(umk.sourceText(row))),
+			entry.sourceText.includes(normalize(umk.sourceText(row))),
 			`${row.wilayah}: SK UMK`
 		);
 		assert.ok(
-			entry.text.includes(normalize(umk.sourceText(display.referencedRow))),
+			entry.sourceText.includes(normalize(umk.sourceText(ump))),
 			`${row.wilayah}: SK UMP`
 		);
-		assert.ok(entry.hrefs.includes(row.url_sumber), `${row.wilayah}: url UMK`);
 		assert.ok(
-			entry.hrefs.includes(display.referencedRow.url_sumber),
+			entry.sourceHrefs.includes(row.url_sumber),
+			`${row.wilayah}: url UMK`
+		);
+		assert.ok(
+			entry.sourceHrefs.includes(display.referencedRow.url_sumber),
 			`${row.wilayah}: url UMP`
 		);
-		assert.ok(entry.text.includes(row.tanggal_akses));
-		const slug = `kabupaten-${row.wilayah.replace("Kabupaten ", "").toLowerCase()}`;
+		assert.ok(entry.sourceText.includes(row.tanggal_akses));
+		const slug = umk.slugify(row.wilayah);
 		assert.equal(umk.getRegionPage(slug), null);
 		assert.ok(!regionRoutes.includes(`${listRoute}/${slug}`));
 	}
@@ -393,7 +409,7 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 	assert.equal(umk.describeNominal(dataset, ikut2026).formatted, null);
 });
 
-test("UMK-007: pembanding 2026 hanya dari baris ok dan tampil di 17 halaman", () => {
+test("UMK-007: pembanding 2026 hanya dari baris ok dan tampil di semua halaman wilayah", () => {
 	for (const page of umk.UMK_REGION_PAGES) {
 		const row2026 = umk.findUmkRow(
 			dataset,
@@ -433,7 +449,7 @@ test("UMK-007: pembanding 2026 hanya dari baris ok dan tampil di 17 halaman", ()
 
 test("UMK-008: nominal berdesimal diformat apa adanya tanpa pembulatan", () => {
 	const decimalRows = dataset.baris.filter((row) => row.nominal?.includes("."));
-	assert.equal(decimalRows.length, 22);
+	assert.equal(decimalRows.length, 70);
 	for (const row of dataset.baris) {
 		if (!row.nominal) continue;
 		const formatted = umk.formatRupiah(row.nominal);
@@ -474,7 +490,7 @@ test("UMK-008: nominal berdesimal diformat apa adanya tanpa pembulatan", () => {
 test("UMK-009: setiap angka memuat SK, tautan sumber, dan tanggal dari CSV", () => {
 	const listHtml = readRouteHtml(listRoute);
 	const entries = parseListEntries(listHtml);
-	assert.equal(entries.length, 58);
+	assert.equal(entries.length, 188);
 	for (const entry of entries) {
 		const row = dataset.baris.find(
 			(item) =>
@@ -485,24 +501,27 @@ test("UMK-009: setiap angka memuat SK, tautan sumber, dan tanggal dari CSV", () 
 		);
 		assert.ok(row, `baris untuk ${entry.wilayah} tidak ditemukan`);
 		assert.ok(
-			textOf(entry.block).includes(normalize(umk.sourceText(row))),
+			entry.sourceText.includes(normalize(umk.sourceText(row))),
 			`${entry.wilayah}: SK`
 		);
-		assert.ok(entry.hrefs.includes(row.url_sumber), `${entry.wilayah}: url`);
 		assert.ok(
-			textOf(entry.block).includes(row.tanggal_akses),
+			entry.sourceHrefs.includes(row.url_sumber),
+			`${entry.wilayah}: url`
+		);
+		assert.ok(
+			entry.sourceText.includes(row.tanggal_akses),
 			`${entry.wilayah}: tanggal`
 		);
 		const display = umk.describeNominal(dataset, row);
 		if (display.referencedRow) {
 			assert.ok(
-				textOf(entry.block).includes(
+				entry.sourceText.includes(
 					normalize(umk.sourceText(display.referencedRow))
 				),
 				`${entry.wilayah}: SK rujukan`
 			);
 			assert.ok(
-				entry.hrefs.includes(display.referencedRow.url_sumber),
+				entry.sourceHrefs.includes(display.referencedRow.url_sumber),
 				`${entry.wilayah}: url rujukan`
 			);
 		}
@@ -628,7 +647,7 @@ test("UMK-012: JSON-LD valid dan tanpa klaim karangan", () => {
 	}
 });
 
-test("UMK-013: 18 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH", () => {
+test("UMK-013: 143 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH", () => {
 	const idMap = fs.readFileSync(
 		path.join(ROOT, "public/sitemap-id.xml"),
 		"utf8"
@@ -666,15 +685,15 @@ test("UMK-013: 18 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH"
 	const idOnly = routes.ID_ONLY_PAGES.filter((page) =>
 		page.path.includes("/tools/umk")
 	);
-	assert.equal(idOnly.length, 18);
+	assert.equal(idOnly.length, 143);
 });
 
-test("UMK-014: daftar memuat 58 baris 2027, 17 tautan, dan pencarian alias", () => {
+test("UMK-014: daftar memuat 188 baris 2027, 142 tautan, dan pencarian alias", () => {
 	const html = readRouteHtml(listRoute);
 	const entries = parseListEntries(html);
-	assert.equal(entries.length, 58);
+	assert.equal(entries.length, 188);
 	assert.equal(entries.filter((entry) => entry.jenis === "UMP").length, 38);
-	assert.equal(entries.filter((entry) => entry.jenis === "UMK").length, 20);
+	assert.equal(entries.filter((entry) => entry.jenis === "UMK").length, 150);
 	const entryKeys = new Set(
 		entries.map(
 			(entry) =>
@@ -688,7 +707,7 @@ test("UMK-014: daftar memuat 58 baris 2027, 17 tautan, dan pencarian alias", () 
 	const linkHrefs = hrefsIn(html).filter((href) =>
 		href.startsWith(`${listRoute}/`)
 	);
-	assert.equal(new Set(linkHrefs).size, 17);
+	assert.equal(new Set(linkHrefs).size, 142);
 	assert.deepEqual(
 		new Set(linkHrefs),
 		new Set(umk.UMK_REGION_PAGES.map((page) => `${listRoute}/${page.slug}`))
@@ -794,4 +813,33 @@ test("UMK-016: kenaikan 2026 ke 2027 dihitung dari data dan tampil", () => {
 			row.tahun === 2027
 	);
 	assert.equal(umk.hitungKenaikan(conflict2027, conflict2026), null);
+});
+
+test("UMK-017: daftar provinsi urut nominal dan ikut_ump paling akhir", () => {
+	for (const group of umk.groupByProvince(
+		umk
+			.getDirectoryEntries(dataset)
+			.filter((entry) => entry.row.jenis === "UMK")
+	)) {
+		const cents = group.entries.map(({ row }) =>
+			row.nominal ? parseCents(row.nominal) : 0n
+		);
+		for (let i = 1; i < cents.length; i += 1) {
+			assert.ok(cents[i - 1] >= cents[i], `${group.provinsi}: urutan ${i}`);
+		}
+	}
+});
+
+test("UMK-018: halaman wilayah menaut semua halaman UMK lain di provinsinya", () => {
+	for (const page of umk.UMK_REGION_PAGES) {
+		const html = readRouteHtml(`${listRoute}/${page.slug}`);
+		const [block = ""] = extractBlocks(html, "ul", "data-umk-siblings");
+		const expected = umk.UMK_REGION_PAGES.filter(
+			(other) =>
+				other.jenis === "UMK" &&
+				other.provinsi === page.provinsi &&
+				other !== page
+		).map((other) => `${listRoute}/${other.slug}`);
+		assert.deepEqual(hrefsIn(block).sort(), expected.sort(), page.slug);
+	}
 });

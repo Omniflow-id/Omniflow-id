@@ -1,3 +1,7 @@
+import rawDataset from "../../data/upah-minimum/2027.json" with {
+	type: "json",
+};
+
 export type UmkJenis = "UMP" | "UMK";
 export type UmkVerifikasi = "ok" | "konflik_sumber" | "diragukan" | "ikut_ump";
 
@@ -38,144 +42,52 @@ export interface UmkRegionPage {
 
 export const UMK_LIST_PATH = "/id/tools/umk";
 
-export const UMK_REGION_PAGES: readonly UmkRegionPage[] = [
-	{
-		slug: "kota-batam",
-		jenis: "UMK",
-		wilayah: "Kota Batam",
-		provinsi: "Kepulauan Riau",
-		label: "Kota Batam",
-		aliases: [],
-	},
-	{
-		slug: "kabupaten-bekasi",
-		jenis: "UMK",
-		wilayah: "Kabupaten Bekasi",
-		provinsi: "Jawa Barat",
+export const UMK_DATASET = rawDataset as unknown as UmkDataset;
+
+const UMP_PAGE_PROVINCES = ["DKI Jakarta", "Bali"];
+
+const PAGE_NAMES: Record<string, { label?: string; aliases: string[] }> = {
+	"kabupaten-bekasi": {
 		label: "Kabupaten Bekasi (Cikarang)",
 		aliases: ["cikarang"],
 	},
-	{
-		slug: "kabupaten-bogor",
-		jenis: "UMK",
-		wilayah: "Kabupaten Bogor",
-		provinsi: "Jawa Barat",
-		label: "Kabupaten Bogor",
-		aliases: [],
-	},
-	{
-		slug: "kabupaten-karawang",
-		jenis: "UMK",
-		wilayah: "Kabupaten Karawang",
-		provinsi: "Jawa Barat",
-		label: "Kabupaten Karawang",
-		aliases: [],
-	},
-	{
-		slug: "kota-bandung",
-		jenis: "UMK",
-		wilayah: "Kota Bandung",
-		provinsi: "Jawa Barat",
-		label: "Kota Bandung",
-		aliases: [],
-	},
-	{
-		slug: "kota-bekasi",
-		jenis: "UMK",
-		wilayah: "Kota Bekasi",
-		provinsi: "Jawa Barat",
-		label: "Kota Bekasi",
-		aliases: [],
-	},
-	{
-		slug: "kota-bogor",
-		jenis: "UMK",
-		wilayah: "Kota Bogor",
-		provinsi: "Jawa Barat",
-		label: "Kota Bogor",
-		aliases: [],
-	},
-	{
-		slug: "kota-depok",
-		jenis: "UMK",
-		wilayah: "Kota Depok",
-		provinsi: "Jawa Barat",
-		label: "Kota Depok",
-		aliases: [],
-	},
-	{
-		slug: "kota-tangerang",
-		jenis: "UMK",
-		wilayah: "Kota Tangerang",
-		provinsi: "Banten",
-		label: "Kota Tangerang",
-		aliases: [],
-	},
-	{
-		slug: "kota-semarang",
-		jenis: "UMK",
-		wilayah: "Kota Semarang",
-		provinsi: "Jawa Tengah",
-		label: "Kota Semarang",
-		aliases: [],
-	},
-	{
-		slug: "kota-surabaya",
-		jenis: "UMK",
-		wilayah: "Kota Surabaya",
-		provinsi: "Jawa Timur",
-		label: "Kota Surabaya",
-		aliases: [],
-	},
-	{
-		slug: "kabupaten-badung",
-		jenis: "UMK",
-		wilayah: "Kabupaten Badung",
-		provinsi: "Bali",
-		label: "Kabupaten Badung",
-		aliases: [],
-	},
-	{
-		slug: "kabupaten-gianyar",
-		jenis: "UMK",
-		wilayah: "Kabupaten Gianyar",
-		provinsi: "Bali",
-		label: "Kabupaten Gianyar",
-		aliases: [],
-	},
-	{
-		slug: "kabupaten-tabanan",
-		jenis: "UMK",
-		wilayah: "Kabupaten Tabanan",
-		provinsi: "Bali",
-		label: "Kabupaten Tabanan",
-		aliases: [],
-	},
-	{
-		slug: "kota-denpasar",
-		jenis: "UMK",
-		wilayah: "Kota Denpasar",
-		provinsi: "Bali",
-		label: "Kota Denpasar",
-		aliases: [],
-	},
-	{
-		slug: "dki-jakarta",
-		jenis: "UMP",
-		wilayah: "DKI Jakarta",
-		provinsi: "DKI Jakarta",
-		label: "DKI Jakarta",
-		aliases: ["jakarta"],
-	},
-	{
-		slug: "bali",
-		jenis: "UMP",
-		wilayah: "Bali",
-		provinsi: "Bali",
-		label: "Bali",
-		aliases: ["umr bali"],
-	},
-];
+	"dki-jakarta": { aliases: ["jakarta"] },
+	bali: { aliases: ["umr bali"] },
+};
+
+export function slugify(name: string): string {
+	return name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+export const UMK_REGION_PAGES: readonly UmkRegionPage[] = UMK_DATASET.baris
+	.filter(
+		(row) =>
+			row.tahun === 2027 &&
+			row.verifikasi === "ok" &&
+			(row.jenis === "UMK" || UMP_PAGE_PROVINCES.includes(row.wilayah))
+	)
+	.map(({ jenis, wilayah, provinsi }) => {
+		const slug = slugify(wilayah);
+		const names = PAGE_NAMES[slug];
+		return {
+			slug,
+			jenis,
+			wilayah,
+			provinsi,
+			label: names?.label ?? wilayah,
+			aliases: names?.aliases ?? [],
+		};
+	});
+
+/** Halaman UMK lain di provinsi yang sama, urut nama. */
+export function getSiblingPages(page: UmkRegionPage): UmkRegionPage[] {
+	return UMK_REGION_PAGES.filter(
+		(other) =>
+			other.jenis === "UMK" &&
+			other.provinsi === page.provinsi &&
+			other.slug !== page.slug
+	).sort((a, b) => a.label.localeCompare(b.label, "id"));
+}
 
 export function getRegionPage(slug: string): UmkRegionPage | null {
 	return UMK_REGION_PAGES.find((page) => page.slug === slug) ?? null;
@@ -207,9 +119,7 @@ export function findUmpRow(
 	return (
 		dataset.baris.find(
 			(row) =>
-				row.jenis === "UMP" &&
-				row.provinsi === provinsi &&
-				row.tahun === tahun
+				row.jenis === "UMP" && row.provinsi === provinsi && row.tahun === tahun
 		) ?? null
 	);
 }
@@ -243,15 +153,13 @@ function formatRupiahFromCents(cents: bigint, withDecimals: boolean): string {
 	const whole = absolute / 100n;
 	const decimal = absolute % 100n;
 	const grouped = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-	const suffix = withDecimals
-		? `,${decimal.toString().padStart(2, "0")}`
-		: "";
+	const suffix = withDecimals ? `,${decimal.toString().padStart(2, "0")}` : "";
 	return `${negative ? "-" : ""}Rp${grouped}${suffix}`;
 }
 
 function divideRounded(numerator: bigint, denominator: bigint): bigint {
 	if (denominator === 0n) return 0n;
-	const negative = (numerator < 0n) !== (denominator < 0n);
+	const negative = numerator < 0n !== denominator < 0n;
 	const n = numerator < 0n ? -numerator : numerator;
 	const d = denominator < 0n ? -denominator : denominator;
 	const rounded = (n * 2n + d) / (d * 2n);
@@ -469,19 +377,19 @@ function regionPageForRow(row: UmkRow): UmkRegionPage | null {
 
 export function getDirectoryEntries(dataset: UmkDataset): UmkDirectoryEntry[] {
 	return dataset.baris
-		.filter((row) => row.tahun === 2027 && (row.jenis === "UMP" || row.jenis === "UMK"))
+		.filter(
+			(row) =>
+				row.tahun === 2027 && (row.jenis === "UMP" || row.jenis === "UMK")
+		)
 		.map((row) => {
 			const page = regionPageForRow(row);
 			const label = page?.label ?? row.wilayah;
 			const searchTerms = Array.from(
 				new Set(
 					normalizeSearch(
-						[
-							row.wilayah,
-							row.provinsi,
-							label,
-							...(page?.aliases ?? []),
-						].join(" ")
+						[row.wilayah, row.provinsi, label, ...(page?.aliases ?? [])].join(
+							" "
+						)
 					)
 						.split(" ")
 						.filter(Boolean)
@@ -495,6 +403,59 @@ export function getDirectoryEntries(dataset: UmkDataset): UmkDirectoryEntry[] {
 				searchTerms,
 			};
 		});
+}
+
+export interface UmkProvinceGroup {
+	id: string;
+	provinsi: string;
+	entries: UmkDirectoryEntry[];
+	/** Satu baris per sumber yang berbeda, bukan per wilayah. */
+	sources: { row: UmkRow; wilayah: string[] }[];
+	ump: UmkRow | null;
+}
+
+function compareNominal(a: UmkRow, b: UmkRow): number {
+	const [x, y] = [a, b].map((row) => parseNominalToCents(row.nominal ?? "0"));
+	if (x === y || x == null || y == null) {
+		return a.wilayah.localeCompare(b.wilayah, "id");
+	}
+	return x > y ? -1 : 1;
+}
+
+/** UMK per provinsi, dari nominal tertinggi; wilayah yang ikut UMP paling akhir. */
+export function groupByProvince(
+	entries: UmkDirectoryEntry[]
+): UmkProvinceGroup[] {
+	const provinces = new Map<string, UmkDirectoryEntry[]>();
+	for (const entry of entries) {
+		const list = provinces.get(entry.row.provinsi) ?? [];
+		list.push(entry);
+		provinces.set(entry.row.provinsi, list);
+	}
+	return [...provinces]
+		.sort(([a], [b]) => a.localeCompare(b, "id"))
+		.map(([provinsi, list]) => {
+			const sources = new Map<string, { row: UmkRow; wilayah: string[] }>();
+			for (const { row } of list) {
+				const key = `${row.dasar_hukum}|${row.url_sumber}|${row.tanggal_akses}`;
+				const source = sources.get(key) ?? { row, wilayah: [] };
+				source.wilayah.push(row.wilayah);
+				sources.set(key, source);
+			}
+			return {
+				id: provinceAnchor(provinsi),
+				provinsi,
+				entries: [...list].sort((a, b) => compareNominal(a.row, b.row)),
+				sources: [...sources.values()],
+				ump:
+					list.find((e) => e.display.referencedRow)?.display.referencedRow ??
+					null,
+			};
+		});
+}
+
+export function provinceAnchor(provinsi: string): string {
+	return `umk-${slugify(provinsi)}`;
 }
 
 export function searchDirectory(

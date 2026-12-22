@@ -3,18 +3,25 @@ import { useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
-import rawDataset from "../../data/upah-minimum/2027.json";
 import {
 	getDirectoryEntries,
+	groupByProvince,
 	searchDirectory,
+	UMK_DATASET,
 	UMK_LIST_PATH,
-	type UmkDataset,
 	type UmkDirectoryEntry,
+	type UmkProvinceGroup,
 } from "../../lib/tools/umk";
 import { ToolPage, ToolSection } from "./ToolLayout";
-import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
+import { UmkLegalNote, UmkNominalCard, UmkSourceInfo } from "./UmkShared";
 
-const dataset = rawDataset as unknown as UmkDataset;
+const ENTRIES = getDirectoryEntries(UMK_DATASET);
+const UMK_TOTAL = ENTRIES.filter((entry) => entry.row.jenis === "UMK").length;
+const PROVINCE_TOTAL = new Set(
+	ENTRIES.filter((entry) => entry.row.jenis === "UMK").map(
+		(entry) => entry.row.provinsi
+	)
+).size;
 
 function DirectoryCard({ entry }: { entry: UmkDirectoryEntry }) {
 	return (
@@ -40,9 +47,6 @@ function DirectoryCard({ entry }: { entry: UmkDirectoryEntry }) {
 						<span>{entry.label}</span>
 					)}
 				</h3>
-				{entry.row.jenis === "UMK" && (
-					<span className="text-xs text-slate-500">{entry.row.provinsi}</span>
-				)}
 			</div>
 			<UmkNominalCard row={entry.row} display={entry.display} />
 		</article>
@@ -62,21 +66,86 @@ function DirectoryGrid({ entries }: { entries: UmkDirectoryEntry[] }) {
 	);
 }
 
+function ProvinceGroup({ group }: { group: UmkProvinceGroup }) {
+	return (
+		<section
+			data-umk-province={group.provinsi}
+			aria-labelledby={group.id}
+			className="mt-6"
+		>
+			<h3 id={group.id} className="scroll-mt-6">
+				{group.provinsi} ({group.entries.length})
+			</h3>
+			{group.sources.map(({ row, wilayah }) => (
+				<UmkSourceInfo
+					key={`${row.url_sumber}|${row.tanggal_akses}`}
+					row={row}
+					caption={
+						group.sources.length > 1 && wilayah.length === 1
+							? `Khusus ${wilayah[0]}`
+							: undefined
+					}
+				/>
+			))}
+			{group.ump && (
+				<UmkSourceInfo
+					row={group.ump}
+					caption={`UMP ${group.provinsi} 2027, untuk wilayah yang tidak menetapkan UMK`}
+				/>
+			)}
+			<ul className="tool-cells tool-pairs md:grid-cols-2">
+				{group.entries.map((entry) => (
+					<li
+						key={entry.row.wilayah}
+						data-umk-entry
+						data-jenis={entry.row.jenis}
+						data-wilayah={entry.row.wilayah}
+						data-provinsi={entry.row.provinsi}
+						data-tahun={entry.row.tahun}
+						className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 bg-white px-4 py-2"
+					>
+						{entry.page ? (
+							<Link
+								to={`${UMK_LIST_PATH}/${entry.page.slug}`}
+								data-umk-region-link
+								className="tool-link"
+							>
+								{entry.label}
+							</Link>
+						) : (
+							<span className="font-semibold text-slate-900">
+								{entry.label}
+							</span>
+						)}
+						<span
+							className={
+								entry.display.kind === "nominal"
+									? "font-medium text-slate-900 tabular-nums"
+									: "text-xs text-slate-600"
+							}
+						>
+							{entry.display.label}
+						</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	);
+}
+
 export default function UmkListPage() {
 	const [query, setQuery] = useState("");
-	const entries = useMemo(() => getDirectoryEntries(dataset), []);
-	const filtered = useMemo(
-		() => searchDirectory(entries, query),
-		[entries, query]
+	const filtered = useMemo(() => searchDirectory(ENTRIES, query), [query]);
+	const provinces = groupByProvince(
+		filtered.filter((entry) => entry.row.jenis === "UMK")
 	);
-	const umkEntries = filtered.filter((entry) => entry.row.jenis === "UMK");
 	const umpEntries = filtered.filter((entry) => entry.row.jenis === "UMP");
 
 	return (
 		<>
 			<SEOHead
 				title="UMK & UMP 2027 per Kota dan Provinsi"
-				description="Daftar UMK 2027 wilayah prioritas dan UMP 2027 38 provinsi beserta nomor SK, sumber, status verifikasi, dan tanggal data. Cari kota, alias seperti Cikarang, atau UMR Jakarta dan UMR Bali."
+				description={`UMK 2027 di ${UMK_TOTAL} kota dan kabupaten serta UMP 2027 di 38 provinsi, lengkap dengan nomor SK dan sumbernya. Cari UMR kota Anda.`}
 				keywords="umk 2027, umr 2027, umr jakarta, umr bali, umr cikarang, upah minimum 2027, ump 2027"
 				type="website"
 			/>
@@ -87,8 +156,7 @@ export default function UmkListPage() {
 					name: "Daftar UMK & UMP 2027 Omniflow",
 					url: `https://omniflow.id${UMK_LIST_PATH}`,
 					inLanguage: "id",
-					description:
-						"Daftar UMP 2027 semua provinsi dan UMK 2027 wilayah prioritas beserta nomor SK, sumber, dan tanggal data.",
+					description: `Daftar UMP 2027 semua provinsi dan UMK 2027 di ${UMK_TOTAL} kota dan kabupaten beserta nomor SK, sumber, dan tanggal data.`,
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
 					offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
@@ -99,8 +167,8 @@ export default function UmkListPage() {
 				data-umk-page="list"
 				path={UMK_LIST_PATH}
 				title="UMK & UMP 2027 per Kota dan Provinsi"
-				basis="Data 20 Desember 2026"
-				intro="Daftar UMK 2027 untuk wilayah prioritas dan UMP 2027 seluruh provinsi, dengan nomor SK, tautan sumber, status verifikasi, dan tanggal data. Istilah UMR sering dipakai masyarakat untuk mencari angka yang sama."
+				basis="Data 22 Desember 2026"
+				intro={`Daftar UMK 2027 di ${UMK_TOTAL} kota dan kabupaten serta UMP 2027 seluruh provinsi, dengan nomor SK, tautan sumber, dan tanggal data. Istilah UMR sering dipakai masyarakat untuk mencari angka yang sama.`}
 				promo={{
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
@@ -126,7 +194,7 @@ export default function UmkListPage() {
 							/>
 						</div>
 						<p data-umk-count aria-live="polite">
-							Menampilkan {filtered.length} dari {entries.length} wilayah.
+							Menampilkan {filtered.length} dari {ENTRIES.length} wilayah.
 						</p>
 					</div>
 				</div>
@@ -138,13 +206,28 @@ export default function UmkListPage() {
 					</output>
 				)}
 
-				{umkEntries.length > 0 && (
+				{provinces.length > 0 && (
 					<ToolSection
-						id="umk-priority-title"
-						title={<>UMK 2027 wilayah prioritas ({umkEntries.length})</>}
-						lead="15 wilayah dengan angka UMK sendiri dan 5 kabupaten Bali yang ikut UMP Bali."
+						id="umk-daftar-title"
+						title="UMK 2027 per provinsi"
+						lead={`${UMK_TOTAL} kota dan kabupaten di ${PROVINCE_TOTAL} provinsi, urut dari UMK tertinggi. Wilayah yang angkanya belum bisa dicek ke sumber tidak dimuat.`}
 					>
-						<DirectoryGrid entries={umkEntries} />
+						{provinces.length === PROVINCE_TOTAL && (
+							<nav aria-label="Pilih provinsi">
+								<ul className="tool-cells grid-cols-2 sm:grid-cols-3 max-sm:[&>:last-child:nth-child(odd)]:col-span-2">
+									{provinces.map((group) => (
+										<li key={group.id}>
+											<a href={`#${group.id}`} className="tool-cell-link">
+												{group.provinsi} ({group.entries.length})
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)}
+						{provinces.map((group) => (
+							<ProvinceGroup key={group.id} group={group} />
+						))}
 					</ToolSection>
 				)}
 

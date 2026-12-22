@@ -1,6 +1,9 @@
 // Single source of truth for prerender + sitemap routes.
 // Keep MODULE_SLUGS in sync with `moduleCatalog` in src/lib/moduleCatalog.ts
 
+const umkData = require("../src/data/upah-minimum/2027.json");
+const { regionSlugs } = require("./umk-data.cjs");
+
 const LOCALES = ["en", "id", "zh"];
 
 const MODULE_SLUGS = [
@@ -101,25 +104,7 @@ const ID_ONLY_PAGES = [
 		changefreq: "monthly",
 	},
 	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
-	...[
-		"kota-batam",
-		"kabupaten-bekasi",
-		"kabupaten-bogor",
-		"kabupaten-karawang",
-		"kota-bandung",
-		"kota-bekasi",
-		"kota-bogor",
-		"kota-depok",
-		"kota-tangerang",
-		"kota-semarang",
-		"kota-surabaya",
-		"kabupaten-badung",
-		"kabupaten-gianyar",
-		"kabupaten-tabanan",
-		"kota-denpasar",
-		"dki-jakarta",
-		"bali",
-	].map((slug) => ({
+	...regionSlugs(umkData).map((slug) => ({
 		path: `/tools/umk/${slug}`,
 		priority: "0.8",
 		changefreq: "monthly",
