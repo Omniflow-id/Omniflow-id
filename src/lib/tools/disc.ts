@@ -54,8 +54,19 @@ export interface DiscExam {
 	answers: DiscAnswers;
 }
 export type DiscResult =
-	| { outcome: "scored"; dominant: DiscTrait; secondary: DiscTrait }
+	| {
+			outcome: "scored";
+			dominant: DiscTrait;
+			secondary: DiscTrait;
+			scores: Record<DiscTrait, number>;
+	  }
 	| { outcome: "timed_out" };
+export interface DiscAnalysis {
+	summary: string;
+	strengths: string;
+	priorities: string[];
+	career: string;
+}
 export type DiscSession =
 	| DiscExam
 	| { status: "ready" | "scoring" | "scoring_failed" | "expired" }

@@ -110,7 +110,7 @@
 		box-decoration-break: clone;
 	}
 
-	.tool-page :is(h1, h2, h3) {
+	.tool-page :is(h1, h2, h3, h4) {
 		@apply font-semibold text-slate-900;
 	}
 
@@ -125,7 +125,7 @@
 		line-height: 1.4;
 	}
 
-	.tool-page h3 {
+	.tool-page :is(h3, h4) {
 		@apply text-sm tracking-normal;
 		line-height: 1.45;
 	}
@@ -385,6 +385,10 @@
 	}
 
 	/* Soal DISC: tiap sel radio selebar jari */
+	.disc-page {
+		--disc-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
 	.disc-options {
 		@apply mt-3 w-full border-b border-slate-200;
 	}
@@ -415,6 +419,115 @@
 
 	.disc-numbers button {
 		@apply h-11 w-full cursor-pointer rounded-md border border-slate-500 bg-white font-medium text-slate-700 tabular-nums transition-colors hover:border-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-9;
+	}
+
+	.disc-columns {
+		@apply grid gap-x-12 gap-y-6 lg:grid-cols-2;
+	}
+
+	.disc-steps {
+		@apply space-y-3;
+	}
+
+	.disc-steps li {
+		@apply flex items-center gap-3 text-slate-600;
+	}
+
+	.disc-steps li[data-state="active"] {
+		@apply font-semibold text-slate-900;
+	}
+
+	.disc-step-mark {
+		@apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-300 text-blue-700;
+	}
+
+	[data-state="done"] > .disc-step-mark {
+		@apply border-blue-700 bg-blue-700 text-white;
+		animation: disc-pop 220ms var(--disc-ease) both;
+	}
+
+	[data-state="active"] > .disc-step-mark {
+		@apply border-transparent;
+	}
+
+	.disc-scores {
+		@apply mt-3 space-y-4;
+	}
+
+	.disc-track {
+		@apply relative my-1.5 h-2 rounded-xs bg-slate-200 after:absolute after:inset-y-[-3px] after:left-1/2 after:w-px after:bg-slate-500;
+	}
+
+	.disc-fill {
+		@apply absolute inset-y-0 left-1/2 origin-left rounded-xs bg-blue-700;
+		animation: disc-fill 500ms var(--disc-ease) both;
+		animation-delay: calc(var(--step) * 60ms + 80ms);
+	}
+
+	.disc-fill[data-negative="true"] {
+		@apply right-1/2 left-auto origin-right bg-slate-400;
+	}
+
+	.disc-reveal {
+		animation: disc-reveal 260ms var(--disc-ease) both;
+	}
+
+	.disc-swap {
+		@apply inline-flex;
+		animation: disc-pop 180ms var(--disc-ease) both;
+	}
+
+	.disc-spin {
+		animation: disc-spin 800ms linear infinite;
+	}
+
+	.disc-page .tool-btn,
+	.disc-page .tool-btn-primary,
+	.disc-numbers button {
+		transition:
+			color 150ms,
+			background-color 150ms,
+			border-color 150ms,
+			transform 140ms var(--disc-ease);
+	}
+
+	.disc-page .tool-btn:active:not(:disabled),
+	.disc-page .tool-btn-primary:active:not(:disabled),
+	.disc-numbers button:active {
+		transform: scale(0.97);
+	}
+
+	.disc-options td label {
+		transition: background-color 120ms;
+	}
+
+	.disc-options input {
+		transition: transform 140ms var(--disc-ease);
+	}
+
+	.disc-options input:active {
+		transform: scale(0.9);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.disc-fill,
+		.disc-reveal,
+		.disc-swap,
+		[data-state="done"] > .disc-step-mark {
+			animation-name: disc-fade;
+			animation-delay: 0ms;
+		}
+
+		.disc-spin {
+			animation-duration: 2400ms;
+		}
+
+		.disc-page .tool-btn:active:not(:disabled),
+		.disc-page .tool-btn-primary:active:not(:disabled),
+		.disc-numbers button:active,
+		.disc-options input:active {
+			transform: none;
+		}
 	}
 
 	.disc-numbers button[data-answered="true"] {
@@ -522,6 +635,38 @@
 	}
 
 	/* Enterprise Animations */
+	@keyframes disc-fill {
+		from {
+			transform: scaleX(0);
+		}
+	}
+
+	@keyframes disc-reveal {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+
+	@keyframes disc-pop {
+		from {
+			opacity: 0;
+			transform: scale(0.8);
+		}
+	}
+
+	@keyframes disc-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes disc-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
 	@keyframes float {
 		0%, 100% { transform: translateY(0px); }
 		50% { transform: translateY(-20px); }

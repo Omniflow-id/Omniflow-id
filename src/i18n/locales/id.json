@@ -2573,7 +2573,7 @@
     }
   },
   "footerPages": {
-    "updated": "Terakhir diperbarui: 16 Desember 2026",
+    "updated": "Terakhir diperbarui: 22 Desember 2026",
     "contents": "Di halaman ini",
     "questions": "Jika ada pertanyaan, tulis ke",
     "form": "Formulir kontak",
@@ -2618,7 +2618,7 @@
         },
         {
           "heading": "Tes DISC gratis",
-          "text": "Halaman Tes DISC meminta nama dan email. Data itu dan jawaban Anda dikirim melalui Cloudflare Worker di api.omniflow.id ke Profilex, aplikasi asesmen kami, dan disimpan bersama hasilnya paling lama 12 bulan. Worker menyimpan kode sesi, nomor undangan, dan pilihan persetujuan selama sekitar 30 hari, serta kode acak dari alamat IP paling lama dua hari untuk membatasi jumlah tes. Cloudflare Turnstile memeriksa bahwa formulir diisi manusia. Browser menyimpan kode sesi dan jawaban yang belum terkirim dalam localStorage. Jika Anda mengizinkan kami menghubungi Anda, nama dan email juga dikirim ke tim melalui BeepBot seperti formulir kontak."
+          "text": "Halaman Tes DISC meminta nama dan email. Data itu dan jawaban Anda dikirim melalui Cloudflare Worker di api.omniflow.id ke Profilex, aplikasi asesmen kami, dan disimpan bersama hasilnya paling lama 12 bulan. Worker menyimpan kode sesi, nomor undangan, dan pilihan persetujuan selama sekitar 30 hari, serta kode acak dari alamat IP paling lama dua hari untuk membatasi jumlah tes. Untuk menulis analisis hasil, Profilex mengirim skor DISC Anda ke penyedia model AI tanpa nama, email, dan jawaban. Cloudflare Turnstile memeriksa bahwa formulir diisi manusia. Browser menyimpan kode sesi dan jawaban yang belum terkirim dalam localStorage. Jika Anda mengizinkan kami menghubungi Anda, nama dan email juga dikirim ke tim melalui BeepBot seperti formulir kontak."
         },
         {
           "heading": "WhatsApp dan email",

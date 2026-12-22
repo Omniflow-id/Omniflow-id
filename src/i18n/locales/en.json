@@ -2564,7 +2564,7 @@
     }
   },
   "footerPages": {
-    "updated": "Last updated: 16 December 2026",
+    "updated": "Last updated: 22 December 2026",
     "contents": "On this page",
     "questions": "For questions, email",
     "form": "Contact form",
@@ -2609,7 +2609,7 @@
         },
         {
           "heading": "Free DISC test",
-          "text": "The DISC test page, available in Indonesian, asks for your name and email. These details and your answers go through a Cloudflare Worker at api.omniflow.id to Profilex, our assessment app, and are kept with your result for up to 12 months. The Worker keeps a session code, an invitation number and your consent choices for about 30 days, and a coded form of your IP address for up to two days to limit the number of tests. Cloudflare Turnstile checks that a person filled in the form. Your browser keeps the session code and unsent answers in localStorage. If you allow us to contact you, your name and email also go to our team through BeepBot, like the contact form."
+          "text": "The DISC test page, available in Indonesian, asks for your name and email. These details and your answers go through a Cloudflare Worker at api.omniflow.id to Profilex, our assessment app, and are kept with your result for up to 12 months. The Worker keeps a session code, an invitation number and your consent choices for about 30 days, and a coded form of your IP address for up to two days to limit the number of tests. To write the analysis of your result, Profilex sends your DISC scores to an AI model provider without your name, email or answers. Cloudflare Turnstile checks that a person filled in the form. Your browser keeps the session code and unsent answers in localStorage. If you allow us to contact you, your name and email also go to our team through BeepBot, like the contact form."
         },
         {
           "heading": "WhatsApp and email",
