@@ -1,28 +1,18 @@
-import { lazy, type ReactNode, Suspense, useEffect } from "react";
+import { type ReactNode, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Navigate,
 	Route,
 	BrowserRouter as Router,
 	Routes,
+	useLocation,
 } from "react-router-dom";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import LanguageRedirect from "./components/LanguageRedirect.tsx";
-import translations from "./i18n";
+import PageErrorBoundary from "./components/PageErrorBoundary";
+import { lazyPage } from "./lib/lazyPage";
 import HomePage from "./pages/Home";
-
-function lazyPage<Props extends object>(
-	load: () => Promise<{ default: React.ComponentType<Props> }>
-) {
-	return lazy(async () => {
-		const [page] = await Promise.all([
-			load(),
-			translations.loadNamespaces("pages"),
-		]);
-		return page;
-	});
-}
 
 const BlogPage = lazyPage(() => import("./pages/blog"));
 const BlogDetailPage = lazyPage(() => import("./pages/blog/[slug]"));
@@ -127,11 +117,15 @@ const UmkRegionPage = lazyPage(() => import("./pages/tools/UmkRegion"));
 const NotFoundPage = lazyPage(() => import("./pages/NotFound"));
 
 function PageContent({ children }: { children: ReactNode }) {
+	const { pathname } = useLocation();
+
 	return (
 		<main>
-			<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-				{children}
-			</Suspense>
+			<PageErrorBoundary resetKey={pathname}>
+				<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+					{children}
+				</Suspense>
+			</PageErrorBoundary>
 		</main>
 	);
 }

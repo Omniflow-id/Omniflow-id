@@ -238,6 +238,9 @@ async function renderRoute(
 			timeout: 45000,
 		});
 		await page.waitForSelector("main > :not([aria-busy])", { timeout: 45000 });
+		if (await page.$("main [data-page-error]")) {
+			throw new Error("page crashed while rendering");
+		}
 
 		if (blog && !blog[2] && queue && !published) {
 			if (await page.$("main [data-blog-index]")) fallback.delete(routePath);

@@ -24,7 +24,10 @@
     "search": "Cari",
     "filter": "Filter",
     "sort": "Urutkan",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "pageErrorTitle": "Halaman ini gagal dimuat",
+    "pageErrorText": "Muat ulang halaman untuk mencoba lagi. Jika masih gagal, periksa koneksi internet Anda.",
+    "reload": "Muat ulang"
   },
   "navigation": {
     "solutions": "Solusi",
