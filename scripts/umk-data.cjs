@@ -95,7 +95,7 @@ function generateData(csvText) {
 	return {
 		sumber: {
 			repo: "algonacci/riset-panggil-net",
-			commit: "e2e7d96",
+			commit: "0ba59cf",
 			file: "hasil/upah-minimum-2027-2026-12-22.csv",
 			csv_lokal: "src/data/upah-minimum/2027.csv",
 			tanggal_akses: "2026-12-22",
