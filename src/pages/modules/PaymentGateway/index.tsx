@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
@@ -9,10 +8,6 @@ import HeroSection from "./components/HeroSection";
 
 export default function PaymentGatewayPage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
@@ -11,10 +10,6 @@ import Testimonials from "./components/Testimonials";
 
 export default function PoSPage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

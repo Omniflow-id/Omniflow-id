@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, Layers } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "../../components/Link";
+import { useLocation } from "react-router";
 import SEOHead from "../../components/SEOHead";
 import { industryCatalog } from "../../lib/industryCatalog";
 import { getCurrentLocaleFromPath, getLangPrefix } from "../../lib/website";
@@ -11,10 +11,6 @@ export default function IndustriesPage() {
 	const location = useLocation();
 	const currentLang = getCurrentLocaleFromPath(location.pathname);
 	const langPrefix = getLangPrefix(currentLang);
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

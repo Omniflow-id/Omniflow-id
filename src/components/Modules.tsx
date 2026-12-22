@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "./Link";
+import { useLocation } from "react-router";
 import { moduleCategories } from "../lib/modules";
 import { getCurrentLocaleFromPath, getLangPrefix } from "../lib/website";
 

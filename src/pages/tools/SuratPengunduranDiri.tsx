@@ -1,5 +1,6 @@
 import { Printer } from "lucide-react";
-import { useMemo, useState, type InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import {
 	buildResignationLetter,
@@ -137,8 +138,8 @@ export default function SuratPengunduranDiriPage() {
 				keywords="surat pengunduran diri, contoh surat pengunduran diri, surat resign, contoh surat resign, surat pengunduran diri kerja, surat resign kerja"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Generator Surat Pengunduran Diri Omniflow",
@@ -154,7 +155,7 @@ export default function SuratPengunduranDiriPage() {
 						priceCurrency: "IDR",
 					},
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/surat-pengunduran-diri"

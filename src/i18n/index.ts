@@ -3,6 +3,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
 import assets from "./assets";
+import { i18nOptions } from "./options";
 
 const backend: BackendModule = {
 	type: "backend",
@@ -25,14 +26,10 @@ export const ready = i18n
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
-		fallbackNS: "pages",
-		fallbackLng: "en",
-		debug: false,
-
-		interpolation: {
-			escapeValue: false,
-		},
-
+		...i18nOptions,
+		// Production files already contain the English text for missing keys (see
+		// vite.config.ts), so visitors only download their own language.
+		fallbackLng: import.meta.env.DEV ? "en" : false,
 		detection: {
 			order: ["path", "localStorage", "navigator", "htmlTag"],
 			lookupFromPathIndex: 0,
@@ -45,19 +42,6 @@ export const ready = i18n
 				}
 				return lng;
 			},
-		},
-
-		// Whitelist supported languages
-		supportedLngs: ["en", "id", "zh"],
-		nonExplicitSupportedLngs: false,
-
-		// Load namespace
-		ns: ["translation"],
-		defaultNS: "translation",
-
-		// React options
-		react: {
-			useSuspense: false,
 		},
 	});
 

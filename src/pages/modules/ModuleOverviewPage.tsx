@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "../../components/Link";
+import { useLocation } from "react-router";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
 import {
@@ -48,10 +48,6 @@ export default function ModuleOverviewPage({
 			exploreModules: "浏览模块",
 		},
 	}[locale];
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	if (!module || !content) {
 		return null;

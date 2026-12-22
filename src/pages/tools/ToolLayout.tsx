@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
-import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
+import { Link } from "../../components/Link";
 
 const TOOL_LINKS = [
 	{ to: "/id/tools/kalkulator-thr", label: "Kalkulator THR" },
@@ -53,10 +53,6 @@ export function ToolPage({
 	printable?: boolean;
 	children: ReactNode;
 } & { [key: `data-${string}`]: string }) {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const hideOnPrint = printable ? "print:hidden" : "";
 
 	return (

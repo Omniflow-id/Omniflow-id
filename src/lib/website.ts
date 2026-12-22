@@ -95,6 +95,7 @@ export async function fetchWebsiteBlogs(
 		}),
 		{
 			method: "GET",
+			signal: AbortSignal.timeout(15000),
 			headers: {
 				Accept: "application/json",
 			},
@@ -114,6 +115,7 @@ export async function fetchWebsiteBlogDetail(
 		}),
 		{
 			method: "GET",
+			signal: AbortSignal.timeout(15000),
 			headers: {
 				Accept: "application/json",
 			},

@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { SITE_ORIGIN } from "../lib/site";
+import JsonLd from "./JsonLd";
 
 interface SEOHeadProps {
 	title?: string;
@@ -23,18 +23,33 @@ const OG_WIDTH = "1200";
 const OG_HEIGHT = "630";
 const OG_TYPE = "image/webp";
 
-// Shared empty default so `tags` keeps a stable identity across renders — a
-// fresh [] literal in the parameter list would re-fire the effect every render.
 const NO_TAGS: string[] = [];
 
-// Cleared on every route change, not just on article pages. Left conditional,
-// they survive a navigation away from a blog post and get attached to whatever
-// page the user lands on next.
-const ARTICLE_META_PROPERTIES = [
-	"article:published_time",
-	"article:modified_time",
-	"article:author",
-	"article:section",
+const ROBOTS =
+	"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
+const SITE_META = {
+	"theme-color": "#2563eb",
+	"msapplication-TileColor": "#2563eb",
+	"apple-mobile-web-app-capable": "yes",
+	"apple-mobile-web-app-status-bar-style": "default",
+	"format-detection": "telephone=no",
+};
+
+const GEO_META: Record<string, Record<string, string>> = {
+	id: {
+		"geo.region": "ID",
+		"geo.country": "Indonesia",
+		"geo.placename": "Jakarta",
+	},
+	zh: { "geo.region": "CN", "geo.country": "China" },
+};
+
+const OG_LOCALES = { en: "en_US", id: "id_ID", zh: "zh_CN" };
+
+const SOCIAL_LINKS = [
+	"https://www.linkedin.com/company/omniflow-id",
+	"https://www.instagram.com/omniflow.id",
 ];
 
 // Known route segments that map to language-specific banners
@@ -133,11 +148,7 @@ export default function SEOHead({
 	const baseUrl = getBaseUrl();
 	const currentUrl = url || `${SITE_ORIGIN}${location.pathname}`;
 
-	// Memoised: this object feeds the effect's dependency array, and rebuilding
-	// it every render made the effect re-run and rewrite the whole head on each
-	// pass.
-	const langContent = useMemo(() => {
-		const defaultContent = {
+	const defaultContent = {
 			en: {
 				title: t("hero.title"),
 				description: t("hero.subtitle"),
@@ -175,11 +186,9 @@ export default function SEOHead({
 			},
 		};
 
-		return (
-			defaultContent[i18n.language as keyof typeof defaultContent] ||
-			defaultContent.en
-		);
-	}, [t, i18n.language]);
+	const langContent =
+		defaultContent[i18n.language as keyof typeof defaultContent] ||
+		defaultContent.en;
 
 	const pageTitle = title || langContent.title;
 	const fullTitle = `${pageTitle} | ${langContent.siteName}`;
@@ -197,287 +206,244 @@ export default function SEOHead({
 	const finalAuthor = author || langContent.author;
 
 	// Resolve OG image based on current route
-	const ogImage = useMemo(
-		() => resolveOGImage(baseUrl, i18n.language, image),
-		[baseUrl, i18n.language, image]
-	);
+	const ogImage = resolveOGImage(baseUrl, i18n.language, image);
 
-	// Get language-specific URLs — also memoised, for the same reason.
-	const getLanguageUrls = useCallback(() => {
-		const origin = SITE_ORIGIN;
-		const suffix = baseUrl === "/" ? "" : baseUrl;
-		return {
-			en: `${origin}/en${suffix}`,
-			id: `${origin}/id${suffix}`,
-			zh: `${origin}/zh${suffix}`,
-			"x-default": `${origin}/en${suffix}`,
-		};
-	}, [baseUrl]);
+	const language = i18n.language;
+	const suffix = baseUrl === "/" ? "" : baseUrl;
 
-	useEffect(() => {
-		// Update HTML lang and dir attributes
-		document.documentElement.lang = i18n.language;
-		document.documentElement.dir = langContent.direction;
+	// The CMS maps translations to different slugs, and `/tools` is Indonesian-only.
+	const allowAlternates =
+		!noindex && !baseUrl.startsWith("/blog/") && !baseUrl.startsWith("/tools");
 
-		// Update document title
-		document.title = finalTitle;
+	const metaByName: Record<string, string> = {
+		description: finalDescription,
+		keywords: finalKeywords,
+		author: finalAuthor,
+		robots: noindex ? "noindex, follow" : ROBOTS,
+		language,
+		"content-language": language,
+		"revisit-after": "7 days",
+		distribution: "global",
+		rating: "general",
+		...SITE_META,
+		...GEO_META[language],
+		"twitter:card": "summary_large_image",
+		"twitter:title": finalTitle,
+		"twitter:description": finalDescription,
+		"twitter:image": ogImage,
+		"twitter:image:alt": finalTitle,
+	};
 
-		// Update or create meta tags
-		const updateMetaTag = (
-			name: string,
-			content: string,
-			property?: boolean
-		) => {
-			const selector = property
-				? `meta[property="${name}"]`
-				: `meta[name="${name}"]`;
-			let meta = document.querySelector(selector) as HTMLMetaElement;
+	const metaByProperty: Record<string, string> = {
+		"og:title": finalTitle,
+		"og:description": finalDescription,
+		"og:image": ogImage,
+		"og:image:width": OG_WIDTH,
+		"og:image:height": OG_HEIGHT,
+		"og:image:type": OG_TYPE,
+		"og:image:alt": finalTitle,
+		...(noindex ? {} : { "og:url": currentUrl }),
+		"og:type": type,
+		"og:site_name": langContent.siteName,
+		"og:locale": langContent.locale,
+	};
+	if (type === "article") {
+		if (publishedTime) metaByProperty["article:published_time"] = publishedTime;
+		if (modifiedTime) metaByProperty["article:modified_time"] = modifiedTime;
+		if (finalAuthor) metaByProperty["article:author"] = finalAuthor;
+		if (section) metaByProperty["article:section"] = section;
+	}
 
-			if (!meta) {
-				meta = document.createElement("meta");
-				if (property) {
-					meta.setAttribute("property", name);
-				} else {
-					meta.setAttribute("name", name);
-				}
-				document.head.appendChild(meta);
-			}
-			meta.setAttribute("content", content);
-		};
-
-		// Basic meta tags with language-specific content
-		updateMetaTag("description", finalDescription);
-		updateMetaTag("keywords", finalKeywords);
-		updateMetaTag("author", finalAuthor);
-		updateMetaTag(
-			"robots",
-			noindex
-				? "noindex, follow"
-				: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-		);
-		updateMetaTag("language", i18n.language);
-		updateMetaTag("content-language", i18n.language);
-		updateMetaTag("revisit-after", "7 days");
-		updateMetaTag("distribution", "global");
-		updateMetaTag("rating", "general");
-		updateMetaTag("theme-color", "#2563eb");
-		updateMetaTag("msapplication-TileColor", "#2563eb");
-		updateMetaTag("apple-mobile-web-app-capable", "yes");
-		updateMetaTag("apple-mobile-web-app-status-bar-style", "default");
-		updateMetaTag("format-detection", "telephone=no");
-
-		// Geographic and regional targeting
-		if (i18n.language === "id") {
-			updateMetaTag("geo.region", "ID");
-			updateMetaTag("geo.country", "Indonesia");
-			updateMetaTag("geo.placename", "Jakarta");
-		} else if (i18n.language === "zh") {
-			updateMetaTag("geo.region", "CN");
-			updateMetaTag("geo.country", "China");
-		}
-
-		// Open Graph tags with language-specific content
-		updateMetaTag("og:title", finalTitle, true);
-		updateMetaTag("og:description", finalDescription, true);
-		updateMetaTag("og:image", ogImage, true);
-		updateMetaTag("og:image:width", OG_WIDTH, true);
-		updateMetaTag("og:image:height", OG_HEIGHT, true);
-		updateMetaTag("og:image:type", OG_TYPE, true);
-		updateMetaTag("og:image:alt", finalTitle, true);
-		updateMetaTag("og:url", currentUrl, true);
-		updateMetaTag("og:type", type, true);
-		updateMetaTag("og:site_name", langContent.siteName, true);
-		updateMetaTag("og:locale", langContent.locale, true);
-
-		// The CMS maps translations to different slugs, and `/tools` is Indonesian-only.
-		const allowAlternates =
-			!noindex && !baseUrl.startsWith("/blog/") && !baseUrl.startsWith("/tools");
-		const localeMap = {
-			en: "en_US",
-			id: "id_ID",
-			zh: "zh_CN",
-		};
-
-		// Remove existing alternate locale tags
-		document
-			.querySelectorAll('meta[property="og:locale:alternate"]')
-			.forEach((meta) => {
-				meta.remove();
-			});
-
-		// Add alternate locales
-		Object.entries(localeMap).forEach(([lang, locale]) => {
-			if (allowAlternates && lang !== i18n.language) {
-				const meta = document.createElement("meta");
-				meta.setAttribute("property", "og:locale:alternate");
-				meta.setAttribute("content", locale);
-				document.head.appendChild(meta);
-			}
-		});
-
-		// Twitter Card tags
-		updateMetaTag("twitter:card", "summary_large_image");
-		updateMetaTag("twitter:title", finalTitle);
-		updateMetaTag("twitter:description", finalDescription);
-		updateMetaTag("twitter:image", ogImage);
-		updateMetaTag("twitter:image:alt", finalTitle);
-
-		// Article specific tags.
-		// Clear first, unconditionally: navigating from a blog post to a module
-		// page must not leave that post's published_time/author/tags behind.
-		for (const property of [...ARTICLE_META_PROPERTIES, "article:tag"]) {
-			for (const meta of document.querySelectorAll(
-				`meta[property="${property}"]`
-			)) {
-				meta.remove();
-			}
-		}
-
-		if (type === "article") {
-			if (publishedTime)
-				updateMetaTag("article:published_time", publishedTime, true);
-			if (modifiedTime)
-				updateMetaTag("article:modified_time", modifiedTime, true);
-			if (finalAuthor) updateMetaTag("article:author", finalAuthor, true);
-			if (section) updateMetaTag("article:section", section, true);
-
-			// Add article tags
-			tags.forEach((tag) => {
-				const meta = document.createElement("meta");
-				meta.setAttribute("property", "article:tag");
-				meta.setAttribute("content", tag);
-				document.head.appendChild(meta);
-			});
-		}
-
-		// Canonical URL
-		let canonical = document.querySelector(
-			'link[rel="canonical"]'
-		) as HTMLLinkElement;
-		if (!canonical) {
-			canonical = document.createElement("link");
-			canonical.setAttribute("rel", "canonical");
-			document.head.appendChild(canonical);
-		}
-		canonical.setAttribute("href", currentUrl);
-
-		// Remove existing alternate language links
-		document
-			.querySelectorAll('link[rel="alternate"][hreflang]')
-			.forEach((link) => {
-				link.remove();
-			});
-
-		const languageUrls: Record<string, string> = allowAlternates
-			? getLanguageUrls()
-			: {};
-		Object.entries(languageUrls).forEach(([lang, href]) => {
-			const alternate = document.createElement("link");
-			alternate.setAttribute("rel", "alternate");
-			alternate.setAttribute("hreflang", lang);
-			alternate.setAttribute("href", href);
-			document.head.appendChild(alternate);
-		});
-
-		// JSON-LD for multilingual website
-		const existingJsonLd = document.querySelector(
-			'script[type="application/ld+json"][data-seo="multilingual"]'
-		);
-		if (existingJsonLd) {
-			existingJsonLd.remove();
-		}
-
-		const multilingualJsonLd = document.createElement("script");
-		multilingualJsonLd.type = "application/ld+json";
-		multilingualJsonLd.setAttribute("data-seo", "multilingual");
-		multilingualJsonLd.textContent = JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "WebPage",
-			url: currentUrl,
-			inLanguage: i18n.language,
-			name: finalTitle,
-			description: finalDescription,
-			isPartOf: {
-				"@type": "WebSite",
-				name: langContent.siteName,
-				url: SITE_ORIGIN,
-				inLanguage: ["en", "id", "zh"],
-			},
-			publisher: {
-				"@type": "Organization",
-				name: langContent.companyName,
-				url: SITE_ORIGIN,
-			},
-		}).replace(/</g, "\\u003c");
-		document.head.appendChild(multilingualJsonLd);
-
-		// Language-specific structured data for organization
-		const existingOrgJsonLd = document.querySelector(
-			'script[type="application/ld+json"][data-seo="organization"]'
-		);
-		if (existingOrgJsonLd) {
-			existingOrgJsonLd.remove();
-		}
-
-		const orgJsonLd = document.createElement("script");
-		orgJsonLd.type = "application/ld+json";
-		orgJsonLd.setAttribute("data-seo", "organization");
-		orgJsonLd.textContent = JSON.stringify({
-			"@context": "https://schema.org",
+	const webPage = {
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		url: currentUrl,
+		inLanguage: language,
+		name: finalTitle,
+		description: finalDescription,
+		isPartOf: {
+			"@type": "WebSite",
+			name: langContent.siteName,
+			url: SITE_ORIGIN,
+			inLanguage: ["en", "id", "zh"],
+		},
+		publisher: {
 			"@type": "Organization",
-			"@id": `${SITE_ORIGIN}/#organization`,
-			name: "Omniflow.id",
-			alternateName: "Omniflow",
-			url: `${SITE_ORIGIN}/`,
-			logo: `${SITE_ORIGIN}/logo-blue.svg`,
-			description: "Integrated ERP solutions for enterprise success",
-			parentOrganization: { "@id": "https://algonetwork.id/#organization" },
-			foundingDate: "2024-12-04",
-			address: {
-				"@type": "PostalAddress",
-				streetAddress: "Jl. Letjen S. Parman No. 28",
-				addressLocality: "Grogol Petamburan, Jakarta Barat",
-				postalCode: "11470",
-				addressCountry: "ID",
-			},
-			contactPoint: [
-				{
-					"@type": "ContactPoint",
-					telephone: "+62 821 2560 9413",
-					contactType: "customer service",
-					email: "contact@omniflow.id",
-					availableLanguage:
-						i18n.language === "en"
-							? "English"
-							: i18n.language === "id"
-								? "Indonesian"
-								: "Chinese",
-				},
-			],
-			sameAs: [
-				"https://www.linkedin.com/company/omniflow-id",
-				"https://www.instagram.com/omniflow.id",
-			],
-		});
-		document.head.appendChild(orgJsonLd);
-	}, [
-		finalTitle,
-		finalDescription,
-		finalKeywords,
-		ogImage,
-		currentUrl,
-		type,
-		publishedTime,
-		modifiedTime,
-		finalAuthor,
-		section,
-		tags,
-		noindex,
-		i18n.language,
-		langContent,
-		baseUrl,
-		getLanguageUrls,
-	]);
+			name: langContent.companyName,
+			url: SITE_ORIGIN,
+		},
+	};
 
-	return null;
+	const organization = {
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		"@id": `${SITE_ORIGIN}/#organization`,
+		name: "Omniflow.id",
+		alternateName: "Omniflow",
+		url: `${SITE_ORIGIN}/`,
+		logo: `${SITE_ORIGIN}/logo-blue.svg`,
+		description: "Integrated ERP solutions for enterprise success",
+		parentOrganization: { "@id": "https://algonetwork.id/#organization" },
+		foundingDate: "2024-12-04",
+		address: {
+			"@type": "PostalAddress",
+			streetAddress: "Jl. Letjen S. Parman No. 28",
+			addressLocality: "Grogol Petamburan, Jakarta Barat",
+			postalCode: "11470",
+			addressCountry: "ID",
+		},
+		contactPoint: [
+			{
+				"@type": "ContactPoint",
+				telephone: "+62 821 2560 9413",
+				contactType: "customer service",
+				email: "contact@omniflow.id",
+				availableLanguage:
+					language === "en"
+						? "English"
+						: language === "id"
+							? "Indonesian"
+							: "Chinese",
+			},
+		],
+		sameAs: SOCIAL_LINKS,
+	};
+
+	// React moves title, meta and link into <head>, both in the build and when
+	// the visitor changes page.
+	return (
+		<>
+			<title>{finalTitle}</title>
+			<MetaTags byName={metaByName} byProperty={metaByProperty} />
+			{type === "article" &&
+				tags.map((tag) => (
+					<meta key={tag} property="article:tag" content={tag} />
+				))}
+			{/* dist/404.html answers for any address, so it has no address of its own. */}
+			{!noindex && <link rel="canonical" href={currentUrl} />}
+			{allowAlternates && (
+				<>
+					{Object.entries(OG_LOCALES)
+						.filter(([lang]) => lang !== language)
+						.map(([lang, locale]) => (
+							<meta
+								key={lang}
+								property="og:locale:alternate"
+								content={locale}
+							/>
+						))}
+					<AlternateLinks suffix={suffix} />
+				</>
+			)}
+			<JsonLd name="multilingual" json={JSON.stringify(webPage)} />
+			<JsonLd name="organization" json={JSON.stringify(organization)} />
+		</>
+	);
 }
+
+function MetaTags({
+	byName,
+	byProperty,
+}: {
+	byName: Record<string, string>;
+	byProperty: Record<string, string>;
+}) {
+	return (
+		<>
+			{Object.entries(byName).map(([name, content]) => (
+				<meta key={name} name={name} content={content} />
+			))}
+			{Object.entries(byProperty).map(([property, content]) => (
+				<meta key={property} property={property} content={content} />
+			))}
+		</>
+	);
+}
+
+function AlternateLinks({ suffix }: { suffix: string }) {
+	return ["en", "id", "zh", "x-default"].map((lang) => (
+		<link
+			key={lang}
+			rel="alternate"
+			hrefLang={lang}
+			href={`${SITE_ORIGIN}/${lang === "x-default" ? "en" : lang}${suffix}`}
+		/>
+	));
+}
+
+/** Head of the shell page, replaced as soon as the real page renders. */
+export function DefaultHead() {
+	const title = "Omniflow.id - Integrated ERP Solutions for Enterprise Success";
+	const shortTitle = "Omniflow.id - Integrated ERP Solutions";
+	const description =
+		"Transform your business with integrated ERP solutions. Comprehensive HRIS, accounting, CRM, and business management tools.";
+	const image = `${OG_BASE}/banner_home-en.webp`;
+
+	return (
+		<>
+			<title>{title}</title>
+			<MetaTags
+				byName={{
+					description:
+						"Transform your business with Omniflow.id's integrated ERP solutions. Comprehensive HRIS, accounting, CRM, and business management tools for enterprise success.",
+					keywords:
+						"ERP Software, HRIS, Business Management, Enterprise Solutions, Omniflow, Indonesia, Human Resources, Accounting Software, CRM System, Digital Transformation, Business Automation",
+					author: "Omniflow.id Team",
+					robots: ROBOTS,
+					language: "en",
+					"content-language": "en",
+					"twitter:card": "summary_large_image",
+					"twitter:title": shortTitle,
+					"twitter:description": description,
+					"twitter:image": image,
+					"twitter:image:alt": shortTitle,
+					...SITE_META,
+				}}
+				byProperty={{
+					"og:title": title,
+					"og:description": description,
+					"og:image": image,
+					"og:image:width": OG_WIDTH,
+					"og:image:height": OG_HEIGHT,
+					"og:image:type": OG_TYPE,
+					"og:image:alt": title,
+					"og:url": SITE_ORIGIN,
+					"og:type": "website",
+					"og:site_name": "Omniflow.id",
+					"og:locale": "en_US",
+				}}
+			/>
+			<link rel="canonical" href={SITE_ORIGIN} />
+			<AlternateLinks suffix="" />
+		</>
+	);
+}
+
+// Same on every page, in <head> (see root.tsx).
+export const organizationJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"@id": "https://omniflow.id/#organization",
+	parentOrganization: { "@id": "https://algonetwork.id/#organization" },
+	name: "Omniflow.id",
+	alternateName: "Omniflow",
+	url: "https://omniflow.id/",
+	logo: "https://omniflow.id/logo-blue.svg",
+	description: "Integrated ERP solutions for enterprise success",
+	foundingDate: "2024-12-04",
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: "Jl. Sudirman No. 123",
+		addressLocality: "Jakarta Pusat",
+		postalCode: "10220",
+		addressCountry: "ID",
+	},
+	contactPoint: {
+		"@type": "ContactPoint",
+		telephone: "+62-821-2560-9413",
+		contactType: "customer service",
+		email: "contact@omniflow.id",
+		availableLanguage: ["English", "Indonesian", "Chinese"],
+	},
+	sameAs: SOCIAL_LINKS,
+});

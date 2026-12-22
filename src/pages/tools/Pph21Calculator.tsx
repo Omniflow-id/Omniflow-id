@@ -1,5 +1,6 @@
 import { Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import {
 	calculateAnnual,
@@ -181,8 +182,8 @@ export default function Pph21CalculatorPage() {
 				keywords="kalkulator pph 21, hitung pph 21, kalkulator pph 21 ter, tarif ter pph 21, pph 21 desember, pmk 168 2023"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Kalkulator PPh 21 Omniflow",
@@ -194,7 +195,7 @@ export default function Pph21CalculatorPage() {
 					operatingSystem: "Web Browser",
 					offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				path="/id/tools/kalkulator-pph-21"

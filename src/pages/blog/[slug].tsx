@@ -1,3 +1,4 @@
+import JsonLd from "../../components/JsonLd";
 import {
 	ArrowLeft,
 	BookOpen,
@@ -9,14 +10,20 @@ import {
 	Tag,
 	Twitter,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link } from "../../components/Link";
+import {
+	type ClientLoaderFunctionArgs,
+	type LoaderFunctionArgs,
+	useLoaderData,
+	useLocation,
+} from "react-router";
 import remarkGfm from "remark-gfm";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
 import { publishedBlog } from "../../lib/blog";
+import { getBlogSnapshot } from "../../lib/blogSnapshot";
 import { SITE_ORIGIN } from "../../lib/site";
 import {
 	blogDate,
@@ -27,58 +34,60 @@ import {
 import type { BlogPost } from "../../types/blog";
 import NotFoundPage from "../NotFound";
 
+interface BlogPostData {
+	post: BlogPost | null;
+	error: string | null;
+	/** The build could not read this article; the browser tries again. */
+	loading: boolean;
+}
+
+// Runs during the build, for every article the CMS lists.
+export async function loader({
+	params,
+	request,
+}: LoaderFunctionArgs): Promise<BlogPostData> {
+	const locale = getCurrentLocaleFromPath(new URL(request.url).pathname);
+	const post = getBlogSnapshot(locale)?.posts.get(params.slug ?? "") ?? null;
+	return { post, error: null, loading: !post };
+}
+
+// Articles can change between deployments, so always ask the CMS as well.
+export async function clientLoader({
+	params,
+	serverLoader,
+}: ClientLoaderFunctionArgs): Promise<BlogPostData> {
+	const locale = getCurrentLocaleFromPath(`/${params.lang}`);
+	try {
+		return {
+			post: await publishedBlog(locale, params.slug ?? ""),
+			error: null,
+			loading: false,
+		};
+	} catch (err) {
+		const built = await serverLoader<BlogPostData>().catch(() => null);
+		if (built?.post) return built;
+		return {
+			post: null,
+			error:
+				err instanceof Error
+					? err.message
+					: "An error occurred while fetching the blog post",
+			loading: false,
+		};
+	}
+}
+clientLoader.hydrate = true as const;
+
 export default function BlogDetailPage() {
 	const { t } = useTranslation();
-	const { slug } = useParams<{ slug: string }>();
 	const location = useLocation();
 	const currentLang = getCurrentLocaleFromPath(location.pathname);
 	const langPrefix = getLangPrefix(currentLang);
-	const [post, setPost] = useState<BlogPost | null>(null);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
-
-	// Scroll to top when component mounts or slug changes
-	useEffect(() => {
-		window.scrollTo({ top: 0, behavior: "smooth" });
-	}, []);
-
-	useEffect(() => {
-		let active = true;
-		const fetchBlogDetail = async () => {
-			if (!slug) {
-				setLoading(false);
-				return;
-			}
-
-			try {
-				setLoading(true);
-				setError(null);
-				setPost(null);
-
-				const blog = await publishedBlog(currentLang, slug);
-				if (active) setPost(blog);
-			} catch (err) {
-				if (!active) return;
-				const errorMessage =
-					err instanceof Error
-						? err.message
-						: "An error occurred while fetching the blog post";
-				setError(errorMessage);
-			} finally {
-				if (active) setLoading(false);
-			}
-		};
-
-		fetchBlogDetail();
-		return () => {
-			active = false;
-		};
-	}, [currentLang, slug]);
-
-	const shareUrl = window.location.href;
-	const shareTitle = post?.title || "";
+	const { post, error, loading } = useLoaderData<typeof loader>();
 
 	const handleShare = (platform: string) => {
+		const shareUrl = window.location.href;
+		const shareTitle = post?.title || "";
 		const urls = {
 			facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
 			twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`,
@@ -178,12 +187,6 @@ export default function BlogDetailPage() {
 		);
 	}
 
-	// The old /blog/:slug route read the English feed. Only canonicalize
-	// after verifying the post, so nonexistent legacy links stay NotFound.
-	if (location.pathname.startsWith("/blog/")) {
-		return <Navigate to={`${langPrefix}/blog/${encodeURIComponent(post.slug)}`} replace />;
-	}
-
 	const published = blogDate(post.published_at) || blogDate(post.created_at);
 	const modified = blogDate(post.updated_at) || published;
 	// Some CMS entries repeat the hero title as the first Markdown heading.
@@ -234,9 +237,7 @@ export default function BlogDetailPage() {
 					section: "Business Technology",
 				}}
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify(breadcrumbs).replace(/</g, "\\u003c")}
-			</script>
+			<JsonLd json={JSON.stringify(breadcrumbs).replace(/</g, "\\u003c")} />
 
 			<div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
 				{/* Hero Section with Banner Image as Background */}

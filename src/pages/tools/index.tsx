@@ -11,8 +11,7 @@ import {
 	ScrollText,
 	Wallet,
 } from "lucide-react";
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import rawDataset from "../../data/upah-minimum/2027.json";
 import {
@@ -140,10 +139,6 @@ function ToolCell({ tool }: { tool: ToolEntry }) {
 }
 
 export default function ToolsHubPage() {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	return (
 		<>
 			<SEOHead

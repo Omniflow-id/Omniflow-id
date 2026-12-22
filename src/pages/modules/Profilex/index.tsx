@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import JsonLd from "../../../components/JsonLd";
 import SEOHead from "../../../components/SEOHead";
 import { SITE_ORIGIN } from "../../../lib/site";
 import Benefits from "./components/Benefits";
@@ -11,10 +11,6 @@ import Screenshots from "./components/Screenshots";
 export default function ProfilexPage() {
 	const { t, i18n } = useTranslation();
 
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	return (
 		<>
 			<SEOHead
@@ -23,8 +19,8 @@ export default function ProfilexPage() {
 				keywords="assessment center, aplikasi rekrutmen, asesmen karyawan, aplikasi assessment, tes kepribadian karyawan, Profilex, MBTI, DISC, HR assessment"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "SoftwareApplication",
 					name: "Omniflow Profilex",
@@ -42,7 +38,7 @@ export default function ProfilexPage() {
 						t("profilex.features.reports.title"),
 					],
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<div className="min-h-screen bg-white">
 				<HeroSection />

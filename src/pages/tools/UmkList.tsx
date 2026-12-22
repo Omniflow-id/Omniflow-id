@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import rawDataset from "../../data/upah-minimum/2027.json";
 import {
@@ -79,8 +80,8 @@ export default function UmkListPage() {
 				keywords="umk 2027, umr 2027, umr jakarta, umr bali, umr cikarang, upah minimum 2027, ump 2027"
 				type="website"
 			/>
-			<script type="application/ld+json">
-				{JSON.stringify({
+			<JsonLd
+				json={JSON.stringify({
 					"@context": "https://schema.org",
 					"@type": "WebApplication",
 					name: "Daftar UMK & UMP 2027 Omniflow",
@@ -92,7 +93,7 @@ export default function UmkListPage() {
 					operatingSystem: "Web Browser",
 					offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
 				}).replace(/</g, "\\u003c")}
-			</script>
+			/>
 
 			<ToolPage
 				data-umk-page="list"
