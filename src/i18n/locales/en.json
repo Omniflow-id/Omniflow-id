@@ -24,7 +24,10 @@
     "search": "Search",
     "filter": "Filter",
     "sort": "Sort",
-    "language": "Language"
+    "language": "Language",
+    "pageErrorTitle": "This page could not be loaded",
+    "pageErrorText": "Reload the page to try again. If it keeps happening, check your internet connection.",
+    "reload": "Reload page"
   },
   "navigation": {
     "solutions": "Solutions",

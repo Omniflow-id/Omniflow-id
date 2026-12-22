@@ -24,7 +24,10 @@
     "search": "搜索",
     "filter": "筛选",
     "sort": "排序",
-    "language": "语言"
+    "language": "语言",
+    "pageErrorTitle": "页面加载失败",
+    "pageErrorText": "请重新加载页面。如果问题仍然存在，请检查您的网络连接。",
+    "reload": "重新加载"
   },
   "navigation": {
     "solutions": "解决方案",
