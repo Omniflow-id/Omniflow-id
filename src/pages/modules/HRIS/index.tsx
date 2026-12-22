@@ -1,6 +1,6 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
+import { Link } from "../../../components/Link";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
 import Benefits from "./components/Benefits";
@@ -14,10 +14,6 @@ export default function HRISPage() {
 	const { t } = useTranslation();
 	const { pathname } = useLocation();
 	const isIndonesian = pathname.startsWith("/id");
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>
@@ -69,8 +65,9 @@ export default function HRISPage() {
 									Coba alat HR gratis dari Omniflow
 								</h2>
 								<p className="mt-1 text-sm text-slate-600">
-									Hitung THR proporsional atau buat slip gaji PDF langsung di
-									browser, gratis tanpa login.
+									Hitung THR proporsional dan PPh 21, buat slip gaji, atau susun
+									surat keterangan kerja PDF langsung di browser, gratis tanpa
+									login.
 								</p>
 							</div>
 							<div className="flex flex-wrap gap-3">
@@ -79,6 +76,18 @@ export default function HRISPage() {
 									className="btn-secondary !px-5 !py-2.5 text-sm"
 								>
 									Kalkulator THR
+								</Link>
+								<Link
+									to="/id/tools/kalkulator-pph-21"
+									className="btn-secondary !px-5 !py-2.5 text-sm"
+								>
+									Kalkulator PPh 21
+								</Link>
+								<Link
+									to="/id/tools/surat-keterangan-kerja"
+									className="btn-secondary !px-5 !py-2.5 text-sm"
+								>
+									Surat Keterangan Kerja
 								</Link>
 								<Link
 									to="/id/tools/slip-gaji-online"

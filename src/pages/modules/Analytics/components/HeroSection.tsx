@@ -28,11 +28,11 @@ export default function HeroSection() {
 						</p>
 
 						<div className="flex flex-col sm:flex-row gap-4">
-							<button id="hero-schedule-demo-analytics" className="btn-primary group !bg-blue-600 hover:!bg-blue-700">
+							<button type="button" id="hero-schedule-demo-analytics" className="btn-primary group !bg-blue-600 hover:!bg-blue-700">
 								{t("common.scheduleDemo")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
 							</button>
-							<button id="hero-watch-demo-analytics" className="btn-secondary group">
+							<button type="button" id="hero-watch-demo-analytics" className="btn-secondary group">
 								<Play className="mr-2 h-5 w-5 text-blue-600" aria-hidden="true" />
 								{t("common.watchDemo")}
 							</button>

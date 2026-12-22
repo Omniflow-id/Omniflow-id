@@ -1,6 +1,9 @@
 // Single source of truth for prerender + sitemap routes.
 // Keep MODULE_SLUGS in sync with `moduleCatalog` in src/lib/moduleCatalog.ts
 
+const umkData = require("../src/data/upah-minimum/2027.json");
+const { regionSlugs } = require("./umk-data.cjs");
+
 const LOCALES = ["en", "id", "zh"];
 
 const MODULE_SLUGS = [
@@ -64,6 +67,48 @@ const ID_ONLY_PAGES = [
 	{ path: "/tools", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/kalkulator-thr", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/slip-gaji-online", priority: "0.8", changefreq: "monthly" },
+	{ path: "/tools/kalkulator-pph-21", priority: "0.8", changefreq: "monthly" },
+	{
+		path: "/tools/surat-keterangan-kerja",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/surat-pengunduran-diri",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/kalkulator-lembur",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/kalkulator-cuti",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/kalkulator-pesangon",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/surat-perpanjangan-kontrak",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
+		path: "/tools/kalkulator-kompensasi-pkwt",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{ path: "/tools/umk", priority: "0.8", changefreq: "monthly" },
+	...regionSlugs(umkData).map((slug) => ({
+		path: `/tools/umk/${slug}`,
+		priority: "0.8",
+		changefreq: "monthly",
+	})),
 ];
 
 // Concrete, locale-prefixed application paths to prerender (e.g. "/en/modules/hris").

@@ -9,17 +9,16 @@ import {
 	Users,
 } from "lucide-react";
 import type React from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+import { getCurrentLocaleFromPath } from "../lib/website";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
 
 export default function ConsultationPage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
+	const { pathname } = useLocation();
 
 	const [formData, setFormData] = useState({
 		name: "",
@@ -135,9 +134,9 @@ export default function ConsultationPage() {
 							</p>
 
 							<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-								{stats.map((stat, index) => (
+								{stats.map((stat) => (
 									<div
-										key={index}
+										key={stat.label}
 										className="flex flex-col items-center p-6 bg-white/60 backdrop-blur-md rounded-2xl shadow-lg border border-white/40"
 									>
 										<div className="p-3 bg-blue-50 rounded-xl mb-4 text-blue-600">
@@ -166,9 +165,9 @@ export default function ConsultationPage() {
 							</p>
 						</div>
 						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-							{benefits.map((benefit, index) => (
+							{benefits.map((benefit) => (
 								<div
-									key={index}
+									key={benefit.text}
 									className="group p-8 bg-white rounded-3xl shadow-lg hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1 text-center"
 								>
 									<div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -200,10 +199,10 @@ export default function ConsultationPage() {
 								<form onSubmit={handleSubmit} className="space-y-6">
 									<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+											<label htmlFor="consultation-name" className="block text-sm font-semibold text-enterprise-primary mb-3">
 												{t("consultation.form.name")} *
 											</label>
-											<input
+											<input id="consultation-name"
 												type="text"
 												name="name"
 												value={formData.name}
@@ -214,10 +213,10 @@ export default function ConsultationPage() {
 											/>
 										</div>
 										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+											<label htmlFor="consultation-email" className="block text-sm font-semibold text-enterprise-primary mb-3">
 												{t("consultation.form.email")} *
 											</label>
-											<input
+											<input id="consultation-email"
 												type="email"
 												name="email"
 												value={formData.email}
@@ -231,10 +230,10 @@ export default function ConsultationPage() {
 
 									<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+											<label htmlFor="consultation-company" className="block text-sm font-semibold text-enterprise-primary mb-3">
 												{t("consultation.form.company")}
 											</label>
-											<input
+											<input id="consultation-company"
 												type="text"
 												name="company"
 												value={formData.company}
@@ -244,10 +243,10 @@ export default function ConsultationPage() {
 											/>
 										</div>
 										<div>
-											<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+											<label htmlFor="consultation-phone" className="block text-sm font-semibold text-enterprise-primary mb-3">
 												{t("consultation.form.phone")}
 											</label>
-											<input
+											<input id="consultation-phone"
 												type="tel"
 												name="phone"
 												value={formData.phone}
@@ -259,10 +258,10 @@ export default function ConsultationPage() {
 									</div>
 
 									<div>
-										<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+										<label htmlFor="consultation-module" className="block text-sm font-semibold text-enterprise-primary mb-3">
 											{t("consultation.form.module")}
 										</label>
-										<select
+										<select id="consultation-module"
 											name="module"
 											value={formData.module}
 											onChange={handleInputChange}
@@ -280,10 +279,10 @@ export default function ConsultationPage() {
 									</div>
 
 									<div>
-										<label className="block text-sm font-semibold text-enterprise-primary mb-3">
+										<label htmlFor="consultation-message" className="block text-sm font-semibold text-enterprise-primary mb-3">
 											{t("consultation.form.message")}
 										</label>
-										<textarea
+										<textarea id="consultation-message"
 											name="message"
 											value={formData.message}
 											onChange={handleInputChange}
@@ -314,7 +313,7 @@ export default function ConsultationPage() {
 							{t("consultation.cta.subtitle")}
 						</p>
 						<a
-							href={`/${window.location.pathname.split("/")[1] || "id"}/modules`}
+							href={`/${getCurrentLocaleFromPath(pathname)}/modules`}
 							className="btn-cta-light inline-flex items-center"
 						>
 							{t("consultation.cta.explore")}

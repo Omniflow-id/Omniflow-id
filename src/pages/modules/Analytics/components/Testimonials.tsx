@@ -38,11 +38,11 @@ export default function Testimonials() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-					{testimonials.map((testi, idx) => (
-						<div key={idx} className="glass-card p-8 rounded-2xl hover:-translate-y-1 transition-transform border border-gray-100 shadow-sm flex flex-col h-full bg-slate-50">
+					{testimonials.map((testi) => (
+						<div key={testi.author} className="glass-card p-8 rounded-2xl hover:-translate-y-1 transition-transform border border-gray-100 shadow-sm flex flex-col h-full bg-slate-50">
 							<div className="flex gap-1 mb-6">
-								{[...Array(5)].map((_, i) => (
-									<Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+								{Array.from({ length: 5 }, (_, i) => i + 1).map((star) => (
+									<Star key={star} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
 								))}
 							</div>
 							<p className="text-slate-700 italic mb-8 flex-grow text-lg leading-relaxed">"{testi.quote}"</p>

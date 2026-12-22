@@ -1,8 +1,14 @@
 import { BookOpen, Loader2, Search, TrendingUp } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
-import { publishedBlogs } from "../../lib/blog";
+import { Link } from "../../components/Link";
+import {
+	type ClientLoaderFunctionArgs,
+	type LoaderFunctionArgs,
+	useLoaderData,
+	useLocation,
+} from "react-router";
+import { publishedBlogs, summarize } from "../../lib/blog";
+import { getBlogSnapshot } from "../../lib/blogSnapshot";
 import { SITE_ORIGIN } from "../../lib/site";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
@@ -11,45 +17,55 @@ import {
 	getLangPrefix,
 	trackCTAEvent,
 } from "../../lib/website";
-import type { BlogPost } from "../../types/blog";
+import type { BlogSummary } from "../../types/blog";
 import BlogCard from "./components/BlogCard";
+
+interface BlogListData {
+	/** Null without an error means the articles are still loading. */
+	posts: BlogSummary[] | null;
+	error: string | null;
+}
+
+// Runs during the build. Without CMS data the browser loads the list.
+export async function loader({
+	request,
+}: LoaderFunctionArgs): Promise<BlogListData> {
+	const locale = getCurrentLocaleFromPath(new URL(request.url).pathname);
+	const list = getBlogSnapshot(locale)?.list;
+	return { posts: list?.map(summarize) ?? null, error: null };
+}
+
+// Articles can change between deployments, so always ask the CMS as well.
+export async function clientLoader({
+	params,
+	serverLoader,
+}: ClientLoaderFunctionArgs): Promise<BlogListData> {
+	const locale = getCurrentLocaleFromPath(`/${params.lang}`);
+	try {
+		return {
+			posts: [...(await publishedBlogs(locale)).values()].map(summarize),
+			error: null,
+		};
+	} catch (err) {
+		const built = await serverLoader<BlogListData>().catch(() => null);
+		if (built?.posts) return built;
+		return {
+			posts: null,
+			error:
+				err instanceof Error
+					? err.message
+					: "An error occurred while fetching blogs",
+		};
+	}
+}
+clientLoader.hydrate = true as const;
 
 export default function BlogPage() {
 	const { t } = useTranslation();
 	const location = useLocation();
 	const currentLang = getCurrentLocaleFromPath(location.pathname);
 	const langPrefix = getLangPrefix(currentLang);
-	const [posts, setPosts] = useState<BlogPost[]>([]);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
-
-	// Scroll to top when component mounts or language changes
-	useEffect(() => {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
-		let active = true;
-		const fetchBlogs = async () => {
-			try {
-				setLoading(true);
-				setError(null);
-				const posts = await publishedBlogs(currentLang);
-				if (active) setPosts([...posts.values()]);
-			} catch (err) {
-				if (!active) return;
-				const errorMessage =
-					err instanceof Error
-						? err.message
-						: "An error occurred while fetching blogs";
-				setError(errorMessage);
-			} finally {
-				if (active) setLoading(false);
-			}
-		};
-
-		fetchBlogs();
-		return () => {
-			active = false;
-		};
-	}, [currentLang]);
+	const { posts, error } = useLoaderData<typeof loader>();
 
 	const handleScheduleDemoClick = () => {
 		void trackCTAEvent({
@@ -59,7 +75,7 @@ export default function BlogPage() {
 		}).catch(() => undefined);
 	};
 
-	if (loading) {
+	if (!posts && !error) {
 		return (
 			<>
 				<SEOHead
@@ -88,7 +104,7 @@ export default function BlogPage() {
 		);
 	}
 
-	if (error) {
+	if (!posts) {
 		return (
 			<>
 				<SEOHead
@@ -148,7 +164,7 @@ export default function BlogPage() {
 
 			<div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
 				{/* Hero Section - Clean and Focused */}
-				<section className="pt-32 pb-20 px-6">
+				<section className="pt-24 pb-20 px-6">
 					<div className="max-w-6xl mx-auto text-center">
 						{/* Badge */}
 						<div className="inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-8 border border-blue-200">

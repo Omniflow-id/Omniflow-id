@@ -14,12 +14,12 @@ import {
 	Users,
 } from "lucide-react";
 import type React from "react";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
-import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
+import { useLocation } from "react-router";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
+import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
 
 const subjectKeys = [
 	"general",
@@ -36,9 +36,6 @@ export default function ContactPage() {
 	const { pathname } = useLocation();
 	const statusRef = useRef<HTMLDivElement>(null);
 
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 	const emptyForm = {
 		name: "",
 		email: "",

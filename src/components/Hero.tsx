@@ -5,7 +5,7 @@ export default function Hero() {
 	const { t } = useTranslation();
 
 	return (
-		<section className="section-hero">
+		<section className="section-hero overflow-x-clip">
 			<div className="container-enterprise">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 					<div className="space-y-8 animate-fade-in-left">
@@ -25,7 +25,7 @@ export default function Hero() {
 								{t("hero.startJourney")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</a>
-							<button className="btn-secondary group">
+							<button type="button" className="btn-secondary group">
 								<Play className="mr-2 h-5 w-5" />
 								{t("hero.watchDemo")}
 							</button>

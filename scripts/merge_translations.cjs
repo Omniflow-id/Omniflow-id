@@ -1,16 +1,7 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const newEn = require('./new_translations_en.json');
-
-// Helper to translate values recursively for ID
-function toId(obj) {
-  if (typeof obj === 'string') return obj; // keep as is, user can translate later
-  if (Array.isArray(obj)) return obj.map(toId);
-  const result = {};
-  for (const [k, v] of Object.entries(obj)) result[k] = toId(v);
-  return result;
-}
 
 const localesDir = path.join(__dirname, '../src/i18n/locales');
 

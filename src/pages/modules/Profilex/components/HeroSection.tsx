@@ -1,19 +1,12 @@
-import {
-	ArrowRight,
-	Brain,
-	Users,
-	BarChart,
-	Award,
-	CheckCircle,
-	Play,
-} from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "../../../../components/Link";
 
 export default function HeroSection() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 
 	return (
-		<section className="section-hero">
+		<section className="section-hero overflow-hidden">
 			<div className="container-enterprise">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 					<div className="space-y-8 animate-fade-in-left">
@@ -29,53 +22,19 @@ export default function HeroSection() {
 						</p>
 
 						<div className="flex flex-col sm:flex-row gap-4">
-							<button className="btn-primary group">
+							<Link
+								to={`/${i18n.language}/contact`}
+								className="btn-primary group"
+							>
 								{t("profilex.hero.scheduleDemo")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-							</button>
-							<button className="btn-secondary group">
-								<Play className="mr-2 h-5 w-5" />
+							</Link>
+							<Link
+								to={`/${i18n.language}/contact`}
+								className="btn-secondary group"
+							>
 								{t("profilex.hero.watchOverview")}
-							</button>
-						</div>
-
-						<div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-200">
-							<div className="text-center">
-								<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
-									<Brain className="h-6 w-6 text-blue-600" />
-								</div>
-								<div className="text-2xl font-bold text-blue-600">10K+</div>
-								<div className="text-sm text-enterprise-muted">
-									{t("profilex.hero.stats.users")}
-								</div>
-							</div>
-							<div className="text-center">
-								<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
-									<Users className="h-6 w-6 text-blue-600" />
-								</div>
-								<div className="text-2xl font-bold text-blue-600">99.9%</div>
-								<div className="text-sm text-enterprise-muted">
-									{t("profilex.hero.stats.uptime")}
-								</div>
-							</div>
-							<div className="text-center">
-								<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
-									<BarChart className="h-6 w-6 text-blue-600" />
-								</div>
-								<div className="text-2xl font-bold text-blue-600">50%</div>
-								<div className="text-sm text-enterprise-muted">
-									{t("profilex.hero.stats.assessments")}
-								</div>
-							</div>
-							<div className="text-center">
-								<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
-									<Award className="h-6 w-6 text-blue-600" />
-								</div>
-								<div className="text-2xl font-bold text-blue-600">95%</div>
-								<div className="text-sm text-enterprise-muted">
-									{t("profilex.hero.stats.accuracy")}
-								</div>
-							</div>
+							</Link>
 						</div>
 					</div>
 
@@ -85,20 +44,10 @@ export default function HeroSection() {
 							src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=800"
 							alt={t("profilex.hero.imageAlt")}
 							className="relative rounded-3xl shadow-enterprise-lg"
+							width={800}
+							height={533}
+							fetchPriority="high"
 						/>
-						<div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-enterprise">
-							<div className="flex items-center space-x-4">
-								<div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-									<CheckCircle className="h-6 w-6 text-blue-600" />
-								</div>
-								<div>
-									<div className="font-semibold text-enterprise-primary">
-										{t("profilex.hero.assessmentBoost")}
-									</div>
-									<div className="text-2xl font-bold text-blue-600">10x</div>
-								</div>
-							</div>
-						</div>
 					</div>
 				</div>
 			</div>

@@ -72,9 +72,9 @@ export default function Features() {
 									{t(`telemarketing.features.${featureKey}.description`)}
 								</p>
 								<ul className="space-y-2">
-									{benefitsArray.map((benefit: string, idx: number) => (
+									{benefitsArray.map((benefit: string) => (
 										<li
-											key={idx}
+											key={benefit}
 											className="flex items-center text-sm text-enterprise-muted"
 										>
 											<CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />

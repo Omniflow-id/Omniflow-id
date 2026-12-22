@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import Features from "./components/Features";
@@ -11,10 +10,6 @@ import StructuredData from "../../../components/StructuredData";
 
 export default function AnalyticsPage() {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

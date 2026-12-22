@@ -31,16 +31,16 @@ export default function Testimonials() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-					{testimonials.map((testimonial, index) => (
-						<div key={index} className="card-enterprise p-8 relative">
+					{testimonials.map((testimonial) => (
+						<div key={testimonial.author} className="card-enterprise p-8 relative">
 							<div className="absolute top-6 right-6 text-blue-200">
 								<Quote className="h-8 w-8" />
 							</div>
 
 							<div className="flex items-center mb-4">
-								{[...Array(testimonial.rating)].map((_, i) => (
+								{Array.from({ length: testimonial.rating }, (_, i) => i + 1).map((star) => (
 									<Star
-										key={i}
+										key={star}
 										className="h-5 w-5 text-yellow-400 fill-current"
 									/>
 								))}
@@ -80,7 +80,7 @@ export default function Testimonials() {
 						<p className="text-enterprise-secondary mb-6">
 							{t("inventory.testimonials.joinSuccess.description")}
 						</p>
-						<button className="btn-primary">
+						<button type="button" className="btn-primary">
 							{t("inventory.testimonials.joinSuccess.scheduleDemo")}
 						</button>
 					</div>

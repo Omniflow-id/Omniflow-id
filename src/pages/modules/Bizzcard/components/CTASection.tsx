@@ -17,11 +17,11 @@ export default function CTASection() {
 							{t("bizzcard.cta.subtitle")}
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 justify-center">
-							<button className="bg-white text-blue-700 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-50 transition-colors flex items-center justify-center group">
+							<button type="button" className="bg-white text-blue-700 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-50 transition-colors flex items-center justify-center group">
 								{t("bizzcard.cta.getStarted")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</button>
-							<button className="bg-blue-500 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-400 transition-colors border border-blue-400">
+							<button type="button" className="bg-blue-500 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-400 transition-colors border border-blue-400">
 								{t("bizzcard.cta.contactSales")}
 							</button>
 						</div>

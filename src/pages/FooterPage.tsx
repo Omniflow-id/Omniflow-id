@@ -7,9 +7,9 @@ import {
 	MessageCircle,
 	Send,
 } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
+import { Link } from "../components/Link";
 import SEOHead from "../components/SEOHead";
 import { moduleCategories } from "../lib/modules";
 import { getCurrentLocaleFromPath, getLangPrefix } from "../lib/website";
@@ -88,7 +88,7 @@ function Policy({
 					<section
 						key={heading}
 						id={`section-${index + 1}`}
-						className="scroll-mt-28"
+						className="scroll-mt-6"
 					>
 						<h2 className="mb-3 text-2xl text-slate-900">{heading}</h2>
 						<p className="leading-7">{text}</p>
@@ -105,10 +105,11 @@ function Policy({
 	);
 }
 
-export default function FooterPage({ page }: { page: Page }) {
+export default function FooterPage() {
 	const { t } = useTranslation();
 	const location = useLocation();
 	const prefix = getLangPrefix(getCurrentLocaleFromPath(location.pathname));
+	const page = location.pathname.split("/")[2] as Page;
 	const title = t(`footerPages.${page}.title`);
 	const description = t(`footerPages.${page}.description`);
 	const email = t("contact.info.email.details");
@@ -134,10 +135,6 @@ export default function FooterPage({ page }: { page: Page }) {
 			label: t("footerPages.consultation"),
 		},
 	];
-
-	useEffect(() => {
-		if (!location.hash) window.scrollTo(0, 0);
-	}, [location]);
 
 	return (
 		<>

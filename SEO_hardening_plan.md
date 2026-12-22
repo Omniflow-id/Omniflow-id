@@ -9,7 +9,7 @@
 
 Omniflow.id is a **multilingual (EN/ID/ZH) React + Vite SPA** selling an Indonesian ERP SaaS with 25 modules. Primary market = Indonesia. Stack details:
 
-- Routes live in `src/App.tsx`, duplicated across `/en/*`, `/id/*`, `/zh/*`, plus legacy `/*`.
+- Routes live in `src/routes.ts`: one `:lang` set for `en`, `id` and `zh`. Every page is prerendered by React Router (`react-router.config.ts`).
 - i18n strings in `src/i18n/locales/{en,id,zh}.json`.
 - 25 modules + 4 categories are defined as single source of truth in `src/lib/modules.ts`.
 - SEO is injected via two components:
@@ -109,7 +109,7 @@ Target these with blog content (each post = one cluster). Useful for top-of-funn
 
 #### [P0-5] Fake `installUrl` / `downloadUrl` in SoftwareApplication
 - **File:** `src/components/StructuredData.tsx` lines ~180-182.
-- **Issue:** `installUrl: "https://omniflow.id/signup"` and `downloadUrl` point to pages that don't exist (check `src/App.tsx` — no `/signup` or `/documentation` route). Google may flag.
+- **Issue:** `installUrl: "https://omniflow.id/signup"` and `downloadUrl` point to pages that don't exist (check `src/routes.ts` — no `/signup` or `/documentation` route). Google may flag.
 - **Fix:** Either remove these fields, or point them to `https://omniflow.id/{lang}/contact`.
 
 ### P1 — High impact

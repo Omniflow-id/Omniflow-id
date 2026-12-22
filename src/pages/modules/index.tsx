@@ -6,9 +6,9 @@ import {
 	Server,
 	Users,
 } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import { moduleCatalog } from "../../lib/moduleCatalog";
 import { getCurrentLocaleFromPath, getLangPrefix } from "../../lib/website";
@@ -18,10 +18,6 @@ export default function ModulesPage() {
 	const location = useLocation();
 	const currentLang = getCurrentLocaleFromPath(location.pathname);
 	const langPrefix = getLangPrefix(currentLang);
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	return (
 		<>

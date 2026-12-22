@@ -6,7 +6,7 @@ import {
 	Phone,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 export default function Footer() {
 	const { t } = useTranslation();
@@ -172,7 +172,7 @@ export default function Footer() {
 						</div>
 
 						<div className="text-center mt-8 pt-8 border-t border-blue-800">
-							<p className="text-blue-100">
+							<p className="text-blue-100" suppressHydrationWarning>
 								{new Date().getFullYear()} Omniflow.id. {t("footer.copyright")}
 							</p>
 						</div>

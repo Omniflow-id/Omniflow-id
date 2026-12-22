@@ -8,6 +8,7 @@ import {
 	Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "../../../../components/Link";
 
 const featureKeys = [
 	"mobileApp",
@@ -28,7 +29,7 @@ const featureColors = [
 ];
 
 export default function Features() {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 
 	return (
 		<section className="section-enterprise bg-white">
@@ -44,6 +45,16 @@ export default function Features() {
 					<p className="text-xl text-enterprise-secondary max-w-3xl mx-auto">
 						{t("xrm.features.subtitle")}
 					</p>
+					{i18n.language === "id" && (
+						<p className="mt-6 text-enterprise-secondary">
+							<Link
+								to="/id/blog/crm-adalah"
+								className="font-semibold text-blue-700 underline hover:text-blue-800"
+							>
+								{t("xrm.crmGuide")}
+							</Link>
+						</p>
+					)}
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -69,9 +80,9 @@ export default function Features() {
 									{t(`xrm.features.${featureKey}.description`)}
 								</p>
 								<ul className="space-y-2">
-									{benefitsArray.map((benefit: string, idx: number) => (
+									{benefitsArray.map((benefit: string) => (
 										<li
-											key={idx}
+											key={benefit}
 											className="flex items-center text-sm text-enterprise-muted"
 										>
 											<CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />

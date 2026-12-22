@@ -1,15 +1,10 @@
 import { ArrowLeft, Home, Search } from "lucide-react";
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import SEOHead from "../components/SEOHead";
 
 export default function NotFoundPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
-
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
 
 	const getCurrentLang = () => {
 		const match = location.pathname.match(/^\/(en|id|zh)/);
@@ -49,14 +44,14 @@ export default function NotFoundPage() {
 							</div>
 
 							<div className="flex flex-col sm:flex-row gap-4 justify-center">
-								<button
+								<button type="button"
 									onClick={() => navigate(-1)}
 									className="btn-cta-light flex items-center justify-center"
 								>
 									<ArrowLeft className="mr-2 h-5 w-5" />
 									Go Back
 								</button>
-								<button
+								<button type="button"
 									onClick={() => navigate(homePath)}
 									className="btn-primary flex items-center justify-center"
 								>

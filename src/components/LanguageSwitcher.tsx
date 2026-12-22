@@ -1,7 +1,7 @@
 import { ChevronDown, Globe } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { getCurrentLocaleFromPath, type WebsiteLocale } from "../lib/website";
 
 const languages = [

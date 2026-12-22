@@ -18,11 +18,11 @@ export default function CTASection() {
 							{t("paymentGateway.cta.subtitle")}
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 mb-8">
-							<button className="btn-cta-light group">
+							<button type="button" className="btn-cta-light group">
 								{t("paymentGateway.cta.scheduleDemo")}
 								<ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
 							</button>
-							<button className="btn-cta-outline">
+							<button type="button" className="btn-cta-outline">
 								{t("paymentGateway.cta.contactSales")}
 							</button>
 						</div>

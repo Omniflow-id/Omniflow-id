@@ -3,7 +3,11 @@ export function formatDate(dateString: string): string {
 	if (dateString.includes("/") && dateString.includes(",")) {
 		const [datePart] = dateString.split(", ");
 		const [day, month, year] = datePart.split("/");
-		const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+		const date = new Date(
+			parseInt(year, 10),
+			parseInt(month, 10) - 1,
+			parseInt(day, 10)
+		);
 		return date.toLocaleDateString("en-US", {
 			year: "numeric",
 			month: "long",

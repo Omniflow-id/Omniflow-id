@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 // Module configs
 const modules = [
@@ -349,9 +349,9 @@ export default function Features() {
 \t\t\t\t\t\t\t\t\t{t(\`${m.key}.features.\${featureKey}.description\`)}
 \t\t\t\t\t\t\t\t</p>
 \t\t\t\t\t\t\t\t<ul className="space-y-2">
-\t\t\t\t\t\t\t\t\t{benefitsArray.map((benefit: string, idx: number) => (
+\t\t\t\t\t\t\t\t\t{benefitsArray.map((benefit: string) => (
 \t\t\t\t\t\t\t\t\t\t<li
-\t\t\t\t\t\t\t\t\t\t\tkey={idx}
+\t\t\t\t\t\t\t\t\t\t\tkey={benefit}
 \t\t\t\t\t\t\t\t\t\t\tclassName="flex items-center text-sm text-enterprise-muted"
 \t\t\t\t\t\t\t\t\t\t>
 \t\t\t\t\t\t\t\t\t\t\t<CheckCircle className="h-4 w-4 text-blue-500 mr-2 flex-shrink-0" />
@@ -411,7 +411,7 @@ ${m.screenshotImages.map(img => `\t\t{ image: "${img}" }`).join(',\n')}
 
 \t\t\t\t\t\treturn (
 \t\t\t\t\t\t\t<div
-\t\t\t\t\t\t\t\tkey={index}
+\t\t\t\t\t\t\t\tkey={screenshotKey}
 \t\t\t\t\t\t\t\tclassName={\`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center \${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}\`}
 \t\t\t\t\t\t\t>
 \t\t\t\t\t\t\t\t<div className={\`\${index % 2 === 1 ? "lg:col-start-2" : ""}\`}>
@@ -443,8 +443,8 @@ ${m.screenshotImages.map(img => `\t\t{ image: "${img}" }`).join(',\n')}
 \t\t\t\t\t\t\t\t\t\t</p>
 \t\t\t\t\t\t\t\t\t</div>
 \t\t\t\t\t\t\t\t\t<div className="grid grid-cols-2 gap-4">
-\t\t\t\t\t\t\t\t\t\t{featuresArray.map((feature: string, idx: number) => (
-\t\t\t\t\t\t\t\t\t\t\t<div key={idx} className="flex items-center space-x-3">
+\t\t\t\t\t\t\t\t\t\t{featuresArray.map((feature: string) => (
+\t\t\t\t\t\t\t\t\t\t\t<div key={feature} className="flex items-center space-x-3">
 \t\t\t\t\t\t\t\t\t\t\t\t<div className="w-2 h-2 bg-blue-600 rounded-full"></div>
 \t\t\t\t\t\t\t\t\t\t\t\t<span className="text-enterprise-muted font-medium">
 \t\t\t\t\t\t\t\t\t\t\t\t\t{feature}
@@ -590,16 +590,16 @@ export default function Testimonials() {
 \t\t\t\t</div>
 
 \t\t\t\t<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-\t\t\t\t\t{testimonials.map((testimonial, index) => (
-\t\t\t\t\t\t<div key={index} className="card-enterprise p-8 relative">
+\t\t\t\t\t{testimonials.map((testimonial) => (
+\t\t\t\t\t\t<div key={testimonial.author} className="card-enterprise p-8 relative">
 \t\t\t\t\t\t\t<div className="absolute top-6 right-6 text-blue-200">
 \t\t\t\t\t\t\t\t<Quote className="h-8 w-8" />
 \t\t\t\t\t\t\t</div>
 
 \t\t\t\t\t\t\t<div className="flex items-center mb-4">
-\t\t\t\t\t\t\t\t{[...Array(testimonial.rating)].map((_, i) => (
+\t\t\t\t\t\t\t\t{Array.from({ length: testimonial.rating }, (_, i) => i + 1).map((star) => (
 \t\t\t\t\t\t\t\t\t<Star
-\t\t\t\t\t\t\t\t\t\tkey={i}
+\t\t\t\t\t\t\t\t\t\tkey={star}
 \t\t\t\t\t\t\t\t\t\tclassName="h-5 w-5 text-yellow-400 fill-current"
 \t\t\t\t\t\t\t\t\t/>
 \t\t\t\t\t\t\t\t))}

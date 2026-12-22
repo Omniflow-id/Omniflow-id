@@ -36,7 +36,7 @@ export default function Screenshots() {
 				<div className="space-y-16">
 					{screenshots.map((screenshot, index) => (
 						<div
-							key={index}
+							key={screenshot.title}
 							className={`flex flex-col ${
 								index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
 							} gap-12 items-center`}
