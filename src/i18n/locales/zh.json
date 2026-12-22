@@ -2610,6 +2610,10 @@
           "text": "提交表单时，浏览器还会发送表单类型、可用的引荐页面信息，以及网址中包含的 utm_source、utm_medium 和 utm_campaign 参数。Worker 接收这些信息，但不会将其转发给 BeepBot。Worker 会根据 IP 地址限制提交频率。"
         },
         {
+          "heading": "免费 DISC 测试",
+          "text": "DISC 测试页面目前仅提供印尼语版本，会要求填写姓名和电子邮件。这些信息和您的答案经由 api.omniflow.id 的 Cloudflare Worker 发送到我们的测评应用 Profilex，并与结果一起最多保存 12 个月。Worker 将会话代码、邀请编号和同意选项保存约 30 天，并将经过编码的 IP 地址最多保存两天，用于限制测试次数。Cloudflare Turnstile 用于确认表单由真人填写。浏览器会在 localStorage 中保存会话代码和尚未发送的答案。如果您允许我们与您联系，姓名和电子邮件也会像联系表单一样通过 BeepBot 发送给团队。"
+        },
+        {
           "heading": "WhatsApp 和电子邮件",
           "text": "咨询表单会打开 WhatsApp 并生成草稿，内容包括姓名、电子邮箱和您填写的其他信息，例如公司、电话、模块和留言。如果联系表单提交失败，WhatsApp 按钮也会根据您的填写内容生成草稿。您自行决定是否在 WhatsApp 中发送。如果您向我们发送电子邮件，包括投递简历，我们会收到您的邮箱地址、正文和附件。"
         },
@@ -2660,6 +2664,10 @@
         {
           "heading": "按钮点击",
           "text": "网站不发送按钮点击数据，也不再读取或创建 omniflow_cta_session_id 会话标识。如果您访问过旧版网站，浏览器中可能仍保留这个键。"
+        },
+        {
+          "heading": "DISC 测试",
+          "text": "localStorage 中的 omniflow-tes-disc 键保存会话代码和尚未发送的答案，以便您继续测试。结果页面上的删除按钮会将其清除。测试表单会加载 Cloudflare Turnstile 以确认由真人填写，Cloudflare 可能使用自己的 cookie 或存储。"
         },
         {
           "heading": "第三方内容",

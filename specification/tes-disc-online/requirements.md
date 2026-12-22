@@ -1,6 +1,6 @@
 # Tes DISC gratis di omniflow.id
 
-Status: draf untuk review owner, 20 Des 2026, K1 dan K2 diputuskan owner 22 Des 2026. K3 sampai K7 menunggu konfirmasi. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
+Status: disetujui, sedang dibangun. K1 sampai K7 diputuskan owner 22 Des 2026. Dasar: Omniflow-id `82943d4`, Omniflow-Blog-v2 `c4f3cdf`, Omniflow-Profilex `94bd9f0`.
 
 ## Tujuan
 
@@ -22,8 +22,8 @@ Pengunjung omniflow.id bisa mengerjakan tes DISC gratis di `/id/tools/tes-disc-o
 2. **Halaman** mengirim form ke **api.omniflow.id** (Worker `Omniflow-Blog-v2`). Worker memeriksa Turnstile, batas laju per IP, dan persetujuan, lalu membuat undangan Profilex `delivery_mode: external` dengan API key milik Worker. Worker membuat `external_id` acak, menyimpan pemetaan sesi → `invitation_id` di D1, dan mengembalikan token sesi ke browser.
 3. **Pengunjung** menekan Mulai. Worker memanggil `exam/start`; halaman menampilkan soal `most_least` dan hitung mundur dari `server_now` dan `deadline_at`.
 4. Setiap pasangan jawaban lengkap disimpan otomatis lewat Worker (`PATCH exam/answers` dengan `expected_revision` dan `Idempotency-Key`). Muat ulang halaman atau tutup tab lalu kembali: sesi dilanjutkan dari snapshot Profilex.
-5. **Pengunjung** menekan Kirim. Halaman menunggu status `completed` (polling lewat Worker), lalu menampilkan hasil: gaya dominan, penjelasan, kekuatan, dan area pengembangan dari konten diagnostik Profilex, plus CTA "Pakai tes ini untuk rekrutmen" ke `/id/modules/profilex`.
-6. Kalau waktu habis, Profilex memfinalisasi jawaban tersimpan; halaman menampilkan hasil atau pesan `timed_out_empty`.
+5. **Pengunjung** menekan Kirim. Halaman menunggu status `completed` (polling lewat Worker), lalu menampilkan hasil: gaya dominan dan gaya kedua dengan penjelasannya, plus CTA "Pakai tes ini untuk rekrutmen" ke `/id/modules/profilex`.
+6. Kalau waktu habis, Profilex memfinalisasi jawaban tersimpan; halaman menampilkan pesan bahwa tes belum selesai.
 
 ## Contoh konkret
 
@@ -52,6 +52,11 @@ Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-013`).
 
 - **K1 Soal.** Pakai DISC yang sudah ada di Profilex, yaitu asesmen bawaan `disc` dari `db/seeders/data/assessment/disc_questions.json`. Tidak ada soal baru dan tidak ada perubahan di Profilex. Owner memutuskan ini setelah diberi tahu bahwa ke-24 soalnya isinya sama dengan soal dari dump Colagio dan izin pakainya tidak tercatat di repo.
 - **K2 Panjang tes.** Versi penuh apa adanya: 24 soal, 30 menit. Nama halaman "Tes DISC Gratis".
+- **K3 Hasil.** Halaman menampilkan gaya dominan dan gaya kedua dari `result_code` Profilex, tanpa kode atau skor mentah. DISC bawaan Profilex hanya punya label dan ringkasan per gaya, tanpa daftar kekuatan dan area pengembangan, jadi dua bagian itu tidak ditampilkan. Penjelasan tiap gaya memakai teks halaman hasil Profilex (`helpers/assessmentPresentation.js`). Bila waktu habis, halaman menampilkan pesan bahwa tes belum selesai.
+- **K4 Data dan retensi.** D1 menyimpan hash token sesi, `invitation_id`, persetujuan, dan hash IP. Baris sesi dihapus setelah 30 hari dan hash IP setelah satu hari oleh cron harian. Nama dan email dikirim ke Profilex dengan masa simpan 12 bulan. Peserta yang mencentang "boleh dihubungi" juga dikirim ke BeepBot. Owner menentukan organisasi Profilex pemilik undangan.
+- **K5 Batas laju.** 3 tes per jaringan per jam (IPv6 dihitung per /64) dan 100 tes per 24 jam. `429` dari Profilex diteruskan dengan `Retry-After`.
+- **K6 Webhook.** `https://api.omniflow.id/webhooks/profilex` memverifikasi tanda tangan lalu membalas `204`. Halaman membaca hasil lewat polling.
+- **K7 Key.** `PROFILEX_API_KEY`, `PROFILEX_WEBHOOK_SECRET`, dan `TURNSTILE_SECRET_KEY` menjadi secret Worker. Nilainya tidak ditampilkan ke agent.
 
 ## Kesiapan yang sudah dicek (22 Desember 2026)
 
@@ -62,8 +67,4 @@ Lihat [invariants.md](invariants.md) (`DISC-TOOL-001`–`DISC-TOOL-013`).
 
 ## Keputusan terbuka
 
-1. **K3 Hasil yang ditampilkan.** Rekomendasi: gaya dominan, penjelasan, kekuatan, dan area pengembangan dari `diagnostic` Profilex, tanpa skor mentah. Profilex tidak mengirim gaya pendukung. Bila waktu habis sebelum semua soal terisi, Profilex tidak mengirim penjelasan, jadi halaman menampilkan pesan bahwa tes belum lengkap.
-2. **K4 Data dan retensi.** Rekomendasi: D1 menyimpan token sesi, `invitation_id`, dan persetujuan, dihapus otomatis setelah 30 hari. Nama dan email dikirim ke Profilex. Peserta yang mencentang "boleh dihubungi" juga dikirim ke BeepBot seperti form kontak. Masa simpan di Profilex 12 bulan, dan owner menentukan organisasi Profilex pemilik undangan.
-3. **K5 Batas laju.** Rekomendasi: 3 tes per IP per jam dan 100 tes per hari. Perkiraan 24 simpan, 10 polling, dan 6 permintaan lain per tes, jadi sekitar 4.000 permintaan Worker per hari dari jatah gratis 100.000 per akun. Pemakaian akun saat ini harus dicek ulang sebelum deploy. Saat Profilex membalas `429`, Worker meneruskan `Retry-After` dan halaman mencoba lagi tanpa kehilangan jawaban.
-4. **K6 Webhook atau polling.** `callback_url` wajib saat membuat undangan. Rekomendasi: daftarkan `https://api.omniflow.id/webhooks/profilex` yang memverifikasi tanda tangan lalu membalas `200`, dan halaman membaca hasil lewat polling.
-5. **K7 API key dan Turnstile.** Owner membuat API client Profilex (scope `invitations` dan `exams:take`) serta widget Turnstile, lalu memasang keduanya sebagai secret Worker. Agent tidak melihat nilainya. Pekerjaan kode bisa mulai dengan Profilex tiruan sebelum key ada.
+- Profilex belum punya penghapusan otomatis setelah 12 bulan. Data tes pertama jatuh tempo Desember 2027.

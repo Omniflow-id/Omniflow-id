@@ -190,6 +190,7 @@ test("TOOLS-007: Sitemap menempatkan /id/tools* hanya di sitemap-id.xml tanpa hr
 		"https://omniflow.id/id/tools/umk/dki-jakarta",
 		"https://omniflow.id/id/tools/umk/bali",
 		"https://omniflow.id/id/tools/kalkulator-kompensasi-pkwt",
+		"https://omniflow.id/id/tools/tes-disc-online",
 		"https://omniflow.id/id/tools/surat-perpanjangan-kontrak",
 		"https://omniflow.id/id/tools/kalkulator-pesangon",
 		"https://omniflow.id/id/tools/kalkulator-lembur",

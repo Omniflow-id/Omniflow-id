@@ -2617,6 +2617,10 @@
           "text": "Saat Anda mengirim formulir, browser juga menyertakan jenis formulir, halaman perujuk jika tersedia, serta parameter utm_source, utm_medium, dan utm_campaign jika ada di URL. Worker menerima informasi ini tanpa meneruskannya ke BeepBot. Alamat IP dipakai untuk membatasi jumlah pengiriman."
         },
         {
+          "heading": "Tes DISC gratis",
+          "text": "Halaman Tes DISC meminta nama dan email. Data itu dan jawaban Anda dikirim melalui Cloudflare Worker di api.omniflow.id ke Profilex, aplikasi asesmen kami, dan disimpan bersama hasilnya paling lama 12 bulan. Worker menyimpan kode sesi, nomor undangan, dan pilihan persetujuan selama sekitar 30 hari, serta kode acak dari alamat IP paling lama dua hari untuk membatasi jumlah tes. Cloudflare Turnstile memeriksa bahwa formulir diisi manusia. Browser menyimpan kode sesi dan jawaban yang belum terkirim dalam localStorage. Jika Anda mengizinkan kami menghubungi Anda, nama dan email juga dikirim ke tim melalui BeepBot seperti formulir kontak."
+        },
+        {
           "heading": "WhatsApp dan email",
           "text": "Formulir konsultasi membuka WhatsApp dengan draf berisi nama, email, dan isian lain seperti perusahaan, telepon, modul, dan pesan. Jika pengiriman formulir kontak gagal, tombol WhatsApp juga membuka draf dari isian Anda. Anda sendiri yang memutuskan apakah akan mengirimnya di WhatsApp. Jika Anda mengirim email, termasuk CV untuk lamaran, kami menerima alamat pengirim, isi email, dan lampirannya."
         },
@@ -2667,6 +2671,10 @@
         {
           "heading": "Klik tombol",
           "text": "Situs tidak mengirim data klik tombol dan tidak lagi membaca atau membuat ID sesi omniflow_cta_session_id. Jika Anda pernah membuka versi lama, kunci tersebut mungkin masih ada di browser."
+        },
+        {
+          "heading": "Tes DISC",
+          "text": "Kunci omniflow-tes-disc di localStorage menyimpan kode sesi dan jawaban yang belum terkirim agar tes bisa dilanjutkan. Tombol hapus di halaman hasil menghilangkannya. Formulir tes memuat Cloudflare Turnstile untuk memeriksa pengisian oleh manusia, dan Cloudflare dapat menggunakan cookie atau penyimpanan sendiri."
         },
         {
           "heading": "Konten pihak ketiga",

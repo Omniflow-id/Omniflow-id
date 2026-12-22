@@ -89,6 +89,7 @@ export default [
 			"/id/tools/kalkulator-kompensasi-pkwt",
 			"pages/tools/KalkulatorKompensasiPkwt.tsx"
 		),
+		route("/id/tools/tes-disc-online", "pages/tools/TesDiscOnline.tsx"),
 		route("/id/tools/umk", "pages/tools/UmkList.tsx"),
 		route("/id/tools/umk/:slug", "pages/tools/UmkRegion.tsx"),
 	]),

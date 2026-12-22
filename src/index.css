@@ -384,6 +384,47 @@
 		@apply flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2;
 	}
 
+	/* Soal DISC: tiap sel radio selebar jari */
+	.disc-options {
+		@apply mt-3 w-full border-b border-slate-200;
+	}
+
+	.disc-options thead th {
+		@apply px-1 py-2 text-center text-xs font-medium text-slate-600 first:px-0 first:text-left;
+	}
+
+	.disc-options tbody th {
+		@apply w-full border-t border-slate-200 py-2 pr-3 text-left font-medium text-slate-900;
+	}
+
+	.disc-options td {
+		@apply border-t border-slate-200 p-0;
+	}
+
+	.disc-options td label {
+		@apply flex min-h-12 w-18 cursor-pointer items-center justify-center rounded-md hover:bg-blue-50 has-checked:bg-blue-100 has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-blue-600;
+	}
+
+	.disc-options input {
+		@apply h-5 w-5 cursor-pointer accent-blue-700 outline-none;
+	}
+
+	.disc-numbers {
+		@apply mt-3 grid grid-cols-6 gap-2 lg:grid-cols-8;
+	}
+
+	.disc-numbers button {
+		@apply h-11 w-full cursor-pointer rounded-md border border-slate-500 bg-white font-medium text-slate-700 tabular-nums transition-colors hover:border-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-9;
+	}
+
+	.disc-numbers button[data-answered="true"] {
+		@apply border-blue-700 bg-blue-700 text-white;
+	}
+
+	.disc-numbers button[aria-current] {
+		@apply ring-2 ring-slate-900 ring-offset-2 ring-offset-slate-50;
+	}
+
 	/* Lembar surat dan slip */
 	.tool-sheet {
 		@apply rounded-md border border-slate-200 bg-white p-5 text-slate-900 shadow-sm sm:p-7 print:rounded-none print:border-0 print:p-0 print:shadow-none;
