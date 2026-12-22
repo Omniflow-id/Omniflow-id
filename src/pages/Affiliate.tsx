@@ -1,4 +1,4 @@
-import { Award, BadgePercent, Globe, Infinity, Shield, Star, TrendingUp, Users, Zap } from "lucide-react";
+import { Award, BadgePercent, Globe, Infinity as InfinityIcon, Shield, Star, TrendingUp, Users, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../components/SEOHead";
 import StructuredData from "../components/StructuredData";
@@ -6,19 +6,19 @@ import StructuredData from "../components/StructuredData";
 export default function AffiliatePage() {
   const { t } = useTranslation();
 
-  const tiers: Array<{ name: string; mods: string; pct: string; desc: string; featured?: boolean }> = t("affiliate.tiers.items", { returnObjects: true }) as any;
-  const schemes: Array<{ icon: string; title: string; desc: string; audience: string }> = t("affiliate.schemes.items", { returnObjects: true }) as any;
-  const benefits: Array<{ icon: string; title: string; desc: string }> = t("affiliate.benefits.items", { returnObjects: true }) as any;
-  const steps: Array<{ step: string; title: string; desc: string }> = t("affiliate.steps.items", { returnObjects: true }) as any;
-  const faq: Array<{ q: string; a: string }> = t("affiliate.faq.items", { returnObjects: true }) as any;
-  const testimonials: Array<{ quote: string; name: string; role: string }> = t("affiliate.testimonials.items", { returnObjects: true }) as any;
+  const tiers = t("affiliate.tiers.items", { returnObjects: true }) as Array<{ name: string; mods: string; pct: string; desc: string; featured?: boolean }>;
+  const schemes = t("affiliate.schemes.items", { returnObjects: true }) as Array<{ icon: string; title: string; desc: string; audience: string }>;
+  const benefits = t("affiliate.benefits.items", { returnObjects: true }) as Array<{ icon: string; title: string; desc: string }>;
+  const steps = t("affiliate.steps.items", { returnObjects: true }) as Array<{ step: string; title: string; desc: string }>;
+  const faq = t("affiliate.faq.items", { returnObjects: true }) as Array<{ q: string; a: string }>;
+  const testimonials = t("affiliate.testimonials.items", { returnObjects: true }) as Array<{ quote: string; name: string; role: string }>;
 
   const iconMap: Record<string, React.ReactNode> = {
     TrendingUp: <TrendingUp className="w-6 h-6 text-blue-600" />,
     Users: <Users className="w-6 h-6 text-blue-600" />,
     Zap: <Zap className="w-6 h-6 text-blue-600" />,
     Shield: <Shield className="w-6 h-6 text-blue-600" />,
-    Infinity: <Infinity className="w-6 h-6 text-blue-600" />,
+    Infinity: <InfinityIcon className="w-6 h-6 text-blue-600" />,
     Globe: <Globe className="w-6 h-6 text-blue-600" />,
     Award: <Award className="w-6 h-6 text-blue-600" />,
     BadgePercent: <BadgePercent className="w-6 h-6 text-blue-600" />,
@@ -98,7 +98,7 @@ export default function AffiliatePage() {
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
-                  <Infinity className="w-6 h-6 text-emerald-300" />
+                  <InfinityIcon className="w-6 h-6 text-emerald-300" />
                 </div>
                 <div className="text-2xl font-bold text-white">{t("common.affiliate")}</div>
                 <div className="text-sm text-blue-200/70">{t("affiliate.hero.stats.lifetime")}</div>
@@ -130,9 +130,9 @@ export default function AffiliatePage() {
               <p className="text-enterprise-secondary text-lg max-w-2xl mx-auto">{t("affiliate.tiers.subtitle")}</p>
             </div>
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {Array.isArray(tiers) && tiers.map((tier, i) => (
+              {Array.isArray(tiers) && tiers.map((tier) => (
                 <div
-                  key={i}
+                  key={tier.name}
                   className={`relative rounded-2xl p-6 text-center transition-shadow ${
                     tier.featured
                       ? "bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-xl shadow-emerald-500/25 scale-105 border-2 border-emerald-400"
@@ -170,8 +170,8 @@ export default function AffiliatePage() {
               <p className="text-enterprise-secondary text-lg max-w-2xl mx-auto">{t("affiliate.schemes.subtitle")}</p>
             </div>
             <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {Array.isArray(schemes) && schemes.map((s, i) => (
-                <div key={i} className="card-enterprise p-6 text-center hover:shadow-enterprise-lg transition-shadow">
+              {Array.isArray(schemes) && schemes.map((s) => (
+                <div key={s.title} className="card-enterprise p-6 text-center hover:shadow-enterprise-lg transition-shadow">
                   <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-blue-50 flex items-center justify-center">
                     {iconMap[s.icon]}
                   </div>
@@ -194,8 +194,8 @@ export default function AffiliatePage() {
               <p className="text-enterprise-secondary text-lg max-w-2xl mx-auto">{t("affiliate.benefits.subtitle")}</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {Array.isArray(benefits) && benefits.map((b, i) => (
-                <div key={i} className="flex gap-4 p-5 bg-white rounded-xl border border-slate-100">
+              {Array.isArray(benefits) && benefits.map((b) => (
+                <div key={b.title} className="flex gap-4 p-5 bg-white rounded-xl border border-slate-100">
                   <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center">
                     {iconMap[b.icon]}
                   </div>
@@ -217,8 +217,8 @@ export default function AffiliatePage() {
               <p className="text-enterprise-secondary text-lg max-w-2xl mx-auto">{t("affiliate.steps.subtitle")}</p>
             </div>
             <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              {Array.isArray(steps) && steps.map((s, i) => (
-                <div key={i} className="text-center">
+              {Array.isArray(steps) && steps.map((s) => (
+                <div key={s.title} className="text-center">
                   <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-blue-500/25">
                     {s.step}
                   </div>
@@ -237,8 +237,8 @@ export default function AffiliatePage() {
               <h2 className="text-enterprise-primary text-3xl lg:text-4xl font-bold mb-4">{t("affiliate.faq.title")}</h2>
             </div>
             <div className="max-w-3xl mx-auto space-y-4">
-              {Array.isArray(faq) && faq.map((item, i) => (
-                <details key={i} className="group bg-white rounded-xl border border-slate-200 p-5 cursor-pointer">
+              {Array.isArray(faq) && faq.map((item) => (
+                <details key={item.q} className="group bg-white rounded-xl border border-slate-200 p-5 cursor-pointer">
                   <summary className="flex items-center justify-between font-semibold text-slate-900 list-none">
                     {item.q}
                     <span className="text-blue-500 group-open:rotate-180 transition-transform">&#9660;</span>
@@ -257,11 +257,11 @@ export default function AffiliatePage() {
               <h2 className="text-enterprise-primary text-3xl lg:text-4xl font-bold mb-4">{t("affiliate.testimonials.title")}</h2>
             </div>
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {Array.isArray(testimonials) && testimonials.map((tItem, i) => (
-                <div key={i} className="card-enterprise p-6">
+              {Array.isArray(testimonials) && testimonials.map((tItem) => (
+                <div key={tItem.name} className="card-enterprise p-6">
                   <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, j) => (
-                      <Star key={j} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    {Array.from({ length: 5 }, (_, i) => i + 1).map((star) => (
+                      <Star key={star} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
                   <p className="text-slate-600 italic mb-4">"{tItem.quote}"</p>

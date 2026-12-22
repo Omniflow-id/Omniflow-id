@@ -31,7 +31,7 @@ export default function FAQ() {
 
 				<div className="max-w-4xl mx-auto space-y-4">
 					{faqKeys.map((faqKey, index) => (
-						<div key={index} className="card-enterprise overflow-hidden">
+						<div key={faqKey} className="card-enterprise overflow-hidden">
 							<button type="button"
 								className="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-blue-50 transition-colors"
 								onClick={() => setOpenIndex(openIndex === index ? null : index)}

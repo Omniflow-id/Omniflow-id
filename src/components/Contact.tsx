@@ -67,10 +67,10 @@ export default function Contact() {
 						<form className="space-y-6 relative z-10">
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-name" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.name")}
 									</label>
-									<input
+									<input id="contact-name"
 										type="text"
 										className="form-input"
 										placeholder={t("contact.form.namePlaceholder")}
@@ -78,10 +78,10 @@ export default function Contact() {
 									/>
 								</div>
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-email" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.email")}
 									</label>
-									<input
+									<input id="contact-email"
 										type="email"
 										className="form-input"
 										placeholder={t("contact.form.emailPlaceholder")}
@@ -92,20 +92,20 @@ export default function Contact() {
 
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-company" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.company")}
 									</label>
-									<input
+									<input id="contact-company"
 										type="text"
 										className="form-input"
 										placeholder={t("contact.form.companyPlaceholder")}
 									/>
 								</div>
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-phone" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.phone")}
 									</label>
-									<input
+									<input id="contact-phone"
 										type="tel"
 										className="form-input"
 										placeholder={t("contact.form.phonePlaceholder")}
@@ -115,20 +115,20 @@ export default function Contact() {
 
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-jobTitle" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.jobTitle")}
 									</label>
-									<input
+									<input id="contact-jobTitle"
 										type="text"
 										className="form-input"
 										placeholder={t("contact.form.jobTitlePlaceholder")}
 									/>
 								</div>
 								<div>
-									<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label htmlFor="contact-companySize" className="form-label block text-sm font-bold text-slate-700 mb-2">
 										{t("contact.form.companySize")}
 									</label>
-									<select className="form-select">
+									<select id="contact-companySize" className="form-select">
 										<option value="">{t("contact.form.selectCompanySize")}</option>
 										<option value="1-10">{t("contact.form.companySizes.small")}</option>
 										<option value="11-50">{t("contact.form.companySizes.medium")}</option>
@@ -140,10 +140,10 @@ export default function Contact() {
 							</div>
 
 							<div>
-								<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+								<label htmlFor="contact-subject" className="form-label block text-sm font-bold text-slate-700 mb-2">
 									{t("contact.form.subject")}
 								</label>
-								<select className="form-select" required>
+								<select id="contact-subject" className="form-select" required>
 									<option value="">{t("contact.form.selectSubject")}</option>
 									<option value="general">{t("contact.form.subjects.general")}</option>
 									<option value="demo">{t("contact.form.subjects.demo")}</option>
@@ -156,10 +156,10 @@ export default function Contact() {
 							</div>
 
 							<div>
-								<label className="form-label block text-sm font-bold text-slate-700 mb-2">
+								<label htmlFor="contact-message" className="form-label block text-sm font-bold text-slate-700 mb-2">
 									{t("contact.form.message")}
 								</label>
-								<textarea
+								<textarea id="contact-message"
 									rows={4}
 									className="form-textarea"
 									placeholder={t("contact.form.messagePlaceholder")}

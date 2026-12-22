@@ -46,7 +46,7 @@ export default function Screenshots() {
 
 						return (
 							<div
-								key={index}
+								key={screenshotKey}
 								className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}
 							>
 								<div className={`${index % 2 === 1 ? "lg:col-start-2" : ""}`}>
@@ -78,8 +78,8 @@ export default function Screenshots() {
 										</p>
 									</div>
 									<div className="grid grid-cols-2 gap-4">
-										{featuresArray.map((feature: string, idx: number) => (
-											<div key={idx} className="flex items-center space-x-3">
+										{featuresArray.map((feature: string) => (
+											<div key={feature} className="flex items-center space-x-3">
 												<div className="w-2 h-2 bg-blue-600 rounded-full"></div>
 												<span className="text-enterprise-muted font-medium">
 													{feature}

@@ -64,9 +64,9 @@ export default function Features() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-					{features.map((feature, index) => (
+					{features.map((feature) => (
 						<div
-							key={index}
+							key={feature.key}
 							className="group p-8 bg-white rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-enterprise transition-all duration-300"
 						>
 							<div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 transition-colors">

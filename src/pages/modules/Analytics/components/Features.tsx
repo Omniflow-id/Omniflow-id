@@ -66,9 +66,9 @@ export default function Features() {
 									{t(`analytics.integrations.${featureKey}.desc`, "Comprehensive data integration built securely for your business.")}
 								</p>
 								<ul className="space-y-3 mt-auto pt-6 border-t border-gray-100">
-									{benefits.map((benefit: string, idx: number) => (
+									{benefits.map((benefit: string) => (
 										<li
-											key={idx}
+											key={benefit}
 											className="flex items-center text-sm font-medium text-slate-700"
 										>
 											<CheckCircle className="h-5 w-5 text-emerald-500 mr-3 flex-shrink-0" />

@@ -47,9 +47,9 @@ export default function Benefits() {
 				</div>
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-					{benefits.map((benefit, index) => (
+					{benefits.map((benefit) => (
 						<div
-							key={index}
+							key={benefit.key}
 							className="text-center p-8 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl"
 						>
 							<div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
