@@ -213,7 +213,7 @@ export default function SuratPerpanjanganKontrakPage() {
 		<>
 			<SEOHead
 				title="Surat Perpanjangan Kontrak Kerja PKWT | Generator Gratis"
-				description="Buat surat perpanjangan kontrak kerja, surat kontrak tidak diperpanjang, atau surat permohonan perpanjang kontrak dari karyawan PKWT. Cek batas 7 hari, lalu cetak atau simpan PDF."
+				description="Buat surat perpanjangan kontrak kerja PKWT, surat kontrak tidak diperpanjang, atau surat permohonan dari karyawan. Cek batas 7 hari, lalu cetak atau simpan PDF."
 				keywords="surat perpanjang kontrak kerja, surat perpanjangan kontrak kerja, contoh surat perpanjangan kontrak, surat tidak perpanjang kontrak kerja, surat lamaran perpanjang kontrak, surat permohonan perpanjangan kontrak kerja, perpanjangan pkwt"
 				type="website"
 			/>

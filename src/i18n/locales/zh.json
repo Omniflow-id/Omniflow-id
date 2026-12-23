@@ -768,6 +768,9 @@
     }
   },
   "commerce": {
+    "seo": {
+      "description": "Omniflow电商平台为管理您的在线商店提供综合解决方案。在一个易于使用的平台上管理产品、库存、订单和付款，并与您的ERP系统无缝集成。"
+    },
     "hero": {
       "badge": "电商平台",
       "title": "综合在线商店平台",
@@ -1401,6 +1404,9 @@
     }
   },
   "lmsModule": {
+    "seo": {
+      "description": "通过我们全面的LMS转变您的培训和评估计划。创建测验、管理题库、跟踪学习者进度，并提供引人入胜的学习体验。"
+    },
     "hero": {
       "badge": "学习管理系统",
       "title": "Omniflow LMS - 完整学习平台",
@@ -2560,6 +2566,7 @@
     "careers": {
       "title": "加入 Omniflow",
       "description": "Omniflow 目前没有开放招聘的职位。",
+      "seoDescription": "Omniflow 目前没有开放招聘的职位。您仍可通过电子邮件投递简历，并注明感兴趣的职位。",
       "apply": "想投递简历？",
       "instructions": "请通过电子邮件发送简历，邮件主题为“Lamaran – <职位>”。请将 <职位> 替换为您感兴趣的职位名称。"
     },
@@ -2676,6 +2683,9 @@
     "copyright": "版权所有。"
   },
   "analytics": {
+    "seo": {
+      "description": "汇总 BCA、Shopee、Majoo、Moka 和 OrderOnline 等业务应用中的销售、订单和付款报告。"
+    },
     "hero": {
       "imageAlt": "展示实时业务集成和 KPI 趋势的分析仪表盘",
       "title": "销售与付款分析",

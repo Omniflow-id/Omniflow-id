@@ -776,6 +776,9 @@
     }
   },
   "commerce": {
+    "seo": {
+      "description": "Kelola produk, stok, pesanan, dan pembayaran toko online di Omniflow E-Commerce, platform yang mudah digunakan dan terhubung dengan sistem ERP Anda."
+    },
     "hero": {
       "badge": "E-Commerce Platform",
       "title": "Platform Toko Online Terintegrasi",
@@ -1410,6 +1413,9 @@
     }
   },
   "lmsModule": {
+    "seo": {
+      "description": "LMS Omniflow untuk pelatihan dan asesmen. Buat kuis, kelola bank soal, dan lacak kemajuan peserta dalam satu platform pembelajaran."
+    },
     "hero": {
       "badge": "Learning Management System",
       "title": "Omniflow LMS - Platform Pembelajaran Lengkap",
@@ -2566,6 +2572,7 @@
     "careers": {
       "title": "Karier di Omniflow",
       "description": "Saat ini belum ada lowongan terbuka di Omniflow.",
+      "seoDescription": "Saat ini belum ada lowongan terbuka di Omniflow. Anda tetap bisa mengirim CV lewat email untuk posisi yang diminati.",
       "apply": "Ingin mengirim CV?",
       "instructions": "Kirim CV melalui email dengan subjek “Lamaran – <posisi>”. Ganti <posisi> dengan nama pekerjaan yang Anda minati."
     },
@@ -2639,7 +2646,7 @@
     },
     "cookies": {
       "title": "Cookie dan Penyimpanan Browser",
-      "description": "Situs omniflow.id tidak memasang cookie pelacak atau menjalankan analitik pihak ketiga. Kami menggunakan penyimpanan lokal browser untuk mengingat bahasa pilihan Anda.",
+      "description": "Situs omniflow.id tidak memasang cookie pelacak atau menjalankan analitik pihak ketiga. Kami memakai penyimpanan lokal browser untuk mengingat bahasa pilihan Anda.",
       "sections": [
         {
           "heading": "Pilihan bahasa",
@@ -2682,6 +2689,9 @@
     "copyright": "Hak cipta dilindungi."
   },
   "analytics": {
+    "seo": {
+      "description": "Laporan penjualan, pesanan, dan pembayaran dari aplikasi bisnis Anda, termasuk BCA, Shopee, Majoo, Moka, dan OrderOnline."
+    },
     "title": "Analitik dan integrasi",
     "subtitle": "Laporan penjualan, pesanan, dan pembayaran dari aplikasi bisnis Anda.",
     "badge": "Platform Analitik Lanjutan",

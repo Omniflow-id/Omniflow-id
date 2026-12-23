@@ -177,7 +177,7 @@ export default function KalkulatorLemburPage() {
 		<>
 			<SEOHead
 				title="Kalkulator Lembur: Cara Hitung Lembur per Jam sesuai UU 27/2026"
-				description="Hitung upah lembur per jam di hari kerja, hari istirahat, dan hari libur resmi. Rumus UU 27/2026 Pasal 116 dan PP 35/2021, untuk 5 atau 6 hari kerja. Gratis dan dihitung di browser."
+				description="Hitung upah lembur per jam di hari kerja, hari istirahat, dan libur resmi. Rumus UU 27/2026 dan PP 35/2021, untuk 5 atau 6 hari kerja. Gratis di browser."
 				keywords="kalkulator lembur, perhitungan lembur, hitung lembur, cara hitung lembur per jam, rumus lembur, lembur hari libur"
 				type="website"
 			/>

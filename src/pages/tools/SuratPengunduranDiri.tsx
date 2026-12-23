@@ -134,7 +134,7 @@ export default function SuratPengunduranDiriPage() {
 		<>
 			<SEOHead
 				title="Surat Pengunduran Diri & Surat Resign | Generator Gratis"
-				description="Buat surat pengunduran diri kerja atau surat resign dengan contoh dan pratinjau langsung. Isi data, periksa jarak pemberitahuan, lalu cetak atau simpan PDF tanpa daftar."
+				description="Buat surat pengunduran diri kerja atau surat resign dengan contoh dan pratinjau langsung. Periksa jarak pemberitahuan, lalu cetak atau simpan PDF tanpa daftar."
 				keywords="surat pengunduran diri, contoh surat pengunduran diri, surat resign, contoh surat resign, surat pengunduran diri kerja, surat resign kerja"
 				type="website"
 			/>

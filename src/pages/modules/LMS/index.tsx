@@ -12,7 +12,7 @@ export default function LMSPage() {
 		<>
 			<SEOHead
 				title={t("lmsModule.hero.title")}
-				description={t("lmsModule.hero.subtitle")}
+				description={t("lmsModule.seo.description")}
 				keywords="LMS, Learning Management System, Assessment, Quiz, Question Bank, Online Learning, Education Platform, Training, Corporate Learning, E-Learning, aplikasi pembelajaran online, software e-learning Indonesia, sistem training karyawan, aplikasi ujian online, platform pelatihan perusahaan, ERP sekolah, software pembelajaran digital"
 				type="website"
 			/>

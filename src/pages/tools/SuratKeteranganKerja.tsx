@@ -92,7 +92,7 @@ export default function SuratKeteranganKerjaPage() {
 		<>
 			<SEOHead
 				title="Surat Keterangan Kerja Online Gratis | Buat & Cetak PDF"
-				description="Buat surat keterangan kerja untuk karyawan aktif atau paklaring untuk karyawan yang sudah berhenti. Pratinjau langsung, lalu cetak atau simpan sebagai PDF di browser tanpa login."
+				description="Buat surat keterangan kerja untuk karyawan aktif atau paklaring untuk karyawan yang sudah berhenti. Cetak atau simpan sebagai PDF tanpa login."
 				keywords="surat keterangan kerja, contoh surat keterangan kerja, paklaring"
 				type="website"
 			/>

@@ -138,7 +138,11 @@ export default function FooterPage() {
 
 	return (
 		<>
-			<SEOHead title={title} description={description} type="website" />
+			<SEOHead
+				title={title}
+				description={t(`footerPages.${page}.seoDescription`, description)}
+				type="website"
+			/>
 			<section className="section-hero pb-12 lg:pb-16">
 				<div className="container-enterprise">
 					<h1 className="max-w-4xl text-balance text-enterprise-primary">
