@@ -1,12 +1,9 @@
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
-import Benefits from "./components/Benefits";
-import CTASection from "./components/CTASection";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
-import Screenshots from "./components/Screenshots";
-import Testimonials from "./components/Testimonials";
 
 export default function AssetManagementPage() {
 	const { t } = useTranslation();
@@ -54,10 +51,11 @@ export default function AssetManagementPage() {
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Screenshots />
-				<Benefits />
-				<Testimonials />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="assetManagement"
+					benefits={["efficiency", "accuracy", "cost", "visibility"]}
+					examples={["tracking", "maintenance", "reporting"]}
+				/>
 			</div>
 		</>
 	);

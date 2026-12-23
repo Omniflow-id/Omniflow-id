@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
-import Benefits from "./components/Benefits";
-import CTASection from "./components/CTASection";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
 
@@ -54,8 +53,15 @@ export default function PaymentGatewayPage() {
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Benefits />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="paymentGateway"
+					benefits={[
+						"conversion",
+						"fastSettlement",
+						"fraudProtection",
+						"compliance",
+					]}
+				/>
 			</div>
 		</>
 	);

@@ -1,12 +1,9 @@
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
+import StructuredData from "../../../components/StructuredData";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
-import Screenshots from "./components/Screenshots";
-import Benefits from "./components/Benefits";
-import Testimonials from "./components/Testimonials";
-import CTASection from "./components/CTASection";
-import StructuredData from "../../../components/StructuredData";
 
 export default function AnalyticsPage() {
 	const { t } = useTranslation();
@@ -16,14 +13,20 @@ export default function AnalyticsPage() {
 			<SEOHead
 				title={t("analytics.title", "Analytics & Integrations - Omniflow")}
 				description={t("analytics.subtitle", "Integrated Analytics Solutions")}
-				keywords={t("analytics.keywords", "Analytics, BCA, OrderOnline, Majoo, Moka, Integrations, Dashboard, Enterprise Analytics")}
+				keywords={t(
+					"analytics.keywords",
+					"Analytics, BCA, OrderOnline, Majoo, Moka, Integrations, Dashboard, Enterprise Analytics"
+				)}
 				type="website"
 			/>
 			<StructuredData
 				type="SoftwareApplication"
 				data={{
 					name: "Omniflow Analytics",
-					description: t("analytics.subtitle", "Integrated Analytics Solutions"),
+					description: t(
+						"analytics.subtitle",
+						"Integrated Analytics Solutions"
+					),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
 					offers: {
@@ -38,7 +41,7 @@ export default function AnalyticsPage() {
 						"Majoo Integration",
 						"Moka Integration",
 						"Shopee Integration",
-						"Custom API Integration"
+						"Custom API Integration",
 					],
 				}}
 			/>
@@ -46,17 +49,21 @@ export default function AnalyticsPage() {
 				type="Service"
 				data={{
 					name: "Enterprise Analytics Integration Hub",
-					description: t("analytics.subtitle", "Integrated Analytics Solutions"),
+					description: t(
+						"analytics.subtitle",
+						"Integrated Analytics Solutions"
+					),
 					serviceType: "Data Analytics Platform",
 				}}
 			/>
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Screenshots />
-				<Benefits />
-				<Testimonials />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="analytics"
+					benefits={["b1", "b2", "b3", "b4"]}
+					examples={["f1", "f2"]}
+				/>
 			</div>
 		</>
 	);

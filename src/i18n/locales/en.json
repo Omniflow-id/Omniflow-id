@@ -86,23 +86,26 @@
     },
     "exploreAll": "Explore all modules",
     "megaMenuTitle": "Our Modules",
-    "megaMenuSubtitle": "26 modules ready to power your business. Pick a category to get started."
+    "megaMenuSubtitle": "26 modules ready to power your business. Pick a category to get started.",
+    "menu": "Main menu",
+    "skip": "Skip to content"
   },
   "hero": {
-    "title": "Integrated ERP Solutions for Business Transformation",
-    "subtitle": "Streamline operations and accelerate growth with Omniflow's smart ERP ecosystem designed for your organization.",
-    "trustedBy": "Trusted by 10,000+ Businesses",
-    "startJourney": "Start Your Journey",
-    "watchDemo": "Watch Demo",
-    "stats": {
-      "uptime": "Uptime SLA",
-      "users": "Active Users",
-      "support": "Support"
+    "title": "One ERP for your whole team",
+    "subtitle": "Omniflow connects sales, inventory, accounting and HR. Start with the modules your team needs today.",
+    "viewModules": "View modules",
+    "links": {
+      "sales": "Sales",
+      "inventory": "Inventory",
+      "pos": "Point of sale",
+      "accounting": "Accounting",
+      "hris": "HRIS",
+      "analytics": "Analytics"
     }
   },
   "modulesPage": {
-    "title": "Unified Business Solutions",
-    "subtitle": "Scale your enterprise with our comprehensive suite of integrated ERP modules. Tailored to meet unique operational challenges across every department.",
+    "title": "Omniflow ERP modules",
+    "subtitle": "Explore the tools for each part of your business, from payroll to customer bookings.",
     "badge": "26 Modules Available",
     "getStarted": "Get Started",
     "modules": {
@@ -132,7 +135,12 @@
       "profilex": "MBTI, DISC, and custom psychological assessments with auto-grading.",
       "propertyManagement": "Integrated property management for landlords and property managers.",
       "simklinik": "Clinic information system with EMR, pharmacy, and billing."
-    }
+    },
+    "viewFeatures": "View features",
+    "examples": "How teams use it",
+    "demoTitle": "Talk through your team’s needs",
+    "demoIntro": "Book a demo to see how Omniflow works, or contact sales about pricing and implementation.",
+    "customers": "Customer experiences"
   },
   "industriesPage": {
     "badge": "Industries We Support",
@@ -262,8 +270,8 @@
     }
   },
   "integrationsPage": {
-    "title": "Seamless Ecosystem Integration",
-    "subtitle": "Power your business by connecting Omniflow to your favorite global platforms. Enjoy real-time data synchronization for smarter, more efficient workflows.",
+    "title": "Omniflow integrations",
+    "subtitle": "Connect the apps your team already uses to keep sales, accounting and operations data in sync.",
     "badge": "50+ Integrations",
     "getStarted": "Get Started",
     "cta": {
@@ -309,8 +317,8 @@
     }
   },
   "modules": {
-    "title": "Comprehensive Business Solutions",
-    "subtitle": "From HR and Document management to AI-powered analytics, our 18 integrated modules work seamlessly together to power your entire business ecosystem.",
+    "title": "Find modules by team",
+    "subtitle": "Choose a category, then select a module to see how it works.",
     "badge": "26 Integrated Modules",
     "hris": {
       "name": "HRIS",
@@ -398,44 +406,26 @@
     }
   },
   "advantages": {
-    "title": "Why Choose Omniflow.id?",
-    "subtitle": "Join thousands of forward-thinking companies that have transformed their operations with our enterprise-grade solutions.",
-    "allInOne": {
-      "title": "All-in-One Solution",
-      "description": "Integrate all business processes in a single platform, eliminating the need for multiple software solutions.",
-      "stat": "90% reduction in software complexity"
+    "title": "How teams use Omniflow",
+    "viewIndustries": "Explore industries",
+    "inventory": {
+      "title": "Check stock across locations",
+      "description": "When an order comes in, the warehouse team can check how much stock each location has."
     },
-    "analytics": {
-      "title": "Real-time Analytics",
-      "description": "Access comprehensive business insights and reports in real-time for better decision-making.",
-      "stat": "3x faster decision making"
+    "accounting": {
+      "title": "Track customer invoices",
+      "description": "Finance teams issue invoices and check payments in the same set of books."
     },
-    "scalable": {
-      "title": "Scalable Architecture",
-      "description": "Grow your business without worrying about system limitations. Our platform scales with you.",
-      "stat": "Supports 100K+ users"
-    },
-    "costEffective": {
-      "title": "Cost-Effective",
-      "description": "Reduce operational costs by streamlining processes and eliminating redundant systems.",
-      "stat": "40% cost reduction average"
-    },
-    "productivity": {
-      "title": "Enhanced Productivity",
-      "description": "Automate routine tasks and improve team collaboration across departments.",
-      "stat": "60% productivity increase"
-    },
-    "security": {
-      "title": "Security First",
-      "description": "Enterprise-grade security measures to protect your sensitive business data.",
-      "stat": "ISO 27001 certified"
+    "hris": {
+      "title": "Prepare monthly payroll",
+      "description": "HR reviews attendance, leave and pay components before running payroll."
     }
   },
   "faq": {
-    "title": "Got Questions? We Have Answers",
+    "title": "Frequently asked questions",
     "subtitle": "Find answers to common questions about our platform, implementation, and support services.",
     "badge": "Frequently Asked Questions",
-    "contactExperts": "Contact Our Experts",
+    "contactExperts": "Ask our team",
     "stillHaveQuestions": "Still have questions? Our team is here to help.",
     "questions": {
       "difference": {
@@ -465,8 +455,8 @@
     }
   },
   "contact": {
-    "title": "Ready to Transform Your Business?",
-    "subtitle": "Connect with our enterprise solutions experts and discover how Omniflow.id can streamline your operations, boost productivity, and accelerate growth.",
+    "title": "Talk to Omniflow",
+    "subtitle": "Choose a subject and tell us what your team needs. To book a demo, let us know which modules you’d like to see.",
     "badge": "Trusted by Enterprise Leaders",
     "form": {
       "title": "Let's Start a Conversation",
@@ -480,12 +470,12 @@
       "subject": "Subject",
       "message": "Message",
       "required": "*",
-      "namePlaceholder": "John Doe",
-      "emailPlaceholder": "john@company.com",
-      "companyPlaceholder": "Your Company Ltd.",
-      "phonePlaceholder": "+62 xxx-xxxx-xxxx",
+      "namePlaceholder": "Full name",
+      "emailPlaceholder": "name@company.com",
+      "companyPlaceholder": "Company name",
+      "phonePlaceholder": "Include country code",
       "jobTitlePlaceholder": "CEO, CTO, Manager, etc.",
-      "messagePlaceholder": "Tell us about your business needs, challenges, or how we can help you...",
+      "messagePlaceholder": "Which module interests you? Tell us how your team works today.",
       "selectSubject": "Select a subject",
       "selectCompanySize": "Select company size",
       "whatsapp": "Continue on WhatsApp",
@@ -573,8 +563,8 @@
     }
   },
   "blog": {
-    "title": "Enterprise Insights & Resources",
-    "subtitle": "Stay ahead with the latest trends in business technology, digital transformation, and enterprise solutions that drive success.",
+    "title": "Omniflow blog",
+    "subtitle": "Guides and stories on ERP, team management and business technology.",
     "badge": "Knowledge Hub",
     "features": {
       "trends": {
@@ -613,7 +603,7 @@
     "lastUpdated": "Last Updated:",
     "readingTimeLabel": "Reading Time:",
     "wordCount": "Word Count:",
-    "minutes": "minutes",
+    "minutes": "{{count}} min",
     "words": "words",
     "relatedTopics": "Related Topics",
     "cta": {
@@ -621,11 +611,12 @@
       "subtitle": "Discover how Omniflow.id can help you implement the strategies and solutions discussed in this article.",
       "consultation": "Schedule a Consultation",
       "readMore": "Read More Articles"
-    }
+    },
+    "loadingDescription": "Loading the latest articles…"
   },
   "hris": {
-    "title": "Unified HR Management Solution",
-    "subtitle": "Streamline recruitment, manage data, and automate HR operations in one secure platform.",
+    "title": "Employee records and HR operations",
+    "subtitle": "Use Omniflow HRIS to manage hiring, store employee documents and track leave and attendance.",
     "badge": "Trusted by 10,000+ HR Professionals",
     "hero": {
       "scheduleDemo": "Schedule Demo",
@@ -639,8 +630,8 @@
       "productivityBoost": "Productivity Boost"
     },
     "features": {
-      "title": "Everything You Need for Modern HR Management",
-      "subtitle": "Our HRIS platform provides all the tools your HR team needs to manage employees efficiently, ensure compliance, and drive organizational success.",
+      "title": "Omniflow HRIS features",
+      "subtitle": "Track each employee’s history from interviews to performance reviews.",
       "badge": "Comprehensive HR Features",
       "recruitment": {
         "title": "Recruitment Management",
@@ -734,32 +725,24 @@
       "exploreFeature": "Explore Feature"
     },
     "benefits": {
-      "title": "Measurable Impact on Your Business",
-      "subtitle": "Join thousands of companies that have transformed their HR operations and achieved remarkable results with our HRIS platform.",
-      "badge": "Proven Results",
-      "productivity": {
-        "title": "Increased Productivity",
-        "description": "Automate routine tasks and streamline workflows to boost HR team productivity by up to 40%.",
-        "stat": "+40%"
+      "title": "Everyday HR tasks",
+      "subtitle": "Review attendance, process requests and check employee documents.",
+      "hiring": {
+        "title": "Hiring",
+        "description": "Track applicants through the selection process and schedule interviews."
       },
-      "time": {
-        "title": "Time Savings",
-        "description": "Reduce administrative work by 60% with automated processes and self-service portals.",
-        "stat": "15hrs/week"
+      "timeOff": {
+        "title": "Leave requests",
+        "description": "Employees can request time off and check their leave balance."
       },
-      "cost": {
-        "title": "Cost Reduction",
-        "description": "Cut HR operational costs by 35% through process automation and improved efficiency.",
-        "stat": "35% savings"
+      "attendance": {
+        "title": "Attendance",
+        "description": "Review each employee’s hours and attendance records."
       },
-      "compliance": {
-        "title": "Better Compliance",
-        "description": "Ensure 100% compliance with labor laws and regulations through automated tracking.",
-        "stat": "100% compliant"
-      },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
-      "support": "Expert Support"
+      "documents": {
+        "title": "Employee documents",
+        "description": "Find documents and employment history in each employee’s profile."
+      }
     },
     "testimonials": {
       "title": "Trusted by HR Leaders Worldwide",
@@ -1159,8 +1142,8 @@
       "title": "Platform Advantages",
       "subtitle": "Fast, reliable, and secure URL management for businesses of all sizes.",
       "fast": {
-        "title": "Lightning Fast",
-        "description": "Sub-50ms redirect speeds ensure your links load instantly. Global CDN for worldwide performance."
+        "title": "Link redirects",
+        "description": "Send visitors from a short link to its destination."
       },
       "analytics": {
         "title": "Deep Analytics",
@@ -1171,16 +1154,16 @@
         "description": "Fully responsive dashboard works on any device. Create and manage links on the go with mobile support."
       },
       "secure": {
-        "title": "Secure & Reliable",
-        "description": "Enterprise-grade security with SSL, rate limiting, and 99.9% uptime SLA. Your data is safe with us."
+        "title": "Access controls",
+        "description": "Use SSL and request rate limits for your links."
       },
       "custom": {
         "title": "Custom Branding",
         "description": "Use custom domains, branded QR codes, and personalized link aliases. Strengthen your brand identity."
       },
       "reliability": {
-        "title": "99.9% Uptime",
-        "description": "Redundant infrastructure ensures your links are always available. Enterprise SLA guarantees reliability."
+        "title": "Link availability",
+        "description": "Redundant infrastructure helps keep links available."
       },
       "stats": {
         "fast": "50ms",
@@ -1633,8 +1616,8 @@
       "title": "Telemarketing System Advantages",
       "subtitle": "Increase your telemarketing team's efficiency with Omniflow Telemarketing's superior features.",
       "conversion": {
-        "title": "Higher Conversion Rates",
-        "description": "With professional scripts and optimized autodial, increase your telemarketing campaign conversion rates by up to 40%."
+        "title": "Campaign calls",
+        "description": "Use scripts and automatic dialing to reach prospects."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -1749,8 +1732,8 @@
         "title": "Complete Payment Methods"
       },
       "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options can increase the likelihood of customers completing transactions by up to 40%."
+        "title": "Payment options",
+        "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -1907,8 +1890,8 @@
       "subtitle": "See measurable improvements in your sales performance with our platform.",
       "badge": "Sales Success Stories",
       "productivity": {
-        "title": "Increased Productivity",
-        "description": "Sales teams close deals 45% faster with streamlined processes.",
+        "title": "Sales follow-up",
+        "description": "Check the stage of each deal and decide which customers to contact next.",
         "stat": "+45%"
       },
       "speed": {
@@ -2298,8 +2281,8 @@
         "stat": "+50%"
       },
       "accuracy": {
-        "title": "Accuracy Improvement",
-        "description": "Achieve 95% asset accuracy with automated tracking.",
+        "title": "Asset tracking",
+        "description": "Check an asset’s location and maintenance history in one record.",
         "stat": "+95%"
       },
       "cost": {
@@ -2486,8 +2469,8 @@
       "subtitle": "Achieve measurable improvements in inventory operations.",
       "badge": "Proven Results",
       "accuracy": {
-        "title": "Accuracy Improvement",
-        "description": "Achieve 85% inventory accuracy with barcode scanning.",
+        "title": "Stock checks",
+        "description": "Scan barcodes to match items in the warehouse to your stock records.",
         "stat": "+85%"
       },
       "efficiency": {
@@ -2679,7 +2662,7 @@
     }
   },
   "footer": {
-    "description": "Transforming businesses worldwide with integrated ERP solutions. Join thousands of companies that trust us to streamline their operations and accelerate growth.",
+    "description": "Omniflow brings sales, inventory, accounting and HR together in one ERP system.",
     "seo": {
       "title": "Omniflow.id - Integrated ERP Solutions for Enterprise Success",
       "description": "Transform your business with Omniflow.id's comprehensive ERP platform. Streamline operations, boost productivity, and accelerate growth with our enterprise-grade solutions trusted by 10,000+ businesses worldwide.",
@@ -2693,14 +2676,94 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "cookies": "Cookie Policy",
-    "copyright": "All rights reserved. Built with excellence for enterprise success."
+    "copyright": "All rights reserved."
   },
   "analytics": {
     "hero": {
-      "imageAlt": "Analytics dashboard showing live business integrations and KPI trends"
+      "imageAlt": "Analytics dashboard showing live business integrations and KPI trends",
+      "title": "Sales and payment analytics",
+      "subtitle": "Compare sales across locations and match orders to payments in one dashboard."
     },
     "screenshots": {
-      "alt": "Analytics dashboard with integration charts for sales and payment performance"
+      "alt": "Analytics dashboard with integration charts for sales and payment performance",
+      "title": "Channel reports",
+      "subtitle": "Compare orders and point-of-sale transactions.",
+      "f1": {
+        "title": "OrderOnline conversions",
+        "description": "Check how many customers completed their purchases."
+      },
+      "f2": {
+        "title": "Majoo and Moka revenue",
+        "description": "Compare outlet revenue over the same period."
+      }
+    },
+    "title": "Analytics and integrations",
+    "subtitle": "Sales, order and payment reports from your business applications.",
+    "features": {
+      "title": "Data sources",
+      "subtitle": "Connect your bank account, point of sale and online store."
+    },
+    "integrations": {
+      "bca": {
+        "desc": "Reconcile BCA account activity with your payment records.",
+        "b1": "Automatic reconciliation",
+        "b2": "Transaction notifications",
+        "b3": "Encrypted data"
+      },
+      "orderonline": {
+        "desc": "Follow OrderOnline orders from checkout to payment.",
+        "b1": "Order tracking",
+        "b2": "Sales metrics",
+        "b3": "Customer analysis"
+      },
+      "majoo": {
+        "desc": "Compare daily point-of-sale transactions across branches.",
+        "b1": "Daily POS sync",
+        "b2": "Branch reports",
+        "b3": "Stock analysis"
+      },
+      "moka": {
+        "desc": "Use Moka transactions to review revenue trends and staff performance.",
+        "b1": "POS integration",
+        "b2": "Staff performance",
+        "b3": "Sales forecasts"
+      },
+      "shopee": {
+        "desc": "Review Shopee sales, pending orders and promotion results each day.",
+        "b1": "Daily sales reports",
+        "b2": "Order status",
+        "b3": "Promotion analysis"
+      },
+      "custom": {
+        "desc": "Connect other applications using the Omniflow API.",
+        "b1": "API documentation",
+        "b2": "Webhooks",
+        "b3": "Custom integrations"
+      }
+    },
+    "cta": {
+      "title": "Plan your data integration",
+      "subtitle": "Tell us which apps you use and which reports you need."
+    },
+    "benefits": {
+      "title": "How teams use sales data",
+      "subtitle": "Review performance by product, channel or location.",
+      "b1": {
+        "title": "Revenue",
+        "description": "Compare sales by product and channel."
+      },
+      "b2": {
+        "title": "Transaction summaries",
+        "description": "Combine transactions without retyping branch data."
+      },
+      "b3": {
+        "title": "Operating costs",
+        "description": "Track expenses using transaction records."
+      },
+      "b4": {
+        "title": "Reconciliation",
+        "description": "Find payments that do not match an order."
+      }
     }
   },
   "ai": {

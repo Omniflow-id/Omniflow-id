@@ -11,7 +11,6 @@ export type ModuleEntry = {
 	key: string;
 	slug: string;
 	icon: LucideIcon;
-	color: string;
 	titleKey: string;
 	descKey: string;
 };
@@ -30,7 +29,6 @@ export const moduleCategories: ModuleCategory[] = categoryOrder.map(
 				key: module.id,
 				slug: module.id,
 				icon: module.icon,
-				color: module.color,
 				titleKey: module.titleKey,
 				descKey: module.descriptionKey,
 			})),

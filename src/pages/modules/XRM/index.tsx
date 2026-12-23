@@ -2,11 +2,9 @@ import { useTranslation } from "react-i18next";
 import JsonLd from "../../../components/JsonLd";
 import SEOHead from "../../../components/SEOHead";
 import { SITE_ORIGIN } from "../../../lib/site";
-import Benefits from "./components/Benefits";
-import CTASection from "./components/CTASection";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
-import Screenshots from "./components/Screenshots";
 
 export default function XRMPage() {
 	const { t, i18n } = useTranslation();
@@ -44,9 +42,10 @@ export default function XRMPage() {
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Screenshots />
-				<Benefits />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="xrm"
+					benefits={["security", "scalable", "performance", "flexible"]}
+				/>
 			</div>
 		</>
 	);

@@ -69,9 +69,7 @@ export function Layout({ children }: { children: ReactNode }) {
 				<link rel="icon" type="image/svg+xml" href="/logomark-blue.svg" />
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				<link rel="preconnect" href="https://images.unsplash.com" />
-				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="dns-prefetch" href="//images.unsplash.com" />
-				<link rel="dns-prefetch" href="//fonts.googleapis.com" />
 				<JsonLd json={organizationJsonLd} />
 				<script
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: constant script without user input
@@ -99,12 +97,13 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+	const { pathname } = useLocation();
 	useRememberNavigation();
 
 	return (
 		<div className="min-h-screen bg-white">
-			<Header />
-			<main>
+			<Header key={pathname} />
+			<main id="main-content" tabIndex={-1} className="focus:outline-none">
 				<Outlet />
 			</main>
 			<Footer />

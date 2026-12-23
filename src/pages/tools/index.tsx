@@ -1,4 +1,5 @@
 import {
+	ArrowRight,
 	Briefcase,
 	CalendarDays,
 	ClipboardCheck,
@@ -27,7 +28,7 @@ interface ToolEntry {
 	slug: string;
 	title: string;
 	description: string;
-	basis: string;
+	basis?: string;
 	icon: LucideIcon;
 }
 
@@ -81,28 +82,24 @@ const DOCUMENTS: ToolEntry[] = [
 		slug: "/id/tools/slip-gaji-online",
 		title: "Slip Gaji Online",
 		description: "Rincian pendapatan dan potongan dengan total otomatis.",
-		basis: "Cetak atau simpan PDF",
 		icon: Wallet,
 	},
 	{
 		slug: "/id/tools/surat-keterangan-kerja",
 		title: "Surat Keterangan Kerja",
 		description: "Untuk karyawan aktif, atau paklaring setelah berhenti.",
-		basis: "Cetak atau simpan PDF",
 		icon: FileBadge,
 	},
 	{
 		slug: "/id/tools/surat-pengunduran-diri",
 		title: "Surat Pengunduran Diri",
 		description: "Surat resign formal dengan contoh dan pratinjau langsung.",
-		basis: "Cetak atau simpan PDF",
 		icon: FileOutput,
 	},
 	{
 		slug: "/id/tools/surat-perpanjangan-kontrak",
 		title: "Surat Perpanjangan Kontrak Kerja",
 		description: "Perpanjangan, tidak diperpanjang, atau permohonan PKWT.",
-		basis: "Cetak atau simpan PDF",
 		icon: ScrollText,
 	},
 ];
@@ -131,16 +128,21 @@ const WAGE_PREVIEW = [
 
 function ToolCell({ tool }: { tool: ToolEntry }) {
 	const Icon = tool.icon;
+
 	return (
 		<Link to={tool.slug} className="tool-hub-cell group">
-			<Icon className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
-			<span className="flex min-w-0 flex-col">
+			<Icon className="mt-1 size-5 shrink-0 text-blue-700" aria-hidden="true" />
+			<div className="min-w-0">
 				<h3 className="group-hover:text-blue-700">{tool.title}</h3>
-				<span className="mt-0.5 leading-normal">{tool.description}</span>
-				<span className="mt-auto pt-2 text-xs text-slate-500">
-					{tool.basis}
-				</span>
-			</span>
+				<p className="mt-1">{tool.description}</p>
+				{tool.basis && (
+					<p className="mt-2 text-[0.8125rem] text-slate-600">{tool.basis}</p>
+				)}
+			</div>
+			<ArrowRight
+				className="mt-1.5 ml-auto size-4 shrink-0 text-slate-500 group-hover:text-blue-700"
+				aria-hidden="true"
+			/>
 		</Link>
 	);
 }
@@ -154,89 +156,97 @@ export default function ToolsHubPage() {
 				keywords="tools bisnis gratis, alat bisnis online, kalkulator bisnis gratis, kalkulator thr online, slip gaji online gratis, kalkulator pph 21, kalkulator kompensasi pkwt, surat keterangan kerja, paklaring, umk 2027, umr 2027, tes disc online"
 				type="website"
 			/>
-
-			<div className="tool-page">
+			<div className="tool-page tool-hub">
 				<div className="container-enterprise">
 					<header className="tool-header">
-						<div className="tool-header-grid">
-							<h1>Tools Gratis untuk Operasional Bisnis</h1>
-							<p className="tool-intro">
-								Kalkulator dan dokumen HR langsung dipakai di browser, tanpa
-								daftar, dan isiannya tidak dikirim ke server. Tes DISC meminta
-								nama dan email.
-							</p>
-						</div>
+						<h1>Tools gratis untuk tim HR</h1>
+						<p className="tool-intro mt-3 max-w-[68ch]">
+							Hitung upah atau buat dokumen tanpa daftar. Isian kalkulator dan
+							dokumen tetap di browser Anda. Tes DISC memerlukan nama dan email.
+						</p>
+						<nav
+							aria-label="Bagian tools"
+							className="mt-2 flex flex-wrap gap-x-5 lg:hidden"
+						>
+							<a href="#tools-hitung" className="directory-link">
+								Kalkulator
+							</a>
+							<a href="#tools-dokumen" className="directory-link">
+								Dokumen
+							</a>
+							<a href="#tools-umk" className="directory-link">
+								UMK &amp; UMP
+							</a>
+							<a href="#tools-tes" className="directory-link">
+								Tes DISC
+							</a>
+						</nav>
 					</header>
 
-					<section aria-labelledby="tools-hitung">
-						<h2 id="tools-hitung">Hitung upah dan hak karyawan</h2>
-						<div className="tool-cells sm:grid-cols-2 lg:grid-cols-3">
-							{CALCULATORS.map((tool) => (
-								<ToolCell key={tool.slug} tool={tool} />
-							))}
+					<div className="grid items-start gap-9 lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] xl:gap-14">
+						<div className="space-y-9">
+							<section aria-labelledby="tools-hitung">
+								<h2 id="tools-hitung">Hitung upah dan hak karyawan</h2>
+								<div className="tool-directory">
+									{CALCULATORS.map((tool) => (
+										<ToolCell key={tool.slug} tool={tool} />
+									))}
+								</div>
+							</section>
+
+							<section aria-labelledby="tools-dokumen">
+								<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h2 id="tools-dokumen">Buat slip dan surat</h2>
+									<p className="text-sm">Cetak atau simpan PDF</p>
+								</div>
+								<div className="tool-directory">
+									{DOCUMENTS.map((tool) => (
+										<ToolCell key={tool.slug} tool={tool} />
+									))}
+								</div>
+							</section>
 						</div>
-					</section>
-
-					<div className="mt-6 grid gap-x-4 gap-y-6 lg:grid-cols-3">
-						<section
-							className="flex flex-col lg:col-span-2"
-							aria-labelledby="tools-dokumen"
-						>
-							<h2 id="tools-dokumen">Buat slip dan surat</h2>
-							<div className="tool-cells flex-1 sm:grid-cols-2">
-								{DOCUMENTS.map((tool) => (
-									<ToolCell key={tool.slug} tool={tool} />
-								))}
-							</div>
-						</section>
-
-						<section className="flex flex-col" aria-labelledby="tools-umk">
-							<h2 id="tools-umk">Cek UMK &amp; UMP 2027</h2>
-							<div className="tool-panel mt-3 flex flex-1 flex-col overflow-hidden">
-								<ul className="flex flex-1 flex-col">
+						<div className="grid gap-9 md:grid-cols-2 lg:grid-cols-1">
+							<section aria-labelledby="tools-umk">
+								<h2 id="tools-umk">UMK &amp; UMP 2027</h2>
+								<ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
 									{WAGE_PREVIEW.map(({ page, nominal }) => (
-										<li
-											key={page.slug}
-											className="flex flex-1 border-b border-slate-200"
-										>
+										<li key={page.slug}>
 											<Link
 												to={`${UMK_LIST_PATH}/${page.slug}`}
-												className="flex min-h-11 flex-1 items-center justify-between gap-4 px-4 py-1.5 transition-colors hover:bg-blue-50 hover:text-blue-700 sm:min-h-9"
+												className="group flex min-h-14 items-center justify-between gap-4 py-3 text-slate-700 hover:text-blue-700"
 											>
 												<span>
 													{page.jenis} {page.label}
 												</span>
-												<span className="font-medium text-slate-900 tabular-nums">
+												<span className="shrink-0 font-semibold text-ink tabular-nums">
 													{nominal}
 												</span>
 											</Link>
 										</li>
 									))}
 								</ul>
-								<Link
-									to={UMK_LIST_PATH}
-									className="flex min-h-11 items-center px-4 font-semibold text-blue-700 hover:bg-blue-50 sm:min-h-9"
-								>
-									Lihat semua kota dan provinsi
+								<Link to={UMK_LIST_PATH} className="directory-link mt-2">
+									Lihat semua kota dan provinsi{" "}
+									<ArrowRight aria-hidden="true" className="size-4" />
 								</Link>
-							</div>
-						</section>
-					</div>
-
-					<section className="mt-6" aria-labelledby="tools-tes">
-						<h2 id="tools-tes">Kenali gaya kerja</h2>
-						<div className="tool-cells">
-							<ToolCell tool={DISC_TEST} />
+							</section>
+							<section aria-labelledby="tools-tes">
+								<h2 id="tools-tes">Kenali gaya kerja</h2>
+								<div className="mt-3 border-y border-slate-200">
+									<ToolCell tool={DISC_TEST} />
+								</div>
+							</section>
 						</div>
-					</section>
+					</div>
 
 					<ToolPromoStrip
 						promo={{
-							title: "Butuh sistem bisnis yang terhubung otomatis?",
-							text: "Satukan CRM, HRIS, asesmen karyawan, dan operasional perusahaan di Omniflow.",
+							title: "Kelola data karyawan di Omniflow",
+							text: "Hubungkan data karyawan dengan kehadiran dan penggajian bulanan.",
 							links: [
-								{ to: "/id/modules", label: "Jelajahi Modul" },
-								{ to: "/id/contact", label: "Jadwalkan Demo" },
+								{ to: "/id/modules", label: "Lihat modul" },
+								{ to: "/id/contact", label: "Jadwalkan demo" },
 							],
 						}}
 					/>

@@ -1,432 +1,259 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "./Link";
 import { useLocation } from "react-router";
-import { moduleCategories, type ModuleCategoryKey } from "../lib/modules";
+import { moduleCategories } from "../lib/modules";
+import { getCurrentLocaleFromPath } from "../lib/website";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { Link } from "./Link";
+
+function ModuleLinks({
+	prefix,
+	pathname,
+	mobile,
+	closeMenus,
+}: {
+	prefix: string;
+	pathname: string;
+	mobile: boolean;
+	closeMenus: () => void;
+}) {
+	const { t } = useTranslation();
+	return (
+		<div className="flex flex-col">
+			<div className="grid gap-x-6 lg:grid-cols-4">
+				{moduleCategories.map((category) => {
+					const title = t(`navigation.categories.${category.key}.label`);
+					const items = category.modules.map(
+						({ slug, titleKey, icon: Icon }) => {
+							const href = `${prefix}/modules/${slug}`;
+							return (
+								<Link
+									key={slug}
+									onClick={closeMenus}
+									to={href}
+									aria-current={pathname === href ? "page" : undefined}
+									className="flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-[0.9375rem] font-medium text-slate-900 hover:bg-blue-50 hover:text-blue-800 aria-[current]:bg-blue-50 aria-[current]:text-blue-800"
+								>
+									<Icon
+										className="size-[1.125rem] shrink-0 text-blue-700"
+										aria-hidden="true"
+									/>
+									{t(titleKey)}
+								</Link>
+							);
+						}
+					);
+					return mobile ? (
+						<details key={category.key} name="nav-category" className="group">
+							<summary className="flex min-h-11 list-none items-center justify-between gap-3 text-[0.9375rem] font-medium text-slate-700">
+								{title}
+								<ChevronDown
+									className="size-4 group-open:rotate-180"
+									aria-hidden="true"
+								/>
+							</summary>
+							{items}
+						</details>
+					) : (
+						<div key={category.key} className="min-w-0">
+							<p className="px-2 py-2 text-sm font-semibold text-slate-600">
+								{title}
+							</p>
+							{items}
+						</div>
+					);
+				})}
+			</div>
+			<Link
+				to={`${prefix}/modules`}
+				onClick={closeMenus}
+				className="mt-2 flex min-h-11 items-center gap-2 border-t border-slate-200 pt-2 font-semibold text-blue-700 hover:underline"
+			>
+				{t("navigation.exploreAll")}
+				<ArrowRight aria-hidden="true" className="size-4" />
+			</Link>
+		</div>
+	);
+}
 
 export default function Header() {
 	const { t } = useTranslation();
-	const location = useLocation();
-	const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-	const [isModulesOpen, setIsModulesOpen] = React.useState(false);
-	const [activeCategory, setActiveCategory] =
-		React.useState<ModuleCategoryKey>("core");
-	const [mobileOpenCategory, setMobileOpenCategory] =
-		React.useState<ModuleCategoryKey | null>(null);
+	const { pathname } = useLocation();
+	const locale = getCurrentLocaleFromPath(pathname);
+	const prefix = `/${locale}`;
+	const [mobile, setMobile] = useState(false);
+	const [modules, setModules] = useState<"hover" | "open" | null>(null);
+	const nav = useRef<HTMLElement>(null);
+	const moduleButton = useRef<HTMLButtonElement>(null);
+	const menuButton = useRef<HTMLButtonElement>(null);
 
-	const getCurrentLang = () => {
-		const match = location.pathname.match(/^\/(en|id|zh)/);
-		return match ? match[1] : "en";
-	};
+	const links = [
+		["industries", t("navigation.industries")],
+		["integrations", t("navigation.integrations")],
+		...(locale === "id" ? [["tools", "Tools Gratis"]] : []),
+		["blog", t("common.blog")],
+	];
 
-	const currentLang = getCurrentLang();
-	const langPrefix = `/${currentLang}`;
-	const currentPath = location.pathname;
+	const closeMenus = useCallback(() => {
+		setMobile(false);
+		setModules(null);
+	}, []);
 
-	const buildHref = (slug: string) => `${langPrefix}/modules/${slug}`;
+	useEffect(() => {
+		const wide = window.matchMedia("(min-width: 64rem)");
+		wide.addEventListener("change", closeMenus);
+		return () => wide.removeEventListener("change", closeMenus);
+	}, [closeMenus]);
 
-	const activeCategoryDef =
-		moduleCategories.find((c) => c.key === activeCategory) ??
-		moduleCategories[0];
-
-	const isLinkActive = (path: string, exact = false) => {
-		if (exact) {
-			return currentPath === path || currentPath === `${path}/`;
+	useEffect(() => {
+		if (!mobile && !modules) return;
+		function dismiss(event: Event) {
+			if (event.target instanceof Node && !nav.current?.contains(event.target))
+				closeMenus();
 		}
-		return currentPath === path || currentPath.startsWith(`${path}/`);
-	};
-
-	const getNavLinkClass = (path: string, exact = false, isMobile = false) => {
-		const baseClass = isMobile ? "block nav-link text-lg" : "nav-link";
-		return `${baseClass} ${isLinkActive(path, exact) ? "active" : ""}`;
-	};
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: menu ditutup setiap kali rute berganti
-	React.useEffect(() => {
-		setIsModulesOpen(false);
-		setIsMenuOpen(false);
-		setMobileOpenCategory(null);
-	}, [location.pathname]);
-
-	React.useEffect(() => {
-		if (!isMenuOpen) {
-			document.body.style.overflow = "";
-			return;
+		function handleEscape(event: KeyboardEvent) {
+			if (event.key !== "Escape") return;
+			if (modules) {
+				setModules(null);
+				moduleButton.current?.focus();
+			} else {
+				setMobile(false);
+				menuButton.current?.focus();
+			}
 		}
-
-		document.body.style.overflow = "hidden";
-
+		document.addEventListener("pointerdown", dismiss);
+		document.addEventListener("focusin", dismiss);
+		document.addEventListener("keydown", handleEscape);
 		return () => {
-			document.body.style.overflow = "";
+			document.removeEventListener("pointerdown", dismiss);
+			document.removeEventListener("focusin", dismiss);
+			document.removeEventListener("keydown", handleEscape);
 		};
-	}, [isMenuOpen]);
+	}, [mobile, modules, closeMenus]);
 
 	return (
-<header className="print:hidden absolute inset-x-0 top-0 backdrop-enterprise shadow-enterprise z-50">
-			<nav className="container-enterprise py-3">
-				<div className="flex items-center justify-between">
-					<Link to={langPrefix} className="flex shrink-0 items-center group">
-						<img
-							src="/logo-blue.svg"
-							alt="Omniflow.id Logo"
-className="h-8 xl:h-9 w-auto transition-transform duration-300 group-hover:scale-105"
-						/>
-					</Link>
-
-					<div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
-						<Link
-							to={`${langPrefix}/integrations`}
-							className={getNavLinkClass(`${langPrefix}/integrations`)}
-						>
-							{t("navigation.integrations")}
-						</Link>
-						<Link
-							to={`${langPrefix}/industries`}
-							className={getNavLinkClass(`${langPrefix}/industries`)}
-						>
-							{t("navigation.industries")}
-						</Link>
-						{/* biome-ignore lint/a11y/noStaticElementInteractions: hover hanya pintasan, tombol di dalamnya tetap bisa dipakai keyboard */}
-						<div
-							className="relative"
-							onMouseEnter={() => setIsModulesOpen(true)}
-							onMouseLeave={() => setIsModulesOpen(false)}
-						>
-							<button
-								type="button"
-								className={`nav-link inline-flex items-center gap-1 whitespace-nowrap ${currentPath.startsWith(`${langPrefix}/modules`) ? "active" : ""}`}
-								onClick={() => setIsModulesOpen((prev) => !prev)}
-								aria-expanded={isModulesOpen}
-							>
-								{t("navigation.modulesDropdown")}
-								<ChevronDown
-									className={`h-4 w-4 transition-transform duration-200 ${isModulesOpen ? "rotate-180" : ""}`}
-								/>
-							</button>
-							<div
-								className={`absolute left-1/2 top-full w-[min(96vw,1240px)] -translate-x-1/2 pt-4 transition-all duration-200 ${isModulesOpen ? "visible opacity-100" : "invisible opacity-0"}`}
-							>
-								<div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-enterprise-lg">
-									<div className="grid grid-cols-[300px_minmax(0,1fr)]">
-										{/* Sidebar: category tabs */}
-										<div className="relative flex flex-col overflow-hidden bg-gradient-to-br from-slate-950 via-blue-900 to-blue-700 p-6 text-white">
-											<div className="pointer-events-none absolute -left-10 top-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-											<div className="pointer-events-none absolute bottom-0 right-0 h-28 w-28 rounded-full bg-cyan-300/20 blur-2xl" />
-											<div className="relative flex h-full flex-col">
-												<p className="px-3 text-[11px] font-bold uppercase tracking-[0.22em] text-blue-100/80">
-													{t("navigation.modules")}
-												</p>
-												<div className="mt-4 flex flex-col gap-1">
-													{moduleCategories.map((cat) => {
-														const isActive = activeCategory === cat.key;
-														return (
-															<button
-																key={cat.key}
-																type="button"
-																onMouseEnter={() => setActiveCategory(cat.key)}
-																onFocus={() => setActiveCategory(cat.key)}
-																onClick={() => setActiveCategory(cat.key)}
-																className={`group flex items-start justify-between rounded-2xl px-4 py-3.5 text-left transition-all duration-200 ${
-																	isActive
-																		? "bg-white text-blue-900 shadow-lg"
-																		: "text-white hover:bg-white/10"
-																}`}
-															>
-																<div className="min-w-0">
-																	<p
-																		className={`text-[15px] font-semibold ${isActive ? "text-blue-800" : "text-white"}`}
-																	>
-																		{t(
-																			`navigation.categories.${cat.key}.label`
-																		)}
-																	</p>
-																	<p
-																		className={`mt-0.5 truncate text-xs ${isActive ? "text-slate-500" : "text-blue-100/80"}`}
-																	>
-																		{t(
-																			`navigation.categories.${cat.key}.tagline`
-																		)}
-																	</p>
-																</div>
-																<ArrowRight
-																	className={`mt-1 h-4 w-4 shrink-0 transition-all duration-200 ${
-																		isActive
-																			? "translate-x-0 text-blue-600 opacity-100"
-																			: "-translate-x-1 text-white/60 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
-																	}`}
-																/>
-															</button>
-														);
-													})}
-												</div>
-												<div className="mt-auto pt-6">
-													<div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-														<p className="text-sm font-semibold text-white">
-															{t("navigation.megaMenuTitle")}
-														</p>
-														<p className="mt-1 text-xs leading-5 text-blue-50/85">
-															{t("navigation.megaMenuSubtitle")}
-														</p>
-														<Link
-															to={`${langPrefix}/modules`}
-															className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-blue-100"
-														>
-															{t("navigation.exploreAll")}
-															<ArrowRight className="h-4 w-4" />
-														</Link>
-													</div>
-												</div>
-											</div>
-										</div>
-
-										{/* Content: active category's modules */}
-										<div className="p-7">
-											<div className="mb-5 flex items-baseline justify-between">
-												<div>
-													<p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
-														{t(
-															`navigation.categories.${activeCategoryDef.key}.label`
-														)}
-													</p>
-													<h3 className="mt-1 text-lg font-semibold text-slate-900">
-														{t(
-															`navigation.categories.${activeCategoryDef.key}.tagline`
-														)}
-													</h3>
-												</div>
-												<span className="text-xs font-medium text-slate-400">
-													{activeCategoryDef.modules.length}{" "}
-													{t("navigation.modules").toLowerCase()}
-												</span>
-											</div>
-											<div className="grid grid-cols-3 gap-2">
-												{activeCategoryDef.modules.map((module) => {
-													const Icon = module.icon;
-													const href = buildHref(module.slug);
-													const active = currentPath === href;
-													return (
-														<Link
-															key={module.key}
-															to={href}
-															className={`group/item block rounded-2xl p-3.5 transition-all duration-200 ${
-																active
-																	? "bg-blue-50 ring-1 ring-blue-100"
-																	: "hover:bg-slate-50"
-															}`}
-														>
-															<div className="flex items-start gap-3">
-																<div
-																	className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-																		active
-																			? "bg-blue-600 text-white"
-																			: "bg-blue-50 text-blue-700 group-hover/item:bg-blue-600 group-hover/item:text-white"
-																	}`}
-																>
-																	<Icon className="h-[18px] w-[18px]" />
-																</div>
-																<div className="min-w-0">
-																	<p
-																		className={`text-[14px] font-semibold leading-5 ${active ? "text-blue-700" : "text-slate-900"}`}
-																	>
-																		{t(module.titleKey)}
-																	</p>
-																	<p className="mt-1 line-clamp-2 text-[12.5px] leading-5 text-slate-500">
-																		{t(module.descKey)}
-																	</p>
-																</div>
-															</div>
-														</Link>
-													);
-												})}
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						{currentLang === "id" && (
-							<Link
-								to="/id/tools"
-								className={`${getNavLinkClass("/id/tools")} whitespace-nowrap`}
-							>
-								Tools Gratis
-							</Link>
-						)}
-						<Link
-							to={`${langPrefix}/blog`}
-							className={getNavLinkClass(`${langPrefix}/blog`)}
-						>
-							{t("common.blog")}
-						</Link>
-						<Link
-							to={`${langPrefix}/contact`}
-							className={`${getNavLinkClass(`${langPrefix}/contact`)} hidden xl:inline`}
-						>
-							{t("common.contact")}
-						</Link>
-						<LanguageSwitcher compact />
-						<Link
-							to={`${langPrefix}/contact`}
-className="btn-primary ml-2 whitespace-nowrap !px-5 !py-2.5 text-sm"
-						>
-							{t("common.getStarted")}
-						</Link>
-					</div>
-
-					<button
-						type="button"
-						className="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
-						onClick={() => setIsMenuOpen(!isMenuOpen)}
+		<header className="absolute inset-x-0 top-0 z-50 border-b border-slate-200 bg-white print:hidden">
+			<a
+				href="#main-content"
+				className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-blue-800"
+			>
+				{t("navigation.skip")}
+			</a>
+			<nav
+				ref={nav}
+				aria-label={t("navigation.menu")}
+				className="container-enterprise relative flex h-16 items-center gap-2 lg:h-18 lg:gap-8 xl:gap-12"
+			>
+				<Link
+					to={prefix}
+					className="mr-auto flex min-h-11 shrink-0 items-center lg:mr-0"
+					onClick={closeMenus}
+				>
+					<img
+						src="/logo-blue.svg"
+						alt="Omniflow"
+						width="913"
+						height="210"
+						className="h-auto w-[7.25rem] sm:w-36"
+					/>
+				</Link>
+				<button
+					ref={menuButton}
+					type="button"
+					className="order-last grid size-11 shrink-0 place-items-center rounded-md text-slate-900 hover:bg-slate-100 lg:hidden"
+					aria-label={t("navigation.menu")}
+					aria-expanded={mobile}
+					aria-controls="site-links"
+					onClick={() => (mobile ? closeMenus() : setMobile(true))}
+				>
+					{mobile ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+				</button>
+				<div
+					id="site-links"
+					className={`site-links ${mobile ? "flex" : "hidden lg:flex"}`}
+				>
+					{/* biome-ignore lint/a11y/noStaticElementInteractions: the button also opens the menu without a pointer */}
+					<div
+						className="lg:flex lg:h-full lg:items-center"
+						onPointerEnter={(event) => {
+							if (
+								event.pointerType === "mouse" &&
+								window.matchMedia("(hover: hover) and (min-width: 64rem)")
+									.matches
+							) {
+								setModules((value) => value ?? "hover");
+							}
+						}}
+						onPointerLeave={() =>
+							setModules((value) => (value === "hover" ? null : value))
+						}
+						onBlur={(event) => {
+							if (
+								event.relatedTarget &&
+								!event.currentTarget.contains(event.relatedTarget)
+							)
+								setModules(null);
+						}}
 					>
-						{isMenuOpen ? (
-							<X className="h-6 w-6" />
-						) : (
-							<Menu className="h-6 w-6" />
-						)}
-					</button>
-				</div>
-
-				{isMenuOpen && (
-<div className="lg:hidden mt-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white p-6 shadow-enterprise-lg">
-						<div className="space-y-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
-							<Link
-								to={`${langPrefix}/integrations`}
-								className={getNavLinkClass(
-									`${langPrefix}/integrations`,
-									false,
-									true
-								)}
-							>
-								{t("navigation.integrations")}
-							</Link>
-							<div className="border-t border-slate-200/80 pt-4">
-								<p className="px-1 text-sm font-semibold uppercase tracking-wide text-slate-500">
-									{t("navigation.modulesDropdown")}
-								</p>
-								<Link
-									to={`${langPrefix}/modules`}
-									className={`mt-3 flex items-center justify-between rounded-xl px-3.5 py-3 transition-all duration-300 ${
-										currentPath === `${langPrefix}/modules`
-											? "bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-100"
-											: "text-slate-700 hover:bg-slate-50 hover:text-blue-700"
-									}`}
-								>
-									<span className="text-base font-semibold">
-										{t("navigation.allModules")}
-									</span>
-									<ArrowRight className="h-4 w-4" />
-								</Link>
-								<div className="mt-3 space-y-2">
-									{moduleCategories.map((cat) => {
-										const open = mobileOpenCategory === cat.key;
-										return (
-											<div
-												key={cat.key}
-												className="rounded-xl border border-slate-200/80"
-											>
-												<button
-													type="button"
-													onClick={() =>
-														setMobileOpenCategory(open ? null : cat.key)
-													}
-													className="flex w-full items-center justify-between px-3.5 py-3 text-left"
-													aria-expanded={open}
-												>
-													<div>
-														<p className="text-base font-semibold text-slate-900">
-															{t(`navigation.categories.${cat.key}.label`)}
-														</p>
-														<p className="mt-0.5 text-xs text-slate-500">
-															{t(`navigation.categories.${cat.key}.tagline`)}
-														</p>
-													</div>
-													<ChevronDown
-														className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-													/>
-												</button>
-												<div
-													className={`overflow-hidden transition-all duration-400 ease-out ${open ? "max-h-[1400px] opacity-100" : "max-h-0 opacity-0"}`}
-												>
-													<div className="space-y-1.5 border-t border-slate-200/80 p-2">
-														{cat.modules.map((module) => {
-															const Icon = module.icon;
-															const href = buildHref(module.slug);
-															const active = currentPath === href;
-															return (
-																<Link
-																	key={module.key}
-																	to={href}
-																	className={`flex items-start gap-3 rounded-lg px-2.5 py-2.5 transition-colors ${
-																		active
-																			? "bg-blue-50 text-blue-700"
-																			: "text-slate-700 hover:bg-slate-50"
-																	}`}
-																>
-																	<div
-																		className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-																			active
-																				? "bg-blue-600 text-white"
-																				: "bg-blue-50 text-blue-700"
-																		}`}
-																	>
-																		<Icon className="h-4 w-4" />
-																	</div>
-																	<div className="min-w-0">
-																		<p className="text-[15px] font-semibold leading-5">
-																			{t(module.titleKey)}
-																		</p>
-																		<p className="mt-0.5 line-clamp-2 text-[12.5px] leading-5 text-slate-500">
-																			{t(module.descKey)}
-																		</p>
-																	</div>
-																</Link>
-															);
-														})}
-													</div>
-												</div>
-											</div>
-										);
-									})}
-								</div>
-							</div>
-							{currentLang === "id" && (
-								<Link
-									to="/id/tools"
-									className={getNavLinkClass("/id/tools", false, true)}
-								>
-									Tools Gratis
-								</Link>
-							)}
-							<Link
-								to={`${langPrefix}/blog`}
-								className={getNavLinkClass(`${langPrefix}/blog`, false, true)}
-							>
-								{t("common.blog")}
-							</Link>
-							<Link
-								to={`${langPrefix}/contact`}
-								className={getNavLinkClass(
-									`${langPrefix}/contact`,
-									false,
-									true
-								)}
-							>
-								{t("common.contact")}
-							</Link>
-							<div className="pt-4 border-t border-gray-200">
-								<LanguageSwitcher />
-							</div>
-							<Link
-								to={`${langPrefix}/contact`}
-								className="btn-primary w-full mt-4"
-							>
-								{t("common.getStarted")}
-							</Link>
+						<button
+							ref={moduleButton}
+							type="button"
+							className="nav-link w-full justify-between"
+							data-active={pathname.startsWith(`${prefix}/modules`)}
+							aria-expanded={Boolean(modules)}
+							aria-controls="site-modules"
+							onClick={() =>
+								setModules((value) => (value === "open" ? null : "open"))
+							}
+						>
+							{t("navigation.modules")}
+							<ChevronDown
+								aria-hidden="true"
+								className={`size-4 ${modules ? "rotate-180" : ""}`}
+							/>
+						</button>
+						<div id="site-modules" className="site-modules" hidden={!modules}>
+							<ModuleLinks
+								prefix={prefix}
+								pathname={pathname}
+								mobile={mobile}
+								closeMenus={closeMenus}
+							/>
 						</div>
 					</div>
-				)}
+					{links.map(([path, label]) => (
+						<Link
+							key={path}
+							to={`${prefix}/${path}`}
+							className="nav-link"
+							aria-current={
+								pathname.split("/")[2] === path ? "page" : undefined
+							}
+							onClick={closeMenus}
+						>
+							{label}
+						</Link>
+					))}
+					<Link
+						to={`${prefix}/contact`}
+						className="nav-link sm:hidden"
+						onClick={closeMenus}
+					>
+						{t("common.contact")}
+					</Link>
+				</div>
+				<div className="flex shrink-0 items-center gap-4 lg:gap-6">
+					<LanguageSwitcher />
+					<Link
+						to={`${prefix}/contact`}
+						state={{ subject: "sales" }}
+						className="btn-primary hidden sm:inline-flex"
+						onClick={closeMenus}
+					>
+						{t("common.contactSales")}
+					</Link>
+				</div>
 			</nav>
 		</header>
 	);

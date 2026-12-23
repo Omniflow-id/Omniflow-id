@@ -1,12 +1,9 @@
 import { useTranslation } from "react-i18next";
 import SEOHead from "../../../components/SEOHead";
 import StructuredData from "../../../components/StructuredData";
-import Benefits from "./components/Benefits";
-import CTASection from "./components/CTASection";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
-import Screenshots from "./components/Screenshots";
-import Testimonials from "./components/Testimonials";
 
 export default function AIPage() {
 	const { t } = useTranslation();
@@ -46,10 +43,11 @@ export default function AIPage() {
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Screenshots />
-				<Benefits />
-				<Testimonials />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="ai"
+					benefits={["efficiency", "accuracy", "cost", "speed"]}
+					examples={["dashboard", "insights", "automation"]}
+				/>
 			</div>
 		</>
 	);
