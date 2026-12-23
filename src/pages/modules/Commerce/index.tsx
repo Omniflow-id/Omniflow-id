@@ -12,7 +12,7 @@ export default function CommercePage() {
 		<>
 			<SEOHead
 				title={t("commerce.hero.title")}
-				description={t("commerce.hero.subtitle")}
+				description={t("commerce.seo.description")}
 				keywords="E-Commerce, Online Store, Shopping Cart, Product Management, Inventory, Payment Gateway, Indonesia E-Commerce, aplikasi toko online, software e-commerce Indonesia, platform jualan online, sistem manajemen toko, aplikasi multi cabang, software retail online, e-commerce terintegrasi ERP"
 				type="website"
 			/>

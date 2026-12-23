@@ -180,8 +180,8 @@ export default function KalkulatorCutiPage() {
 	return (
 		<>
 			<SEOHead
-				title="Kalkulator Cuti Karyawan: Cuti Tahunan dan Cuti Melahirkan UU 27/2026"
-				description="Hitung hak dan sisa cuti tahunan, jadwal istirahat panjang 5 tahunan, akhir cuti melahirkan, dan uang pengganti cuti sesuai UU 27/2026. Gratis dan dihitung di browser."
+				title="Kalkulator Cuti Tahunan dan Cuti Melahirkan Sesuai UU 27/2026"
+				description="Hitung hak dan sisa cuti tahunan karyawan, jadwal istirahat panjang, akhir cuti melahirkan, dan uang pengganti cuti sesuai UU 27/2026. Gratis di browser."
 				keywords="cuti tahunan, cuti tahunan berapa hari, cuti melahirkan berapa lama, hak cuti karyawan, istirahat panjang, uang pengganti cuti"
 				type="website"
 			/>

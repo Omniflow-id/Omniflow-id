@@ -217,7 +217,7 @@ export default function KalkulatorKompensasiPkwtPage() {
 		<>
 			<SEOHead
 				title="Kalkulator Kompensasi PKWT: Cara Menghitung sesuai UU 27/2026"
-				description="Hitung uang kompensasi PKWT per periode kontrak dengan rumus PP 35/2021, lalu cek batas kontrak 2 tahun dan 2 kali perpanjangan menurut UU 27/2026 Pasal 82. Gratis dan dihitung di browser."
+				description="Hitung uang kompensasi PKWT per periode kontrak dengan rumus PP 35/2021, lalu cek batas 2 tahun dan 2 kali perpanjangan menurut UU 27/2026. Gratis."
 				keywords="kalkulator kompensasi pkwt, kompensasi pkwt, uang kompensasi karyawan kontrak, kontrak kerja maksimal berapa tahun, pkwt uu 27 2026"
 				type="website"
 			/>

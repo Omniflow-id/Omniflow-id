@@ -200,7 +200,7 @@ export default function AffiliatePage() {
                     {iconMap[b.icon]}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 mb-1">{b.title}</h4>
+                    <h3 className="text-lg md:text-xl font-semibold leading-[1.4] tracking-normal text-slate-900 mb-1">{b.title}</h3>
                     <p className="text-slate-500 text-sm">{b.desc}</p>
                   </div>
                 </div>

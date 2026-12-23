@@ -12,7 +12,7 @@ export default function AnalyticsPage() {
 		<>
 			<SEOHead
 				title={t("analytics.title", "Analytics & Integrations - Omniflow")}
-				description={t("analytics.subtitle", "Integrated Analytics Solutions")}
+				description={t("analytics.seo.description")}
 				keywords={t(
 					"analytics.keywords",
 					"Analytics, BCA, OrderOnline, Majoo, Moka, Integrations, Dashboard, Enterprise Analytics"

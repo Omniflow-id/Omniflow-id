@@ -219,7 +219,7 @@ export default function KalkulatorPesangonPage() {
 		<>
 			<SEOHead
 				title="Kalkulator Pesangon PHK: Perhitungan Pesangon UU 27/2026"
-				description="Hitung uang pesangon, penghargaan masa kerja, uang penggantian hak, dan uang pisah sesuai alasan PHK menurut UU 27/2026 Pasal 232 sampai 249. Gratis dan dihitung di browser."
+				description="Hitung uang pesangon, penghargaan masa kerja, uang penggantian hak, dan uang pisah sesuai alasan PHK menurut UU 27/2026. Gratis di browser."
 				keywords="perhitungan pesangon phk, pesangon phk, hitung pesangon, kalkulator pesangon, pesangon uu 27 2026, uang penghargaan masa kerja, uang pisah karyawan resign"
 				type="website"
 			/>

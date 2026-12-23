@@ -559,7 +559,7 @@
   },
   "blog": {
     "title": "Omniflow blog",
-    "subtitle": "Guides and stories on ERP, team management and business technology.",
+    "subtitle": "Practical guides and stories on ERP, team management and business technology.",
     "badge": "Knowledge Hub",
     "features": {
       "trends": {
@@ -768,6 +768,9 @@
     }
   },
   "commerce": {
+    "seo": {
+      "description": "Manage your online store's products, inventory, orders and payments in Omniflow E-Commerce, an easy-to-use platform that integrates with your ERP system."
+    },
     "hero": {
       "badge": "E-Commerce Platform",
       "title": "Integrated Online Store Platform",
@@ -1402,6 +1405,9 @@
     }
   },
   "lmsModule": {
+    "seo": {
+      "description": "Omniflow LMS for training and assessment. Create quizzes, manage question banks and track learner progress in one learning platform."
+    },
     "hero": {
       "badge": "Learning Management System",
       "title": "Omniflow LMS - Complete Learning Platform",
@@ -2558,6 +2564,7 @@
     "careers": {
       "title": "Careers at Omniflow",
       "description": "There are currently no open positions at Omniflow.",
+      "seoDescription": "There are currently no open positions at Omniflow. You can still email us your CV with the role you are interested in.",
       "apply": "Want to send us your CV?",
       "instructions": "Email your CV with the subject “Lamaran – <position>”. Replace <position> with the role you are interested in."
     },
@@ -2674,6 +2681,9 @@
     "copyright": "All rights reserved."
   },
   "analytics": {
+    "seo": {
+      "description": "Sales, order and payment reports from your business applications, including BCA, Shopee, Majoo, Moka and OrderOnline."
+    },
     "hero": {
       "imageAlt": "Analytics dashboard showing live business integrations and KPI trends",
       "title": "Sales and payment analytics",

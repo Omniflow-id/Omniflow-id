@@ -193,12 +193,10 @@ export default function SEOHead({
 	const pageTitle = title || langContent.title;
 	const fullTitle = `${pageTitle} | ${langContent.siteName}`;
 	const shortTitle = `${pageTitle} | ${langContent.companyName}`;
+	const titleLimit = type === "article" ? 60 : 65;
 	const finalTitle =
-		type === "article" && fullTitle.length > 60
-			? shortTitle.length <= 60
-				? shortTitle
-				: pageTitle
-			: fullTitle;
+		[fullTitle, shortTitle].find(({ length }) => length <= titleLimit) ??
+		pageTitle;
 	const finalDescription = description || langContent.description;
 	const finalKeywords = keywords
 		? `${keywords}, ${langContent.keywords}`
