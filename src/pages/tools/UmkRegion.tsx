@@ -32,15 +32,10 @@ export default function UmkRegionPage() {
 	const title = isProvince
 		? `${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`
 		: `${page.jenis} ${page.label} 2027`;
-	const descriptionParts = [
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan.`,
-		view.kenaikan
-			? `Kenaikan dari 2026: ${view.kenaikan.rupiah} (${view.kenaikan.persen}).`
-			: "",
-		`sering dicari sebagai UMR ${umrSearchName}.`,
-		"Lihat nomor SK, tautan sumber, dan tanggal data di halaman ini.",
-	].filter(Boolean);
-	const description = descriptionParts.join(" ");
+	const increase = view.kenaikan
+		? `, naik ${view.kenaikan.rupiah} (${view.kenaikan.persen}) dari 2026`
+		: "";
+	const description = `${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrSearchName}. Cek SK dan sumbernya.`;
 
 	return (
 		<>
