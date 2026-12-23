@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+	font-family: Manrope;
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/manrope-latin.woff2") format("woff2");
+}
+
 @theme {
 	--color-brand: #265dfe;
 	--color-ink: #10203e;
@@ -206,25 +214,42 @@
 	}
 
 	.home-hero {
-		@apply bg-[#174ae0] pt-28 pb-10 text-white sm:pt-36 sm:pb-14 lg:pt-40 lg:pb-24;
+		@apply bg-white pt-16 text-neutral-950 lg:pt-20;
+		font-family: Manrope, var(--font-sans);
 	}
 
-	.home-hero :focus-visible {
-		outline-color: white;
+	.heading-1 {
+		@apply max-w-[680px] text-4xl font-semibold sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl;
 	}
 
-	.module-map {
-		@apply relative mx-auto grid w-full max-w-xl grid-cols-3 grid-rows-3 items-center;
-		min-height: clamp(15rem, 57vw, 23rem);
+	@media screen and (forced-colors: none) {
+		@supports (background-clip: text) {
+			.home-hero .heading-1 {
+				background-image: linear-gradient(to right, #000, #666);
+				background-clip: text;
+				color: transparent;
+			}
+
+			.home-hero .heading-1::selection {
+				color: white;
+			}
+		}
 	}
 
-	.map-link {
-		@apply relative col-start-1 flex min-h-11 flex-col items-center justify-center gap-1 justify-self-center rounded-lg border border-blue-300 bg-[#174ae0] px-1 py-2 text-center text-sm font-medium transition-colors hover:bg-white hover:text-blue-800 focus-visible:bg-white focus-visible:text-blue-800 sm:py-3 sm:text-base;
-		width: min(100%, 8.5rem);
+	.body-3 {
+		@apply text-base font-normal;
 	}
 
-	.map-link:nth-of-type(even) {
-		grid-column-start: 3;
+	.title-4 {
+		@apply text-sm font-medium;
+	}
+
+	.button-md {
+		@apply inline-flex min-h-12 items-center justify-center text-base font-semibold;
+	}
+
+	.home-hero a {
+		@apply transition-[color,background-color,text-decoration-color,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:active:scale-[0.98];
 	}
 
 	.catalog-top {
