@@ -63,6 +63,12 @@ const STATIC_BANNER_KEYS: Record<string, string> = {
 	affiliate: "affiliate",
 	consultation: "consultation",
 	konsultasi: "consultation",
+	about: "about",
+	careers: "careers",
+	support: "support",
+	privacy: "privacy",
+	terms: "terms",
+	cookies: "cookies",
 };
 
 function toBannerKey(slug: string): string {
@@ -114,6 +120,14 @@ function resolveOGImage(
 	if (first === "blog" && segments.length >= 2) {
 		if (lang === "en") return `${OG_BASE}/banner_blog.webp`;
 		return `${OG_BASE}/banner_blog-${lang}.webp`;
+	}
+
+	// The tools only exist in Indonesian: tools, tools/<tool>, tools/umk, tools/umk/<region>
+	if (first === "tools") {
+		const [, tool, region] = segments;
+		if (!tool) return `${OG_BASE}/banner_tools-id.webp`;
+		if (tool !== "umk") return `${OG_BASE}/banner_tool-${tool}-id.webp`;
+		return `${OG_BASE}/banner_umk${region ? `-${region}` : ""}-id.webp`;
 	}
 
 	// Fallback to home banner for the current language
