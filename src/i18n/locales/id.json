@@ -86,23 +86,26 @@
     },
     "exploreAll": "Lihat semua modul",
     "megaMenuTitle": "Modul Kami",
-    "megaMenuSubtitle": "26 modul siap menggerakkan bisnis Anda. Pilih kategori untuk mulai."
+    "megaMenuSubtitle": "26 modul siap menggerakkan bisnis Anda. Pilih kategori untuk mulai.",
+    "menu": "Menu utama",
+    "skip": "Langsung ke konten"
   },
   "hero": {
-    "title": "Solusi ERP Terintegrasi untuk Transformasi Bisnis Anda",
-    "subtitle": "Optimalkan operasional dan percepat pertumbuhan perusahaan dengan ekosistem ERP cerdas dari Omniflow.id.",
-    "trustedBy": "Dipercaya oleh 10.000+ Bisnis",
-    "startJourney": "Mulai Perjalanan Anda",
-    "watchDemo": "Tonton Demo",
-    "stats": {
-      "uptime": "SLA Uptime",
-      "users": "Pengguna Aktif",
-      "support": "Dukungan"
+    "title": "Satu ERP untuk seluruh tim Anda",
+    "subtitle": "Omniflow menghubungkan penjualan, stok, keuangan, dan HR. Mulai dengan modul yang tim Anda perlukan hari ini.",
+    "viewModules": "Lihat modul",
+    "links": {
+      "sales": "Penjualan",
+      "inventory": "Stok",
+      "pos": "Kasir",
+      "accounting": "Akuntansi",
+      "hris": "HRIS",
+      "analytics": "Analitik"
     }
   },
   "modulesPage": {
-    "title": "Transformasi Bisnis dengan Modul Terpadu",
-    "subtitle": "Akselerasi pertumbuhan perusahaan dengan rangkaian modul ERP terlengkap yang saling terintegrasi. Dirancang secara modular untuk menjawab tantangan operasional unik di setiap lini bisnis Anda.",
+    "title": "Modul ERP Omniflow",
+    "subtitle": "Cari modul berdasarkan pekerjaan yang ingin Anda kelola, mulai dari penggajian hingga reservasi pelanggan.",
     "badge": "26 Modul Tersedia",
     "getStarted": "Mulai Sekarang",
     "modules": {
@@ -132,7 +135,12 @@
       "profilex": "Asesmen MBTI, DISC, dan kustom dengan auto-grading.",
       "propertyManagement": "Manajemen properti terintegrasi untuk pemilik dan manajer properti.",
       "simklinik": "Sistem informasi klinik dengan EMR, apotek, dan penagihan."
-    }
+    },
+    "viewFeatures": "Lihat fitur",
+    "examples": "Contoh penggunaan",
+    "demoTitle": "Bahas kebutuhan tim Anda",
+    "demoIntro": "Pilih demo untuk melihat alur kerja di Omniflow atau hubungi tim sales untuk membahas biaya dan implementasi.",
+    "customers": "Pengalaman pengguna"
   },
   "industriesPage": {
     "badge": "Industri yang Didukung",
@@ -262,8 +270,8 @@
     }
   },
   "integrationsPage": {
-    "title": "Konektivitas Tanpa Batas",
-    "subtitle": "Perluas kapabilitas bisnis Anda dengan menghubungkan Omniflow ke berbagai platform global favorit Anda. Nikmati sinkronisasi data real-time untuk alur kerja yang lebih cerdas dan efisien.",
+    "title": "Integrasi Omniflow",
+    "subtitle": "Hubungkan aplikasi yang sudah dipakai tim Anda dengan Omniflow untuk menyinkronkan data penjualan, keuangan, dan operasional.",
     "badge": "50+ Integrasi",
     "getStarted": "Mulai Sekarang",
     "cta": {
@@ -309,8 +317,8 @@
     }
   },
   "modules": {
-    "title": "Modul Aplikasi ERP untuk Perusahaan",
-    "subtitle": "Software ERP terbaik di Indonesia dengan 18+ modul terintegrasi. Sistem ERP perusahaan lengkap dari manajemen HR, akuntansi, manajemen dokumen, hingga analitik bertenaga AI untuk mengoptimalkan seluruh operasi bisnis Anda.",
+    "title": "Modul untuk tiap tim",
+    "subtitle": "Pilih kategori untuk melihat modulnya. Buka halaman modul untuk meninjau fitur dan cara kerjanya.",
     "badge": "26 Modul Terintegrasi",
     "hris": {
       "name": "HRIS",
@@ -398,44 +406,26 @@
     }
   },
   "advantages": {
-    "title": "Mengapa Memilih Omniflow.id?",
-    "subtitle": "Bergabunglah dengan ribuan perusahaan visioner yang telah mentransformasi operasi mereka dengan solusi tingkat enterprise kami.",
-    "allInOne": {
-      "title": "Solusi All-in-One",
-      "description": "Integrasikan semua proses bisnis dalam satu platform, menghilangkan kebutuhan akan beberapa solusi perangkat lunak.",
-      "stat": "90% pengurangan kompleksitas perangkat lunak"
+    "title": "Cara tim memakai Omniflow",
+    "viewIndustries": "Lihat industri",
+    "inventory": {
+      "title": "Cek stok antargudang",
+      "description": "Tim gudang bisa mengecek persediaan di tiap lokasi saat ada pesanan masuk."
     },
-    "analytics": {
-      "title": "Analitik Real-time",
-      "description": "Akses wawasan bisnis komprehensif dan laporan real-time untuk pengambilan keputusan yang lebih baik.",
-      "stat": "3x pengambilan keputusan lebih cepat"
+    "accounting": {
+      "title": "Pantau tagihan pelanggan",
+      "description": "Tim keuangan membuat faktur dan memeriksa pembayaran di pembukuan yang sama."
     },
-    "scalable": {
-      "title": "Arsitektur Skalabel",
-      "description": "Kembangkan bisnis Anda tanpa khawatir tentang keterbatasan sistem. Platform kami berkembang bersama Anda.",
-      "stat": "Mendukung 100K+ pengguna"
-    },
-    "costEffective": {
-      "title": "Hemat Biaya",
-      "description": "Kurangi biaya operasional dengan menyederhanakan proses dan menghilangkan sistem yang berlebihan.",
-      "stat": "40% pengurangan biaya rata-rata"
-    },
-    "productivity": {
-      "title": "Produktivitas Meningkat",
-      "description": "Otomatisasi tugas rutin dan tingkatkan kolaborasi tim di seluruh departemen.",
-      "stat": "60% peningkatan produktivitas"
-    },
-    "security": {
-      "title": "Keamanan Utama",
-      "description": "Langkah-langkah keamanan tingkat enterprise untuk melindungi data bisnis sensitif Anda.",
-      "stat": "Bersertifikat ISO 27001"
+    "hris": {
+      "title": "Siapkan penggajian bulanan",
+      "description": "Tim HR memeriksa kehadiran, cuti, dan komponen gaji sebelum memproses payroll."
     }
   },
   "faq": {
-    "title": "Ada Pertanyaan? Kami Punya Jawabannya",
+    "title": "Pertanyaan umum",
     "subtitle": "Temukan jawaban untuk pertanyaan umum tentang platform, implementasi, dan layanan dukungan kami.",
     "badge": "Pertanyaan yang Sering Diajukan",
-    "contactExperts": "Hubungi Ahli Kami",
+    "contactExperts": "Tanya tim Omniflow",
     "stillHaveQuestions": "Masih ada pertanyaan? Tim kami siap membantu.",
     "questions": {
       "difference": {
@@ -465,8 +455,8 @@
     }
   },
   "contact": {
-    "title": "Siap Mentransformasi Bisnis Anda?",
-    "subtitle": "Terhubung dengan ahli solusi enterprise kami dan temukan bagaimana Omniflow.id dapat menyederhanakan operasi, meningkatkan produktivitas, dan mempercepat pertumbuhan.",
+    "title": "Hubungi tim Omniflow",
+    "subtitle": "Pilih topik dan ceritakan kebutuhan tim Anda. Untuk menjadwalkan demo, sebutkan modul yang ingin Anda lihat.",
     "badge": "Dipercaya oleh Pemimpin Enterprise",
     "form": {
       "title": "Mari Mulai Percakapan",
@@ -480,12 +470,12 @@
       "subject": "Subjek",
       "message": "Pesan",
       "required": "*",
-      "namePlaceholder": "John Doe",
-      "emailPlaceholder": "john@perusahaan.com",
-      "companyPlaceholder": "Perusahaan Anda Ltd.",
-      "phonePlaceholder": "+62 xxx-xxxx-xxxx",
+      "namePlaceholder": "Nama lengkap",
+      "emailPlaceholder": "nama@perusahaan.id",
+      "companyPlaceholder": "Nama perusahaan",
+      "phonePlaceholder": "Nomor dengan kode negara",
       "jobTitlePlaceholder": "CEO, CTO, Manager, dll.",
-      "messagePlaceholder": "Ceritakan tentang kebutuhan bisnis, tantangan, atau bagaimana kami dapat membantu Anda...",
+      "messagePlaceholder": "Modul apa yang Anda minati? Ceritakan cara kerja tim Anda saat ini.",
       "selectSubject": "Pilih subjek",
       "selectCompanySize": "Pilih ukuran perusahaan",
       "whatsapp": "Lanjutkan di WhatsApp",
@@ -573,8 +563,8 @@
     }
   },
   "blog": {
-    "title": "Wawasan & Sumber Daya Enterprise",
-    "subtitle": "Tetap terdepan dengan tren terbaru dalam teknologi bisnis, transformasi digital, dan solusi enterprise yang mendorong kesuksesan.",
+    "title": "Blog Omniflow",
+    "subtitle": "Panduan dan cerita seputar ERP, pengelolaan tim, dan teknologi bisnis.",
     "badge": "Hub Pengetahuan",
     "features": {
       "trends": {
@@ -613,7 +603,7 @@
     "lastUpdated": "Terakhir Diperbarui:",
     "readingTimeLabel": "Waktu Baca:",
     "wordCount": "Jumlah Kata:",
-    "minutes": "menit",
+    "minutes": "{{count}} menit",
     "words": "kata",
     "relatedTopics": "Topik Terkait",
     "stats": {
@@ -622,7 +612,7 @@
       "totalReading": "Menit Baca"
     },
     "articles": "artikel",
-    "loadingDescription": "Memuat konten terbaru untuk Anda...",
+    "loadingDescription": "Mengambil artikel terbaru…",
     "readMore": "Baca Selengkapnya",
     "cta": {
       "title": "Siap Mentransformasi Bisnis Anda?",
@@ -633,8 +623,8 @@
     }
   },
   "hris": {
-    "title": "Solusi Manajemen HR Terpadu",
-    "subtitle": "Sederhanakan rekrutmen, kelola data karyawan, dan otomatisasi seluruh operasional HR dalam satu platform yang aman.",
+    "title": "Kelola data karyawan dan proses HR",
+    "subtitle": "Atur rekrutmen, simpan dokumen karyawan, dan pantau cuti serta kehadiran di Omniflow HRIS.",
     "badge": "Dipercaya oleh 10.000+ Profesional HR",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
@@ -648,8 +638,8 @@
       "productivityBoost": "Peningkatan Produktivitas"
     },
     "features": {
-      "title": "Semua yang Anda Butuhkan untuk Manajemen HR Modern",
-      "subtitle": "Platform HRIS kami menyediakan semua alat yang dibutuhkan tim HR Anda untuk mengelola karyawan secara efisien, memastikan kepatuhan, dan mendorong kesuksesan organisasi.",
+      "title": "Fitur Omniflow HRIS",
+      "subtitle": "Dari jadwal wawancara sampai evaluasi kinerja, tim HR bisa menelusuri riwayat setiap karyawan.",
       "badge": "Fitur HR Komprehensif",
       "recruitment": {
         "title": "Manajemen Rekrutmen",
@@ -743,32 +733,24 @@
       "exploreFeature": "Jelajahi Fitur"
     },
     "benefits": {
-      "title": "Dampak Terukur pada Bisnis Anda",
-      "subtitle": "Bergabunglah dengan ribuan perusahaan yang telah mentransformasi operasi HR mereka dan mencapai hasil luar biasa dengan platform HRIS kami.",
-      "badge": "Hasil Terbukti",
-      "productivity": {
-        "title": "Peningkatan Produktivitas",
-        "description": "Otomatisasi tugas rutin dan sederhanakan alur kerja untuk meningkatkan produktivitas tim HR hingga 40%.",
-        "stat": "+40%"
+      "title": "Pekerjaan rutin tim HR",
+      "subtitle": "Lihat data kehadiran, proses pengajuan, dan tinjau dokumen karyawan.",
+      "hiring": {
+        "title": "Rekrutmen",
+        "description": "Rekrut kandidat, catat tahap seleksi, dan atur jadwal wawancara."
       },
-      "time": {
-        "title": "Penghematan Waktu",
-        "description": "Kurangi pekerjaan administratif hingga 60% dengan proses otomatis dan portal layanan mandiri.",
-        "stat": "15jam/minggu"
+      "timeOff": {
+        "title": "Cuti karyawan",
+        "description": "Karyawan bisa mengajukan cuti dan memeriksa sisa hak cutinya sendiri."
       },
-      "cost": {
-        "title": "Pengurangan Biaya",
-        "description": "Potong biaya operasional HR hingga 35% melalui otomatisasi proses dan peningkatan efisiensi.",
-        "stat": "35% penghematan"
+      "attendance": {
+        "title": "Kehadiran",
+        "description": "Tinjau catatan waktu kerja dan kehadiran tiap karyawan."
       },
-      "compliance": {
-        "title": "Kepatuhan Lebih Baik",
-        "description": "Pastikan 100% kepatuhan dengan hukum ketenagakerjaan dan peraturan melalui pelacakan otomatis.",
-        "stat": "100% patuh"
-      },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
-      "support": "Dukungan Ahli"
+      "documents": {
+        "title": "Dokumen karyawan",
+        "description": "Temukan dokumen dan riwayat kerja dari profil karyawan."
+      }
     },
     "testimonials": {
       "title": "Dipercaya oleh Pemimpin HR di Seluruh Dunia",
@@ -1168,8 +1150,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Manajemen URL yang cepat, andal, dan aman untuk bisnis dari semua ukuran.",
       "fast": {
-        "title": "Super Cepat",
-        "description": "Kecepatan redirect di bawah 50ms memastikan tautan Anda dimuat secara instan. CDN global untuk kinerja worldwide."
+        "title": "Pengalihan tautan",
+        "description": "Arahkan pengunjung dari tautan pendek ke halaman tujuan."
       },
       "analytics": {
         "title": "Analitik Mendalam",
@@ -1180,16 +1162,16 @@
         "description": "Dashboard responsif penuh berfungsi di perangkat apa pun. Buat dan kelola tautan saat bepergian dengan dukungan mobile."
       },
       "secure": {
-        "title": "Aman & Andal",
-        "description": "Keamanan tingkat enterprise dengan SSL, rate limiting, dan SLA uptime 99.9%. Data Anda aman bersama kami."
+        "title": "Pengaturan akses",
+        "description": "Gunakan SSL dan pembatasan laju permintaan untuk tautan Anda."
       },
       "custom": {
         "title": "Branding Kustom",
         "description": "Gunakan domain kustom, QR code bermerek, dan alias tautan yang dipersonalisasi. Perkuat identitas merek Anda."
       },
       "reliability": {
-        "title": "Uptime 99.9%",
-        "description": "Infrastruktur redundan memastikan tautan Anda selalu tersedia. SLA Enterprise menjamin keandalan."
+        "title": "Ketersediaan tautan",
+        "description": "Infrastruktur cadangan membantu menjaga tautan tetap bisa diakses."
       },
       "stats": {
         "fast": "50ms",
@@ -1642,8 +1624,8 @@
       "title": "Keunggulan Sistem Telemarketing",
       "subtitle": "Tingkatkan efisiensi tim telemarketing Anda dengan fitur-fitur unggulan dari Omniflow Telemarketing.",
       "conversion": {
-        "title": "Conversion Rate Lebih Tinggi",
-        "description": "Dengan script profesional dan autodial yang teroptimasi, tingkatkan conversion rate kampanye telemarketing Anda hingga 40%."
+        "title": "Panggilan kampanye",
+        "description": "Gunakan skrip dan panggilan otomatis untuk menghubungi calon pelanggan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1758,8 +1740,8 @@
         "title": "Metode Pembayaran Lengkap"
       },
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1916,8 +1898,8 @@
       "subtitle": "Lihat peningkatan terukur pada performa penjualan setelah memakai platform kami.",
       "badge": "Hasil yang Terbukti",
       "productivity": {
-        "title": "Produktivitas Naik",
-        "description": "Tim sales bisa menutup deal 45% lebih cepat berkat proses yang lebih rapi.",
+        "title": "Tindak lanjut penjualan",
+        "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi.",
         "stat": "+45%"
       },
       "speed": {
@@ -2307,8 +2289,8 @@
         "stat": "+50%"
       },
       "accuracy": {
-        "title": "Akurasi Lebih Tinggi",
-        "description": "Capai akurasi aset hingga 95% dengan tracking otomatis.",
+        "title": "Pelacakan aset",
+        "description": "Periksa lokasi aset dan riwayat perawatannya dari catatan yang sama.",
         "stat": "+95%"
       },
       "cost": {
@@ -2495,8 +2477,8 @@
       "subtitle": "Dapatkan peningkatan terukur dalam akurasi stok dan efisiensi operasional gudang.",
       "badge": "Hasil yang Terbukti",
       "accuracy": {
-        "title": "Akurasi Meningkat",
-        "description": "Capai akurasi inventaris hingga 85% dengan barcode scanning.",
+        "title": "Pencatatan barang",
+        "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok.",
         "stat": "+85%"
       },
       "efficiency": {
@@ -2688,7 +2670,7 @@
     }
   },
   "footer": {
-    "description": "Software ERP terbaik di Indonesia untuk perusahaan dan UMKM. Sistem ERP lengkap dengan modul akuntansi, inventory gudang, HR payroll, manufaktur, dan multi cabang. Solusi ERP murah dengan harga terjangkau untuk rumah sakit, sekolah, retail, distributor, kontraktor, dan F&B.",
+    "description": "Omniflow menghubungkan pekerjaan tim penjualan, gudang, keuangan, dan HR dalam satu sistem ERP.",
     "seo": {
       "title": "Software ERP Terbaik Indonesia 2026 | Sistem ERP Murah untuk Perusahaan & UMKM",
       "description": "Software ERP terbaik di Indonesia untuk perusahaan dan UMKM. Aplikasi ERP lengkap dengan sistem akuntansi online, software stok barang, inventory gudang, HR payroll, manufaktur, dan multi cabang. ERP murah dengan biaya implementasi terjangkau untuk retail, distributor, kontraktor, rumah sakit, sekolah, dan F&B.",
@@ -2702,15 +2684,15 @@
     "privacy": "Kebijakan Privasi",
     "terms": "Ketentuan Penggunaan",
     "cookies": "Kebijakan Cookie",
-    "copyright": "Semua hak dilindungi. Dibangun dengan keunggulan untuk kesuksesan enterprise."
+    "copyright": "Hak cipta dilindungi."
   },
   "analytics": {
-    "title": "Analitik & Integrasi - Omniflow",
-    "subtitle": "Solusi Analisis Terintegrasi",
+    "title": "Analitik dan integrasi",
+    "subtitle": "Laporan penjualan, pesanan, dan pembayaran dari aplikasi bisnis Anda.",
     "badge": "Platform Analitik Lanjutan",
     "hero": {
-      "title": "Analitik Cerdas & Terpusat",
-      "subtitle": "Hubungkan seluruh aplikasi bisnis Anda untuk pantau data real-time, jadikan keputusan operasional makin cepat dan tajam.",
+      "title": "Analitik penjualan dan pembayaran",
+      "subtitle": "Bandingkan penjualan tiap cabang dan cocokkan pesanan dengan pembayaran di satu dasbor.",
       "imageAlt": "Dashboard analitik bisnis dengan integrasi real-time dan tren KPI",
       "stats": {
         "integrations": "Koneksi",
@@ -2722,79 +2704,79 @@
     },
     "features": {
       "badge": "Integrasi Mendalam",
-      "title": "Integrasi Tanpa Batas",
-      "subtitle": "Pusatkan seluruh data pesanan dan kasir Anda di satu dashboard ringkas."
+      "title": "Sumber data",
+      "subtitle": "Hubungkan rekening bank, aplikasi kasir, dan toko online Anda."
     },
     "integrations": {
       "bca": {
-        "desc": "Integrasi data mutasi bank otomatis dan rekonsiliasi seketika.",
+        "desc": "Cocokkan mutasi rekening BCA dengan catatan pembayaran.",
         "b1": "Rekonsiliasi otomatis",
-        "b2": "Notifikasi instan",
-        "b3": "Aman & terenkripsi"
+        "b2": "Notifikasi transaksi",
+        "b3": "Data terenkripsi"
       },
       "orderonline": {
-        "desc": "Penyelarasan semua pesanan OrderOnline Anda dan analitik corong.",
-        "b1": "Lacak pesanan live",
+        "desc": "Pantau pesanan OrderOnline dari awal transaksi hingga pembayaran.",
+        "b1": "Status pesanan",
         "b2": "Metrik penjualan",
-        "b3": "Analitik pelanggan"
+        "b3": "Analisis pelanggan"
       },
       "majoo": {
-        "desc": "Tarik otomatis data transaksi PoS harian untuk semua cabang Anda.",
-        "b1": "Sinkronisasi PoS harian",
-        "b2": "Manajemen multi-cabang",
+        "desc": "Bandingkan transaksi kasir harian dari tiap cabang.",
+        "b1": "Sinkronisasi kasir harian",
+        "b2": "Laporan per cabang",
         "b3": "Analisis stok"
       },
       "moka": {
-        "desc": "Integrasi Moka untuk melacak tren pendapatan, performa staf, dan penjualan.",
+        "desc": "Lihat tren omzet dan kinerja staf dari transaksi Moka.",
         "b1": "Integrasi kasir",
-        "b2": "Performa staf",
-        "b3": "Prediksi tren"
+        "b2": "Kinerja staf",
+        "b3": "Proyeksi penjualan"
       },
       "shopee": {
-        "desc": "Tarik data penjualan harian Shopee langsung ke dalam Omniflow.",
-        "b1": "Analisis penjualan harian",
-        "b2": "Kelola pesanan tertunda",
-        "b3": "Optimasi promosi"
+        "desc": "Tinjau penjualan harian, pesanan tertunda, dan hasil promosi di Shopee.",
+        "b1": "Laporan harian",
+        "b2": "Status pesanan",
+        "b3": "Analisis promosi"
       },
       "custom": {
-        "desc": "Sistem API terbuka Omniflow memungkinkan integrasi tanpa batas. Koneksikan apa saja.",
-        "b1": "Dokumentasi API lengkap",
-        "b2": "Webhook real-time",
-        "b3": "Developer-friendly"
+        "desc": "Hubungkan aplikasi lain lewat API Omniflow.",
+        "b1": "Dokumentasi API",
+        "b2": "Webhook",
+        "b3": "Integrasi khusus"
       }
     },
     "screenshots": {
-      "title": "Visualisasi Data Interaktif",
-      "subtitle": "Grafik performa POS dan funnel kasir tersaji jelas & mudah dipahami.",
+      "title": "Laporan per kanal",
+      "subtitle": "Bandingkan pesanan dan transaksi kasir.",
       "alt": "Dashboard analitik dengan grafik integrasi penjualan dan pembayaran",
       "f1": {
         "title": "Konversi OrderOnline",
-        "desc": "Lihat secara pasti corong mana yang menghasilkan penjualan final."
+        "description": "Lihat berapa banyak pelanggan yang menyelesaikan pembelian."
       },
       "f2": {
-        "title": "Distribusi Majoo & Moka",
-        "desc": "Pecahkan pendapatan setiap cabang untuk menemukan yang terbaik."
+        "title": "Omzet Majoo dan Moka",
+        "description": "Bandingkan pendapatan setiap gerai pada periode yang sama."
       }
     },
     "benefits": {
       "badge": "Hasil Terbukti",
-      "title": "Manfaat Utama",
-      "subtitle": "Raih efisiensi maksimal dengan otomatisasi aliran data.",
+      "title": "Cara tim memakai data penjualan",
+      "subtitle": "Pilih data yang sesuai dengan keputusan yang perlu diambil.",
       "b1": {
-        "title": "Pertumbuhan Pendapatan",
-        "desc": "Identifikasi produk profit tinggi dan skala saluran sukses Anda dengan mulus."
+        "title": "Pendapatan",
+        "description": "Bandingkan hasil penjualan antarproduk dan kanal."
       },
       "b2": {
-        "title": "Hemat Waktu",
-        "desc": "Tidak ada lagi entry data manual. Semuanya tersinkron secara otomatis."
+        "title": "Rekap transaksi",
+        "description": "Gabungkan transaksi tanpa menyalin ulang data tiap cabang."
       },
       "b3": {
-        "title": "Efisiensi Biaya",
-        "desc": "Kurangi overhead operasional dengan mengetahui persis ke mana uang Anda pergi."
+        "title": "Biaya operasional",
+        "description": "Telusuri pengeluaran dari catatan transaksi."
       },
       "b4": {
-        "title": "Reliabilitas Data",
-        "desc": "Akurasi data dijamin dengan protokol keamanan bersertifikasi ISO."
+        "title": "Rekonsiliasi",
+        "description": "Periksa pembayaran yang belum cocok dengan pesanan."
       }
     },
     "testimonials": {
@@ -2812,8 +2794,8 @@
     },
     "cta": {
       "badge": "Buka Potensi Data",
-      "title": "Siap Sinkronisasi Data Otomatis?",
-      "subtitle": "Tinggalkan rekap manual dan mulai integrasikan alat Anda ke Omniflow hari ini."
+      "title": "Bahas integrasi data Anda",
+      "subtitle": "Beri tahu kami aplikasi yang Anda gunakan dan laporan yang ingin Anda buat."
     }
   },
   "ai": {

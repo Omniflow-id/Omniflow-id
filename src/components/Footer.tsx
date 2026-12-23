@@ -1,182 +1,113 @@
-import {
-	Instagram,
-	Linkedin,
-	Mail,
-	MapPin,
-	Phone,
-} from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
+import { getCurrentLocaleFromPath } from "../lib/website";
+import { Link } from "./Link";
 
 export default function Footer() {
 	const { t } = useTranslation();
-	const location = useLocation();
-
-	// Get current language from URL
-	const getCurrentLang = () => {
-		const match = location.pathname.match(/^\/(en|id|zh)/);
-		return match ? match[1] : "en";
-	};
-
-	const currentLang = getCurrentLang();
-	const langPrefix = `/${currentLang}`;
+	const { pathname } = useLocation();
+	const locale = getCurrentLocaleFromPath(pathname);
+	const prefix = `/${locale}`;
+	const groups = [
+		{
+			title: t("footer.solutions"),
+			links: [
+				["modules", t("navigation.modules")],
+				["industries", t("navigation.industries")],
+				["integrations", t("navigation.integrations")],
+				...(locale === "id" ? [["tools", "Tools Gratis"]] : []),
+			],
+		},
+		{
+			title: t("footer.company"),
+			links: [
+				["about", t("footer.aboutUs")],
+				["blog", t("common.blog")],
+				["careers", t("footer.careers")],
+				["affiliate", t("common.affiliate")],
+			],
+		},
+		{
+			title: t("common.contact"),
+			social: true,
+			links: [
+				["contact", t("common.contactSales")],
+				["support", t("footer.support")],
+			],
+		},
+	];
 
 	return (
-		<footer className="print:hidden gradient-dark text-white">
-			<div className="container-enterprise py-16">
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-					<div className="lg:col-span-2">
-						<div className="flex items-center mb-6">
+		<footer className="bg-ink text-[0.9375rem] text-blue-100 print:hidden">
+			<div className="container-enterprise">
+				<div className="grid grid-cols-2 gap-x-5 gap-y-7 pt-12 pb-8 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-x-12">
+					<div className="col-span-full flex flex-col items-start lg:col-span-1">
+						<Link to={prefix} className="mb-3 flex min-h-11 items-center">
 							<img
 								src="/logo-blue.svg"
-								alt="Omniflow.id Logo"
-								className="h-12 w-auto brightness-0 invert"
+								alt="Omniflow"
+								width="913"
+								height="210"
+								className="h-auto w-36 brightness-0 invert"
 							/>
-						</div>
-						<p className="text-blue-100 mb-6 max-w-md leading-relaxed">
-							{t("footer.description")}
-						</p>
-						<div className="space-y-3">
-							<div className="flex items-center space-x-3 text-blue-100">
-								<Mail className="h-5 w-5 text-blue-400" />
-								<span>{t("contact.info.email.details")}</span>
-							</div>
-							<div className="flex items-center space-x-3 text-blue-100">
-								<Phone className="h-5 w-5 text-blue-400" />
-								<span>{t("contact.info.phone.details")}</span>
-							</div>
-							<div className="flex items-center space-x-3 text-blue-100">
-								<MapPin className="h-5 w-5 text-blue-400" />
-								<span>{t("contact.info.address.details")}</span>
-							</div>
-						</div>
+						</Link>
+						<p className="mb-3 max-w-[44ch]">{t("footer.description")}</p>
+						<a href={`mailto:${t("contact.info.email.details")}`}>
+							{t("contact.info.email.details")}
+						</a>
+						<a href="tel:+6282125609413">{t("contact.info.phone.details")}</a>
+						<span>{t("contact.info.address.details")}</span>
 					</div>
-
-					<div>
-						<h3 className="text-lg font-semibold mb-6">
-							{t("footer.solutions")}
-						</h3>
-						<ul className="space-y-3">
-							{currentLang === "id" && (
-								<li>
+					{groups.map((group) => (
+						<div key={group.title}>
+							<h2 className="mb-1 flex min-h-11 items-center text-base font-semibold tracking-normal text-white">
+								{group.title}
+							</h2>
+							<ul>
+								{group.links.map(([path, label]) => (
+									<li key={path}>
+										<Link to={`${prefix}/${path}`}>{label}</Link>
+									</li>
+								))}
+							</ul>
+							{group.social && (
+								<div className="mt-2 flex">
 									<a
-										href="/id/tools"
-										className="text-blue-100 hover:text-white transition-colors"
+										href="https://www.linkedin.com/company/omniflow-id/"
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label="Omniflow LinkedIn"
+										className="w-11"
 									>
-										Tools Gratis
+										<Linkedin className="size-5" aria-hidden="true" />
 									</a>
-								</li>
+									<a
+										href="https://www.instagram.com/omniflow.id/"
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label="Omniflow Instagram"
+										className="w-11"
+									>
+										<Instagram className="size-5" aria-hidden="true" />
+									</a>
+								</div>
 							)}
-							<li>
-								<a
-									href={`${langPrefix}/affiliate`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("common.affiliate")}
-								</a>
-							</li>
-							<li>
-								<a
-									href={`${langPrefix}/contact`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("common.contact")}
-								</a>
-							</li>
-						</ul>
-					</div>
-
-					<div>
-						<h3 className="text-lg font-semibold mb-6">
-							{t("footer.company")}
-						</h3>
-						<ul className="space-y-3">
-							<li>
-								<a
-									href={`${langPrefix}/about`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("footer.aboutUs")}
-								</a>
-							</li>
-							<li>
-								<a
-									href={`${langPrefix}/blog`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("common.blog")}
-								</a>
-							</li>
-							<li>
-								<a
-									href={`${langPrefix}/careers`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("footer.careers")}
-								</a>
-							</li>
-							<li>
-								<a
-									href={`${langPrefix}/contact`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("common.contact")}
-								</a>
-							</li>
-							<li>
-								<a
-									href={`${langPrefix}/support`}
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									{t("footer.support")}
-								</a>
-							</li>
-						</ul>
+						</div>
+					))}
+				</div>
+				<div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 py-5 text-sm">
+					<p suppressHydrationWarning>
+						© {new Date().getFullYear()} Omniflow.id. {t("footer.copyright")}
+					</p>
+					<div className="flex flex-wrap gap-x-5">
+						{["privacy", "terms", "cookies"].map((page) => (
+							<Link key={page} to={`${prefix}/${page}`}>
+								{t(`footer.${page}`)}
+							</Link>
+						))}
 					</div>
 				</div>
-
-				<div className="border-t border-blue-800 mt-12 pt-8">
-						<div className="flex flex-col md:flex-row items-center justify-between">
-							<div className="flex items-center space-x-6 mb-4 md:mb-0">
-								<a
-									href="https://www.linkedin.com/company/omniflow-id/"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Omniflow LinkedIn"
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									<Linkedin className="h-6 w-6" aria-hidden="true" />
-								</a>
-								<a
-									href="https://www.instagram.com/omniflow.id/"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Omniflow Instagram"
-									className="text-blue-100 hover:text-white transition-colors"
-								>
-									<Instagram className="h-6 w-6" aria-hidden="true" />
-								</a>
-							</div>
-
-							<div className="flex items-center space-x-6 text-sm text-blue-100">
-								<a href={`${langPrefix}/privacy`} className="hover:text-white transition-colors">
-									{t("footer.privacy")}
-								</a>
-								<a href={`${langPrefix}/terms`} className="hover:text-white transition-colors">
-									{t("footer.terms")}
-								</a>
-								<a href={`${langPrefix}/cookies`} className="hover:text-white transition-colors">
-									{t("footer.cookies")}
-								</a>
-							</div>
-						</div>
-
-						<div className="text-center mt-8 pt-8 border-t border-blue-800">
-							<p className="text-blue-100" suppressHydrationWarning>
-								{new Date().getFullYear()} Omniflow.id. {t("footer.copyright")}
-							</p>
-						</div>
-					</div>
 			</div>
 		</footer>
 	);

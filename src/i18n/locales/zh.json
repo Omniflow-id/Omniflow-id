@@ -86,23 +86,26 @@
     },
     "exploreAll": "探索所有模块",
     "megaMenuTitle": "我们的模块",
-    "megaMenuSubtitle": "26 个模块助力您的业务。选择类别开始。"
+    "megaMenuSubtitle": "26 个模块助力您的业务。选择类别开始。",
+    "menu": "主菜单",
+    "skip": "跳到主要内容"
   },
   "hero": {
-    "title": "通过全方位 ERP 解决方案实现业务转型",
-    "subtitle": "Omniflow.id 是印尼领先的企业管理系统。为简化运营、提高效率并加速组织成长而设计的完整 ERP 解决方案。",
-    "trustedBy": "受到10,000+企业信赖",
-    "startJourney": "开始您的旅程",
-    "watchDemo": "观看演示",
-    "stats": {
-      "uptime": "正常运行时间SLA",
-      "users": "活跃用户",
-      "support": "支持"
+    "title": "让各团队共用一套 ERP",
+    "subtitle": "Omniflow 连接销售、库存、财务和人力资源。您可以先选用团队当前需要的模块。",
+    "viewModules": "查看模块",
+    "links": {
+      "sales": "销售",
+      "inventory": "库存",
+      "pos": "收银",
+      "accounting": "会计",
+      "hris": "人力资源",
+      "analytics": "数据分析"
     }
   },
   "modulesPage": {
-    "title": "业务转型的核心驱动力",
-    "subtitle": "通过我们最全面的集成 ERP 模块组合，加速企业增长。专为解决每个业务条线的独特运营挑战而设计。",
+    "title": "Omniflow ERP 模块",
+    "subtitle": "按业务需求查找模块，涵盖工资核算、客户预约等工作。",
     "badge": "26个可用模块",
     "getStarted": "开始使用",
     "modules": {
@@ -132,7 +135,12 @@
       "profilex": "MBTI、DISC和自定义测评，配备自动评分。",
       "propertyManagement": "面向房东和物业经理的集成物业管理。",
       "simklinik": "含EMR、药房和账单的诊所信息系统。"
-    }
+    },
+    "viewFeatures": "查看功能",
+    "examples": "使用场景",
+    "demoTitle": "讨论团队需求",
+    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。",
+    "customers": "客户体验"
   },
   "industriesPage": {
     "badge": "支持的行业",
@@ -262,8 +270,8 @@
     }
   },
   "integrationsPage": {
-    "title": "无缝生态系统连接",
-    "subtitle": "通过将 Omniflow 连接到您喜爱的全球业务工具，扩展您的业务能力。享受实时数据同步，实现更智能、更高效的工作流程。",
+    "title": "Omniflow 集成",
+    "subtitle": "将现有应用接入 Omniflow，同步销售、财务和运营数据。",
     "badge": "50+ 集成",
     "getStarted": "开始使用",
     "cta": {
@@ -309,8 +317,8 @@
     }
   },
   "modules": {
-    "title": "全面的业务解决方案",
-    "subtitle": "从人力资源管理、会计到 AI 驱动的分析和文档管理系统 (DMS)，我们的集成模块无缝协作，为您的整个业务生态系统提供动力。",
+    "title": "按团队查找模块",
+    "subtitle": "先选择类别，再查看各模块的功能和用法。",
     "badge": "26 个集成模块",
     "hris": {
       "name": "人力资源",
@@ -398,44 +406,26 @@
     }
   },
   "advantages": {
-    "title": "为什么选择Omniflow.id？",
-    "subtitle": "加入数千家前瞻性公司，他们已经通过我们的企业级解决方案转型了运营。",
-    "allInOne": {
-      "title": "一体化解决方案",
-      "description": "在单一平台中集成所有业务流程，消除对多个软件解决方案的需求。",
-      "stat": "软件复杂性减少90%"
+    "title": "各团队如何使用 Omniflow",
+    "viewIndustries": "查看适用行业",
+    "inventory": {
+      "title": "查询各仓库的库存",
+      "description": "接到订单时，仓库团队可以查看每个地点的库存数量。"
     },
-    "analytics": {
-      "title": "实时分析",
-      "description": "访问全面的业务洞察和实时报告，以便更好地决策。",
-      "stat": "决策速度提高3倍"
+    "accounting": {
+      "title": "跟踪客户账款",
+      "description": "财务团队可以在同一套账中开具发票并核对收款。"
     },
-    "scalable": {
-      "title": "可扩展架构",
-      "description": "发展您的业务而无需担心系统限制。我们的平台与您一起成长。",
-      "stat": "支持100K+用户"
-    },
-    "costEffective": {
-      "title": "成本效益",
-      "description": "通过简化流程和消除冗余系统来降低运营成本。",
-      "stat": "平均成本降低40%"
-    },
-    "productivity": {
-      "title": "提高生产力",
-      "description": "自动化日常任务并改善跨部门的团队协作。",
-      "stat": "生产力提高60%"
-    },
-    "security": {
-      "title": "安全第一",
-      "description": "企业级安全措施保护您的敏感业务数据。",
-      "stat": "ISO 27001认证"
+    "hris": {
+      "title": "准备月度工资",
+      "description": "人力资源团队在发薪前核对出勤、休假和薪资明细。"
     }
   },
   "faq": {
-    "title": "有问题？我们有答案",
+    "title": "常见问题",
     "subtitle": "找到关于我们平台、实施和支持服务的常见问题答案。",
     "badge": "常见问题",
-    "contactExperts": "联系我们的专家",
+    "contactExperts": "联系我们",
     "stillHaveQuestions": "还有问题？我们的团队随时为您提供帮助。",
     "questions": {
       "difference": {
@@ -465,8 +455,8 @@
     }
   },
   "contact": {
-    "title": "准备转型您的业务？",
-    "subtitle": "与我们的企业解决方案专家联系，了解Omniflow.id如何简化运营、提高生产力并加速增长。",
+    "title": "联系 Omniflow 团队",
+    "subtitle": "请选择咨询主题并简述团队需求。如需预约演示，请注明想了解的模块。",
     "badge": "受企业领导者信赖",
     "form": {
       "title": "让我们开始对话",
@@ -480,12 +470,12 @@
       "subject": "主题",
       "message": "消息",
       "required": "*",
-      "namePlaceholder": "张三",
-      "emailPlaceholder": "zhang@company.com",
-      "companyPlaceholder": "您的公司有限公司",
-      "phonePlaceholder": "+86 xxx-xxxx-xxxx",
+      "namePlaceholder": "姓名",
+      "emailPlaceholder": "name@company.com",
+      "companyPlaceholder": "公司名称",
+      "phonePlaceholder": "含国家或地区代码",
       "jobTitlePlaceholder": "CEO、CTO、经理等",
-      "messagePlaceholder": "告诉我们您的业务需求、挑战或我们如何帮助您...",
+      "messagePlaceholder": "您对哪个模块感兴趣？请介绍一下团队目前的工作流程。",
       "selectSubject": "选择主题",
       "selectCompanySize": "选择公司规模",
       "whatsapp": "通过 WhatsApp 继续联系",
@@ -573,8 +563,8 @@
     }
   },
   "blog": {
-    "title": "企业洞察与资源",
-    "subtitle": "通过业务技术、数字化转型和推动成功的企业解决方案的最新趋势保持领先。",
+    "title": "Omniflow 博客",
+    "subtitle": "了解 ERP、团队管理和商业技术的实用指南与案例。",
     "badge": "知识中心",
     "features": {
       "trends": {
@@ -613,7 +603,7 @@
     "lastUpdated": "最后更新：",
     "readingTimeLabel": "阅读时间：",
     "wordCount": "字数：",
-    "minutes": "分钟",
+    "minutes": "{{count}} 分钟",
     "words": "字",
     "relatedTopics": "相关主题",
     "cta": {
@@ -621,11 +611,12 @@
       "subtitle": "了解Omniflow.id如何帮助您实施本文讨论的策略和解决方案。",
       "consultation": "预约咨询",
       "readMore": "阅读更多文章"
-    }
+    },
+    "loadingDescription": "正在加载最新文章…"
   },
   "hris": {
-    "title": "现代人力资源管理助力企业成功",
-    "subtitle": "通过我们全面的HRIS解决方案转型您的人力资源运营。简化招聘、管理员工数据，并通过企业级安全性和可扩展性自动化人力资源流程。",
+    "title": "员工档案与人力资源管理",
+    "subtitle": "使用 Omniflow HRIS 管理招聘、保存员工文件并跟踪休假和考勤。",
     "badge": "受10,000+人力资源专业人士信赖",
     "hero": {
       "scheduleDemo": "预约演示",
@@ -639,8 +630,8 @@
       "productivityBoost": "生产力提升"
     },
     "features": {
-      "title": "现代人力资源管理所需的一切",
-      "subtitle": "我们的HRIS平台提供您的人力资源团队高效管理员工、确保合规性和推动组织成功所需的所有工具。",
+      "title": "Omniflow HRIS 功能",
+      "subtitle": "从面试安排到绩效评估，跟踪每位员工的任职记录。",
       "badge": "全面的人力资源功能",
       "recruitment": {
         "title": "招聘管理",
@@ -734,32 +725,24 @@
       "exploreFeature": "探索功能"
     },
     "benefits": {
-      "title": "对您业务的可衡量影响",
-      "subtitle": "加入数千家已经通过我们的HRIS平台转型人力资源运营并取得显著成果的公司。",
-      "badge": "经验证的结果",
-      "productivity": {
-        "title": "提高生产力",
-        "description": "自动化日常任务和简化工作流程，将人力资源团队生产力提高多达40%。",
-        "stat": "+40%"
+      "title": "日常人事工作",
+      "subtitle": "查看考勤、处理申请和核对员工文件。",
+      "hiring": {
+        "title": "招聘",
+        "description": "跟踪候选人的筛选进度并安排面试。"
       },
-      "time": {
-        "title": "节省时间",
-        "description": "通过自动化流程和自助服务门户将管理工作减少60%。",
-        "stat": "15小时/周"
+      "timeOff": {
+        "title": "休假申请",
+        "description": "员工可自行提交休假申请并查看剩余假期。"
       },
-      "cost": {
-        "title": "成本降低",
-        "description": "通过流程自动化和提高效率将人力资源运营成本削减35%。",
-        "stat": "节省35%"
+      "attendance": {
+        "title": "考勤",
+        "description": "查看每位员工的工时和考勤记录。"
       },
-      "compliance": {
-        "title": "更好的合规性",
-        "description": "通过自动化跟踪确保100%符合劳动法律法规。",
-        "stat": "100%合规"
-      },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
-      "support": "专家支持"
+      "documents": {
+        "title": "员工文件",
+        "description": "在员工档案中查找相关文件和任职记录。"
+      }
     },
     "testimonials": {
       "title": "受全球人力资源领导者信赖",
@@ -1158,28 +1141,24 @@
       "title": "平台优势",
       "subtitle": "适用于各种规模的快速、可靠和安全的URL管理。",
       "fast": {
-        "title": "闪电般快速",
-        "description": "低于50ms的重定向速度确保您的链接即时加载。全球CDN提供卓越性能。"
+        "title": "链接跳转",
+        "description": "通过短链接将访客引导到目标页面。"
       },
       "analytics": {
         "title": "深度分析",
         "description": "全面的点击跟踪，包含地理位置、设备信息和来源数据。做出数据驱动的决策。"
       },
-      "mobile": {
-        "title": "移动友好",
-        "description": "完全响应的仪表板可在任何设备上运行。移动支持让您随时随地创建和管理链接。"
-      },
       "secure": {
-        "title": "安全可靠",
-        "description": "企业级安全，含SSL、速率限制和99.9%正常运行时间SLA。您的数据在我们这里是安全的。"
+        "title": "访问控制",
+        "description": "通过 SSL 和请求速率限制保护链接。"
       },
       "custom": {
         "title": "自定义品牌",
         "description": "使用自定义域名、品牌二维码和个性化链接别名。加强您的品牌标识。"
       },
       "reliability": {
-        "title": "99.9%正常运行时间",
-        "description": "冗余基础设施确保您的链接始终可用。企业SLA保证可靠性。"
+        "title": "链接可用性",
+        "description": "冗余基础设施有助于保持链接可访问。"
       },
       "stats": {
         "fast": "50ms",
@@ -1190,6 +1169,10 @@
         "slaLabel": "正常运行SLA",
         "support": "24/7",
         "supportLabel": "专家支持"
+      },
+      "responsive": {
+        "title": "移动友好",
+        "description": "完全响应的仪表板可在任何设备上运行。移动支持让您随时随地创建和管理链接。"
       }
     },
     "cta": {
@@ -1632,8 +1615,8 @@
       "title": "电话营销系统优势",
       "subtitle": "通过Omniflow电话营销的卓越功能提高您的电话营销团队效率。",
       "conversion": {
-        "title": "更高的转化率",
-        "description": "通过专业脚本和优化的自动拨号，将您的电话营销活动转化率提高多达40%。"
+        "title": "营销外呼",
+        "description": "使用话术和自动拨号联系潜在客户。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1748,8 +1731,8 @@
         "title": "完整支付方式"
       },
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可将客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1909,8 +1892,8 @@
       "subtitle": "平台上线后，销售效率和收入表现都会出现可衡量的提升。",
       "badge": "成功案例",
       "productivity": {
-        "title": "效率提升",
-        "description": "借助更顺畅的流程，销售团队成交速度提升 45%。",
+        "title": "销售跟进",
+        "description": "查看每笔商机的进展，确定接下来需要联系的客户。",
         "stat": "+45%"
       },
       "speed": {
@@ -2300,8 +2283,8 @@
         "stat": "+50%"
       },
       "accuracy": {
-        "title": "准确率提升",
-        "description": "通过自动跟踪将资产准确率提升到 95%。",
+        "title": "资产跟踪",
+        "description": "在同一份记录中查看资产位置和维护历史。",
         "stat": "+95%"
       },
       "cost": {
@@ -2488,8 +2471,8 @@
       "subtitle": "在库存准确率和仓库效率上获得可衡量提升。",
       "badge": "已验证成果",
       "accuracy": {
-        "title": "准确率提升",
-        "description": "通过条码扫描将库存准确率提升到 85%。",
+        "title": "库存核对",
+        "description": "扫描条形码，核对仓库中的实物和库存记录。",
         "stat": "+85%"
       },
       "efficiency": {
@@ -2681,7 +2664,7 @@
     }
   },
   "footer": {
-    "description": "通过集成ERP解决方案在全球范围内转型企业。加入数千家信任我们简化运营和加速增长的公司。",
+    "description": "Omniflow 将销售、库存、财务和人力资源整合到一套 ERP 系统中。",
     "seo": {
       "title": "Omniflow.id - 企业成功的集成ERP解决方案",
       "description": "通过Omniflow.id的综合ERP平台转型您的业务。简化运营、提高生产力，并通过我们受全球10,000+企业信赖的企业级解决方案加速增长。",
@@ -2695,14 +2678,94 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "cookies": "Cookie政策",
-    "copyright": "版权所有。为企业成功而精心打造。"
+    "copyright": "版权所有。"
   },
   "analytics": {
     "hero": {
-      "imageAlt": "展示实时业务集成和 KPI 趋势的分析仪表盘"
+      "imageAlt": "展示实时业务集成和 KPI 趋势的分析仪表盘",
+      "title": "销售与付款分析",
+      "subtitle": "在同一看板中比较各门店的销售业绩，核对订单与付款记录。"
     },
     "screenshots": {
-      "alt": "展示销售与支付集成图表的分析仪表盘"
+      "alt": "展示销售与支付集成图表的分析仪表盘",
+      "title": "渠道报表",
+      "subtitle": "比较订单与收银交易。",
+      "f1": {
+        "title": "OrderOnline 转化率",
+        "description": "查看完成购买的客户人数。"
+      },
+      "f2": {
+        "title": "Majoo 与 Moka 营收",
+        "description": "比较各门店在同一时期的营收。"
+      }
+    },
+    "title": "数据分析与集成",
+    "subtitle": "汇总业务应用中的销售、订单和付款报告。",
+    "features": {
+      "title": "数据来源",
+      "subtitle": "连接银行账户、收银系统和网店。"
+    },
+    "integrations": {
+      "bca": {
+        "desc": "核对 BCA 账户流水和付款记录。",
+        "b1": "自动对账",
+        "b2": "交易通知",
+        "b3": "数据加密"
+      },
+      "orderonline": {
+        "desc": "从下单到付款，跟踪 OrderOnline 订单。",
+        "b1": "订单跟踪",
+        "b2": "销售指标",
+        "b3": "客户分析"
+      },
+      "majoo": {
+        "desc": "比较各门店每天的收银交易。",
+        "b1": "每日同步收银数据",
+        "b2": "门店报表",
+        "b3": "库存分析"
+      },
+      "moka": {
+        "desc": "通过 Moka 交易查看营收趋势和员工表现。",
+        "b1": "收银系统集成",
+        "b2": "员工业绩",
+        "b3": "销售预测"
+      },
+      "shopee": {
+        "desc": "每天查看 Shopee 销售额、待处理订单和促销效果。",
+        "b1": "每日销售报告",
+        "b2": "订单状态",
+        "b3": "促销分析"
+      },
+      "custom": {
+        "desc": "通过 Omniflow API 连接其他应用。",
+        "b1": "API 文档",
+        "b2": "Webhook",
+        "b3": "自定义集成"
+      }
+    },
+    "cta": {
+      "title": "了解数据集成方案",
+      "subtitle": "告诉我们您使用的应用和需要的报表。"
+    },
+    "benefits": {
+      "title": "团队如何使用销售数据",
+      "subtitle": "按产品、渠道或门店查看经营情况。",
+      "b1": {
+        "title": "营收",
+        "description": "比较不同产品和渠道的销售业绩。"
+      },
+      "b2": {
+        "title": "交易汇总",
+        "description": "汇总各门店的交易，无需重复录入。"
+      },
+      "b3": {
+        "title": "运营成本",
+        "description": "通过交易记录追踪支出。"
+      },
+      "b4": {
+        "title": "对账",
+        "description": "找出与订单不符的付款记录。"
+      }
     }
   },
   "ai": {

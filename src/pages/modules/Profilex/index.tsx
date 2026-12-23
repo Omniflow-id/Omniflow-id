@@ -2,11 +2,9 @@ import { useTranslation } from "react-i18next";
 import JsonLd from "../../../components/JsonLd";
 import SEOHead from "../../../components/SEOHead";
 import { SITE_ORIGIN } from "../../../lib/site";
-import Benefits from "./components/Benefits";
-import CTASection from "./components/CTASection";
+import ModuleDetails from "../ModuleDetails";
 import Features from "./components/Features";
 import HeroSection from "./components/HeroSection";
-import Screenshots from "./components/Screenshots";
 
 export default function ProfilexPage() {
 	const { t, i18n } = useTranslation();
@@ -43,9 +41,11 @@ export default function ProfilexPage() {
 			<div className="min-h-screen bg-white">
 				<HeroSection />
 				<Features />
-				<Screenshots />
-				<Benefits />
-				<CTASection />
+				<ModuleDetails
+					moduleKey="profilex"
+					benefits={["speed", "accuracy", "insights", "cost"]}
+					examples={["dashboard", "assessment", "reports"]}
+				/>
 			</div>
 		</>
 	);

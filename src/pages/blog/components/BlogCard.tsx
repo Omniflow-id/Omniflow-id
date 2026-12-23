@@ -1,98 +1,73 @@
-import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "../../../components/Link";
 import { useLocation } from "react-router";
-import { blogDate, getCurrentLocaleFromPath, getLangPrefix } from "../../../lib/website";
+import { Link } from "../../../components/Link";
+import { blogDate, getCurrentLocaleFromPath } from "../../../lib/website";
 import type { BlogSummary } from "../../../types/blog";
 
-interface BlogCardProps {
+export default function BlogCard({
+	post,
+	featured = false,
+}: {
 	post: BlogSummary;
-}
-
-export default function BlogCard({ post }: BlogCardProps) {
+	featured?: boolean;
+}) {
 	const { t } = useTranslation();
-	const location = useLocation();
-	const currentLang = getCurrentLocaleFromPath(location.pathname);
-	const langPrefix = getLangPrefix(currentLang);
-
+	const { pathname } = useLocation();
+	const locale = getCurrentLocaleFromPath(pathname);
 	const published = blogDate(post.published_at) || blogDate(post.created_at);
-	const keywords = (post.meta_keywords || "").split(", ").filter(Boolean);
+	const tag = post.meta_keywords?.split(",")[0]?.trim();
 
 	return (
-		<Link data-blog-post to={`${langPrefix}/blog/${post.slug}`} className="group block">
-			<article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-200 transform hover:-translate-y-2">
-				{/* Image Container */}
-				<div
-					className="relative overflow-hidden"
-					style={{ aspectRatio: "16/9" }}
-				>
+		<Link
+			data-blog-post
+			to={`/${locale}/blog/${post.slug}`}
+			className="group block min-w-0"
+		>
+			<article
+				className={`grid gap-5 ${featured ? "items-center md:grid-cols-2 md:gap-10" : ""}`}
+			>
+				{post.banner_url && (
 					<img
-						src={
-							post.banner_url ||
-							"https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=800"
-						}
-						alt={post.title}
-						className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+						src={post.banner_url}
+						alt=""
+						loading={featured ? "eager" : "lazy"}
+						width="800"
+						height="450"
+						className="aspect-video h-auto w-full rounded-xl bg-mist object-cover"
 					/>
-					<div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-					{/* Primary Tag Overlay */}
-					<div className="absolute top-4 left-4">
-						<span className="inline-flex items-center bg-white/90 backdrop-blur-sm text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium shadow-lg">
-							<Tag className="h-3 w-3 mr-1.5" />
-							{keywords[0]}
-						</span>
+				)}
+				<div className={featured && !post.banner_url ? "md:col-span-full" : ""}>
+					<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-slate-600">
+						{published && (
+							<time dateTime={published}>
+								{new Date(published).toLocaleDateString(locale, {
+									dateStyle: "medium",
+									timeZone: "UTC",
+								})}
+							</time>
+						)}
+						{post.reading_minutes > 0 && (
+							<span>{t("blog.minutes", { count: post.reading_minutes })}</span>
+						)}
+						{tag && (
+							<span className="wrap-anywhere font-semibold text-blue-700">
+								{tag}
+							</span>
+						)}
 					</div>
-
-					{/* Reading Time Overlay */}
-					<div className="absolute bottom-4 right-4">
-						<span className="inline-flex items-center bg-black/70 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-sm font-medium">
-							<Clock className="h-3 w-3 mr-1.5" />
-							{post.reading_minutes} min
-						</span>
-					</div>
-				</div>
-
-				{/* Content Container */}
-				<div className="p-6">
-					{/* Date */}
-					<div className="flex items-center text-gray-500 text-sm mb-3">
-						<Calendar className="h-4 w-4 mr-2" />
-						<span>{published && new Date(published).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}</span>
-					</div>
-
-					{/* Title */}
-					<h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-200 leading-tight">
+					<h2
+						className={`mt-3 font-semibold text-ink transition-colors group-hover:text-blue-700 ${featured ? "text-2xl md:text-4xl" : "text-xl"}`}
+					>
 						{post.title}
 					</h2>
-
-					{/* Excerpt */}
-					<p className="text-gray-600 mb-6 leading-relaxed">
+					<p className="mt-3 max-w-[65ch] wrap-anywhere text-slate-600">
 						{post.meta_description || post.excerpt}
 					</p>
-
-					{/* Footer */}
-					<div className="space-y-3">
-						{/* Additional Tags */}
-						<div className="flex flex-wrap gap-2">
-							{keywords
-								.slice(1, 4)
-								.map((keyword) => (
-									<span
-										key={keyword}
-										className="inline-block bg-gray-100 text-gray-600 px-3 py-1.5 rounded-md text-xs font-medium"
-									>
-										{keyword}
-									</span>
-								))}
-						</div>
-
-						{/* Read More Link */}
-						<span className="inline-flex items-center text-blue-600 font-semibold text-sm group-hover:text-blue-700 transition-colors">
-							{t("blog.readMore")}
-							<ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
-						</span>
-					</div>
+					<span className="mt-4 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-blue-700 group-hover:underline">
+						{t("common.readMore")}{" "}
+						<ArrowRight className="size-4" aria-hidden="true" />
+					</span>
 				</div>
 			</article>
 		</Link>

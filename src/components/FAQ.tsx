@@ -1,5 +1,4 @@
-import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
-import React from "react";
+import { ArrowDown, Minus, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const faqKeys = [
@@ -13,59 +12,38 @@ const faqKeys = [
 
 export default function FAQ() {
 	const { t } = useTranslation();
-	const [openIndex, setOpenIndex] = React.useState<number | null>(null);
-
 	return (
-		<section className="section-enterprise bg-white">
-			<div className="container-enterprise">
-				<div className="text-center mb-16">
-					<div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
-						<HelpCircle className="h-4 w-4 mr-2" />
-						{t("faq.badge")}
-					</div>
-					<h2 className="text-enterprise-primary mb-6">{t("faq.title")}</h2>
-					<p className="text-xl text-enterprise-secondary max-w-3xl mx-auto">
-						{t("faq.subtitle")}
-					</p>
-				</div>
-
-				<div className="max-w-4xl mx-auto space-y-4">
-					{faqKeys.map((faqKey, index) => (
-						<div key={faqKey} className="card-enterprise overflow-hidden">
-							<button type="button"
-								className="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-blue-50 transition-colors"
-								onClick={() => setOpenIndex(openIndex === index ? null : index)}
-							>
-								<span className="font-semibold text-enterprise-primary text-lg pr-4">
-									{t(`faq.questions.${faqKey}.question`)}
-								</span>
-								<div className="flex-shrink-0">
-									{openIndex === index ? (
-										<ChevronUp className="h-6 w-6 text-blue-600" />
-									) : (
-										<ChevronDown className="h-6 w-6 text-enterprise-muted" />
-									)}
-								</div>
-							</button>
-							{openIndex === index && (
-								<div className="px-8 pb-6 border-t border-gray-100">
-									<p className="text-enterprise-secondary leading-relaxed pt-4">
-										{t(`faq.questions.${faqKey}.answer`)}
-									</p>
-								</div>
-							)}
-						</div>
-					))}
-				</div>
-
-				<div className="text-center mt-12">
-					<p className="text-enterprise-secondary mb-6">
-						{t("faq.stillHaveQuestions")}
-					</p>
-					<a href="#contact" className="btn-primary">
-						{t("faq.contactExperts")}
-					</a>
-				</div>
+		<section className="container-enterprise section-enterprise grid gap-6 lg:grid-cols-[1fr_1.75fr] lg:gap-16">
+			<div>
+				<h2 className="directory-title">{t("faq.title")}</h2>
+				<a href="#contact" className="directory-link mt-3">
+					{t("faq.contactExperts")}{" "}
+					<ArrowDown className="size-4" aria-hidden="true" />
+				</a>
+			</div>
+			<div className="border-t border-slate-300">
+				{faqKeys.map((key) => (
+					<details
+						key={key}
+						name="questions"
+						className="group border-b border-slate-300"
+					>
+						<summary className="flex list-none items-center justify-between gap-6 py-5 text-base font-semibold text-ink hover:text-blue-700 group-open:text-blue-700 sm:text-lg">
+							{t(`faq.questions.${key}.question`)}
+							<Plus
+								aria-hidden="true"
+								className="size-5 shrink-0 group-open:hidden"
+							/>
+							<Minus
+								aria-hidden="true"
+								className="hidden size-5 shrink-0 group-open:block"
+							/>
+						</summary>
+						<p className="max-w-[70ch] pb-6 text-slate-600">
+							{t(`faq.questions.${key}.answer`)}
+						</p>
+					</details>
+				))}
 			</div>
 		</section>
 	);

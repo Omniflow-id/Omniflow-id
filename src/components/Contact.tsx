@@ -1,178 +1,447 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+	AlertCircle,
+	CheckCircle,
+	Mail,
+	MapPin,
+	Phone,
+	Send,
+} from "lucide-react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
 
-export default function Contact() {
+const subjectKeys = [
+	"general",
+	"demo",
+	"support",
+	"sales",
+	"partnership",
+	"enterprise",
+	"other",
+];
+
+export default function Contact({
+	standalone = false,
+}: {
+	standalone?: boolean;
+}) {
 	const { t } = useTranslation();
+	const { pathname, state } = useLocation();
+	const statusRef = useRef<HTMLDivElement>(null);
 
+	const emptyForm = {
+		name: "",
+		email: "",
+		company: "",
+		phone: "",
+		jobTitle: "",
+		companySize: "",
+		subject: "",
+		message: "",
+	};
+	const [formData, setFormData] = useState(() => ({
+		...emptyForm,
+		subject:
+			standalone && (state?.subject === "demo" || state?.subject === "sales")
+				? String(state.subject)
+				: "",
+	}));
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submitStatus, setSubmitStatus] = useState<
+		"idle" | "success" | "error"
+	>("idle");
+
+	const handleInputChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+		>
+	) => {
+		const { name, value } = e.target;
+		if (submitStatus === "success") setSubmitStatus("idle");
+		setFormData((prev) => ({
+			...prev,
+			[name]: value,
+		}));
+	};
+
+	useEffect(() => {
+		if (submitStatus !== "idle") {
+			statusRef.current?.focus({ preventScroll: true });
+			statusRef.current?.scrollIntoView({ block: "center" });
+		}
+	}, [submitStatus]);
+
+	const subjectLabel = formData.subject
+		? t(`contact.form.subjects.${formData.subject}`)
+		: "";
+
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		if (isSubmitting) return;
+		const website = String(new FormData(e.currentTarget).get("website") ?? "");
+		const { subject, ...fields } = formData;
+		setIsSubmitting(true);
+		setSubmitStatus("idle");
+		try {
+			const result = await submitContactLead({
+				...fields,
+				website,
+				subjectKey: subject,
+				subjectLabel,
+				locale: getCurrentLocaleFromPath(pathname),
+				sourcePage: pathname,
+				sourceType: "contact_form",
+			});
+			if (result?.success !== true) {
+				setSubmitStatus("error");
+				return;
+			}
+			setFormData(emptyForm);
+			setSubmitStatus("success");
+		} catch {
+			setSubmitStatus("error");
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
+	const sendViaWhatsApp = () => {
+		const details = { ...formData, subject: subjectLabel };
+		const message = Object.entries(details)
+			.filter(([, value]) => value.trim())
+			.map(([field, value]) => `*${t(`contact.form.${field}`)}:* ${value}`)
+			.join("\n");
+		window.open(
+			`https://wa.me/6282125609413?text=${encodeURIComponent(message)}`,
+			"_blank",
+			"noopener,noreferrer"
+		);
+	};
+	const companySizes = [
+		t("contact.form.companySizes.small"),
+		t("contact.form.companySizes.medium"),
+		t("contact.form.companySizes.large"),
+		t("contact.form.companySizes.enterprise"),
+		t("contact.form.companySizes.mega"),
+	];
+
+	const Title = standalone ? "h1" : "h2";
 	return (
-		<section id="contact" className="py-16 bg-gray-50">
-			<div className="container mx-auto px-6">
-				<h2 className="text-3xl font-bold text-center mb-12">
-					{t("contact.title")}
-				</h2>
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-					<div className="space-y-12">
-						<div>
-							<h3 className="text-2xl font-bold text-slate-900 mb-8">
-								{t("contact.info.title")}
-							</h3>
-							<div className="space-y-6">
-								<div className="flex items-center space-x-5 group p-4 rounded-2xl bg-white shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
-									<div className="p-3 bg-blue-100 text-blue-600 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-										<Mail className="h-6 w-6" />
-									</div>
-									<span className="text-lg text-slate-700">{t("contact.info.email.details")}</span>
-								</div>
-
-								<a
-									href="https://api.whatsapp.com/send?phone=6282125609413"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center space-x-5 group p-4 rounded-2xl bg-white shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 translate-x-0"
-								>
-									<div className="p-3 bg-green-100 text-green-600 rounded-xl group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">
-										<Phone className="h-6 w-6" />
-									</div>
-									<span className="text-lg text-slate-700">{t("contact.info.phone.details")}</span>
-								</a>
-
-								<div className="flex items-start space-x-5 p-4 rounded-2xl bg-white shadow-sm border border-gray-100">
-									<div className="p-3 bg-orange-100 text-orange-600 rounded-xl">
-										<MapPin className="h-6 w-6" />
-									</div>
-									<div>
-										<p className="font-bold text-lg text-slate-900 mb-1">{t("contact.office.name")}</p>
-										<p className="text-slate-600 leading-relaxed">
-											{t("contact.office.addressDetails")}
-										</p>
-									</div>
-								</div>
+		<section
+			id="contact"
+			className={
+				standalone
+					? "bg-mist pt-28 pb-16 lg:pt-36"
+					: "section-enterprise bg-mist"
+			}
+		>
+			<div className="container-enterprise grid items-start gap-x-16 gap-y-7 lg:grid-cols-[1fr_1.55fr]">
+				<div>
+					<Title className="directory-title">{t("contact.title")}</Title>
+					<p className="mt-4 max-w-[48ch] text-slate-600">
+						{t("contact.subtitle")}
+					</p>
+					<address className="mt-5 flex flex-wrap gap-x-6 not-italic lg:flex-col lg:items-start">
+						<a
+							className="directory-link wrap-anywhere"
+							href={`mailto:${t("contact.info.email.details")}`}
+						>
+							<Mail className="size-[1.125rem] shrink-0" aria-hidden="true" />
+							{t("contact.info.email.details")}
+						</a>
+						<a
+							className="directory-link"
+							href="https://api.whatsapp.com/send?phone=6282125609413"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Phone className="size-[1.125rem] shrink-0" aria-hidden="true" />
+							{t("contact.info.phone.details")}
+						</a>
+					</address>
+				</div>
+				<div className="min-w-0 lg:col-start-2 lg:row-span-2">
+					{submitStatus === "success" && (
+						<div
+							ref={statusRef}
+							tabIndex={-1}
+							aria-live="polite"
+							className="mb-5 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center"
+						>
+							<CheckCircle className="h-6 w-6 shrink-0 text-green-600 mr-4" />
+							<div>
+								<p className="font-semibold text-green-800">
+									{t("contact.form.success.title")}
+								</p>
+								<p className="text-green-700">
+									{t("contact.form.success.message")}
+								</p>
 							</div>
 						</div>
+					)}
 
-						<div className="rounded-3xl shadow-xl border border-gray-200 overflow-hidden h-[350px]">
-							<iframe
-								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1983.329!2d106.789298!3d-6.176359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f65f73d4c9cb%3A0x144ec1e5914e9cc3!2sAPL%20Tower%2C%20RT.3%2FRW.5%2C%20Tj.%20Duren%20Sel.%2C%20Kec.%20Grogol%20petamburan%2C%20Kota%20Jakarta%20Barat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2011470!5e0!3m2!1sid!2sid!4v1640794746998!5m2!1sid!2sid"
-								frameBorder="0"
-								style={{ border: "0", width: "100%", height: "100%" }}
-								allowFullScreen
-								loading="lazy"
-								referrerPolicy="no-referrer-when-downgrade"
-								title="Office Location"
-							/>
+					{submitStatus === "error" && (
+						<div
+							ref={statusRef}
+							tabIndex={-1}
+							role="alert"
+							className="mb-5 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center"
+						>
+							<AlertCircle className="h-6 w-6 shrink-0 text-red-600 mr-4" />
+							<div>
+								<p className="font-semibold text-red-800">
+									{t("contact.form.error.title")}
+								</p>
+								<p className="text-red-700">
+									{t("contact.form.error.message")}
+								</p>
+								<button
+									type="button"
+									onClick={sendViaWhatsApp}
+									className="mt-3 rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800"
+								>
+									{t("contact.form.whatsapp")}
+								</button>
+							</div>
 						</div>
-					</div>
+					)}
 
-					<div className="bg-white p-10 rounded-3xl shadow-enterprise border border-gray-100 relative">
-						<form className="space-y-6 relative z-10">
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<form
+						id="contact-form"
+						onSubmit={handleSubmit}
+						aria-busy={isSubmitting}
+					>
+						<input
+							name="website"
+							type="text"
+							hidden
+							tabIndex={-1}
+							autoComplete="off"
+						/>
+						<fieldset disabled={isSubmitting} className="min-w-0 space-y-4">
+							<div className="grid gap-4 sm:grid-cols-2">
 								<div>
-									<label htmlFor="contact-name" className="form-label block text-sm font-bold text-slate-700 mb-2">
-										{t("contact.form.name")}
+									<label
+										htmlFor="contact-name"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
+										{t("contact.form.name")} {t("contact.form.required")}
 									</label>
-									<input id="contact-name"
+									<input
 										type="text"
+										id="contact-name"
+										name="name"
+										autoComplete="name"
+										maxLength={100}
+										value={formData.name}
+										onChange={handleInputChange}
+										required
 										className="form-input"
 										placeholder={t("contact.form.namePlaceholder")}
-										required
 									/>
 								</div>
 								<div>
-									<label htmlFor="contact-email" className="form-label block text-sm font-bold text-slate-700 mb-2">
-										{t("contact.form.email")}
+									<label
+										htmlFor="contact-email"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
+										{t("contact.form.email")} {t("contact.form.required")}
 									</label>
-									<input id="contact-email"
+									<input
 										type="email"
+										id="contact-email"
+										name="email"
+										autoComplete="email"
+										maxLength={254}
+										value={formData.email}
+										onChange={handleInputChange}
+										required
 										className="form-input"
 										placeholder={t("contact.form.emailPlaceholder")}
-										required
 									/>
 								</div>
 							</div>
 
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div className="grid gap-4 sm:grid-cols-2">
 								<div>
-									<label htmlFor="contact-company" className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label
+										htmlFor="contact-company"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
 										{t("contact.form.company")}
 									</label>
-									<input id="contact-company"
+									<input
 										type="text"
+										id="contact-company"
+										name="company"
+										autoComplete="organization"
+										maxLength={150}
+										value={formData.company}
+										onChange={handleInputChange}
 										className="form-input"
 										placeholder={t("contact.form.companyPlaceholder")}
 									/>
 								</div>
 								<div>
-									<label htmlFor="contact-phone" className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label
+										htmlFor="contact-phone"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
 										{t("contact.form.phone")}
 									</label>
-									<input id="contact-phone"
+									<input
 										type="tel"
+										id="contact-phone"
+										name="phone"
+										autoComplete="tel"
+										maxLength={40}
+										value={formData.phone}
+										onChange={handleInputChange}
 										className="form-input"
 										placeholder={t("contact.form.phonePlaceholder")}
 									/>
 								</div>
 							</div>
 
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div className="grid gap-4 sm:grid-cols-2">
 								<div>
-									<label htmlFor="contact-jobTitle" className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label
+										htmlFor="contact-jobTitle"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
 										{t("contact.form.jobTitle")}
 									</label>
-									<input id="contact-jobTitle"
+									<input
 										type="text"
+										id="contact-jobTitle"
+										name="jobTitle"
+										autoComplete="organization-title"
+										maxLength={100}
+										value={formData.jobTitle}
+										onChange={handleInputChange}
 										className="form-input"
 										placeholder={t("contact.form.jobTitlePlaceholder")}
 									/>
 								</div>
 								<div>
-									<label htmlFor="contact-companySize" className="form-label block text-sm font-bold text-slate-700 mb-2">
+									<label
+										htmlFor="contact-companySize"
+										className="block text-sm font-semibold text-ink mb-1.5"
+									>
 										{t("contact.form.companySize")}
 									</label>
-									<select id="contact-companySize" className="form-select">
-										<option value="">{t("contact.form.selectCompanySize")}</option>
-										<option value="1-10">{t("contact.form.companySizes.small")}</option>
-										<option value="11-50">{t("contact.form.companySizes.medium")}</option>
-										<option value="51-200">{t("contact.form.companySizes.large")}</option>
-										<option value="201-1000">{t("contact.form.companySizes.enterprise")}</option>
-										<option value="1000+">{t("contact.form.companySizes.mega")}</option>
+									<select
+										id="contact-companySize"
+										name="companySize"
+										value={formData.companySize}
+										onChange={handleInputChange}
+										className="form-select"
+									>
+										<option value="">
+											{t("contact.form.selectCompanySize")}
+										</option>
+										{companySizes.map((size) => (
+											<option key={size} value={size}>
+												{size}
+											</option>
+										))}
 									</select>
 								</div>
 							</div>
 
 							<div>
-								<label htmlFor="contact-subject" className="form-label block text-sm font-bold text-slate-700 mb-2">
-									{t("contact.form.subject")}
+								<label
+									htmlFor="contact-subject"
+									className="block text-sm font-semibold text-ink mb-1.5"
+								>
+									{t("contact.form.subject")} {t("contact.form.required")}
 								</label>
-								<select id="contact-subject" className="form-select" required>
+								<select
+									id="contact-subject"
+									name="subject"
+									value={formData.subject}
+									onChange={handleInputChange}
+									required
+									className="form-select"
+								>
 									<option value="">{t("contact.form.selectSubject")}</option>
-									<option value="general">{t("contact.form.subjects.general")}</option>
-									<option value="demo">{t("contact.form.subjects.demo")}</option>
-									<option value="support">{t("contact.form.subjects.support")}</option>
-									<option value="sales">{t("contact.form.subjects.sales")}</option>
-									<option value="partnership">{t("contact.form.subjects.partnership")}</option>
-									<option value="enterprise">{t("contact.form.subjects.enterprise")}</option>
-									<option value="other">{t("contact.form.subjects.other")}</option>
+									{subjectKeys.map((subject) => (
+										<option key={subject} value={subject}>
+											{t(`contact.form.subjects.${subject}`)}
+										</option>
+									))}
 								</select>
 							</div>
 
 							<div>
-								<label htmlFor="contact-message" className="form-label block text-sm font-bold text-slate-700 mb-2">
-									{t("contact.form.message")}
+								<label
+									htmlFor="contact-message"
+									className="block text-sm font-semibold text-ink mb-1.5"
+								>
+									{t("contact.form.message")} {t("contact.form.required")}
 								</label>
-								<textarea id="contact-message"
+								<textarea
+									id="contact-message"
+									name="message"
+									maxLength={1500}
+									value={formData.message}
+									onChange={handleInputChange}
+									required
 									rows={4}
 									className="form-textarea"
 									placeholder={t("contact.form.messagePlaceholder")}
-									required
 								></textarea>
 							</div>
+
 							<button
 								type="submit"
-								className="btn-primary w-full py-4 text-lg font-bold shadow-xl shadow-blue-200 hover:shadow-blue-300 transition-all"
+								disabled={isSubmitting}
+								className="btn-primary w-full sm:w-auto"
 							>
-								{t("contact.form.sendMessage")}
+								{isSubmitting ? (
+									<>
+										<div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
+										{t("contact.form.sending")}
+									</>
+								) : (
+									<>
+										{t("contact.form.sendMessage")}
+										<Send className="ml-3 size-4" />
+									</>
+								)}
 							</button>
-						</form>
+						</fieldset>
+					</form>
+				</div>
+				<div className="border-t border-slate-300 pt-5 lg:col-start-1">
+					<div className="flex items-start gap-2.5">
+						<MapPin
+							className="mt-1 size-5 shrink-0 text-blue-700"
+							aria-hidden="true"
+						/>
+						<div>
+							<p className="font-semibold text-ink">
+								{t("contact.office.name")}
+							</p>
+							<p className="mt-1 whitespace-pre-line text-sm text-slate-600">
+								{t("contact.office.addressDetails")}
+							</p>
+							<p className="mt-2 text-sm text-slate-600">
+								{t("contact.office.hoursDetails")}
+							</p>
+						</div>
+					</div>
+					<div className="mt-5 h-44 overflow-hidden rounded-xl bg-blue-100">
+						<iframe
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1983.329!2d106.789298!3d-6.176359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f65f73d4c9cb%3A0x144ec1e5914e9cc3!2sAPL%20Tower%2C%20RT.3%2FRW.5%2C%20Tj.%20Duren%20Sel.%2C%20Kec.%20Grogol%20petamburan%2C%20Kota%20Jakarta%20Barat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2011470!5e0!3m2!1sid!2sid!4v1640794746998!5m2!1sid!2sid"
+							referrerPolicy="no-referrer-when-downgrade"
+							style={{ border: "0", width: "100%", height: "100%" }}
+							allowFullScreen
+							loading="lazy"
+							title={t("contact.office.title")}
+						/>
 					</div>
 				</div>
 			</div>
