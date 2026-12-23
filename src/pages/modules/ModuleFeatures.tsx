@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-type Feature = { title: string; description: string; benefits?: string[] };
+type Feature = {
+	title: string;
+	heading?: ReactNode;
+	description: string;
+	benefits?: string[];
+};
 
 export function FeatureList({
 	title,
@@ -20,13 +25,13 @@ export function FeatureList({
 			<p className="mt-4 max-w-[65ch] text-slate-600 md:text-lg">{subtitle}</p>
 			{children}
 			<dl className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-				{items.map(({ title, description, benefits }) => (
+				{items.map(({ title, heading, description, benefits }) => (
 					<div
 						key={title}
 						className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[1fr_2fr]"
 					>
 						<dt className="text-xl font-semibold tracking-tight text-ink">
-							{title}
+							{heading ?? title}
 						</dt>
 						<dd
 							className={
