@@ -75,12 +75,25 @@ function toBannerKey(slug: string): string {
 	return `banner_${slug}`;
 }
 
+/** Crops an Unsplash cover to the size and type declared in the og:image tags. */
+function cropCover(image: string): string {
+	if (!URL.canParse(image)) return image;
+	const url = new URL(image);
+	if (url.hostname !== "images.unsplash.com") return image;
+	const crop = { w: OG_WIDTH, h: OG_HEIGHT, fit: "crop", fm: "webp" };
+	for (const [key, value] of Object.entries(crop))
+		url.searchParams.set(key, value);
+	url.searchParams.delete("auto");
+	return url.href;
+}
+
 function resolveOGImage(
 	baseUrl: string,
 	lang: string,
 	explicitImage?: string
 ): string {
-	if (explicitImage && explicitImage !== OG_BASE) return explicitImage;
+	if (explicitImage && explicitImage !== OG_BASE)
+		return cropCover(explicitImage);
 
 	// Strip lang prefix: "/en/modules/hris" → "modules/hris"
 	const normalized = baseUrl.replace(/^\/+/, "");
