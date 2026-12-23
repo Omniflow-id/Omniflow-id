@@ -1,18 +1,15 @@
-import JsonLd from "../../components/JsonLd";
+import "./article.css";
 import {
 	ArrowLeft,
 	BookOpen,
-	Calendar,
-	Clock,
 	Facebook,
 	Linkedin,
 	Loader2,
-	Tag,
 	Twitter,
 } from "lucide-react";
+import { Children } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
-import { Link } from "../../components/Link";
 import {
 	type ClientLoaderFunctionArgs,
 	type LoaderFunctionArgs,
@@ -20,6 +17,8 @@ import {
 	useLocation,
 } from "react-router";
 import remarkGfm from "remark-gfm";
+import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import StructuredData from "../../components/StructuredData";
 import { publishedBlog } from "../../lib/blog";
@@ -33,6 +32,7 @@ import {
 } from "../../lib/website";
 import type { BlogPost } from "../../types/blog";
 import NotFoundPage from "../NotFound";
+import { articleThumbnail } from "./articleThumbnail";
 
 interface BlogPostData {
 	post: BlogPost | null;
@@ -78,6 +78,21 @@ export async function clientLoader({
 }
 clientLoader.hydrate = true as const;
 
+const shareOptions = [
+	{ id: "facebook", label: "Facebook", Icon: Facebook },
+	{ id: "twitter", label: "X", Icon: Twitter },
+	{ id: "linkedin", label: "LinkedIn", Icon: Linkedin },
+] as const;
+
+function focusScrollableTable(container: HTMLDivElement | null) {
+	if (!container) return;
+	const observer = new ResizeObserver(() => {
+		container.tabIndex = container.scrollWidth > container.clientWidth ? 0 : -1;
+	});
+	observer.observe(container);
+	return () => observer.disconnect();
+}
+
 export default function BlogDetailPage() {
 	const { t } = useTranslation();
 	const location = useLocation();
@@ -85,7 +100,7 @@ export default function BlogDetailPage() {
 	const langPrefix = getLangPrefix(currentLang);
 	const { post, error, loading } = useLoaderData<typeof loader>();
 
-	const handleShare = (platform: string) => {
+	const handleShare = (platform: (typeof shareOptions)[number]["id"]) => {
 		const shareUrl = window.location.href;
 		const shareTitle = post?.title || "";
 		const urls = {
@@ -94,11 +109,7 @@ export default function BlogDetailPage() {
 			linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
 		};
 
-		window.open(
-			urls[platform as keyof typeof urls],
-			"_blank",
-			"width=600,height=400"
-		);
+		window.open(urls[platform], "_blank", "width=600,height=400");
 	};
 
 	const handleConsultationClick = () => {
@@ -172,9 +183,7 @@ export default function BlogDetailPage() {
 									<h3 className="text-xl font-bold text-enterprise-primary mb-4">
 										{t("blog.error.title")}
 									</h3>
-									<p className="text-enterprise-secondary mb-6">
-										{error}
-									</p>
+									<p className="text-enterprise-secondary mb-6">{error}</p>
 									<Link to={`${langPrefix}/blog`} className="btn-primary">
 										{t("blog.backToBlog")}
 									</Link>
@@ -190,10 +199,16 @@ export default function BlogDetailPage() {
 	const published = blogDate(post.published_at) || blogDate(post.created_at);
 	const modified = blogDate(post.updated_at) || published;
 	// Some CMS entries repeat the hero title as the first Markdown heading.
-	const content = post.content.replace(/^# +([^\r\n]+)\r?\n/, (line, heading) =>
-		heading.trim() === post.title.trim() ? "" : line
+	const content = post.content.replace(
+		/^# +([^\r\n]+)\r?\n/,
+		(line, heading) => (heading.trim() === post.title.trim() ? "" : line)
 	);
-	const keywords = (post.meta_keywords || "").split(", ").filter(Boolean);
+	const keywords = (post.meta_keywords || "")
+		.split(",")
+		.map((word) => word.trim())
+		.filter(Boolean);
+	const banner = post.banner_url?.trim();
+	const readingMinutes = Math.ceil(post.content.split(" ").length / 200);
 	const home = `${SITE_ORIGIN}${langPrefix}`;
 	const breadcrumbs = {
 		"@context": "https://schema.org",
@@ -201,7 +216,10 @@ export default function BlogDetailPage() {
 		itemListElement: [
 			{ name: "Omniflow.id", item: home },
 			{ name: t("common.blog"), item: `${home}/blog` },
-			{ name: post.title, item: `${home}/blog/${encodeURIComponent(post.slug)}` },
+			{
+				name: post.title,
+				item: `${home}/blog/${encodeURIComponent(post.slug)}`,
+			},
 		].map((entry, index) => ({
 			"@type": "ListItem",
 			position: index + 1,
@@ -239,203 +257,131 @@ export default function BlogDetailPage() {
 			/>
 			<JsonLd json={JSON.stringify(breadcrumbs).replace(/</g, "\\u003c")} />
 
-			<div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-				{/* Hero Section with Banner Image as Background */}
-				<section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-					<div
-						className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-						style={{
-							backgroundImage: `url(${post.banner_url || "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1920"})`,
-						}}
-					/>
-					<div className="absolute inset-0 bg-black/50" />
-					<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-
-					<div className="relative z-10 container-enterprise px-6">
-						<div className="max-w-4xl mx-auto text-center text-white">
-							<Link
-								to={`${langPrefix}/blog`}
-								className="inline-flex items-center text-white/80 hover:text-white mb-8 transition-colors group"
-							>
-								<ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-								{t("blog.backToBlog")}
-							</Link>
-
-							<div className="space-y-6">
-								{/* Article Meta */}
-								<div className="flex items-center justify-center flex-wrap gap-6 text-white/90 text-sm">
-									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
-										<Calendar className="h-4 w-4 mr-2" />
-										<span>{published && new Date(published).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</span>
-									</div>
-									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
-										<Clock className="h-4 w-4 mr-2" />
-										<span>
-											{Math.ceil(post.content.split(" ").length / 200)}{" "}
-											{t("blog.readingTime")}
-										</span>
-									</div>
-									<div className="flex items-center bg-white/10 backdrop-blur-sm px-3 py-2 rounded-full">
-										<Tag className="h-4 w-4 mr-2" />
-										<span>{keywords[0]}</span>
-									</div>
-								</div>
-
-								{/* Title */}
-								<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white drop-shadow-lg">
-									{post.title}
-								</h1>
-
-								{/* Description */}
-								<p className="text-xl md:text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto">
-									{post.meta_description}
-								</p>
-
-								{/* Author */}
-								<div className="flex items-center justify-center mt-8">
-									<div className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-										<span className="text-white/90">
-											By {post.author_name || "Omniflow.id Team"}
-										</span>
-									</div>
-								</div>
-							</div>
+			<article className="bg-white pt-16 lg:pt-18 print:pt-0">
+				<header className="relative isolate bg-neutral-950 text-white print:bg-white print:text-black">
+					{banner && (
+						<img
+							src={banner}
+							alt=""
+							fetchPriority="high"
+							className="absolute inset-0 -z-10 size-full object-cover opacity-35 print:hidden"
+						/>
+					)}
+					<div className="container-enterprise pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pb-16">
+						<Link
+							to={`${langPrefix}/blog`}
+							className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white hover:underline focus-visible:outline-white print:hidden"
+						>
+							<ArrowLeft className="size-4" aria-hidden="true" />
+							{t("blog.backToBlog")}
+						</Link>
+						<h1 className="mt-4 text-[clamp(1.625rem,8vw,1.875rem)] font-semibold leading-tight sm:text-4xl lg:mt-6 lg:text-5xl">
+							{Children.map(post.title.split(/(\([^()]+\)\p{P}*)/u), (part) =>
+								part.startsWith("(") ? (
+									<span className="inline-block max-w-full">{part}</span>
+								) : (
+									part
+								)
+							)}
+						</h1>
+						{post.meta_description && (
+							<p className="mt-4 max-w-5xl wrap-anywhere text-base text-neutral-100 sm:text-lg lg:text-xl print:text-inherit">
+								{post.meta_description}
+							</p>
+						)}
+						<div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm text-neutral-200 print:text-inherit">
+							<span className="wrap-anywhere font-semibold text-white max-[24rem]:w-full print:text-inherit">
+								{post.author_name || "Omniflow.id Team"}
+							</span>
+							{published && (
+								<time dateTime={published}>
+									{new Date(published).toLocaleDateString(currentLang, {
+										dateStyle: "long",
+										timeZone: "UTC",
+									})}
+								</time>
+							)}
+							<span>
+								<span className="sr-only">{t("blog.readingTimeLabel")} </span>
+								{t("blog.minutes", { count: readingMinutes })}
+							</span>
 						</div>
 					</div>
-				</section>
+				</header>
 
-				{/* Content Section */}
-				<section className="py-16 lg:py-24">
-					<div className="container mx-auto px-6">
-						<div className="max-w-5xl mx-auto">
-							{/* Tags Section */}
-							<div className="mb-8 flex flex-wrap gap-3">
-								{keywords.map((keyword) => (
-									<span
-										key={keyword}
-										className="inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold border border-blue-200"
-									>
-										<Tag className="h-3.5 w-3.5 mr-2" />
-										{keyword}
-									</span>
-								))}
-							</div>
-
-							{/* Main Content */}
-							<article>
-								<div className="bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden">
-									<div className="p-8 lg:p-16">
+				<div className="container-enterprise py-8 sm:py-12">
+					<div className="mx-auto max-w-5xl">
+						<div className="article-body prose prose-slate max-w-none wrap-anywhere sm:prose-lg prose-headings:font-semibold prose-headings:text-ink prose-h2:text-2xl sm:prose-h2:text-3xl prose-h3:text-xl sm:prose-h3:text-2xl prose-a:text-blue-700 hover:prose-a:text-blue-900 prose-pre:whitespace-pre-wrap prose-img:rounded-lg">
+							<ReactMarkdown
+								remarkPlugins={[remarkGfm]}
+								rehypePlugins={banner ? [[articleThumbnail, banner]] : []}
+								components={{
+									table: ({ children }) => (
 										<div
-											className="prose prose-lg lg:prose-xl max-w-none 
-											prose-headings:text-gray-900 prose-headings:font-bold prose-headings:tracking-tight
-											prose-h1:text-4xl prose-h1:mb-6 prose-h1:mt-8
-											prose-h2:text-3xl prose-h2:mb-5 prose-h2:mt-10 prose-h2:border-b prose-h2:border-gray-200 prose-h2:pb-3
-											prose-h3:text-2xl prose-h3:mb-4 prose-h3:mt-8
-											prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
-											prose-a:text-blue-600 prose-a:font-medium prose-a:no-underline hover:prose-a:underline hover:prose-a:text-blue-700
-											prose-strong:text-gray-900 prose-strong:font-bold
-											prose-ul:my-6 prose-ul:space-y-2
-											prose-ol:my-6 prose-ol:space-y-2
-											prose-li:text-gray-700 prose-li:leading-relaxed
-											prose-code:bg-blue-50 prose-code:text-blue-900 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-[''] prose-code:after:content-['']
-											prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-xl prose-pre:shadow-lg prose-pre:p-6
-											prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-blue-50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:my-8 prose-blockquote:rounded-r-xl prose-blockquote:italic
-											prose-img:rounded-2xl prose-img:shadow-xl prose-img:my-8
-											prose-hr:border-gray-200 prose-hr:my-12
-										"
+											ref={focusScrollableTable}
+											className="my-6 overflow-x-auto print:overflow-visible"
 										>
-											<ReactMarkdown remarkPlugins={[remarkGfm]}>
-												{content}
-											</ReactMarkdown>
+											<table>{children}</table>
 										</div>
-									</div>
-								</div>
-
-								{/* Article Footer - Author & Share */}
-								<div className="mt-12 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100">
-									<div className="flex flex-col md:flex-row items-center justify-between gap-6">
-										{/* Author Info */}
-										<div className="flex items-center gap-4">
-											<div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg">
-												{(post.author_name || "O")[0].toUpperCase()}
-											</div>
-											<div>
-												<p className="text-sm text-gray-600 font-medium">
-													Written by
-												</p>
-												<p className="text-lg font-bold text-gray-900">
-													{post.author_name || "Omniflow.id Team"}
-												</p>
-											</div>
-										</div>
-
-										{/* Share Buttons */}
-										<div className="flex items-center gap-3">
-											<span className="text-sm font-semibold text-gray-700 mr-2">
-												Share:
-											</span>
-											<button
-												type="button"
-												onClick={() => handleShare("facebook")}
-												className="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-												aria-label="Share on Facebook"
-											>
-												<Facebook className="h-4 w-4" />
-											</button>
-											<button
-												type="button"
-												onClick={() => handleShare("twitter")}
-												className="w-10 h-10 bg-sky-500 text-white rounded-full flex items-center justify-center hover:bg-sky-600 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-												aria-label="Share on Twitter"
-											>
-												<Twitter className="h-4 w-4" />
-											</button>
-											<button
-												type="button"
-												onClick={() => handleShare("linkedin")}
-												className="w-10 h-10 bg-blue-700 text-white rounded-full flex items-center justify-center hover:bg-blue-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-												aria-label="Share on LinkedIn"
-											>
-												<Linkedin className="h-4 w-4" />
-											</button>
-										</div>
-									</div>
-								</div>
-							</article>
-						</div>
-					</div>
-				</section>
-
-				{/* CTA Section */}
-				<section className="py-16 lg:py-24 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white relative overflow-hidden">
-					<div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center opacity-10" />
-					<div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-indigo-900/90" />
-
-					<div className="relative z-10 container-enterprise px-6 text-center">
-						<h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-							{t("blog.cta.title")}
-						</h2>
-						<p className="text-xl text-blue-100 mb-12 max-w-3xl mx-auto leading-relaxed">
-							{t("blog.cta.subtitle")}
-						</p>
-						<div className="flex flex-col sm:flex-row gap-6 justify-center">
-							<Link
-								to={`${langPrefix}/contact`}
-								onClick={handleConsultationClick}
-								className="bg-white text-blue-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+									),
+								}}
 							>
-								{t("blog.cta.consultation")}
-							</Link>
-							<Link
-								to={`${langPrefix}/blog`}
-								className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-blue-900 transition-all duration-200 transform hover:-translate-y-1"
-							>
-								{t("blog.cta.readMore")}
-							</Link>
+								{content}
+							</ReactMarkdown>
 						</div>
+
+						<footer className="mt-10 flex flex-wrap items-start justify-between gap-6 border-t border-slate-200 pt-6 text-sm print:hidden">
+							{keywords.length > 0 && (
+								<div className="max-w-prose wrap-anywhere">
+									<p className="font-semibold text-ink">
+										{t("blog.relatedTopics")}
+									</p>
+									<p className="mt-2 text-slate-600">{keywords.join(", ")}</p>
+								</div>
+							)}
+							<div>
+								<p className="font-semibold text-ink">
+									{t("blog.shareArticle")}
+								</p>
+								<div className="mt-1 flex gap-2">
+									{shareOptions.map(({ id, label, Icon }) => (
+										<button
+											key={id}
+											type="button"
+											onClick={() => handleShare(id)}
+											className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-300 text-ink hover:bg-mist focus-visible:outline-blue-700"
+											aria-label={`${t("blog.shareArticle")} · ${label}`}
+										>
+											<Icon className="size-5" aria-hidden="true" />
+										</button>
+									))}
+								</div>
+							</div>
+						</footer>
 					</div>
-				</section>
-			</div>
+				</div>
+			</article>
+
+			<section className="bg-mist py-12 print:hidden">
+				<div className="container-enterprise flex flex-wrap items-center justify-between gap-6">
+					<div className="max-w-[65ch]">
+						<h2 className="text-ink">{t("blog.cta.title")}</h2>
+						<p className="mt-3 text-slate-600">{t("blog.cta.subtitle")}</p>
+					</div>
+					<div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+						<Link
+							to={`${langPrefix}/contact`}
+							onClick={handleConsultationClick}
+							className="btn-primary"
+						>
+							{t("blog.cta.consultation")}
+						</Link>
+						<Link to={`${langPrefix}/blog`} className="directory-link">
+							{t("blog.cta.readMore")}
+						</Link>
+					</div>
+				</div>
+			</section>
 		</>
 	);
 }

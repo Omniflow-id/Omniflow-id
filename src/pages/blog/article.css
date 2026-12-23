@@ -1,0 +1,58 @@
+.article-body {
+	display: flow-root;
+}
+
+.article-body > figure + p {
+	margin-top: 0;
+}
+
+.article-body > :is(h1, h2, h3, h4, div, pre, blockquote) {
+	clear: both;
+}
+
+.article-body table {
+	margin-block: 0;
+}
+
+@media screen {
+	.article-body :is(td, th) {
+		overflow-wrap: normal;
+		hyphens: auto;
+	}
+}
+
+@media (width < 40rem) {
+	.article-body :is(td, th) {
+		padding-inline: 0.375rem;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.article-body :is(td, th):first-child {
+		padding-left: 0;
+	}
+
+	.article-body :is(td, th):last-child {
+		padding-right: 0;
+	}
+}
+
+@media (width < 48rem) {
+	.article-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	.article-body > * {
+		margin-block: 0;
+	}
+
+	.article-body > figure + p {
+		order: -1;
+	}
+
+	.article-body > :is(h2, h3, h4) {
+		margin-top: 0.5rem;
+	}
+}
