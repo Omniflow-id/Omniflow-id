@@ -92,16 +92,11 @@
   },
   "hero": {
     "title": "One ERP for your whole team",
-    "subtitle": "Omniflow connects sales, inventory, accounting and HR. Start with the modules your team needs today.",
-    "viewModules": "View modules",
-    "links": {
-      "sales": "Sales",
-      "inventory": "Inventory",
-      "pos": "Point of sale",
-      "accounting": "Accounting",
-      "hris": "HRIS",
-      "analytics": "Analytics"
-    }
+    "subtitle": "Omniflow updates stock with every sale at the register. Your finance team can review the transaction without entering it twice.",
+    "demo": "Book a demo",
+    "viewModules": "View {{count}} modules",
+    "illustration": "A cashier, a warehouse worker and an accountant at the same coffee shop.",
+    "integrations": "Data sources for analytics"
   },
   "modulesPage": {
     "title": "Omniflow ERP modules",

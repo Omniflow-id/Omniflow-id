@@ -1,15 +1,9 @@
 import { Cable } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { analyticsSources } from "../../../../lib/analyticsSources";
 import { FeatureList } from "../../ModuleFeatures";
 
-const services = [
-	["bca", "BCA", "/logos/bca.svg", 120],
-	["orderonline", "OrderOnline", "/logos/orderonline.png", 144],
-	["majoo", "Majoo", "/logos/majoo.webp", 102],
-	["moka", "Moka", "/logos/moka.png", 98],
-	["shopee", "Shopee", "/logos/shopee.png", 118],
-	["custom", "API"],
-] as const;
+const services = [...analyticsSources, ["custom", "API"]] as const;
 
 export default function Features() {
 	const { t } = useTranslation();

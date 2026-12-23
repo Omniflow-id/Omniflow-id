@@ -91,17 +91,12 @@
     "skip": "跳到主要内容"
   },
   "hero": {
-    "title": "让各团队共用一套 ERP",
-    "subtitle": "Omniflow 连接销售、库存、财务和人力资源。您可以先选用团队当前需要的模块。",
-    "viewModules": "查看模块",
-    "links": {
-      "sales": "销售",
-      "inventory": "库存",
-      "pos": "收银",
-      "accounting": "会计",
-      "hris": "人力资源",
-      "analytics": "数据分析"
-    }
+    "title": "一套 ERP，连接所有团队",
+    "subtitle": "收银员每完成一笔销售，Omniflow 就会更新库存。财务人员可直接核对交易，无需重复录入。",
+    "demo": "预约演示",
+    "viewModules": "查看全部 {{count}} 个模块",
+    "illustration": "一家咖啡店里的收银员、仓库员工和财务人员。",
+    "integrations": "数据分析支持以下平台"
   },
   "modulesPage": {
     "title": "Omniflow ERP 模块",

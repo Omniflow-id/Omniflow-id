@@ -92,16 +92,11 @@
   },
   "hero": {
     "title": "Satu ERP untuk seluruh tim Anda",
-    "subtitle": "Omniflow menghubungkan penjualan, stok, keuangan, dan HR. Mulai dengan modul yang tim Anda perlukan hari ini.",
-    "viewModules": "Lihat modul",
-    "links": {
-      "sales": "Penjualan",
-      "inventory": "Stok",
-      "pos": "Kasir",
-      "accounting": "Akuntansi",
-      "hris": "HRIS",
-      "analytics": "Analitik"
-    }
+    "subtitle": "Saat kasir mencatat penjualan, Omniflow langsung memperbarui stok. Tim keuangan bisa memeriksa transaksi itu tanpa mengetik ulang.",
+    "demo": "Jadwalkan demo",
+    "viewModules": "Lihat {{count}} modul",
+    "illustration": "Kasir, staf gudang, dan tim keuangan bekerja di satu kedai kopi.",
+    "integrations": "Integrasi data untuk analitik"
   },
   "modulesPage": {
     "title": "Modul ERP Omniflow",
