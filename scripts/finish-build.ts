@@ -59,9 +59,26 @@ export async function finishBuild(snapshots: BlogSnapshots) {
 		}
 	}
 
+	assertShareImagesExist();
 	const articles = await readArticles(snapshots);
 	writeSitemaps(articles);
 	console.log(`[CMS] Added ${articles.length} articles to locale sitemaps`);
+}
+
+// A new page or wage region without its banner would otherwise share a 404 image.
+function assertShareImagesExist() {
+	const missing = new Set<string>();
+	for (const file of fs.globSync("**/*.html", { cwd: DIST })) {
+		const html = fs.readFileSync(path.join(DIST, file), "utf8");
+		for (const [, image] of html.matchAll(
+			/"https:\/\/omniflow\.id(\/og\/[^"]+)"/g
+		)) {
+			if (!fs.existsSync(path.join(DIST, image))) missing.add(image);
+		}
+	}
+	if (missing.size > 0) {
+		throw new Error(`Missing share images: ${[...missing].join(", ")}`);
+	}
 }
 
 async function readArticles(snapshots: BlogSnapshots) {
