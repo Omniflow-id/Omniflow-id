@@ -439,7 +439,7 @@
 	}
 
 	.tool-rows > div > :last-child {
-		@apply min-w-0 wrap-anywhere text-right font-semibold text-ink tabular-nums;
+		@apply max-w-[65%] wrap-break-word text-right font-semibold text-ink tabular-nums;
 	}
 
 	.tool-rows > div small {
