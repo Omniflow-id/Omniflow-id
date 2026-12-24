@@ -134,8 +134,7 @@
     "viewFeatures": "Lihat fitur",
     "examples": "Contoh penggunaan",
     "demoTitle": "Bahas kebutuhan tim Anda",
-    "demoIntro": "Pilih demo untuk melihat alur kerja di Omniflow atau hubungi tim sales untuk membahas biaya dan implementasi.",
-    "customers": "Pengalaman pengguna"
+    "demoIntro": "Pilih demo untuk melihat alur kerja di Omniflow atau hubungi tim sales untuk membahas biaya dan implementasi."
   },
   "industriesPage": {
     "badge": "Industri yang Didukung",
@@ -433,15 +432,15 @@
       },
       "customization": {
         "question": "Bisakah software ERP ini digunakan untuk berbagai industri seperti manufaktur, retail, rumah sakit, sekolah, F&B, dan kontraktor?",
-        "answer": "Tentu saja. Omniflow.id adalah software ERP terbaik di Indonesia yang dapat disesuaikan untuk berbagai industri. Kami menyediakan ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, dan ERP sekolah. Arsitektur modular kami memungkinkan konfigurasi fleksibel dengan fitur khusus industri seperti sistem integrasi penjualan dan gudang untuk retail, aplikasi manufaktur untuk pabrik, dan modul khusus untuk rumah sakit dan sekolah."
+        "answer": "Tentu saja. Omniflow.id adalah software ERP buatan Indonesia yang dapat disesuaikan untuk berbagai industri. Kami menyediakan ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, dan ERP sekolah. Arsitektur modular kami memungkinkan konfigurasi fleksibel dengan fitur khusus industri seperti sistem integrasi penjualan dan gudang untuk retail, aplikasi manufaktur untuk pabrik, dan modul khusus untuk rumah sakit dan sekolah."
       },
       "support": {
         "question": "Jenis dukungan dan pelatihan apa yang Anda berikan?",
-        "answer": "Kami menyediakan dukungan komprehensif termasuk bantuan teknis 24/7, pembaruan sistem reguler, sesi pelatihan yang dipersonalisasi, dan manajer akun khusus. Tim dukungan kami termasuk ahli bersertifikat yang memahami kebutuhan bisnis Anda dan dapat memberikan panduan strategis."
+        "answer": "Kami menyediakan dukungan komprehensif termasuk bantuan teknis 24/7, pembaruan sistem reguler, sesi pelatihan yang dipersonalisasi, dan manajer akun khusus. Tim dukungan kami mempelajari cara kerja bisnis Anda agar bisa memandu penerapannya."
       },
       "security": {
         "question": "Seberapa aman data saya dengan Omniflow.id?",
-        "answer": "Keamanan adalah prioritas utama kami. Kami mempertahankan sertifikasi ISO 27001, menggunakan enkripsi tingkat enterprise, menerapkan autentikasi multi-faktor, dan melakukan audit keamanan reguler. Data Anda disimpan di pusat data yang aman dan patuh dengan jaminan uptime 99,9%."
+        "answer": "Koneksi ke Omniflow memakai HTTPS. Di Omniflow CRM, admin mengatur akses per peran, pengguna bisa mengaktifkan autentikasi dua faktor, dan aktivitas pengguna tercatat di log aktivitas. Kebijakan privasi kami menjelaskan data apa yang diterima situs ini dan ke mana data itu dikirim."
       },
       "integration": {
         "question": "Bisakah saya mengintegrasikan Omniflow.id dengan sistem yang ada?",
@@ -452,7 +451,7 @@
   "contact": {
     "title": "Hubungi tim Omniflow",
     "subtitle": "Pilih topik dan ceritakan kebutuhan tim Anda. Untuk menjadwalkan demo, sebutkan modul yang ingin Anda lihat.",
-    "badge": "Dipercaya oleh Pemimpin Enterprise",
+    "badge": "Bicara dengan tim Omniflow",
     "form": {
       "title": "Mari Mulai Percakapan",
       "subtitle": "Lengkapi formulir ini agar tim kami dapat menjawab pertanyaan Anda.",
@@ -475,6 +474,7 @@
       "selectCompanySize": "Pilih ukuran perusahaan",
       "whatsapp": "Lanjutkan di WhatsApp",
       "sendMessage": "Kirim Pesan",
+      "privacyNote": "Data ini kami pakai untuk membalas permintaan ini, dan cara kami mengelolanya ada di <0>kebijakan privasi</0>.",
       "sending": "Mengirim Pesan...",
       "subjects": {
         "general": "Pertanyaan Umum",
@@ -538,23 +538,18 @@
     "whyChoose": {
       "title": "Mengapa Memilih Kami",
       "hours": "Jam",
-      "responseTime": "Waktu respons rata-rata",
-      "customers": "Pelanggan puas",
-      "uptime": "Jaminan uptime"
+      "responseTime": "Waktu respons rata-rata"
     },
     "cta": {
       "title": "Siap untuk Memulai?",
-      "subtitle": "Bergabunglah dengan ribuan bisnis yang mempercayai Omniflow.id untuk menyederhanakan operasi dan meningkatkan produktivitas. Mari diskusikan bagaimana kami dapat membantu mentransformasi bisnis Anda.",
+      "subtitle": "Ceritakan cara kerja tim Anda saat ini, dan kami tunjukkan modul Omniflow yang cocok.",
       "scheduleDemo": "Jadwalkan Demo",
       "viewPricing": "Lihat Paket Harga"
     },
     "features": {
       "security": "Keamanan tingkat enterprise",
-      "customers": "10.000+ pelanggan puas",
-      "certified": "Bersertifikat ISO 27001",
-      "uptime": "Jaminan uptime 99,9%",
       "support": "Dukungan global",
-      "roi": "Hasil ROI terbukti"
+      "roi": "Konsultasi kebutuhan bisnis"
     }
   },
   "blog": {
@@ -568,7 +563,7 @@
       },
       "practices": {
         "title": "Praktik Terbaik",
-        "description": "Strategi terbukti dari pemimpin industri"
+        "description": "Panduan praktis untuk operasional bisnis"
       },
       "stories": {
         "title": "Kisah Sukses",
@@ -620,13 +615,12 @@
   "hris": {
     "title": "Kelola data karyawan dan proses HR",
     "subtitle": "Atur rekrutmen, simpan dokumen karyawan, dan pantau cuti serta kehadiran di Omniflow HRIS.",
-    "badge": "Dipercaya oleh 10.000+ Profesional HR",
+    "badge": "Untuk tim HR dan payroll",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Tonton Ringkasan",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -747,19 +741,9 @@
         "description": "Temukan dokumen dan riwayat kerja dari profil karyawan."
       }
     },
-    "testimonials": {
-      "title": "Dipercaya oleh Pemimpin HR di Seluruh Dunia",
-      "subtitle": "Temukan bagaimana organisasi seperti Anda telah mentransformasi operasi HR mereka dan mencapai hasil luar biasa dengan platform HRIS kami.",
-      "badge": "Kisah Sukses Pelanggan",
-      "joinSuccess": {
-        "title": "Bergabunglah dengan Kisah Sukses Kami",
-        "description": "Siap mentransformasi operasi HR Anda? Jadwalkan demo yang dipersonalisasi dan lihat bagaimana HRIS kami dapat menguntungkan organisasi Anda.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      }
-    },
     "cta": {
       "title": "Transformasi Operasi HR Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan perusahaan yang telah memodernisasi proses HR mereka dengan Omniflow HRIS. Rasakan kekuatan otomatisasi, kepatuhan, dan wawasan berbasis data.",
+      "subtitle": "Lihat cara Omniflow HRIS mengelola rekrutmen, dokumen karyawan, cuti, dan absensi untuk tim Anda.",
       "badge": "Siap untuk Memulai?",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -769,9 +753,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -785,7 +767,6 @@
       "subtitle": "Omniflow E-Commerce menyediakan solusi lengkap untuk mengelola toko online Anda. Kelola produk, stok, pesanan, dan pembayaran dalam satu platform yang mudah digunakan dan dapat diandalkan dengan sistem ERP Anda.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -825,8 +806,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Tingkatkan operasi toko online Anda dengan fitur-fitur unggulan dari Omniflow E-Commerce.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -837,15 +818,13 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Regulasi & Compliance",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Riwayat Pesanan",
+        "description": "Status dan riwayat setiap pesanan tercatat lengkap sehingga mudah ditelusuri."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "easy": {
         "title": "Mudah Digunakan",
@@ -864,17 +843,6 @@
         "description": "Otomatiskan update stok, status pesanan, dan notifikasi pelanggan."
       }
     },
-    "testimonials": {
-      "badge": "Klien Kami",
-      "title": "Apa Kata Mereka?",
-      "subtitle": "Ribuan bisnis terkemuka telah mempercayai Omniflow E-Commerce untuk mengelola operasi toko online mereka.",
-      "joinSuccess": {
-        "title": "Siap Memulai?",
-        "description": "Bergabunglah dengan ribuan perusahaan yang telah mentransformasi operasi E-Commerce mereka dengan Omniflow. Jadwalkan demo untuk melihat bagaimana platform kami dapat membantu bisnis Anda.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      },
-      "scheduleDemo": "Jadwalkan Demo"
-    },
     "cta": {
       "badge": "Siap untuk Memulai?",
       "title": "Siap untuk Memulai?",
@@ -888,9 +856,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -979,7 +945,6 @@
       "subtitle": "Kelola buku besar, pencatatan transaksi, dan laporan keuangan dalam satu platform andal.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1024,8 +989,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi manajemen keuangan Anda dengan fitur-fitur unggulan dari Omniflow Akuntansi.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1039,40 +1004,23 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "accuracy": {
         "title": "Akurasi Keuangan",
-        "description": "Perhitungan dan rekonsiliasi otomatis memastikan catatan keuangan tanpa kesalahan.",
-        "stat": "Akurasi Keuangan"
+        "description": "Perhitungan dan rekonsiliasi otomatis memastikan catatan keuangan tanpa kesalahan."
       },
       "automation": {
         "title": "Otomasi Proses",
-        "description": "Otomatiskan entri berulang, penagihan, dan rekonsiliasi untuk menghemat waktu.",
-        "stat": "Otomatisasi Proses"
+        "description": "Otomatiskan entri berulang, penagihan, dan rekonsiliasi untuk menghemat waktu."
       },
       "insights": {
         "title": "Wawasan Real-time",
-        "description": "Akses instan ke data keuangan dan laporan yang dapat disesuaikan untuk pengambilan keputusan yang lebih baik.",
-        "stat": "Wawasan"
+        "description": "Akses instan ke data keuangan dan laporan yang dapat disesuaikan untuk pengambilan keputusan yang lebih baik."
       },
       "compliance": {
         "title": "Kepatuhan Regulasi",
-        "description": "Kontrol bawaan dan jejak audit untuk memastikan kepatuhan dengan standar akuntansi.",
-        "stat": "Kepatuhan Regulasi"
+        "description": "Kontrol bawaan dan jejak audit untuk memastikan kepatuhan dengan standar akuntansi."
       }
-    },
-    "testimonials": {
-      "badge": "Klien Kami",
-      "title": "Apa Kata Mereka",
-      "subtitle": "Ribuan bisnis terkemuka telah mempercayai Omniflow Akuntansi untuk mengelola operasi keuangan mereka.",
-      "joinSuccess": {
-        "title": "Siap Memulai?",
-        "description": "Bergabunglah dengan ribuan perusahaan yang telah mentransformasi operasi akuntansi mereka dengan Omniflow. Jadwalkan demo untuk melihat bagaimana platform kami dapat membantu bisnis Anda.",
-        "scheduleDemo": "Jadwalkan Demo"
-      },
-      "scheduleDemo": "Jadwalkan Demo"
     },
     "cta": {
       "badge": "Siap untuk Memulai?",
@@ -1087,9 +1035,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1100,7 +1046,6 @@
       "subtitle": "Pendekkan tautan, pantau klik, kelola domain kustom, dan lacak performa marketing dengan mudah.",
       "stats": {
         "linksCreated": "Tautan Dibuat",
-        "uptime": "SLA Uptime",
         "redirectSpeed": "Kecepatan Redirect",
         "clicks": "Total Klik"
       },
@@ -1140,7 +1085,7 @@
       },
       "security": {
         "title": "Keamanan Enterprise",
-        "description": "Enkripsi SSL, rate limiting, dan deteksi penipuan. Infrastruktur sesuai standar SOC 2."
+        "description": "Enkripsi SSL, rate limiting, dan deteksi penipuan."
       }
     },
     "benefits": {
@@ -1176,15 +1121,13 @@
         "fastLabel": "Rata-rata Redirect",
         "secure": "256-bit",
         "secureLabel": "Enkripsi SSL",
-        "sla": "99.9%",
-        "slaLabel": "SLA Uptime",
         "support": "24/7",
         "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
       "title": "Mulai Persingkat Tautan Hari Ini",
-      "subtitle": "Bergabunglah dengan jutaan pengguna yang mempercayakan Omniflow URLs untuk kebutuhan manajemen tautan mereka.",
+      "subtitle": "Buat tautan pendek, domain kustom, dan kode QR untuk kampanye Anda dengan Omniflow URLs.",
       "getStarted": "Mulai Gratis",
       "contactSales": "Hubungi Sales",
       "tryDemo": "Coba Demo"
@@ -1281,7 +1224,7 @@
     },
     "cta": {
       "title": "Buat Kartu Digital Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan profesional yang telah meningkatkan jaringan mereka dengan Omniflow Bizzcard.",
+      "subtitle": "Bagikan profil Anda lewat NFC atau kode QR dari satu kartu digital yang selalu terbaru.",
       "getStarted": "Mulai Gratis",
       "contactSales": "Hubungi Sales",
       "tryDemo": "Coba Demo"
@@ -1294,7 +1237,6 @@
       "subtitle": "Percepat transaksi ritel Anda dengan PoS offline/online, stok real-time, dan ragam metode pembayaran.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1339,8 +1281,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi operasi ritel Anda dengan fitur-fitur unggulan dari Omniflow Point of Sale.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1351,47 +1293,30 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Kepatuhan Regulasi",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Laporan Terpusat",
+        "description": "Penjualan dan stok semua toko dilaporkan dari satu dashboard."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "fast": {
         "title": "Checkout Cepat",
-        "description": "Proses transaksi dalam hitungan detik dengan alur kerja yang dioptimalkan dan pemindaian barcode.",
-        "stat": "Checkout Cepat"
+        "description": "Proses transaksi dalam hitungan detik dengan alur kerja yang dioptimalkan dan pemindaian barcode."
       },
       "reliable": {
         "title": "Keandalan Offline",
-        "description": "Jangan pernah kehilangan penjualan bahkan saat internet mati. Data disinkronkan secara otomatis.",
-        "stat": "Keandalan Offline"
+        "description": "Jangan pernah kehilangan penjualan bahkan saat internet mati. Data disinkronkan secara otomatis."
       },
       "integrated": {
         "title": "Terintegrasi Penuh",
-        "description": "Integrasi yang mulus dengan inventaris, akuntansi, dan manajemen pelanggan.",
-        "stat": "Terintegrasi Penuh"
+        "description": "Integrasi yang mulus dengan inventaris, akuntansi, dan manajemen pelanggan."
       },
       "flexible": {
         "title": "Pembayaran Fleksibel",
-        "description": "Terima semua metode pembayaran termasuk tunai, kartu, e-wallet, dan lainnya.",
-        "stat": "Pembayaran Fleksibel"
+        "description": "Terima semua metode pembayaran termasuk tunai, kartu, e-wallet, dan lainnya."
       }
-    },
-    "testimonials": {
-      "badge": "Klien Kami",
-      "title": "Apa Kata Mereka",
-      "subtitle": "Penjual ritel terpercaya telah memilih Omniflow PoS untuk mengelola operasi mereka.",
-      "joinSuccess": {
-        "title": "Siap Memulai?",
-        "description": "Bergabunglah dengan ribuan penjual ritel yang telah mentransformasi operasi PoS mereka dengan Omniflow. Jadwalkan demo untuk melihat bagaimana platform kami dapat membantu bisnis Anda.",
-        "scheduleDemo": "Jadwalkan Demo"
-      },
-      "scheduleDemo": "Jadwalkan Demo"
     },
     "cta": {
       "badge": "Siap untuk Memulai?",
@@ -1406,9 +1331,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1422,7 +1345,6 @@
       "subtitle": "Transformasikan program pelatihan dan asesmen Anda dengan LMS komprehensif kami. Buat kuis, kelola bank soal, lacak kemajuan peserta, dan berikan pengalaman pembelajaran yang menarik.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1485,8 +1407,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasikan program pembelajaran Anda dengan fitur-fitur unggulan dari Omniflow LMS.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1497,65 +1419,35 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Kepatuhan Regulasi",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Akses Berbasis Peran",
+        "description": "Data tiap organisasi terpisah dan akses diatur sesuai peran pengguna."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Meningkat",
-        "description": "Otomatisasi pembuatan asesmen, penilaian, dan pelaporan untuk menghemat waktu dan sumber daya.",
-        "stat": "Efisiensi Meningkat"
+        "description": "Otomatisasi pembuatan asesmen, penilaian, dan pelaporan untuk menghemat waktu dan sumber daya."
       },
       "scalable": {
-        "title": "Sangat Skalabel",
-        "description": "Dukung ribuan peserta secara bersamaan dengan infrastruktur cloud yang skalabel.",
-        "stat": "Skalabilitas"
+        "title": "Berjalan di Cloud",
+        "description": "Peserta membuka materi dan asesmen lewat browser tanpa instalasi lokal."
       },
       "insights": {
         "title": "Wawasan Pembelajaran",
-        "description": "Dapatkan wawasan berharga tentang kinerja peserta dengan analitik dan laporan terperinci.",
-        "stat": "Wawasan"
+        "description": "Dapatkan wawasan berharga tentang kinerja peserta dengan analitik dan laporan terperinci."
       },
       "flexible": {
         "title": "Pengiriman Fleksibel",
-        "description": "Berikan konten pembelajaran kapan saja, di mana saja dengan desain yang responsif di perangkat mobile.",
-        "stat": "Fleksibel"
+        "description": "Berikan konten pembelajaran kapan saja, di mana saja dengan desain yang responsif di perangkat mobile."
       }
-    },
-    "testimonials": {
-      "title": "Apa Kata Klien Kami",
-      "subtitle": "Organisasi terpercaya telah memilih Omniflow LMS untuk menggerakkan program pembelajaran mereka.",
-      "items": [
-        {
-          "quote": "Omniflow LMS telah mentransformasi pelatihan korporat kami. Alat asesmen yang kuat dan analitik membantu kami melacak kemajuan karyawan secara efektif.",
-          "author": "Sarah Johnson",
-          "role": "Training Manager",
-          "company": "TechCorp Inc."
-        },
-        {
-          "quote": "Fitur unggah massal menghemat waktu kami yang tak terhitung. Kami sekarang dapat membuat asesmen komprehensif dalam hitungan menit, bukan hari.",
-          "author": "Michael Chen",
-          "role": "Education Director",
-          "company": "Global Learning Academy"
-        },
-        {
-          "quote": "LMS terbaik yang pernah kami gunakan. Arsitektur multi-tenant memungkinkan kami mengelola pelatihan untuk beberapa klien dari satu platform.",
-          "author": "Lisa Wong",
-          "role": "CEO",
-          "company": "EduTech Solutions"
-        }
-      ]
     },
     "cta": {
       "badge": "Siap Mentransformasi Pembelajaran?",
       "title": "Siap Mentransformasi Pembelajaran Anda?",
-      "subtitle": "Bergabunglah dengan ribuan organisasi yang telah memodernisasi pelatihan mereka dengan Omniflow LMS.",
+      "subtitle": "Lihat cara Omniflow LMS menjalankan kursus, asesmen, dan bank soal untuk organisasi Anda.",
       "getStarted": "Mulai Sekarang",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1565,9 +1457,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1575,10 +1465,9 @@
     "hero": {
       "badge": "Telemarketing & Auto Dialer",
       "title": "Platform Telemarketing Otomatis",
-      "subtitle": "Kelola jutaan kontak, jalankan Auto-Dial, dan konversi teks-ke-suara terintegrasi langsung dengan ERP.",
+      "subtitle": "Kelola kontak, jalankan Auto-Dial, dan konversi teks-ke-suara terintegrasi langsung dengan ERP.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1644,8 +1533,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Operasional",
@@ -1653,8 +1540,7 @@
       },
       "reach": {
         "title": "Jangkauan Lebih Luas",
-        "description": "Jangkau ribuan kontak dalam waktu singkat dengan sistem autodial yang handal. Integrasi dengan jaringan telekomunikasi global.",
-        "stat": "Jangkauan Lebih Luas"
+        "description": "Hubungi daftar kontak kampanye dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
       },
       "automation": {
         "title": "Otomatisasi Penuh",
@@ -1668,7 +1554,7 @@
     "cta": {
       "badge": "Siap Meningkatkan Penjualan?",
       "title": "Mulai Kampanye Telemarketing Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan perusahaan yang telah mengoptimalkan operasi telemarketing mereka dengan Omniflow. Jadwalkan demo untuk melihat bagaimana platform kami dapat membantu bisnis Anda.",
+      "subtitle": "Jadwalkan demo untuk melihat Auto-Dial dan teks-ke-suara yang terhubung dengan data ERP Anda.",
       "getStarted": "Mulai Gratis",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1678,9 +1564,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1691,7 +1575,6 @@
       "subtitle": "Terima pembayaran QRIS, Virtual Account, dan E-Wallet langsung terotomatisasi ke Omniflow Anda.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1710,8 +1593,8 @@
         "description": "Terima pembayaran via Virtual Account, QRIS, Credit Card, E-Wallet (GoPay, OVO, DANA, LinkAja), Transfer Bank, dan Cash Retail."
       },
       "security": {
-        "title": "Keamanan Terjamin",
-        "description": "Enkripsi data sensitif, fraud detection otomatis, dan compliance dengan standar keamanan PCI DSS untuk transaksi yang aman."
+        "title": "Keamanan Transaksi",
+        "description": "Enkripsi data sensitif dan fraud detection otomatis untuk menjaga setiap transaksi."
       },
       "instantNotification": {
         "title": "Notifikasi Real-time",
@@ -1745,29 +1628,28 @@
         "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
+        "title": "Pencairan Dana",
+        "description": "Jadwal pencairan mengikuti ketentuan penyedia pembayaran yang Anda pilih."
       },
       "fraudProtection": {
         "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
+        "description": "Deteksi fraud otomatis membantu menandai transaksi yang mencurigakan."
       },
       "compliance": {
-        "title": "Regulasi & Compliance",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Jejak Transaksi",
+        "description": "Status pembayaran, refund, dan chargeback tercatat di satu dashboard sehingga setiap transaksi mudah ditelusuri."
       },
       "support": "Dukungan 24/7",
       "costEffective": {
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "99.9%",
       "uptime": "24/7"
     },
     "cta": {
       "badge": "Siap Menerima Pembayaran Online?",
       "title": "Mulai Terima Pembayaran Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan merchant yang telah menggunakan Omniflow Payment Gateway. Integrasi mudah, siap dalam hitungan jam.",
+      "subtitle": "Terima pembayaran Virtual Account, QRIS, kartu kredit, dan e-wallet lewat Omniflow Payment Gateway.",
       "getStarted": "Mulai Gratis",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1777,23 +1659,20 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
   "sales": {
     "title": "Platform Manajemen Penjualan Modern",
     "subtitle": "Rapikan pipeline penjualan, lacak setiap deal, dan dorong pertumbuhan revenue dengan otomasi sales yang kuat.",
-    "badge": "Dipercaya 50.000+ Profesional Sales",
+    "badge": "Untuk tim sales dan manajer penjualan",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard penjualan",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "increase": "Pertumbuhan Revenue",
         "implementation": "Waktu Implementasi"
       },
@@ -1895,68 +1774,26 @@
       "exploreFeature": "Lihat Fitur"
     },
     "benefits": {
-      "title": "Dampak Nyata untuk Tim Sales",
-      "subtitle": "Lihat peningkatan terukur pada performa penjualan setelah memakai platform kami.",
-      "badge": "Hasil yang Terbukti",
+      "title": "Yang Didapat Tim Sales",
+      "subtitle": "Pipeline, tindak lanjut, dan laporan penjualan ada di satu platform.",
+      "badge": "Keunggulan Modul",
       "productivity": {
         "title": "Tindak lanjut penjualan",
-        "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi.",
-        "stat": "+45%"
+        "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi."
       },
       "speed": {
         "title": "Siklus Sales Lebih Singkat",
-        "description": "Kurangi durasi proses penjualan dengan automasi tugas rutin dan minim kerja manual.",
-        "stat": "30% lebih cepat"
+        "description": "Kurangi durasi proses penjualan dengan automasi tugas rutin dan minim kerja manual."
       },
       "increase": {
         "title": "Revenue Bertumbuh",
-        "description": "Dorong pertumbuhan revenue dengan visibilitas pipeline dan pengelolaan deal yang lebih baik.",
-        "stat": "+35%"
+        "description": "Dorong pertumbuhan revenue dengan visibilitas pipeline dan pengelolaan deal yang lebih baik."
       },
       "visibility": {
         "title": "Visibilitas Penuh",
-        "description": "Dapatkan insight real-time atas pipeline dan performa tiap anggota tim.",
-        "stat": "100% terlihat"
+        "description": "Dapatkan insight real-time atas pipeline dan performa tiap anggota tim."
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
-    },
-    "testimonials": {
-      "title": "Dipercaya Para Leader Sales",
-      "subtitle": "Lihat bagaimana organisasi sales mempercepat pertumbuhan bersama Omniflow.",
-      "badge": "Cerita Sukses Pelanggan",
-      "items": [
-        {
-          "quote": "Modul Sales Omniflow benar-benar mengubah cara tim kami mengelola peluang. Rasio deal closed meningkat signifikan sejak implementasi.",
-          "author": "David Wilson",
-          "position": "Direktur Sales",
-          "company": "Enterprise Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Visibilitas pipeline yang kami punya sekarang sangat membantu. Tim manajemen bisa mengambil keputusan lebih cepat lewat data real-time dan forecasting.",
-          "author": "Jessica Martinez",
-          "position": "VP Sales",
-          "company": "Growth Accelerators",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Aplikasi mobile jadi game changer untuk tim sales lapangan kami. Mereka bisa update deal di mana saja dan integrasi email-nya mulus.",
-          "author": "Robert Thompson",
-          "position": "Manajer Sales",
-          "company": "Tech Innovations Ltd",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Siap Mempercepat Penjualan?",
-        "description": "Jadwalkan demo dan lihat bagaimana Omniflow bisa mentransformasi organisasi sales Anda.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      }
     },
     "cta": {
       "title": "Transformasi Organisasi Sales Anda",
@@ -1971,7 +1808,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "growth": "Rata-rata Pertumbuhan"
       }
     }
@@ -1979,14 +1815,13 @@
   "purchasing": {
     "title": "Manajemen Procurement yang Lebih Cerdas",
     "subtitle": "Optimalkan proses procurement, kelola vendor, dan tekan biaya lewat automasi purchasing yang rapi.",
-    "badge": "Dipercaya 30.000+ Profesional Procurement",
+    "badge": "Untuk tim procurement dan pembelian",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard procurement",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "savings": "Penghematan Biaya",
         "efficiency": "Efisiensi Proses"
       },
@@ -2090,66 +1925,25 @@
     "benefits": {
       "title": "Dampak Langsung ke Procurement",
       "subtitle": "Capai peningkatan terukur pada efisiensi procurement dan pengendalian biaya.",
-      "badge": "Benefit yang Terbukti",
+      "badge": "Keunggulan Modul",
       "savings": {
         "title": "Biaya Lebih Hemat",
-        "description": "Kurangi biaya procurement lewat negosiasi yang lebih baik dan proses otomatis.",
-        "stat": "-40%"
+        "description": "Kurangi biaya procurement lewat negosiasi yang lebih baik dan proses otomatis."
       },
       "speed": {
         "title": "Proses Lebih Cepat",
-        "description": "Percepat siklus procurement dan respons supplier lewat workflow yang rapi.",
-        "stat": "50% lebih cepat"
+        "description": "Percepat siklus procurement dan respons supplier lewat workflow yang rapi."
       },
       "compliance": {
         "title": "Compliance Terjaga",
-        "description": "Pastikan proses tetap sesuai regulasi dan kebijakan internal perusahaan.",
-        "stat": "100% compliant"
+        "description": "Pastikan proses tetap sesuai regulasi dan kebijakan internal perusahaan."
       },
       "visibility": {
         "title": "Visibilitas Penuh",
-        "description": "Lihat seluruh pengeluaran dan performa supplier secara real-time.",
-        "stat": "100% terlihat"
+        "description": "Lihat seluruh pengeluaran dan performa supplier secara real-time."
       },
       "vendors": "Vendor Aktif",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
-    },
-    "testimonials": {
-      "title": "Dipilih Para Procurement Leader",
-      "subtitle": "Lihat bagaimana organisasi menekan biaya dan meningkatkan efisiensi dengan Omniflow.",
-      "badge": "Cerita Sukses Pelanggan",
-      "items": [
-        {
-          "quote": "Modul Purchasing Omniflow sangat merapikan proses procurement kami. Siklus pembelian menurun drastis dan hubungan vendor jadi jauh lebih baik.",
-          "author": "Lisa Anderson",
-          "position": "Manajer Procurement",
-          "company": "Supply Chain Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Fitur manajemen vendor dan compliance membantu kami menjaga standar kualitas sambil tetap menekan biaya. Proses RFQ sekarang sepenuhnya otomatis.",
-          "author": "James Mitchell",
-          "position": "Direktur Supply Chain",
-          "company": "Manufacturing Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Reporting dan analytics memberi kami visibilitas spending yang jauh lebih baik. Kami sekarang lebih mudah menemukan peluang penghematan biaya.",
-          "author": "Patricia Brown",
-          "position": "Direktur Procurement",
-          "company": "Industrial Enterprises",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Siap Optimalkan Procurement?",
-        "description": "Jadwalkan demo dan lihat bagaimana kami membantu menekan biaya procurement Anda.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      }
     },
     "cta": {
       "title": "Optimalkan Proses Procurement Anda",
@@ -2164,7 +1958,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "savings": "Penghematan Biaya"
       }
     }
@@ -2172,14 +1965,13 @@
   "assetManagement": {
     "title": "Platform Enterprise Asset Management",
     "subtitle": "Lacak, kelola, dan optimalkan aset perusahaan sepanjang siklus hidupnya dengan manajemen aset yang cerdas.",
-    "badge": "Dipercaya 25.000+ Organisasi",
+    "badge": "Untuk tim yang mengelola aset perusahaan",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard manajemen aset",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "efficiency": "Peningkatan Efisiensi",
         "accuracy": "Akurasi Data"
       },
@@ -2283,66 +2075,24 @@
     "benefits": {
       "title": "Nilai Tambah Asset Management",
       "subtitle": "Capai peningkatan signifikan pada visibilitas aset dan efisiensi operasional.",
-      "badge": "Hasil yang Terbukti",
+      "badge": "Keunggulan Modul",
       "efficiency": {
         "title": "Efisiensi Meningkat",
-        "description": "Rapikan pengelolaan aset dan kurangi beban administrasi manual.",
-        "stat": "+50%"
+        "description": "Rapikan pengelolaan aset dan kurangi beban administrasi manual."
       },
       "accuracy": {
         "title": "Pelacakan aset",
-        "description": "Periksa lokasi aset dan riwayat perawatannya dari catatan yang sama.",
-        "stat": "+95%"
+        "description": "Periksa lokasi aset dan riwayat perawatannya dari catatan yang sama."
       },
       "cost": {
         "title": "Biaya Menurun",
-        "description": "Optimalkan biaya maintenance lewat penjadwalan preventif yang lebih baik.",
-        "stat": "-30%"
+        "description": "Optimalkan biaya maintenance lewat penjadwalan preventif yang lebih baik."
       },
       "visibility": {
         "title": "Visibilitas Real-time",
-        "description": "Pantau seluruh portofolio aset dan performanya secara langsung.",
-        "stat": "100% terlihat"
+        "description": "Pantau seluruh portofolio aset dan performanya secara langsung."
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
-    },
-    "testimonials": {
-      "title": "Dipercaya Para Pengelola Aset",
-      "subtitle": "Lihat bagaimana organisasi meningkatkan utilisasi aset dan menekan biaya bersama Omniflow.",
-      "badge": "Cerita Sukses Pelanggan",
-      "items": [
-        {
-          "quote": "Omniflow Asset Management mengubah cara kami melacak dan merawat aset perusahaan. Perhitungan depresiasi otomatis sangat menghemat waktu tim akuntansi.",
-          "author": "Thomas Wilson",
-          "position": "Manajer Keuangan",
-          "company": "Industrial Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Fitur penjadwalan maintenance dan tracking sangat menurunkan downtime kami. Tim operasional sekarang punya visibilitas penuh atas kesehatan aset.",
-          "author": "Margaret Chen",
-          "position": "Direktur Operasional",
-          "company": "Manufacturing Excellence",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Kemampuan reporting memberi insight yang kami butuhkan untuk perencanaan aset jangka panjang. ROI-nya terasa, dan implementasinya sangat mulus.",
-          "author": "Richard Thompson",
-          "position": "Manajer Aset",
-          "company": "Enterprise Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Siap Optimalkan Aset?",
-        "description": "Jadwalkan demo dan rasakan manajemen aset yang lebih terkontrol.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      }
     },
     "cta": {
       "title": "Kuasai Pengelolaan Aset Anda",
@@ -2357,7 +2107,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "efficiency": "Peningkatan Efisiensi"
       }
     }
@@ -2365,14 +2114,13 @@
   "inventory": {
     "title": "Sistem Manajemen Inventaris Cerdas",
     "subtitle": "Optimalkan level stok, kurangi stockout, dan tingkatkan operasi gudang dengan inventory management yang lebih cerdas.",
-    "badge": "Dipercaya 40.000+ Organisasi",
+    "badge": "Untuk tim gudang dan stok",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard inventory management",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "reduction": "Pengurangan Biaya",
         "accuracy": "Akurasi Inventaris"
       },
@@ -2476,66 +2224,24 @@
     "benefits": {
       "title": "Nilai Tambah Inventory Management",
       "subtitle": "Dapatkan peningkatan terukur dalam akurasi stok dan efisiensi operasional gudang.",
-      "badge": "Hasil yang Terbukti",
+      "badge": "Keunggulan Modul",
       "accuracy": {
         "title": "Pencatatan barang",
-        "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok.",
-        "stat": "+85%"
+        "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok."
       },
       "efficiency": {
         "title": "Operasional Lebih Efisien",
-        "description": "Rapikan proses gudang dan kurangi pekerjaan manual yang berulang.",
-        "stat": "40% lebih cepat"
+        "description": "Rapikan proses gudang dan kurangi pekerjaan manual yang berulang."
       },
       "cost": {
         "title": "Biaya Berkurang",
-        "description": "Tekan biaya penyimpanan dan carrying cost lewat optimasi stok.",
-        "stat": "-30%"
+        "description": "Tekan biaya penyimpanan dan carrying cost lewat optimasi stok."
       },
       "visibility": {
         "title": "Visibilitas Menyeluruh",
-        "description": "Pantau kondisi inventaris di semua lokasi secara real-time.",
-        "stat": "100% terlihat"
+        "description": "Pantau kondisi inventaris di semua lokasi secara real-time."
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
-    },
-    "testimonials": {
-      "title": "Dipilih Para Leader Inventory",
-      "subtitle": "Lihat bagaimana organisasi mengoptimalkan inventory dan operasi gudang dengan Omniflow.",
-      "badge": "Cerita Sukses Pelanggan",
-      "items": [
-        {
-          "quote": "Modul Inventory Omniflow jadi game changer untuk operasi gudang kami. Tracking real-time dan reorder otomatis menurunkan stockout secara signifikan.",
-          "author": "Michael Torres",
-          "position": "Manajer Gudang",
-          "company": "Distribution Hub Inc",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Kapabilitas multi-warehouse dan inventory forecasting benar-benar mengubah supply chain kami. Sekarang kami punya visibilitas penuh di semua lokasi.",
-          "author": "Christina Williams",
-          "position": "Direktur Logistik",
-          "company": "Global Supply Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "Fitur barcode scanning dan aplikasi mobile membuat stock opname jauh lebih cepat dan akurat. Efisiensi tim kami meningkat drastis.",
-          "author": "Kevin Anderson",
-          "position": "Manajer Operasional",
-          "company": "Retail Solutions Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Siap Optimalkan Inventory?",
-        "description": "Jadwalkan demo dan lihat bagaimana Omniflow membuat operasi inventory lebih efisien.",
-        "scheduleDemo": "Jadwalkan Demo Anda"
-      }
     },
     "cta": {
       "title": "Transformasi Operasi Inventory Anda",
@@ -2550,7 +2256,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "reduction": "Pengurangan Biaya"
       }
     }
@@ -2561,6 +2266,7 @@
     "questions": "Jika ada pertanyaan, tulis ke",
     "form": "Formulir kontak",
     "consultation": "Konsultasi",
+    "whatsappMessage": "Halo Omniflow, saya menghubungi dari halaman {{page}} di omniflow.id.",
     "modules": "Pilih modul Omniflow",
     "about": {
       "title": "Tentang Omniflow",
@@ -2674,8 +2380,8 @@
   "footer": {
     "description": "Omniflow menghubungkan pekerjaan tim penjualan, gudang, keuangan, dan HR dalam satu sistem ERP.",
     "seo": {
-      "title": "Software ERP Terbaik Indonesia 2026 | Sistem ERP Murah untuk Perusahaan & UMKM",
-      "description": "Software ERP terbaik di Indonesia untuk perusahaan dan UMKM. Aplikasi ERP lengkap dengan sistem akuntansi online, software stok barang, inventory gudang, HR payroll, manufaktur, dan multi cabang. ERP murah dengan biaya implementasi terjangkau untuk retail, distributor, kontraktor, rumah sakit, sekolah, dan F&B.",
+      "title": "Software ERP Indonesia 2026 | Sistem ERP Murah untuk Perusahaan & UMKM",
+      "description": "Software ERP buatan Indonesia untuk perusahaan dan UMKM. Aplikasi ERP lengkap dengan sistem akuntansi online, software stok barang, inventory gudang, HR payroll, manufaktur, dan multi cabang. ERP murah dengan biaya implementasi terjangkau untuk retail, distributor, kontraktor, rumah sakit, sekolah, dan F&B.",
       "keywords": "software ERP terbaik, ERP Indonesia, sistem ERP perusahaan, aplikasi ERP, ERP untuk perusahaan, software stok barang, aplikasi inventory gudang, sistem akuntansi online, software pembukuan perusahaan, aplikasi manufaktur, sistem HR payroll, software multi cabang, sistem integrasi penjualan dan gudang, ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, ERP sekolah, ERP lokal terbaik, harga ERP, biaya implementasi ERP, ERP murah, ERP untuk UMKM, ERP gratis, software bisnis murah, aplikasi manajemen usaha kecil, software akuntansi, HRIS, manajemen bisnis, transformasi digital"
     },
     "solutions": "Solusi",
@@ -2764,7 +2470,7 @@
       }
     },
     "benefits": {
-      "badge": "Hasil Terbukti",
+      "badge": "Keunggulan Modul",
       "title": "Cara tim memakai data penjualan",
       "subtitle": "Pilih data yang sesuai dengan keputusan yang perlu diambil.",
       "b1": {
@@ -2784,19 +2490,6 @@
         "description": "Periksa pembayaran yang belum cocok dengan pesanan."
       }
     },
-    "testimonials": {
-      "title": "Dipercaya oleh Merek Terkemuka",
-      "subtitle": "Lihat bagaimana bisnis memanfaatkan Analitik Omniflow.",
-      "t1": {
-        "quote": "Integrasi langsung dengan BCA menghemat tim keuangan kami berjam-jam rekonsiliasi."
-      },
-      "t2": {
-        "quote": "Data OrderOnline yang mengalir secara otomatis sangat membantu pengambilan keputusan pemasaran."
-      },
-      "t3": {
-        "quote": "Sinkronisasi Majoo sangat fenomenal. Kami mengontrol 12 cabang utuh."
-      }
-    },
     "cta": {
       "badge": "Buka Potensi Data",
       "title": "Bahas integrasi data Anda",
@@ -2806,14 +2499,13 @@
   "ai": {
     "title": "Platform Kecerdasan Bisnis Berbasis AI",
     "subtitle": "Manfaatkan kekuatan kecerdasan buatan untuk mengotomatisasi proses, mendapatkan wawasan prediktif, dan membuat keputusan bisnis yang lebih cerdas.",
-    "badge": "Dipercaya oleh 5.000+ Perusahaan",
+    "badge": "Untuk pimpinan bisnis dan tim data",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "AI Business Intelligence Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "automation": "Automation Rate",
         "accuracy": "AI Accuracy"
       },
@@ -2920,63 +2612,21 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation.",
-        "stat": "70%"
+        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
       },
       "accuracy": {
-        "title": "Prediction Accuracy",
-        "description": "Industry-leading ML models trained on millions of business data points.",
-        "stat": "94%"
+        "title": "Prediksi dari data Anda",
+        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor."
       },
       "cost": {
         "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes.",
-        "stat": "40%"
+        "description": "Cut operational costs by automating high-volume, repetitive business processes."
       },
       "speed": {
         "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
-        "stat": "10x"
+        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
       },
-      "organizations": "Organizations Transformed",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "Apa Kata Pelanggan Kami",
-      "subtitle": "Organisasi di seluruh dunia mempercayai Omniflow AI untuk menggerakkan operasi cerdas mereka.",
-      "items": [
-        {
-          "quote": "Omniflow AI reduced our manual forecasting time by 80%. Our team now focuses on strategy instead of spreadsheets.",
-          "author": "Budi Santoso",
-          "position": "Chief Data Officer",
-          "company": "TechCorp Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The recommendation engine boosted our cross-sell revenue by 35% within the first quarter.",
-          "author": "Sari Dewi",
-          "position": "VP of Product",
-          "company": "Nusantara Retail",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "AI-powered document processing cut our admin workload in half. Incredible ROI from day one.",
-          "author": "Ahmad Fauzi",
-          "position": "Operations Director",
-          "company": "Maju Bersama Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Transform with AI?",
-        "description": "Join thousands of organizations using Omniflow AI to build smarter businesses.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Get Started with AI",
@@ -2991,7 +2641,6 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2999,14 +2648,13 @@
   "bookingEngine": {
     "title": "Manajemen Booking & Reservasi Cerdas",
     "subtitle": "Sederhanakan reservasi, kelola sumber daya, dan puaskan pelanggan dengan engine booking canggih untuk bisnis modern.",
-    "badge": "Dipercaya oleh 8.000+ Bisnis",
+    "badge": "Untuk bisnis yang menerima reservasi",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Booking Engine Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "bookings": "Monthly Bookings",
         "satisfaction": "Customer Satisfaction"
       },
@@ -3113,63 +2761,21 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders.",
-        "stat": "60%"
+        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
       },
       "revenue": {
         "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking.",
-        "stat": "35%"
+        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience.",
-        "stat": "98%"
+        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
       },
       "noshow": {
         "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
-        "stat": "45%"
+        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "Dipercaya oleh Bisnis Booking",
-      "subtitle": "Dari hotel hingga klinik, bisnis mengandalkan Omniflow Booking Engine untuk berjalan lancar.",
-      "items": [
-        {
-          "quote": "Our reservation process went from chaotic spreadsheets to a fully automated system. Game changer.",
-          "author": "Dewi Rahayu",
-          "position": "General Manager",
-          "company": "Villa Harmonia Bali",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Patient scheduling has never been easier. No-shows dropped by 40% thanks to automated reminders.",
-          "author": "Dr. Rizal Hakim",
-          "position": "Clinic Director",
-          "company": "Klinik Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We manage 200+ room bookings daily. Omniflow handles it all effortlessly.",
-          "author": "Hendra Kurniawan",
-          "position": "Operations Manager",
-          "company": "CoWork Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Booking?",
-        "description": "Join thousands of businesses already using Omniflow Booking Engine.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Booking Smarter",
@@ -3184,7 +2790,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "No-Show Reduction"
       }
     }
@@ -3192,14 +2797,13 @@
   "customers": {
     "title": "Platform Manajemen Data Pelanggan",
     "subtitle": "Sentralisasi data pelanggan, bangun profil yang lebih kaya, dan berikan pengalaman personal yang mendorong loyalitas dan retensi.",
-    "badge": "Dipercaya oleh 12.000+ Bisnis",
+    "badge": "Untuk tim yang mengelola hubungan pelanggan",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Customer Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "customers": "Customers Managed",
         "retention": "Retention Rate"
       },
@@ -3306,63 +2910,21 @@
       "badge": "Business Benefits",
       "retention": {
         "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns.",
-        "stat": "25%"
+        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
       },
       "revenue": {
         "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards.",
-        "stat": "40%"
+        "description": "Increase average order value with personalized recommendations and loyalty rewards."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint.",
-        "stat": "97%"
+        "description": "Deliver consistent, personalized experiences across every touchpoint."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
-        "stat": "50%"
+        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "Dipercaya oleh Bisnis yang Berfokus pada Pelanggan",
-      "subtitle": "Perusahaan di berbagai industri mengandalkan Omniflow Customers untuk mengenal dan mengembangkan basis pelanggan mereka.",
-      "items": [
-        {
-          "quote": "We finally have a single source of truth for all customer data. Our team collaborates better than ever.",
-          "author": "Indah Permata",
-          "position": "Head of Customer Success",
-          "company": "Belanja.id",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Churn prediction alone saved us hundreds of accounts last quarter. Remarkable platform.",
-          "author": "Reza Pratama",
-          "position": "VP Growth",
-          "company": "SaaS Nusantara",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Our loyalty program runs on autopilot now. Customers love the rewards and we love the retention.",
-          "author": "Fitriani Sari",
-          "position": "Marketing Director",
-          "company": "Toko Rasa",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Know Your Customers Better?",
-        "description": "Join thousands of businesses building stronger customer relationships with Omniflow.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Build Better Relationships",
@@ -3377,7 +2939,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "Churn Reduction"
       }
     }
@@ -3385,14 +2946,13 @@
   "ecf": {
     "title": "Platform Equity Crowdfunding",
     "subtitle": "Hubungkan operator proyek dunia nyata dengan investor melalui platform pendanaan yang transparan, terstruktur, dan dapat dilacak sepanjang siklus hidupnya.",
-    "badge": "Dipercaya oleh 3.000+ Investor & Operator",
+    "badge": "Untuk operator proyek dan investor",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Equity Crowdfunding Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "funded": "Projects Funded",
         "distributed": "Profit Distributed"
       },
@@ -3499,63 +3059,21 @@
       "badge": "Platform Benefits",
       "transparency": {
         "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders.",
-        "stat": "100%"
+        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
       },
       "compliance": {
         "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations.",
-        "stat": "99%"
+        "description": "Built-in KYC and audit trail features to meet local and international regulations."
       },
       "speed": {
         "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels.",
-        "stat": "3x"
+        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
       },
       "reach": {
         "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects.",
-        "stat": "10x"
+        "description": "Connect with a network of verified investors interested in real-world projects."
       },
-      "organizations": "Projects Funded",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Success Stories",
-      "title": "Operator & Investor Mempercayai Omniflow ECF",
-      "subtitle": "Bisnis nyata yang mengumpulkan modal nyata melalui crowdfunding yang transparan.",
-      "items": [
-        {
-          "quote": "We raised our F&B expansion capital in 3 weeks. The transparency gave investors the confidence to commit.",
-          "author": "Andi Wijaya",
-          "position": "Founder & CEO",
-          "company": "Warung Nusantara Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As an investor, the profit distribution dashboard gives me complete peace of mind about my returns.",
-          "author": "Lina Hartati",
-          "position": "Private Investor",
-          "company": "Individual Investor",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "KYC and document management built into the platform saved us months of compliance setup.",
-          "author": "Bagas Nugroho",
-          "position": "Operations Lead",
-          "company": "PropertyFund Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Launch Your Crowdfunding Campaign?",
-        "description": "Join operators and investors building transparent funding relationships with Omniflow ECF.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Fundraising",
@@ -3570,7 +3088,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Funding"
       }
     }
@@ -3578,14 +3095,13 @@
   "eventTicketing": {
     "title": "Sistem Tiket & Registrasi Acara",
     "subtitle": "Kelola acara dari ujung ke ujung — dari penjualan tiket dan registrasi hingga check-in QR code dan analitik pasca acara.",
-    "badge": "Dipercaya oleh 6.000+ Penyelenggara Acara",
+    "badge": "Untuk penyelenggara acara",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Event Ticketing Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Processed",
         "satisfaction": "Attendee Satisfaction"
       },
@@ -3692,63 +3208,21 @@
       "badge": "Event Benefits",
       "speed": {
         "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning.",
-        "stat": "5x"
+        "description": "Process hundreds of attendees per minute with QR code scanning."
       },
       "revenue": {
         "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities.",
-        "stat": "30%"
+        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
       },
       "satisfaction": {
         "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love.",
-        "stat": "98%"
+        "description": "Smooth registration and check-in experience that attendees love."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours.",
-        "stat": "65%"
+        "description": "Automate communications, payments, and reporting to save your team hours."
       },
-      "organizations": "Events Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Organizer Success",
-      "title": "Dipercaya oleh Penyelenggara Acara",
-      "subtitle": "Dari konferensi korporat hingga festival musik, penyelenggara mempercayai Omniflow.",
-      "items": [
-        {
-          "quote": "We checked in 2,000 attendees in under 20 minutes. The QR system is incredibly fast and reliable.",
-          "author": "Maya Sari",
-          "position": "Event Director",
-          "company": "TechConf Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Online ticket sales and automated WhatsApp reminders boosted our attendance rate by 25%.",
-          "author": "Dian Pratiwi",
-          "position": "Event Manager",
-          "company": "Festival Budaya Nasional",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Post-event analytics help us plan better every time. Revenue grew 40% after switching to Omniflow.",
-          "author": "Rizki Aditya",
-          "position": "CEO",
-          "company": "EduSeminar Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Run Better Events?",
-        "description": "Join thousands of organizers using Omniflow to manage events of all sizes.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Selling Tickets",
@@ -3763,7 +3237,6 @@
       },
       "stats": {
         "users": "Events Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Check-in"
       }
     }
@@ -3771,14 +3244,13 @@
   "habitat": {
     "title": "Manajemen Lingkungan Komunitas",
     "subtitle": "Kelola lingkungan hunian dan komunitas dengan alat digital untuk fasilitas, pengumuman, tagihan, dan keterlibatan penghuni.",
-    "badge": "Dipercaya oleh 2.000+ Komunitas",
+    "badge": "Untuk pengelola hunian dan komunitas",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Community Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "communities": "Communities Managed",
         "satisfaction": "Resident Satisfaction"
       },
@@ -3885,63 +3357,21 @@
       "badge": "Community Benefits",
       "collection": {
         "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates.",
-        "stat": "95%"
+        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
       },
       "satisfaction": {
         "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy.",
-        "stat": "92%"
+        "description": "Self-service tools and fast communication channels keep residents happy."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly.",
-        "stat": "70%"
+        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
       },
       "security": {
         "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards.",
-        "stat": "100%"
+        "description": "Digital visitor logs and gate management improve community security standards."
       },
-      "organizations": "Communities Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Community Success",
-      "title": "Komunitas Menyukai Omniflow Habitat",
-      "subtitle": "Penghuni dan manajer sama-sama menikmati kemudahan manajemen komunitas digital.",
-      "items": [
-        {
-          "quote": "Bill collection improved from 65% to 96% after switching to digital billing. Residents pay on time now.",
-          "author": "Pak Surya",
-          "position": "Estate Manager",
-          "company": "Perumahan Griya Asri",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As a resident, I love booking facilities from my phone without going to the management office.",
-          "author": "Nita Anggraini",
-          "position": "Resident",
-          "company": "Apartemen Green Park",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Visitor management alone has made our security team 3x more efficient. Great system.",
-          "author": "Bp. Harianto",
-          "position": "Security Coordinator",
-          "company": "Cluster Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Community?",
-        "description": "Join thousands of communities already running on Omniflow Habitat.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Manage Smarter",
@@ -3956,7 +3386,6 @@
       },
       "stats": {
         "users": "Communities Active",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3964,14 +3393,13 @@
   "helpdesk": {
     "title": "Sistem Helpdesk & Dukungan Pelanggan",
     "subtitle": "Berikan dukungan pelanggan yang luar biasa dengan platform helpdesk canggih — dari manajemen tiket hingga pelacakan SLA dan basis pengetahuan.",
-    "badge": "Dipercaya oleh 7.000+ Tim Support",
+    "badge": "Untuk tim layanan pelanggan",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Helpdesk Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Resolved",
         "satisfaction": "Customer Satisfaction"
       },
@@ -4078,63 +3506,21 @@
       "badge": "Support Benefits",
       "speed": {
         "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly.",
-        "stat": "60%"
+        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores.",
-        "stat": "96%"
+        "title": "Kepuasan Pelanggan",
+        "description": "Tiket dari semua kanal masuk ke satu inbox, dan skor CSAT bisa dipantau di laporan support."
       },
       "deflection": {
         "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically.",
-        "stat": "40%"
+        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time.",
-        "stat": "55%"
+        "description": "Automation and smart workflows help agents handle more tickets in less time."
       },
-      "organizations": "Support Teams",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Support Success",
-      "title": "Tim Support Menyukai Omniflow Helpdesk",
-      "subtitle": "Dari startup hingga enterprise, tim support mempercayai Omniflow untuk mengelola hubungan pelanggan.",
-      "items": [
-        {
-          "quote": "Our average response time dropped from 4 hours to under 30 minutes after implementing Omniflow Helpdesk.",
-          "author": "Rina Kurniasih",
-          "position": "Head of Customer Support",
-          "company": "Logistik Cepat",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The knowledge base alone deflected 35% of our tickets. Our team can now focus on complex cases.",
-          "author": "Tono Susilo",
-          "position": "Support Manager",
-          "company": "Fintech Andalan",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "SLA management and escalation alerts ensure we never miss a critical customer commitment.",
-          "author": "Siti Nurhaliza",
-          "position": "VP Customer Experience",
-          "company": "E-Commerce Maju",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Deliver World-Class Support?",
-        "description": "Join thousands of support teams using Omniflow Helpdesk to delight customers.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Upgrade Your Support",
@@ -4149,7 +3535,6 @@
       },
       "stats": {
         "users": "Support Teams",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Resolution"
       }
     }
@@ -4293,14 +3678,13 @@
   "propertyManagement": {
     "title": "Sistem Manajemen Properti",
     "subtitle": "Kelola properti, penyewa, sewa, dan permintaan perawatan dalam satu platform terintegrasi yang dirancang untuk manajer properti dan pemilik.",
-    "badge": "Dipercaya oleh 3.500+ Manajer Properti",
+    "badge": "Untuk pengelola properti dan pemilik",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Property Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
@@ -4407,63 +3791,21 @@
       "badge": "Property Benefits",
       "collection": {
         "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates.",
-        "stat": "98%"
+        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time.",
-        "stat": "65%"
+        "description": "Automate lease tracking, reminders, and reporting to free up management time."
       },
       "occupancy": {
         "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high.",
-        "stat": "95%"
+        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
       },
       "satisfaction": {
         "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
-        "stat": "94%"
+        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
       },
-      "organizations": "Properties Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Property Success",
-      "title": "Manajer Properti Mempercayai Omniflow PMS",
-      "subtitle": "Dari properti residensial hingga komersial, manajer mengandalkan Omniflow untuk beroperasi secara efisien.",
-      "items": [
-        {
-          "quote": "Managing 200+ units used to require 3 full-time admin staff. Now 1 person handles it all with Omniflow.",
-          "author": "Bp. Kusuma",
-          "position": "Property Manager",
-          "company": "Properti Sejahtera",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Rent collection rate went from 78% to 97% after implementing online payments and auto reminders.",
-          "author": "Ibu Lastri",
-          "position": "Landlord",
-          "company": "Kost Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Maintenance request tracking gave us full visibility. Tenants see updates in real-time now.",
-          "author": "Farid Setiawan",
-          "position": "Facilities Director",
-          "company": "Gedung Komersial Utama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Property Management?",
-        "description": "Join thousands of property managers running efficiently on Omniflow PMS.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Manage Properties Smarter",
@@ -4478,7 +3820,6 @@
       },
       "stats": {
         "users": "Units Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4486,14 +3827,13 @@
   "simklinik": {
     "title": "Sistem Informasi Manajemen Klinik",
     "subtitle": "Digitalisasi operasional klinik atau rumah sakit Anda dengan manajemen pasien, rekam medis, apotek, dan penagihan yang terintegrasi — dalam satu sistem.",
-    "badge": "Dipercaya oleh 1.500+ Penyedia Layanan Kesehatan",
+    "badge": "Untuk klinik dan rumah sakit",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Clinic Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "patients": "Patients Managed",
         "satisfaction": "Patient Satisfaction"
       },
@@ -4600,63 +3940,21 @@
       "badge": "Healthcare Benefits",
       "efficiency": {
         "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly.",
-        "stat": "60%"
+        "description": "Digital records and automated workflows reduce administrative burden significantly."
       },
       "accuracy": {
         "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR.",
-        "stat": "99%"
+        "description": "Eliminate paper records and transcription errors with digital EMR."
       },
       "satisfaction": {
         "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience.",
-        "stat": "93%"
+        "description": "Shorter wait times and better communication improve the patient experience."
       },
       "revenue": {
         "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage.",
-        "stat": "25%"
+        "description": "Faster billing and insurance claim processing reduces revenue leakage."
       },
-      "organizations": "Healthcare Providers",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Healthcare Success",
-      "title": "Penyedia Layanan Kesehatan Mempercayai SIMKlinik",
-      "subtitle": "Klinik dan rumah sakit di seluruh Indonesia mengandalkan Omniflow SIMKlinik untuk operasional sehari-hari.",
-      "items": [
-        {
-          "quote": "Patient waiting time dropped by 50% after implementing the digital queue and appointment system.",
-          "author": "dr. Bambang Suryadi",
-          "position": "Medical Director",
-          "company": "Klinik Sehat Bersama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We eliminated paper records entirely. Doctors can access complete patient history in seconds.",
-          "author": "dr. Aisyah Putri",
-          "position": "Chief of Medicine",
-          "company": "RS Harapan Mulia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Pharmacy inventory management alone saved us from stock-outs and overstock simultaneously.",
-          "author": "Apoteker Sari",
-          "position": "Head Pharmacist",
-          "company": "Apotek Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Digitize Your Clinic?",
-        "description": "Join hundreds of healthcare providers running on Omniflow SIMKlinik.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Digitize Your Clinic",
@@ -4671,7 +3969,6 @@
       },
       "stats": {
         "users": "Healthcare Providers",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4692,7 +3989,6 @@
       "stats": {
         "commission": "Komisi Maksimal",
         "lifetime": "Berlaku Selamanya",
-        "businesses": "Bisnis Terpercaya",
         "payout": "Pembayaran Cepat"
       }
     },
@@ -4723,7 +4019,7 @@
         { "icon": "BadgePercent", "title": "Komisi Kompetitif", "desc": "10-15% dari nilai lisensi, ditransfer langsung ke rekening Anda." },
         { "icon": "Infinity", "title": "Tanpa Target Minimum", "desc": "Tidak ada kuota. Satu referral sukses pun sudah menghasilkan komisi." },
         { "icon": "Shield", "title": "Berlaku Selamanya", "desc": "Komisi berlaku untuk setiap pembelian klien yang Anda referensikan, tanpa batas waktu." },
-        { "icon": "Award", "title": "Kredibilitas Brand", "desc": "Omniflow dipercaya 10.000+ bisnis dengan reputasi pasar yang kuat." },
+        { "icon": "Award", "title": "Kredibilitas Brand", "desc": "Rekomendasikan produk dari PT. Algonacci Sobat Nusantara di Jakarta. Demo dan dukungan teknis ditangani tim kami." },
         { "icon": "Zap", "title": "Daftar Gratis", "desc": "Pendaftaran gratis. Tidak ada biaya tersembunyi, tidak ada komitmen." },
         { "icon": "Star", "title": "Pembayaran Cepat", "desc": "Komisi ditransfer maksimal 7 hari kerja setelah klien melunasi." }
       ]
@@ -4747,13 +4043,6 @@
         { "q": "Apakah whitelabel tersedia untuk semua partner?", "a": "Whitelabel tersedia untuk partner reseller level Gold (5+ modul). Hubungi kami untuk detailnya." }
       ]
     },
-    "testimonials": {
-      "title": "Apa Kata Partner Kami",
-      "items": [
-        { "quote": "Saya konsultan IT yang sering ditanya klien soal ERP. Dulu saya tolak karena tidak punya produk. Sekarang tinggal referensikan Omniflow, mereka yang handle semuanya.", "name": "Hendra Gunawan", "role": "IT Consultant, Partner sejak 2024" },
-        { "quote": "Whitelabel Omniflow mengubah bisnis kami. Kami jual ERP dengan brand sendiri, harga kami tentukan. Tim Omniflow handle semua teknis di belakang.", "name": "Mira Andini", "role": "CEO, Software House, Partner Whitelabel" }
-      ]
-    },
     "cta": {
       "title": "Siap Mulai Menghasilkan?",
       "subtitle": "Bergabung dengan ratusan partner yang sudah menghasilkan dari ekosistem Omniflow.",
@@ -4774,7 +4063,6 @@
       "quick": "Demo langsung dari sistem yang sudah berjalan"
     },
     "stats": {
-      "customers": "Bisnis Terpercaya",
       "support": "Dukungan",
       "session": "Durasi Sesi"
     },

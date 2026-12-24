@@ -134,8 +134,7 @@
     "viewFeatures": "查看功能",
     "examples": "使用场景",
     "demoTitle": "讨论团队需求",
-    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。",
-    "customers": "客户体验"
+    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。"
   },
   "industriesPage": {
     "badge": "支持的行业",
@@ -437,11 +436,11 @@
       },
       "support": {
         "question": "您提供什么样的支持和培训？",
-        "answer": "我们提供全面的支持，包括24/7技术援助、定期系统更新、个性化培训课程和专门的客户经理。我们的支持团队包括了解您业务需求并能提供战略指导的认证专家。"
+        "answer": "我们提供全面的支持，包括24/7技术援助、定期系统更新、个性化培训课程和专门的客户经理。我们的支持团队会了解您的业务运作方式，以指导系统的部署。"
       },
       "security": {
         "question": "我的数据在Omniflow.id中有多安全？",
-        "answer": "安全是我们的首要任务。我们维护ISO 27001认证，使用企业级加密，实施多因素身份验证，并进行定期安全审计。您的数据存储在安全、合规的数据中心，保证99.9%的正常运行时间。"
+        "answer": "与 Omniflow 的连接使用 HTTPS。在 Omniflow CRM 中，管理员按角色设置访问权限，用户可以开启双重身份验证，用户操作会记录在活动日志中。我们的隐私政策说明了本网站接收哪些数据以及数据的去向。"
       },
       "integration": {
         "question": "我可以将Omniflow.id与现有系统集成吗？",
@@ -452,7 +451,7 @@
   "contact": {
     "title": "联系 Omniflow 团队",
     "subtitle": "请选择咨询主题并简述团队需求。如需预约演示，请注明想了解的模块。",
-    "badge": "受企业领导者信赖",
+    "badge": "联系 Omniflow 团队",
     "form": {
       "title": "让我们开始对话",
       "subtitle": "请填写表单，以便团队回复您的问题。",
@@ -475,6 +474,7 @@
       "selectCompanySize": "选择公司规模",
       "whatsapp": "通过 WhatsApp 继续联系",
       "sendMessage": "发送消息",
+      "privacyNote": "我们会使用这些信息回复您的此次请求，具体处理方式请参阅<0>隐私政策</0>。",
       "sending": "发送消息中...",
       "subjects": {
         "general": "一般咨询",
@@ -538,23 +538,18 @@
     "whyChoose": {
       "title": "为什么选择我们",
       "hours": "小时",
-      "responseTime": "平均响应时间",
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证"
+      "responseTime": "平均响应时间"
     },
     "cta": {
       "title": "准备开始了吗？",
-      "subtitle": "加入数千家信任Omniflow.id简化运营和提高生产力的企业。让我们讨论如何帮助转型您的业务。",
+      "subtitle": "告诉我们您团队目前的工作方式，我们会为您介绍合适的 Omniflow 模块。",
       "scheduleDemo": "预约演示",
       "viewPricing": "查看定价计划"
     },
     "features": {
       "security": "企业级安全",
-      "customers": "10,000+满意客户",
-      "certified": "ISO 27001认证",
-      "uptime": "99.9%正常运行时间保证",
       "support": "全球支持覆盖",
-      "roi": "经验证的ROI结果"
+      "roi": "业务需求咨询"
     }
   },
   "blog": {
@@ -568,7 +563,7 @@
       },
       "practices": {
         "title": "最佳实践",
-        "description": "来自行业领导者的经验证策略"
+        "description": "企业运营实用指南"
       },
       "stories": {
         "title": "成功案例",
@@ -612,13 +607,12 @@
   "hris": {
     "title": "员工档案与人力资源管理",
     "subtitle": "使用 Omniflow HRIS 管理招聘、保存员工文件并跟踪休假和考勤。",
-    "badge": "受10,000+人力资源专业人士信赖",
+    "badge": "适用于人力资源和薪资团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "观看概述",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -739,19 +733,9 @@
         "description": "在员工档案中查找相关文件和任职记录。"
       }
     },
-    "testimonials": {
-      "title": "受全球人力资源领导者信赖",
-      "subtitle": "了解像您这样的组织如何通过我们的HRIS平台转型人力资源运营并取得显著成果。",
-      "badge": "客户成功案例",
-      "joinSuccess": {
-        "title": "加入我们的成功案例",
-        "description": "准备转型您的人力资源运营？预约个性化演示，看看我们的HRIS如何使您的组织受益。",
-        "scheduleDemo": "预约您的演示"
-      }
-    },
     "cta": {
       "title": "今天就转型您的人力资源运营",
-      "subtitle": "加入数千家已经通过Omniflow HRIS现代化人力资源流程的公司。体验自动化、合规性和数据驱动洞察的力量。",
+      "subtitle": "了解 Omniflow HRIS 如何为您的团队管理招聘、员工文件、休假和考勤。",
       "badge": "准备开始了吗？",
       "scheduleDemo": "预约演示",
       "contactSales": "联系销售",
@@ -761,9 +745,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -777,7 +759,6 @@
       "subtitle": "Omniflow电商平台为管理您的在线商店提供综合解决方案。在一个易于使用的平台上管理产品、库存、订单和付款，并与您的ERP系统无缝集成。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -817,8 +798,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow电子商务平台的卓越功能提升您的在线商店运营。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -829,15 +810,13 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "订单记录",
+        "description": "每个订单的状态和历史都有完整记录，便于追溯。"
       },
       "costEffective": {
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "easy": {
         "title": "操作简单",
@@ -856,17 +835,6 @@
         "description": "自动更新库存、订单状态和客户通知。"
       }
     },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名企业选择Omniflow电子商务来管理他们的在线商店运营。加入他们，看看我们的平台如何帮助您的业务转型。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其电子商务运营的公司。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "安排您的演示"
-      },
-      "scheduleDemo": "安排演示"
-    },
     "cta": {
       "badge": "准备开始？",
       "title": "准备开始？",
@@ -880,9 +848,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -971,7 +937,6 @@
       "subtitle": "在一个可靠的平台上管理总账、交易和财务报告。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1016,8 +981,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow会计的卓越功能转型您的财务管理。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1035,35 +1000,19 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "accuracy": {
         "title": "财务准确性",
-        "description": "自动计算和对账确保无错误的财务记录。",
-        "stat": "财务准确性"
+        "description": "自动计算和对账确保无错误的财务记录。"
       },
       "automation": {
         "title": "流程自动化",
-        "description": "自动化循环分录、开票和对账以节省时间。",
-        "stat": "流程自动化"
+        "description": "自动化循环分录、开票和对账以节省时间。"
       },
       "insights": {
         "title": "实时洞察",
-        "description": "即时访问财务数据和可定制的报告，以支持更好的决策。",
-        "stat": "洞察"
+        "description": "即时访问财务数据和可定制的报告，以支持更好的决策。"
       }
-    },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名企业选择Omniflow会计来管理他们的财务运营。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其会计运营的公司。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "预约演示"
-      },
-      "scheduleDemo": "安排演示"
     },
     "cta": {
       "badge": "准备开始？",
@@ -1078,9 +1027,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1091,7 +1038,6 @@
       "subtitle": "缩短 URL、跟踪点击、管理自定义域名并轻松监控营销表现。",
       "stats": {
         "linksCreated": "已创建链接",
-        "uptime": "正常运行SLA",
         "redirectSpeed": "重定向速度",
         "clicks": "总点击量"
       },
@@ -1131,7 +1077,7 @@
       },
       "security": {
         "title": "企业级安全",
-        "description": "SSL加密、速率限制和欺诈检测。符合SOC 2标准的基础设施。"
+        "description": "SSL加密、速率限制和欺诈检测。"
       }
     },
     "benefits": {
@@ -1163,8 +1109,6 @@
         "fastLabel": "平均重定向",
         "secure": "256位",
         "secureLabel": "SSL加密",
-        "sla": "99.9%",
-        "slaLabel": "正常运行SLA",
         "support": "24/7",
         "supportLabel": "专家支持"
       },
@@ -1175,7 +1119,7 @@
     },
     "cta": {
       "title": "立即开始缩短链接",
-      "subtitle": "加入数百万信任Omniflow URLs进行链接管理的用户。",
+      "subtitle": "使用 Omniflow URLs 为您的营销活动创建短链接、自定义域名和二维码。",
       "getStarted": "免费开始",
       "contactSales": "联系销售",
       "tryDemo": "试用演示"
@@ -1272,7 +1216,7 @@
     },
     "cta": {
       "title": "立即创建您的数字名片",
-      "subtitle": "加入数千位通过Omniflow Bizzcard提升社交能力的专业人士。",
+      "subtitle": "通过 NFC 或二维码分享您的资料，一张数字名片始终保持最新。",
       "getStarted": "免费开始",
       "contactSales": "联系销售",
       "tryDemo": "试用演示"
@@ -1285,7 +1229,6 @@
       "subtitle": "利用进阶在线/离线 PoS 加速零售结账，支持实时同步和多种支付。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1330,8 +1273,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow销售终端的卓越功能转型您的零售运营。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1342,47 +1285,30 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "集中报表",
+        "description": "所有门店的销售和库存都在同一个仪表板中汇总。"
       },
       "costEffective": {
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "fast": {
         "title": "快速结账",
-        "description": "通过优化的工作流程和条形码扫描，在几秒钟内处理交易。",
-        "stat": "快速结账"
+        "description": "通过优化的工作流程和条形码扫描，在几秒钟内处理交易。"
       },
       "reliable": {
         "title": "离线可靠性",
-        "description": "即使互联网中断也不会错过销售。数据自动同步。",
-        "stat": "离线可靠性"
+        "description": "即使互联网中断也不会错过销售。数据自动同步。"
       },
       "integrated": {
         "title": "完全集成",
-        "description": "与库存、会计和客户管理无缝集成。",
-        "stat": "完全集成"
+        "description": "与库存、会计和客户管理无缝集成。"
       },
       "flexible": {
         "title": "灵活支付",
-        "description": "接受所有支付方式，包括现金、卡、电子钱包等。",
-        "stat": "灵活支付"
+        "description": "接受所有支付方式，包括现金、卡、电子钱包等。"
       }
-    },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名零售商选择Omniflow POS来管理他们的运营。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其POS运营的零售商。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "Jadwalkan Demo"
-      },
-      "scheduleDemo": "安排演示"
     },
     "cta": {
       "badge": "准备开始？",
@@ -1397,9 +1323,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1413,7 +1337,6 @@
       "subtitle": "通过我们全面的LMS转变您的培训和评估计划。创建测验、管理题库、跟踪学习者进度，并提供引人入胜的学习体验。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1476,8 +1399,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow LMS的卓越功能转变您的学习计划。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1488,65 +1411,35 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "基于角色的访问",
+        "description": "每个组织的数据相互隔离，访问权限按用户角色设置。"
       },
       "costEffective": {
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "efficiency": {
         "title": "提高效率",
-        "description": "自动创建评估、评分和报告，节省时间和资源。",
-        "stat": "效率提升"
+        "description": "自动创建评估、评分和报告，节省时间和资源。"
       },
       "scalable": {
-        "title": "高度可扩展",
-        "description": "通过我们可扩展的云基础设施同时支持数千名学习者。",
-        "stat": "可扩展性"
+        "title": "云端运行",
+        "description": "学员通过浏览器访问学习内容和测评，无需本地安装。"
       },
       "insights": {
         "title": "学习洞察",
-        "description": "通过详细的分析和报告获得学习者绩效的宝贵洞察。",
-        "stat": "洞察"
+        "description": "通过详细的分析和报告获得学习者绩效的宝贵洞察。"
       },
       "flexible": {
         "title": "灵活交付",
-        "description": "通过移动响应式设计随时随地交付学习内容。",
-        "stat": "灵活"
+        "description": "通过移动响应式设计随时随地交付学习内容。"
       }
-    },
-    "testimonials": {
-      "title": "我们的客户怎么说",
-      "subtitle": "值得信赖的组织选择Omniflow LMS来推动他们的学习计划。",
-      "items": [
-        {
-          "quote": "Omniflow LMS改变了我们的企业培训。评估工具非常强大，分析帮助我们有效跟踪员工进度。",
-          "author": "Sarah Johnson",
-          "role": "培训经理",
-          "company": "TechCorp Inc."
-        },
-        {
-          "quote": "批量上传功能为我们节省了无数时间。我们现在可以在几分钟而不是几天内创建全面的评估。",
-          "author": "Michael Chen",
-          "role": "教育总监",
-          "company": "Global Learning Academy"
-        },
-        {
-          "quote": "我们用过的最好的LMS。多租户架构允许我们从单一平台管理多个客户的培训。",
-          "author": "Lisa Wong",
-          "role": "首席执行官",
-          "company": "EduTech Solutions"
-        }
-      ]
     },
     "cta": {
       "badge": "准备转变您的学习？",
       "title": "准备转变您的学习？",
-      "subtitle": "加入数千个已通过Omniflow LMS现代化培训的机构。",
+      "subtitle": "了解 Omniflow LMS 如何为您的机构管理课程、测评和题库。",
       "getStarted": "立即开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1556,9 +1449,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1569,7 +1460,6 @@
       "subtitle": "管理联系人、运行自动拨号活动，并使用直接集成在ERP中的TTS。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1635,8 +1525,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "efficiency": {
         "title": "运营效率",
@@ -1644,8 +1532,7 @@
       },
       "reach": {
         "title": "更广泛的覆盖",
-        "description": "通过可靠的自动拨号系统在短时间内联系数千个联系人。与全球电信网络集成。",
-        "stat": "覆盖更广"
+        "description": "通过自动拨号系统拨打活动联系人列表，无需逐个手动拨号。与全球电信网络集成。"
       },
       "automation": {
         "title": "完全自动化",
@@ -1659,7 +1546,7 @@
     "cta": {
       "badge": "准备提升销售？",
       "title": "今天开始您的电话营销活动",
-      "subtitle": "加入数千家已通过Omniflow优化电话营销运营的公司。安排演示以了解我们的平台如何帮助您的业务。",
+      "subtitle": "预约演示，了解与 ERP 数据相连的自动拨号和文字转语音功能。",
       "getStarted": "免费开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1669,9 +1556,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1682,7 +1567,6 @@
       "subtitle": "在您的 Omniflow 系统中自动接受 QRIS、虚拟账户和电子钱包付款。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1701,8 +1585,8 @@
         "description": "通过虚拟账户、QRIS、信用卡、电子钱包（GoPay、OVO、DANA、LinkAja）、银行转账和现金零售接受付款。"
       },
       "security": {
-        "title": "保证安全",
-        "description": "敏感数据加密、自动欺诈检测和PCI DSS合规性，确保交易安全。"
+        "title": "交易安全",
+        "description": "敏感数据加密和自动欺诈检测，保护每笔交易。"
       },
       "instantNotification": {
         "title": "实时通知",
@@ -1736,16 +1620,16 @@
         "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
+        "title": "资金到账",
+        "description": "到账时间以您选择的支付服务商规定为准。"
       },
       "fraudProtection": {
         "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
+        "description": "自动欺诈检测有助于标记可疑交易。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "交易记录",
+        "description": "支付状态、退款和拒付都记录在同一个仪表板中，每笔交易都便于追溯。"
       },
       "support": {
         "title": "24/7支持",
@@ -1755,13 +1639,12 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "99.9%",
       "uptime": "24/7"
     },
     "cta": {
       "badge": "准备接受在线付款？",
       "title": "今天开始接受付款",
-      "subtitle": "加入使用Omniflow支付网关的数千商家。集成简单，数小时内即可准备就绪。",
+      "subtitle": "通过 Omniflow 支付网关接收虚拟账户、QRIS、信用卡和电子钱包付款。",
       "getStarted": "免费开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1771,23 +1654,20 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
   "sales": {
     "title": "现代销售管理平台",
     "subtitle": "通过强大的销售自动化工具梳理销售管道、跟进商机并加速收入增长。",
-    "badge": "受到 50,000+ 销售专业人士信赖",
+    "badge": "适用于销售团队和销售经理",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "销售仪表盘界面",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "increase": "收入增长",
         "implementation": "部署时间"
       },
@@ -1889,68 +1769,26 @@
       "exploreFeature": "查看功能"
     },
     "benefits": {
-      "title": "销售结果看得见",
-      "subtitle": "平台上线后，销售效率和收入表现都会出现可衡量的提升。",
-      "badge": "成功案例",
+      "title": "销售团队能得到什么",
+      "subtitle": "销售管道、跟进和销售报表集中在一个平台。",
+      "badge": "模块优势",
       "productivity": {
         "title": "销售跟进",
-        "description": "查看每笔商机的进展，确定接下来需要联系的客户。",
-        "stat": "+45%"
+        "description": "查看每笔商机的进展，确定接下来需要联系的客户。"
       },
       "speed": {
         "title": "销售周期更短",
-        "description": "自动化重复工作，缩短整体销售周期。",
-        "stat": "快 30%"
+        "description": "自动化重复工作，缩短整体销售周期。"
       },
       "increase": {
         "title": "收入增长",
-        "description": "通过更好的管道可视化和商机管理推动收入增长。",
-        "stat": "+35%"
+        "description": "通过更好的管道可视化和商机管理推动收入增长。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时掌握销售管道和团队表现。",
-        "stat": "100% 可见"
+        "description": "实时掌握销售管道和团队表现。"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "销售团队负责人都在用",
-      "subtitle": "看看领先团队如何借助 Omniflow 加速增长。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 销售模块彻底改变了我们管理商机的方式。上线后，成交率明显提升。",
-          "author": "David Wilson",
-          "position": "销售总监",
-          "company": "Enterprise Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "现在我们对销售管道有了非常清晰的可视化。管理层能够依靠实时数据和预测更快做决策。",
-          "author": "Jessica Martinez",
-          "position": "销售副总裁",
-          "company": "Growth Accelerators",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "移动应用对外勤销售团队来说是个巨大提升。他们可以随时更新商机，邮件集成也非常顺畅。",
-          "author": "Robert Thompson",
-          "position": "销售经理",
-          "company": "Tech Innovations Ltd",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想加速销售增长？",
-        "description": "预约演示，看看 Omniflow 如何帮助您的销售组织升级。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "升级您的销售组织",
@@ -1965,7 +1803,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "growth": "平均增长"
       }
     }
@@ -1973,14 +1810,13 @@
   "purchasing": {
     "title": "智能采购管理平台",
     "subtitle": "优化采购流程、管理供应商，并通过自动化能力降低采购成本。",
-    "badge": "受到 30,000+ 采购专业人士信赖",
+    "badge": "适用于采购团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "采购仪表盘界面",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "savings": "成本节省",
         "efficiency": "流程效率"
       },
@@ -2084,66 +1920,25 @@
     "benefits": {
       "title": "采购成效更直观",
       "subtitle": "在成本控制和流程效率上获得可衡量的提升。",
-      "badge": "已验证的收益",
+      "badge": "模块优势",
       "savings": {
         "title": "节省成本",
-        "description": "通过更好的谈判和自动化降低采购支出。",
-        "stat": "-40%"
+        "description": "通过更好的谈判和自动化降低采购支出。"
       },
       "speed": {
         "title": "处理更快",
-        "description": "缩短采购周期并提升供应商响应速度。",
-        "stat": "快 50%"
+        "description": "缩短采购周期并提升供应商响应速度。"
       },
       "compliance": {
         "title": "合规更稳",
-        "description": "确保采购流程持续符合制度与法规。",
-        "stat": "100% 合规"
+        "description": "确保采购流程持续符合制度与法规。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时掌握支出与供应商表现。",
-        "stat": "100% 可见"
+        "description": "实时掌握支出与供应商表现。"
       },
       "vendors": "活跃供应商",
-      "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "采购负责人都在用",
-      "subtitle": "看看企业如何借助 Omniflow 降低成本并提升效率。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 采购模块让我们的采购流程清晰了很多。采购周期缩短，供应商协作也明显更顺畅。",
-          "author": "Lisa Anderson",
-          "position": "采购经理",
-          "company": "Supply Chain Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "供应商管理和合规功能帮助我们在控制成本的同时维持质量标准。RFQ 流程现在已经完全自动化。",
-          "author": "James Mitchell",
-          "position": "供应链总监",
-          "company": "Manufacturing Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "报告和分析让我们对支出有了更清晰的了解，也更容易识别节省空间。",
-          "author": "Patricia Brown",
-          "position": "采购总监",
-          "company": "Industrial Enterprises",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化采购流程？",
-        "description": "预约演示，看看我们如何帮助您降低采购成本。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "优化您的采购流程",
@@ -2158,7 +1953,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "savings": "成本节省"
       }
     }
@@ -2166,14 +1960,13 @@
   "assetManagement": {
     "title": "企业资产管理平台",
     "subtitle": "通过智能资产管理平台跟踪、维护并优化企业资产的完整生命周期。",
-    "badge": "受到 25,000+ 组织信赖",
+    "badge": "适用于管理公司资产的团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "资产管理仪表盘",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "efficiency": "效率提升",
         "accuracy": "数据准确率"
       },
@@ -2277,66 +2070,24 @@
     "benefits": {
       "title": "资产管理带来的价值",
       "subtitle": "在资产可视化和运营效率上获得显著提升。",
-      "badge": "已验证成果",
+      "badge": "模块优势",
       "efficiency": {
         "title": "效率提升",
-        "description": "简化资产管理流程并减少行政负担。",
-        "stat": "+50%"
+        "description": "简化资产管理流程并减少行政负担。"
       },
       "accuracy": {
         "title": "资产跟踪",
-        "description": "在同一份记录中查看资产位置和维护历史。",
-        "stat": "+95%"
+        "description": "在同一份记录中查看资产位置和维护历史。"
       },
       "cost": {
         "title": "降低成本",
-        "description": "通过预防性维护减少维修和停机成本。",
-        "stat": "-30%"
+        "description": "通过预防性维护减少维修和停机成本。"
       },
       "visibility": {
         "title": "实时可见",
-        "description": "随时掌握资产组合和使用状态。",
-        "stat": "100% 可见"
+        "description": "随时掌握资产组合和使用状态。"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "资产管理团队都在用",
-      "subtitle": "看看企业如何提升资产利用率并降低维护成本。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 资产管理模块改变了我们跟踪和维护公司资产的方式。自动折旧计算为财务团队节省了大量时间。",
-          "author": "Thomas Wilson",
-          "position": "财务经理",
-          "company": "Industrial Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "维护排程和跟踪功能大幅降低了停机时间。运营团队现在对资产健康状态有了完整视图。",
-          "author": "Margaret Chen",
-          "position": "运营总监",
-          "company": "Manufacturing Excellence",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "报表能力让我们能更好地做长期资产规划。投入回报很明显，实施过程也很顺畅。",
-          "author": "Richard Thompson",
-          "position": "资产经理",
-          "company": "Enterprise Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化资产管理？",
-        "description": "预约演示，体验更高效的资产管理方式。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "升级您的资产管理能力",
@@ -2351,7 +2102,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "efficiency": "效率提升"
       }
     }
@@ -2359,14 +2109,13 @@
   "inventory": {
     "title": "智能库存管理系统",
     "subtitle": "通过更智能的库存管理优化库存水平、减少缺货并提升仓库运营效率。",
-    "badge": "受到 40,000+ 组织信赖",
+    "badge": "适用于仓库和库存团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "库存管理仪表盘",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "reduction": "成本下降",
         "accuracy": "库存准确率"
       },
@@ -2470,66 +2219,24 @@
     "benefits": {
       "title": "库存管理带来的价值",
       "subtitle": "在库存准确率和仓库效率上获得可衡量提升。",
-      "badge": "已验证成果",
+      "badge": "模块优势",
       "accuracy": {
         "title": "库存核对",
-        "description": "扫描条形码，核对仓库中的实物和库存记录。",
-        "stat": "+85%"
+        "description": "扫描条形码，核对仓库中的实物和库存记录。"
       },
       "efficiency": {
         "title": "运营更高效",
-        "description": "减少人工操作，提升仓库作业效率。",
-        "stat": "快 40%"
+        "description": "减少人工操作，提升仓库作业效率。"
       },
       "cost": {
         "title": "降低成本",
-        "description": "通过优化库存降低持有成本和缺货风险。",
-        "stat": "-30%"
+        "description": "通过优化库存降低持有成本和缺货风险。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时查看所有地点的库存状态。",
-        "stat": "100% 可见"
+        "description": "实时查看所有地点的库存状态。"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "库存负责人都在用",
-      "subtitle": "看看企业如何借助 Omniflow 优化库存与仓库运营。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 库存模块彻底提升了我们的仓库运营。实时跟踪和自动补货显著减少了缺货。",
-          "author": "Michael Torres",
-          "position": "仓库经理",
-          "company": "Distribution Hub Inc",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "多仓能力和库存预测彻底改变了我们的供应链管理。现在我们对所有地点都拥有完整可视化。",
-          "author": "Christina Williams",
-          "position": "物流总监",
-          "company": "Global Supply Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "条码扫描和移动应用让盘点更快也更准确。团队效率提升非常明显。",
-          "author": "Kevin Anderson",
-          "position": "运营经理",
-          "company": "Retail Solutions Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化库存运营？",
-        "description": "预约演示，看看 Omniflow 如何让库存管理更高效。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "升级您的库存运营",
@@ -2544,7 +2251,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "reduction": "成本下降"
       }
     }
@@ -2555,6 +2261,7 @@
     "questions": "如有疑问，请发邮件至",
     "form": "联系表单",
     "consultation": "业务咨询",
+    "whatsappMessage": "您好 Omniflow，我是从 omniflow.id 的「{{page}}」页面联系您的。",
     "modules": "选择 Omniflow 模块",
     "about": {
       "title": "关于 Omniflow",
@@ -2669,7 +2376,7 @@
     "description": "Omniflow 将销售、库存、财务和人力资源整合到一套 ERP 系统中。",
     "seo": {
       "title": "Omniflow.id - 企业成功的集成ERP解决方案",
-      "description": "通过Omniflow.id的综合ERP平台转型您的业务。简化运营、提高生产力，并通过我们受全球10,000+企业信赖的企业级解决方案加速增长。",
+      "description": "Omniflow.id 是来自印度尼西亚的模块化ERP平台。在一个系统中管理销售、库存、会计、人力资源和薪资，并随业务发展添加模块。",
       "keywords": "ERP软件, 人力资源信息系统, 业务管理, 企业解决方案, Omniflow, 印度尼西亚, 业务管理系统, 人力资源, 会计软件, 客户关系管理系统, 数字化转型, 业务自动化, 云ERP, 企业软件"
     },
     "solutions": "解决方案",
@@ -2776,14 +2483,13 @@
   "ai": {
     "title": "AI 驱动的商业智能平台",
     "subtitle": "利用人工智能的力量自动化流程、获取预测性洞察，并推动更智能的商业决策。",
-    "badge": "受到5,000+企业信赖",
+    "badge": "适用于企业管理者和数据团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "AI Business Intelligence Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "automation": "Automation Rate",
         "accuracy": "AI Accuracy"
       },
@@ -2890,63 +2596,21 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation.",
-        "stat": "70%"
+        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
       },
       "accuracy": {
-        "title": "Prediction Accuracy",
-        "description": "Industry-leading ML models trained on millions of business data points.",
-        "stat": "94%"
+        "title": "基于您数据的预测",
+        "description": "根据贵公司自己的数据预测需求、趋势和业务结果，并在同一个仪表板中查看模型表现和实时预测。"
       },
       "cost": {
         "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes.",
-        "stat": "40%"
+        "description": "Cut operational costs by automating high-volume, repetitive business processes."
       },
       "speed": {
         "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
-        "stat": "10x"
+        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
       },
-      "organizations": "Organizations Transformed",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "客户的评价",
-      "subtitle": "全球各地的组织信任Omniflow AI驱动他们的智能运营。",
-      "items": [
-        {
-          "quote": "Omniflow AI reduced our manual forecasting time by 80%. Our team now focuses on strategy instead of spreadsheets.",
-          "author": "Budi Santoso",
-          "position": "Chief Data Officer",
-          "company": "TechCorp Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The recommendation engine boosted our cross-sell revenue by 35% within the first quarter.",
-          "author": "Sari Dewi",
-          "position": "VP of Product",
-          "company": "Nusantara Retail",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "AI-powered document processing cut our admin workload in half. Incredible ROI from day one.",
-          "author": "Ahmad Fauzi",
-          "position": "Operations Director",
-          "company": "Maju Bersama Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Transform with AI?",
-        "description": "Join thousands of organizations using Omniflow AI to build smarter businesses.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Get Started with AI",
@@ -2961,7 +2625,6 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2969,14 +2632,13 @@
   "bookingEngine": {
     "title": "智能预订与预约管理",
     "subtitle": "通过为现代企业打造的强大预订引擎简化预约、管理资源并让客户满意。",
-    "badge": "受到8,000+企业信赖",
+    "badge": "适用于接受预订的企业",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Booking Engine Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "bookings": "Monthly Bookings",
         "satisfaction": "Customer Satisfaction"
       },
@@ -3083,63 +2745,21 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders.",
-        "stat": "60%"
+        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
       },
       "revenue": {
         "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking.",
-        "stat": "35%"
+        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience.",
-        "stat": "98%"
+        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
       },
       "noshow": {
         "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
-        "stat": "45%"
+        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "预订业务的信赖之选",
-      "subtitle": "从酒店到诊所，企业依靠Omniflow预订引擎顺畅运营。",
-      "items": [
-        {
-          "quote": "Our reservation process went from chaotic spreadsheets to a fully automated system. Game changer.",
-          "author": "Dewi Rahayu",
-          "position": "General Manager",
-          "company": "Villa Harmonia Bali",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Patient scheduling has never been easier. No-shows dropped by 40% thanks to automated reminders.",
-          "author": "Dr. Rizal Hakim",
-          "position": "Clinic Director",
-          "company": "Klinik Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We manage 200+ room bookings daily. Omniflow handles it all effortlessly.",
-          "author": "Hendra Kurniawan",
-          "position": "Operations Manager",
-          "company": "CoWork Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Booking?",
-        "description": "Join thousands of businesses already using Omniflow Booking Engine.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Booking Smarter",
@@ -3154,7 +2774,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "No-Show Reduction"
       }
     }
@@ -3162,14 +2781,13 @@
   "customers": {
     "title": "客户数据管理平台",
     "subtitle": "集中客户数据，构建更丰富的客户档案，提供个性化体验以促进忠诚度和留存率。",
-    "badge": "受到12,000+企业信赖",
+    "badge": "适用于管理客户关系的团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Customer Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "customers": "Customers Managed",
         "retention": "Retention Rate"
       },
@@ -3276,63 +2894,21 @@
       "badge": "Business Benefits",
       "retention": {
         "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns.",
-        "stat": "25%"
+        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
       },
       "revenue": {
         "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards.",
-        "stat": "40%"
+        "description": "Increase average order value with personalized recommendations and loyalty rewards."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint.",
-        "stat": "97%"
+        "description": "Deliver consistent, personalized experiences across every touchpoint."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
-        "stat": "50%"
+        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "以客户为中心的企业信赖之选",
-      "subtitle": "各行业的企业依靠Omniflow Customers了解并扩大其客户群。",
-      "items": [
-        {
-          "quote": "We finally have a single source of truth for all customer data. Our team collaborates better than ever.",
-          "author": "Indah Permata",
-          "position": "Head of Customer Success",
-          "company": "Belanja.id",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Churn prediction alone saved us hundreds of accounts last quarter. Remarkable platform.",
-          "author": "Reza Pratama",
-          "position": "VP Growth",
-          "company": "SaaS Nusantara",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Our loyalty program runs on autopilot now. Customers love the rewards and we love the retention.",
-          "author": "Fitriani Sari",
-          "position": "Marketing Director",
-          "company": "Toko Rasa",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Know Your Customers Better?",
-        "description": "Join thousands of businesses building stronger customer relationships with Omniflow.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Build Better Relationships",
@@ -3347,7 +2923,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "Churn Reduction"
       }
     }
@@ -3355,14 +2930,13 @@
   "ecf": {
     "title": "股权众筹平台",
     "subtitle": "通过透明、结构化、全生命周期追踪的融资平台，将现实世界的项目运营商与投资者联系起来。",
-    "badge": "受到3,000+投资者和运营商信赖",
+    "badge": "适用于项目运营方和投资者",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Equity Crowdfunding Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "funded": "Projects Funded",
         "distributed": "Profit Distributed"
       },
@@ -3469,63 +3043,21 @@
       "badge": "Platform Benefits",
       "transparency": {
         "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders.",
-        "stat": "100%"
+        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
       },
       "compliance": {
         "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations.",
-        "stat": "99%"
+        "description": "Built-in KYC and audit trail features to meet local and international regulations."
       },
       "speed": {
         "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels.",
-        "stat": "3x"
+        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
       },
       "reach": {
         "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects.",
-        "stat": "10x"
+        "description": "Connect with a network of verified investors interested in real-world projects."
       },
-      "organizations": "Projects Funded",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Success Stories",
-      "title": "运营商与投资者信赖Omniflow ECF",
-      "subtitle": "通过透明众筹筹集真实资本的真实企业。",
-      "items": [
-        {
-          "quote": "We raised our F&B expansion capital in 3 weeks. The transparency gave investors the confidence to commit.",
-          "author": "Andi Wijaya",
-          "position": "Founder & CEO",
-          "company": "Warung Nusantara Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As an investor, the profit distribution dashboard gives me complete peace of mind about my returns.",
-          "author": "Lina Hartati",
-          "position": "Private Investor",
-          "company": "Individual Investor",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "KYC and document management built into the platform saved us months of compliance setup.",
-          "author": "Bagas Nugroho",
-          "position": "Operations Lead",
-          "company": "PropertyFund Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Launch Your Crowdfunding Campaign?",
-        "description": "Join operators and investors building transparent funding relationships with Omniflow ECF.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Fundraising",
@@ -3540,7 +3072,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Funding"
       }
     }
@@ -3548,14 +3079,13 @@
   "eventTicketing": {
     "title": "活动票务与报名系统",
     "subtitle": "端到端管理活动 — 从票务和报名到二维码签到和活动后分析。",
-    "badge": "受到6,000+活动主办方信赖",
+    "badge": "适用于活动主办方",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Event Ticketing Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Processed",
         "satisfaction": "Attendee Satisfaction"
       },
@@ -3662,63 +3192,21 @@
       "badge": "Event Benefits",
       "speed": {
         "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning.",
-        "stat": "5x"
+        "description": "Process hundreds of attendees per minute with QR code scanning."
       },
       "revenue": {
         "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities.",
-        "stat": "30%"
+        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
       },
       "satisfaction": {
         "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love.",
-        "stat": "98%"
+        "description": "Smooth registration and check-in experience that attendees love."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours.",
-        "stat": "65%"
+        "description": "Automate communications, payments, and reporting to save your team hours."
       },
-      "organizations": "Events Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Organizer Success",
-      "title": "活动主办方的信赖之选",
-      "subtitle": "从企业会议到音乐节，主办方信赖Omniflow。",
-      "items": [
-        {
-          "quote": "We checked in 2,000 attendees in under 20 minutes. The QR system is incredibly fast and reliable.",
-          "author": "Maya Sari",
-          "position": "Event Director",
-          "company": "TechConf Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Online ticket sales and automated WhatsApp reminders boosted our attendance rate by 25%.",
-          "author": "Dian Pratiwi",
-          "position": "Event Manager",
-          "company": "Festival Budaya Nasional",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Post-event analytics help us plan better every time. Revenue grew 40% after switching to Omniflow.",
-          "author": "Rizki Aditya",
-          "position": "CEO",
-          "company": "EduSeminar Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Run Better Events?",
-        "description": "Join thousands of organizers using Omniflow to manage events of all sizes.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Selling Tickets",
@@ -3733,7 +3221,6 @@
       },
       "stats": {
         "users": "Events Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Check-in"
       }
     }
@@ -3741,14 +3228,13 @@
   "habitat": {
     "title": "社区环境管理",
     "subtitle": "利用数字化工具管理住宅和社区环境，包括设施、公告、账单和居民互动。",
-    "badge": "受到2,000+社区信赖",
+    "badge": "适用于住宅和社区管理者",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Community Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "communities": "Communities Managed",
         "satisfaction": "Resident Satisfaction"
       },
@@ -3855,63 +3341,21 @@
       "badge": "Community Benefits",
       "collection": {
         "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates.",
-        "stat": "95%"
+        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
       },
       "satisfaction": {
         "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy.",
-        "stat": "92%"
+        "description": "Self-service tools and fast communication channels keep residents happy."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly.",
-        "stat": "70%"
+        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
       },
       "security": {
         "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards.",
-        "stat": "100%"
+        "description": "Digital visitor logs and gate management improve community security standards."
       },
-      "organizations": "Communities Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Community Success",
-      "title": "社区喜爱Omniflow Habitat",
-      "subtitle": "居民和管理者都享受数字化社区管理的便利。",
-      "items": [
-        {
-          "quote": "Bill collection improved from 65% to 96% after switching to digital billing. Residents pay on time now.",
-          "author": "Pak Surya",
-          "position": "Estate Manager",
-          "company": "Perumahan Griya Asri",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As a resident, I love booking facilities from my phone without going to the management office.",
-          "author": "Nita Anggraini",
-          "position": "Resident",
-          "company": "Apartemen Green Park",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Visitor management alone has made our security team 3x more efficient. Great system.",
-          "author": "Bp. Harianto",
-          "position": "Security Coordinator",
-          "company": "Cluster Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Community?",
-        "description": "Join thousands of communities already running on Omniflow Habitat.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Manage Smarter",
@@ -3926,7 +3370,6 @@
       },
       "stats": {
         "users": "Communities Active",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3934,14 +3377,13 @@
   "helpdesk": {
     "title": "帮助台与客户支持系统",
     "subtitle": "通过强大的帮助台平台提供卓越的客户支持 — 从工单管理到SLA跟踪和知识库。",
-    "badge": "受到7,000+支持团队信赖",
+    "badge": "适用于客户支持团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Helpdesk Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Resolved",
         "satisfaction": "Customer Satisfaction"
       },
@@ -4048,63 +3490,21 @@
       "badge": "Support Benefits",
       "speed": {
         "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly.",
-        "stat": "60%"
+        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores.",
-        "stat": "96%"
+        "title": "客户满意度",
+        "description": "来自各渠道的工单汇总到同一个收件箱，CSAT分数可在支持报表中跟踪。"
       },
       "deflection": {
         "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically.",
-        "stat": "40%"
+        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time.",
-        "stat": "55%"
+        "description": "Automation and smart workflows help agents handle more tickets in less time."
       },
-      "organizations": "Support Teams",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Support Success",
-      "title": "支持团队喜爱Omniflow Helpdesk",
-      "subtitle": "从初创公司到企业，支持团队信赖Omniflow管理客户关系。",
-      "items": [
-        {
-          "quote": "Our average response time dropped from 4 hours to under 30 minutes after implementing Omniflow Helpdesk.",
-          "author": "Rina Kurniasih",
-          "position": "Head of Customer Support",
-          "company": "Logistik Cepat",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The knowledge base alone deflected 35% of our tickets. Our team can now focus on complex cases.",
-          "author": "Tono Susilo",
-          "position": "Support Manager",
-          "company": "Fintech Andalan",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "SLA management and escalation alerts ensure we never miss a critical customer commitment.",
-          "author": "Siti Nurhaliza",
-          "position": "VP Customer Experience",
-          "company": "E-Commerce Maju",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Deliver World-Class Support?",
-        "description": "Join thousands of support teams using Omniflow Helpdesk to delight customers.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Upgrade Your Support",
@@ -4119,7 +3519,6 @@
       },
       "stats": {
         "users": "Support Teams",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Resolution"
       }
     }
@@ -4263,14 +3662,13 @@
   "propertyManagement": {
     "title": "物业管理系统",
     "subtitle": "在一个为物业经理和房东设计的集成平台中管理房产、租户、租约和维护请求。",
-    "badge": "受到3,500+物业经理信赖",
+    "badge": "适用于物业经理和业主",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Property Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
@@ -4377,63 +3775,21 @@
       "badge": "Property Benefits",
       "collection": {
         "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates.",
-        "stat": "98%"
+        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time.",
-        "stat": "65%"
+        "description": "Automate lease tracking, reminders, and reporting to free up management time."
       },
       "occupancy": {
         "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high.",
-        "stat": "95%"
+        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
       },
       "satisfaction": {
         "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
-        "stat": "94%"
+        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
       },
-      "organizations": "Properties Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Property Success",
-      "title": "物业经理信赖Omniflow PMS",
-      "subtitle": "从住宅到商业物业，经理依靠Omniflow高效运营。",
-      "items": [
-        {
-          "quote": "Managing 200+ units used to require 3 full-time admin staff. Now 1 person handles it all with Omniflow.",
-          "author": "Bp. Kusuma",
-          "position": "Property Manager",
-          "company": "Properti Sejahtera",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Rent collection rate went from 78% to 97% after implementing online payments and auto reminders.",
-          "author": "Ibu Lastri",
-          "position": "Landlord",
-          "company": "Kost Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Maintenance request tracking gave us full visibility. Tenants see updates in real-time now.",
-          "author": "Farid Setiawan",
-          "position": "Facilities Director",
-          "company": "Gedung Komersial Utama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Property Management?",
-        "description": "Join thousands of property managers running efficiently on Omniflow PMS.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Manage Properties Smarter",
@@ -4448,7 +3804,6 @@
       },
       "stats": {
         "users": "Units Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4456,14 +3811,13 @@
   "simklinik": {
     "title": "诊所信息管理系统",
     "subtitle": "通过集成的患者管理、病历、药房和账单数字化您的诊所或医院运营 — 全部在一个系统中。",
-    "badge": "受到1,500+医疗机构信赖",
+    "badge": "适用于诊所和医院",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Clinic Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "patients": "Patients Managed",
         "satisfaction": "Patient Satisfaction"
       },
@@ -4570,63 +3924,21 @@
       "badge": "Healthcare Benefits",
       "efficiency": {
         "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly.",
-        "stat": "60%"
+        "description": "Digital records and automated workflows reduce administrative burden significantly."
       },
       "accuracy": {
         "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR.",
-        "stat": "99%"
+        "description": "Eliminate paper records and transcription errors with digital EMR."
       },
       "satisfaction": {
         "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience.",
-        "stat": "93%"
+        "description": "Shorter wait times and better communication improve the patient experience."
       },
       "revenue": {
         "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage.",
-        "stat": "25%"
+        "description": "Faster billing and insurance claim processing reduces revenue leakage."
       },
-      "organizations": "Healthcare Providers",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Healthcare Success",
-      "title": "医疗机构信赖SIMKlinik",
-      "subtitle": "印度尼西亚各地的诊所和医院依靠Omniflow SIMKlinik进行日常运营。",
-      "items": [
-        {
-          "quote": "Patient waiting time dropped by 50% after implementing the digital queue and appointment system.",
-          "author": "dr. Bambang Suryadi",
-          "position": "Medical Director",
-          "company": "Klinik Sehat Bersama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We eliminated paper records entirely. Doctors can access complete patient history in seconds.",
-          "author": "dr. Aisyah Putri",
-          "position": "Chief of Medicine",
-          "company": "RS Harapan Mulia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Pharmacy inventory management alone saved us from stock-outs and overstock simultaneously.",
-          "author": "Apoteker Sari",
-          "position": "Head Pharmacist",
-          "company": "Apotek Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Digitize Your Clinic?",
-        "description": "Join hundreds of healthcare providers running on Omniflow SIMKlinik.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Digitize Your Clinic",
@@ -4641,7 +3953,6 @@
       },
       "stats": {
         "users": "Healthcare Providers",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4662,7 +3973,6 @@
       "stats": {
         "commission": "最高佣金",
         "lifetime": "永久归属",
-        "businesses": "信赖企业",
         "payout": "快速付款"
       }
     },
@@ -4739,7 +4049,7 @@
         {
           "icon": "Award",
           "title": "品牌信誉",
-          "desc": "Omniflow 受到 10,000 多家企业信赖，市场口碑良好。"
+          "desc": "推荐来自雅加达 PT. Algonacci Sobat Nusantara 的产品，演示和技术支持由我们的团队负责。"
         },
         {
           "icon": "Zap",
@@ -4799,21 +4109,6 @@
         }
       ]
     },
-    "testimonials": {
-      "title": "合作伙伴怎么说",
-      "items": [
-        {
-          "quote": "我是一名 IT 顾问，经常有人向我咨询 ERP 方案。以前因为手上没有产品，我只能拒绝。现在我直接把他们推荐给 Omniflow，剩下的都由他们处理。",
-          "name": "Hendra Gunawan",
-          "role": "IT 顾问，2024 年起成为合作伙伴"
-        },
-        {
-          "quote": "Omniflow 贴牌改变了我们的业务。我们用自己的品牌、自己的定价销售 ERP，所有技术后端都由 Omniflow 团队负责。",
-          "name": "Mira Andini",
-          "role": "软件公司 CEO，贴牌合作伙伴"
-        }
-      ]
-    },
     "cta": {
       "title": "准备好开始获得收益了吗？",
       "subtitle": "加入数百位已经通过 Omniflow 生态系统获得收益的合作伙伴。",
@@ -4834,7 +4129,6 @@
       "quick": "直接从运行中的系统进行现场演示"
     },
     "stats": {
-      "customers": "信赖的企业",
       "support": "支持服务",
       "session": "会议时长"
     },

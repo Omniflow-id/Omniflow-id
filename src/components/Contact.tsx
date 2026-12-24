@@ -8,9 +8,10 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
+import { Link } from "./Link";
 
 const subjectKeys = [
 	"general",
@@ -412,6 +413,18 @@ export default function Contact({
 									</>
 								)}
 							</button>
+							<p className="text-sm text-slate-600">
+								<Trans
+									i18nKey="contact.form.privacyNote"
+									components={[
+										<Link
+											key="privacy"
+											to={`/${getCurrentLocaleFromPath(pathname)}/privacy`}
+											className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
+										/>,
+									]}
+								/>
+							</p>
 						</fieldset>
 					</form>
 				</div>
