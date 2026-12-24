@@ -1628,12 +1628,12 @@
         "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
+        "title": "Pencairan Dana",
+        "description": "Jadwal pencairan mengikuti ketentuan penyedia pembayaran yang Anda pilih."
       },
       "fraudProtection": {
         "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
+        "description": "Deteksi fraud otomatis membantu menandai transaksi yang mencurigakan."
       },
       "compliance": {
         "title": "Jejak Transaksi",

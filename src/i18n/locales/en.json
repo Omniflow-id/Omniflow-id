@@ -1620,12 +1620,12 @@
         "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
+        "title": "Payouts",
+        "description": "Payout timing follows the terms of the payment provider you choose."
       },
       "fraudProtection": {
         "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
+        "description": "Automatic fraud detection helps flag suspicious transactions."
       },
       "compliance": {
         "title": "Transaction Records",

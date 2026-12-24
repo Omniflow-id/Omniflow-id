@@ -1620,12 +1620,12 @@
         "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
+        "title": "资金到账",
+        "description": "到账时间以您选择的支付服务商规定为准。"
       },
       "fraudProtection": {
         "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
+        "description": "自动欺诈检测有助于标记可疑交易。"
       },
       "compliance": {
         "title": "交易记录",
