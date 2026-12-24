@@ -805,26 +805,6 @@
       "badge": "Kenapa Omniflow E-Commerce?",
       "title": "Keunggulan Platform",
       "subtitle": "Tingkatkan operasi toko online Anda dengan fitur-fitur unggulan dari Omniflow E-Commerce.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Riwayat Pesanan",
-        "description": "Status dan riwayat setiap pesanan tercatat lengkap sehingga mudah ditelusuri."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "easy": {
         "title": "Mudah Digunakan",
@@ -988,22 +968,6 @@
       "badge": "Kenapa Akuntansi?",
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi manajemen keuangan Anda dengan fitur-fitur unggulan dari Omniflow Akuntansi.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "accuracy": {
         "title": "Akurasi Keuangan",
@@ -1115,14 +1079,6 @@
       "reliability": {
         "title": "Ketersediaan tautan",
         "description": "Infrastruktur cadangan membantu menjaga tautan tetap bisa diakses."
-      },
-      "stats": {
-        "fast": "50ms",
-        "fastLabel": "Rata-rata Redirect",
-        "secure": "256-bit",
-        "secureLabel": "Enkripsi SSL",
-        "support": "24/7",
-        "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
@@ -1210,16 +1166,6 @@
       "professional": {
         "title": "Tampilan Profesional",
         "description": "Buat kesan abadi dengan kartu nama digital modern dan interaktif."
-      },
-      "stats": {
-        "scans": "1Juta+",
-        "scansLabel": "Total Pemindaian",
-        "saved": "$2M+",
-        "savedLabel": "Cetakan Hemat",
-        "time": "50rb+",
-        "timeLabel": "Jam Hemat",
-        "support": "24/7",
-        "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
@@ -1280,26 +1226,6 @@
       "badge": "Kenapa PoS?",
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi operasi ritel Anda dengan fitur-fitur unggulan dari Omniflow Point of Sale.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Laporan Terpusat",
-        "description": "Penjualan dan stok semua toko dilaporkan dari satu dashboard."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "fast": {
         "title": "Checkout Cepat",
@@ -1406,26 +1332,6 @@
     "benefits": {
       "title": "Keunggulan Platform",
       "subtitle": "Transformasikan program pembelajaran Anda dengan fitur-fitur unggulan dari Omniflow LMS.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Akses Berbasis Peran",
-        "description": "Data tiap organisasi terpisah dan akses diatur sesuai peran pengguna."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Meningkat",
@@ -1517,21 +1423,9 @@
         "title": "Panggilan kampanye",
         "description": "Gunakan skrip dan panggilan otomatis untuk menghubungi calon pelanggan."
       },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
       "compliance": {
         "title": "Kepatuhan Regulasi",
         "description": "Sistem yang dirancang dengan memperhatikan regulasi telemarketing. Fitur DNC (Do Not Call) dan opt-out management terintegrasi."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
       "support": "Dukungan Ahli",
       "efficiency": {
@@ -1541,14 +1435,6 @@
       "reach": {
         "title": "Jangkauan Lebih Luas",
         "description": "Hubungi daftar kontak kampanye dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
-      },
-      "automation": {
-        "title": "Otomatisasi Penuh",
-        "description": "Dari pembuatan audio TTS hingga pelaporan hasil, semua proses diotomatisasi untuk efisiensi maksimal."
-      },
-      "team": {
-        "title": "Manajemen Tim",
-        "description": "Alokasikan leads ke agen telemarketing, pantau performa tim, dan atur target KPI dengan mudah dari satu dashboard."
       }
     },
     "cta": {
@@ -1620,9 +1506,6 @@
     "benefits": {
       "title": "Keunggulan Payment Gateway Kami",
       "subtitle": "Tingkatkan konversi dan kelola pembayaran dengan mudah menggunakan solusi payment gateway terintegrasi kami.",
-      "badge": {
-        "title": "Metode Pembayaran Lengkap"
-      },
       "conversion": {
         "title": "Pilihan pembayaran",
         "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
@@ -1640,10 +1523,6 @@
         "description": "Status pembayaran, refund, dan chargeback tercatat di satu dashboard sehingga setiap transaksi mudah ditelusuri."
       },
       "support": "Dukungan 24/7",
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "uptime": "24/7"
     },
     "cta": {
@@ -2498,746 +2377,746 @@
   },
   "ai": {
     "title": "Platform Kecerdasan Bisnis Berbasis AI",
-    "subtitle": "Manfaatkan kekuatan kecerdasan buatan untuk mengotomatisasi proses, mendapatkan wawasan prediktif, dan membuat keputusan bisnis yang lebih cerdas.",
+    "subtitle": "Otomatiskan proses, dapatkan prediksi dari data perusahaan, dan ambil keputusan bisnis dengan dukungan AI.",
     "badge": "Untuk pimpinan bisnis dan tim data",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "AI Business Intelligence Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard kecerdasan bisnis berbasis AI",
       "stats": {
-        "users": "Active Users",
-        "automation": "Automation Rate",
-        "accuracy": "AI Accuracy"
+        "users": "Pengguna Aktif",
+        "automation": "Tingkat Otomatisasi",
+        "accuracy": "Akurasi AI"
       },
-      "automationBoost": "Automation Boost"
+      "automationBoost": "Peningkatan Otomatisasi"
     },
     "features": {
       "title": "Solusi AI Lengkap untuk Bisnis Anda",
-      "subtitle": "Dari analitik prediktif hingga otomatisasi cerdas — semua yang Anda butuhkan untuk membangun organisasi yang lebih cerdas.",
-      "badge": "AI Features",
+      "subtitle": "Dari analitik prediktif sampai otomatisasi, semua alat AI untuk bisnis Anda ada di satu platform.",
+      "badge": "Fitur AI",
       "predictive": {
-        "title": "Predictive Analytics",
-        "description": "Forecast trends, demand, and business outcomes with machine learning models.",
+        "title": "Analitik Prediktif",
+        "description": "Perkirakan tren, permintaan, dan hasil bisnis dengan model machine learning.",
         "benefits": [
-          "Demand forecasting",
-          "Risk prediction",
-          "Revenue projections"
+          "Prakiraan permintaan",
+          "Prediksi risiko",
+          "Proyeksi pendapatan"
         ]
       },
       "automation": {
-        "title": "Intelligent Automation",
-        "description": "Automate repetitive tasks and workflows with AI-driven decision engines.",
+        "title": "Otomatisasi Cerdas",
+        "description": "Otomatiskan tugas dan alur kerja yang berulang dengan mesin keputusan berbasis AI.",
         "benefits": [
-          "Workflow automation",
-          "Smart routing",
-          "Auto-classification"
+          "Otomatisasi alur kerja",
+          "Perutean otomatis",
+          "Klasifikasi otomatis"
         ]
       },
       "nlp": {
-        "title": "Natural Language Processing",
-        "description": "Analyze text, extract insights, and understand customer sentiment at scale.",
+        "title": "Pemrosesan Bahasa Alami",
+        "description": "Analisis teks, gali informasi penting, dan pahami sentimen pelanggan dalam jumlah besar.",
         "benefits": [
-          "Sentiment analysis",
-          "Text extraction",
-          "Chatbot integration"
+          "Analisis sentimen",
+          "Ekstraksi teks",
+          "Integrasi chatbot"
         ]
       },
       "vision": {
         "title": "Computer Vision",
-        "description": "Process images and video for quality control, recognition, and monitoring.",
+        "description": "Olah gambar dan video untuk kontrol kualitas, pengenalan objek, dan pemantauan.",
         "benefits": [
-          "Image recognition",
-          "Quality inspection",
-          "OCR processing"
+          "Pengenalan gambar",
+          "Inspeksi kualitas",
+          "Pemrosesan OCR"
         ]
       },
       "recommendation": {
-        "title": "Recommendation Engine",
-        "description": "Deliver personalized recommendations to customers and internal users.",
+        "title": "Mesin Rekomendasi",
+        "description": "Berikan rekomendasi yang dipersonalisasi untuk pelanggan dan pengguna internal.",
         "benefits": [
-          "Product recommendations",
-          "Content personalization",
-          "Upsell suggestions"
+          "Rekomendasi produk",
+          "Personalisasi konten",
+          "Saran upsell"
         ]
       },
       "reports": {
-        "title": "AI-Generated Reports",
-        "description": "Auto-generate business reports with narrative summaries powered by AI.",
+        "title": "Laporan Buatan AI",
+        "description": "Buat laporan bisnis otomatis lengkap dengan ringkasan naratif dari AI.",
         "benefits": [
-          "Auto narratives",
-          "Scheduled reports",
-          "Custom templates"
+          "Narasi otomatis",
+          "Laporan terjadwal",
+          "Template kustom"
         ]
       }
     },
     "screenshots": {
-      "title": "AI Excellence",
-      "subtitle": "Intuitive AI dashboards designed for business leaders and data teams.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow AI",
+      "subtitle": "Dashboard AI yang mudah dipakai oleh pimpinan bisnis dan tim data.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "AI Command Center",
-        "description": "Monitor all AI models, predictions, and automation workflows in one place.",
+        "title": "Pusat Kendali AI",
+        "description": "Pantau semua model AI, prediksi, dan alur otomatisasi di satu tempat.",
         "features": [
-          "Model performance",
-          "Live predictions",
-          "Automation logs",
-          "Alerts"
+          "Performa model",
+          "Prediksi langsung",
+          "Log otomatisasi",
+          "Peringatan"
         ]
       },
       "insights": {
-        "title": "Business Insights",
-        "description": "Deep-dive analytics with AI-generated narratives for executive reporting.",
+        "title": "Wawasan Bisnis",
+        "description": "Analitik mendalam dengan narasi buatan AI untuk laporan eksekutif.",
         "features": [
-          "Trend charts",
-          "Anomaly detection",
-          "KPI tracking",
-          "Narratives"
+          "Grafik tren",
+          "Deteksi anomali",
+          "Pemantauan KPI",
+          "Narasi"
         ]
       },
       "automation": {
-        "title": "Automation Studio",
-        "description": "Design and monitor AI-powered automation workflows visually.",
+        "title": "Studio Otomatisasi",
+        "description": "Rancang dan pantau alur otomatisasi berbasis AI secara visual.",
         "features": [
-          "Flow designer",
-          "Trigger rules",
-          "Action logs",
-          "Performance"
+          "Perancang alur",
+          "Aturan pemicu",
+          "Log tindakan",
+          "Performa"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow AI",
-      "subtitle": "Transformasikan bisnis Anda dengan AI kelas enterprise yang dibangun untuk skala besar.",
-      "badge": "Business Benefits",
+      "subtitle": "Jalankan AI di proses bisnis Anda, dari prediksi sampai otomatisasi.",
+      "badge": "Keunggulan Modul",
       "efficiency": {
-        "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
+        "title": "Operasional Lebih Efisien",
+        "description": "Kurangi pekerjaan manual dan percepat keputusan dengan otomatisasi."
       },
       "accuracy": {
         "title": "Prediksi dari data Anda",
-        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor."
+        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dashboard."
       },
       "cost": {
-        "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes."
+        "title": "Biaya Berkurang",
+        "description": "Tekan biaya operasional dengan mengotomatiskan proses berulang bervolume tinggi."
       },
       "speed": {
-        "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
+        "title": "Wawasan Lebih Cepat",
+        "description": "Dapatkan wawasan yang bisa langsung dipakai dalam hitungan detik, tanpa menunggu laporan manual berhari-hari."
       },
-      "support": "Expert Support"
+      "support": "Dukungan Ahli"
     },
     "cta": {
-      "badge": "Get Started with AI",
-      "title": "Siap Membuka Kekuatan AI?",
-      "subtitle": "Mulai perjalanan transformasi AI Anda hari ini dengan demo personal yang disesuaikan.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Mulai dengan AI",
+      "title": "Siap Memakai AI di Bisnis Anda?",
+      "subtitle": "Mulai dengan demo personal yang disesuaikan dengan kebutuhan bisnis Anda.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Guided onboarding",
-        "support": "24/7 AI expert support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Pendampingan awal",
+        "support": "Dukungan ahli AI 24/7"
       },
       "stats": {
-        "users": "Active Enterprise Users",
-        "reduction": "Cost Reduction"
+        "users": "Pengguna Aktif",
+        "reduction": "Pengurangan Biaya"
       }
     }
   },
   "bookingEngine": {
     "title": "Manajemen Booking & Reservasi Cerdas",
-    "subtitle": "Sederhanakan reservasi, kelola sumber daya, dan puaskan pelanggan dengan engine booking canggih untuk bisnis modern.",
+    "subtitle": "Sederhanakan reservasi, kelola sumber daya, dan permudah pelanggan memesan lewat engine booking untuk bisnis modern.",
     "badge": "Untuk bisnis yang menerima reservasi",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Booking Engine Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard Booking Engine",
       "stats": {
-        "users": "Active Users",
-        "bookings": "Monthly Bookings",
-        "satisfaction": "Customer Satisfaction"
+        "users": "Pengguna Aktif",
+        "bookings": "Booking per Bulan",
+        "satisfaction": "Kepuasan Pelanggan"
       },
-      "bookingBoost": "Booking Efficiency"
+      "bookingBoost": "Efisiensi Booking"
     },
     "features": {
       "title": "Semua yang Dibutuhkan untuk Mengelola Booking",
-      "subtitle": "Dari reservasi online hingga manajemen sumber daya — platform lengkap untuk bisnis berbasis booking.",
-      "badge": "Booking Features",
+      "subtitle": "Dari reservasi online sampai pengelolaan sumber daya, semuanya ada di satu platform.",
+      "badge": "Fitur Booking",
       "online": {
-        "title": "Online Booking",
-        "description": "Accept reservations 24/7 through a branded booking portal accessible on any device.",
+        "title": "Booking Online",
+        "description": "Terima reservasi 24 jam lewat portal booking dengan merek Anda, bisa dibuka di perangkat apa pun.",
         "benefits": [
-          "24/7 availability",
-          "Custom branding",
-          "Mobile-friendly"
+          "Tersedia 24 jam",
+          "Merek sendiri",
+          "Ramah ponsel"
         ]
       },
       "calendar": {
-        "title": "Calendar Management",
-        "description": "Visual calendar to manage availability, bookings, and scheduling conflicts effortlessly.",
+        "title": "Kalender Booking",
+        "description": "Kalender visual untuk mengatur ketersediaan, booking, dan jadwal yang bentrok.",
         "benefits": [
-          "Drag-and-drop",
-          "Multi-view",
-          "Conflict detection"
+          "Seret dan lepas",
+          "Banyak tampilan",
+          "Deteksi bentrok"
         ]
       },
       "resources": {
-        "title": "Resource Allocation",
-        "description": "Assign rooms, equipment, or staff to bookings automatically to maximize utilization.",
+        "title": "Alokasi Sumber Daya",
+        "description": "Tetapkan ruangan, peralatan, atau staf ke booking secara otomatis agar pemakaiannya maksimal.",
         "benefits": [
-          "Auto-assignment",
-          "Utilization reports",
-          "Capacity planning"
+          "Penugasan otomatis",
+          "Laporan pemakaian",
+          "Perencanaan kapasitas"
         ]
       },
       "payments": {
-        "title": "Payment Processing",
-        "description": "Accept deposits, full payments, and refunds with integrated payment gateway support.",
+        "title": "Pembayaran",
+        "description": "Terima uang muka, pembayaran penuh, dan pengembalian dana lewat payment gateway terintegrasi.",
         "benefits": [
-          "Deposit collection",
-          "Refund management",
-          "Multi-currency"
+          "Penerimaan uang muka",
+          "Pengelolaan refund",
+          "Multi mata uang"
         ]
       },
       "notifications": {
-        "title": "Automated Notifications",
-        "description": "Send confirmation, reminder, and follow-up messages automatically to customers.",
+        "title": "Notifikasi Otomatis",
+        "description": "Kirim konfirmasi, pengingat, dan tindak lanjut ke pelanggan secara otomatis.",
         "benefits": [
-          "Email alerts",
-          "SMS reminders",
-          "WhatsApp integration"
+          "Notifikasi email",
+          "Pengingat SMS",
+          "Integrasi WhatsApp"
         ]
       },
       "analytics": {
-        "title": "Booking Analytics",
-        "description": "Track revenue, occupancy rates, and customer patterns with detailed reports.",
+        "title": "Analitik Booking",
+        "description": "Pantau pendapatan, tingkat hunian, dan pola pelanggan lewat laporan rinci.",
         "benefits": [
-          "Revenue reports",
-          "Occupancy rates",
-          "Customer insights"
+          "Laporan pendapatan",
+          "Tingkat hunian",
+          "Wawasan pelanggan"
         ]
       }
     },
     "screenshots": {
-      "title": "Booking Excellence",
-      "subtitle": "Beautiful, intuitive interfaces for your team and your customers.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Booking Engine",
+      "subtitle": "Antarmuka yang mudah dipakai oleh tim Anda dan oleh pelanggan.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Booking Dashboard",
-        "description": "Real-time overview of today's bookings, availability, and revenue.",
+        "title": "Dashboard Booking",
+        "description": "Ringkasan booking, ketersediaan, dan pendapatan hari ini secara real-time.",
         "features": [
-          "Live bookings",
-          "Revenue metrics",
-          "Availability view",
-          "Quick actions"
+          "Booking langsung",
+          "Metrik pendapatan",
+          "Tampilan ketersediaan",
+          "Tindakan cepat"
         ]
       },
       "calendar": {
-        "title": "Smart Calendar",
-        "description": "Manage all reservations with an intuitive drag-and-drop calendar interface.",
+        "title": "Kalender Reservasi",
+        "description": "Kelola semua reservasi di kalender yang mudah dipakai, dengan fitur seret dan lepas.",
         "features": [
-          "Daily view",
-          "Weekly view",
-          "Resource view",
-          "Conflict alerts"
+          "Tampilan harian",
+          "Tampilan mingguan",
+          "Tampilan sumber daya",
+          "Peringatan bentrok"
         ]
       },
       "customer": {
-        "title": "Customer Portal",
-        "description": "Self-service booking portal branded to your business for seamless customer experience.",
+        "title": "Portal Pelanggan",
+        "description": "Portal booking mandiri dengan merek bisnis Anda, agar pelanggan bisa memesan sendiri.",
         "features": [
-          "Easy booking",
-          "Modification",
-          "Cancellation",
-          "Payment"
+          "Booking mudah",
+          "Ubah booking",
+          "Pembatalan",
+          "Pembayaran"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow Booking Engine",
-      "subtitle": "Dibangun untuk perhotelan, kesehatan, salon, co-working space, dan bisnis berbasis sumber daya lainnya.",
-      "badge": "Business Benefits",
+      "subtitle": "Dibuat untuk perhotelan, kesehatan, salon, co-working space, dan bisnis lain yang bergantung pada sumber daya.",
+      "badge": "Keunggulan Modul",
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
+        "title": "Admin Lebih Efisien",
+        "description": "Tinggalkan pengelolaan booking manual dan kurangi pelanggan yang tidak datang lewat pengingat otomatis."
       },
       "revenue": {
-        "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
+        "title": "Pendapatan Bertumbuh",
+        "description": "Isi kapasitas semaksimal mungkin dan tawarkan tambahan layanan untuk menaikkan pendapatan per booking."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
+        "title": "Kepuasan Pelanggan",
+        "description": "Booking mandiri dan konfirmasi instan membuat pelanggan memesan tanpa hambatan."
       },
       "noshow": {
-        "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
+        "title": "Pelanggan Tidak Hadir Berkurang",
+        "description": "Pengingat otomatis dan kewajiban uang muka membantu mengurangi pelanggan yang tidak hadir."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Start Booking Smarter",
+      "badge": "Mulai Booking Lebih Rapi",
       "title": "Siap Menyederhanakan Reservasi Anda?",
-      "subtitle": "Lihat bagaimana Omniflow Booking Engine dapat mengubah manajemen reservasi Anda.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "subtitle": "Lihat cara Omniflow Booking Engine mengelola reservasi bisnis Anda.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Quick setup",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Setup cepat",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Active Businesses",
-        "reduction": "No-Show Reduction"
+        "users": "Bisnis Aktif",
+        "reduction": "Pengurangan No-Show"
       }
     }
   },
   "customers": {
     "title": "Platform Manajemen Data Pelanggan",
-    "subtitle": "Sentralisasi data pelanggan, bangun profil yang lebih kaya, dan berikan pengalaman personal yang mendorong loyalitas dan retensi.",
+    "subtitle": "Satukan data pelanggan, bangun profil yang lengkap, dan beri pengalaman personal agar pelanggan loyal dan bertahan.",
     "badge": "Untuk tim yang mengelola hubungan pelanggan",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Customer Management Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard manajemen pelanggan",
       "stats": {
-        "users": "Active Users",
-        "customers": "Customers Managed",
-        "retention": "Retention Rate"
+        "users": "Pengguna Aktif",
+        "customers": "Pelanggan Terkelola",
+        "retention": "Tingkat Retensi"
       },
-      "retentionBoost": "Retention Boost"
+      "retentionBoost": "Peningkatan Retensi"
     },
     "features": {
       "title": "Manajemen Pelanggan Lengkap",
-      "subtitle": "Semua yang Anda butuhkan untuk mengenal pelanggan dan membangun hubungan yang langgeng.",
-      "badge": "Customer Features",
+      "subtitle": "Semua yang Anda perlukan untuk mengenal pelanggan dan menjaga hubungan jangka panjang.",
+      "badge": "Fitur Pelanggan",
       "profiles": {
-        "title": "Customer Profiles",
-        "description": "Build complete 360° customer profiles with contact info, preferences, and history.",
+        "title": "Profil Pelanggan",
+        "description": "Susun profil pelanggan 360° lengkap dengan kontak, preferensi, dan riwayat.",
         "benefits": [
-          "360° view",
-          "Custom fields",
-          "Profile enrichment"
+          "Tampilan 360°",
+          "Kolom kustom",
+          "Pengayaan profil"
         ]
       },
       "segmentation": {
-        "title": "Smart Segmentation",
-        "description": "Group customers by behavior, demographics, or value for targeted campaigns.",
+        "title": "Segmentasi Pintar",
+        "description": "Kelompokkan pelanggan berdasarkan perilaku, demografi, atau nilai untuk kampanye yang tepat sasaran.",
         "benefits": [
-          "Dynamic segments",
-          "RFM analysis",
-          "Custom criteria"
+          "Segmen dinamis",
+          "Analisis RFM",
+          "Kriteria kustom"
         ]
       },
       "history": {
-        "title": "Purchase History",
-        "description": "Track every transaction, interaction, and touchpoint across the customer lifecycle.",
+        "title": "Riwayat Pembelian",
+        "description": "Catat setiap transaksi, interaksi, dan titik kontak sepanjang siklus hidup pelanggan.",
         "benefits": [
-          "Full transaction log",
-          "Interaction timeline",
-          "Lifecycle tracking"
+          "Log transaksi lengkap",
+          "Linimasa interaksi",
+          "Pelacakan siklus hidup"
         ]
       },
       "loyalty": {
-        "title": "Loyalty Programs",
-        "description": "Reward loyal customers with points, tiers, and exclusive benefits automatically.",
+        "title": "Program Loyalitas",
+        "description": "Beri poin, tingkat keanggotaan, dan keuntungan khusus kepada pelanggan setia secara otomatis.",
         "benefits": [
-          "Points system",
-          "Tier management",
-          "Reward redemption"
+          "Sistem poin",
+          "Pengelolaan tingkat",
+          "Penukaran hadiah"
         ]
       },
       "communication": {
-        "title": "Communication Logs",
-        "description": "Record all customer communications across email, phone, chat, and social channels.",
+        "title": "Catatan Komunikasi",
+        "description": "Rekam semua komunikasi pelanggan lewat email, telepon, chat, dan media sosial.",
         "benefits": [
-          "Omnichannel log",
-          "Team visibility",
-          "Follow-up tracking"
+          "Log omnichannel",
+          "Terlihat oleh tim",
+          "Pelacakan tindak lanjut"
         ]
       },
       "analytics": {
-        "title": "Customer Analytics",
-        "description": "Analyze customer lifetime value, churn risk, and behavior patterns at scale.",
+        "title": "Analitik Pelanggan",
+        "description": "Analisis nilai seumur hidup pelanggan, risiko churn, dan pola perilaku dalam skala besar.",
         "benefits": [
-          "CLV analysis",
-          "Churn prediction",
-          "Cohort analysis"
+          "Analisis CLV",
+          "Prediksi churn",
+          "Analisis kohort"
         ]
       }
     },
     "screenshots": {
-      "title": "Customer Excellence",
-      "subtitle": "Beautiful interfaces to manage and understand your customers.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow Customers",
+      "subtitle": "Antarmuka untuk mengelola dan memahami pelanggan Anda.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Customer Overview",
-        "description": "Real-time dashboard showing customer activity, segments, and key metrics.",
+        "title": "Ringkasan Pelanggan",
+        "description": "Dashboard real-time berisi aktivitas pelanggan, segmen, dan metrik utama.",
         "features": [
-          "Active customers",
-          "New acquisitions",
-          "Churn alerts",
-          "Revenue"
+          "Pelanggan aktif",
+          "Pelanggan baru",
+          "Peringatan churn",
+          "Pendapatan"
         ]
       },
       "profile": {
-        "title": "Customer Profile",
-        "description": "Deep-dive into individual customer profiles with full history and preferences.",
+        "title": "Profil Pelanggan",
+        "description": "Lihat profil tiap pelanggan secara rinci, lengkap dengan riwayat dan preferensinya.",
         "features": [
-          "Contact details",
-          "Purchase history",
-          "Interactions",
-          "Loyalty points"
+          "Detail kontak",
+          "Riwayat pembelian",
+          "Interaksi",
+          "Poin loyalitas"
         ]
       },
       "analytics": {
-        "title": "Customer Analytics",
-        "description": "Comprehensive analytics to understand behavior and optimize customer strategy.",
+        "title": "Analitik Pelanggan",
+        "description": "Analitik untuk memahami perilaku pelanggan dan menyusun strategi yang tepat.",
         "features": [
-          "CLV trends",
-          "Segment reports",
-          "Cohort analysis",
-          "Churn map"
+          "Tren CLV",
+          "Laporan segmen",
+          "Analisis kohort",
+          "Peta churn"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow Customers",
       "subtitle": "Bangun hubungan pelanggan yang lebih kuat dan dorong pertumbuhan bisnis yang berkelanjutan.",
-      "badge": "Business Benefits",
+      "badge": "Keunggulan Modul",
       "retention": {
-        "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
+        "title": "Retensi Pelanggan",
+        "description": "Kenali pelanggan yang berisiko pergi sejak dini, lalu dekati dengan kampanye retensi yang tepat sasaran."
       },
       "revenue": {
-        "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards."
+        "title": "Pendapatan per Pelanggan",
+        "description": "Naikkan rata-rata nilai pesanan lewat rekomendasi personal dan hadiah loyalitas."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint."
+        "title": "Kepuasan Pelanggan",
+        "description": "Berikan pengalaman yang konsisten dan personal di setiap titik kontak."
       },
       "efficiency": {
-        "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
+        "title": "Tim Lebih Efisien",
+        "description": "Kurangi waktu input data manual dan pencarian pelanggan dengan profil yang terpusat."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Build Better Relationships",
-      "title": "Siap Mentransformasi Manajemen Pelanggan?",
-      "subtitle": "Lihat bagaimana Omniflow Customers memberikan pandangan lengkap tentang setiap hubungan pelanggan.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Bangun Hubungan Lebih Baik",
+      "title": "Siap Merapikan Data Pelanggan Anda?",
+      "subtitle": "Lihat cara Omniflow Customers menampilkan gambaran lengkap tiap hubungan pelanggan.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Easy data import",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Impor data mudah",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Active Businesses",
-        "reduction": "Churn Reduction"
+        "users": "Bisnis Aktif",
+        "reduction": "Pengurangan Churn"
       }
     }
   },
   "ecf": {
     "title": "Platform Equity Crowdfunding",
-    "subtitle": "Hubungkan operator proyek dunia nyata dengan investor melalui platform pendanaan yang transparan, terstruktur, dan dapat dilacak sepanjang siklus hidupnya.",
+    "subtitle": "Pertemukan operator proyek dengan investor lewat platform pendanaan yang transparan, terstruktur, dan bisa dilacak sepanjang siklus hidupnya.",
     "badge": "Untuk operator proyek dan investor",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Equity Crowdfunding Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard equity crowdfunding",
       "stats": {
-        "users": "Active Users",
-        "funded": "Projects Funded",
-        "distributed": "Profit Distributed"
+        "users": "Pengguna Aktif",
+        "funded": "Proyek Terdanai",
+        "distributed": "Keuntungan Terdistribusi"
       },
-      "fundingBoost": "Funding Success"
+      "fundingBoost": "Keberhasilan Pendanaan"
     },
     "features": {
       "title": "Solusi Crowdfunding Lengkap",
-      "subtitle": "Dari listing proyek hingga distribusi keuntungan — platform siklus hidup pendanaan yang sepenuhnya transparan.",
-      "badge": "ECF Features",
+      "subtitle": "Dari listing proyek sampai distribusi keuntungan, seluruh siklus pendanaan tercatat transparan.",
+      "badge": "Fitur ECF",
       "projects": {
-        "title": "Project Management",
-        "description": "Create, manage, and update project listings with milestones and financial targets.",
+        "title": "Manajemen Proyek",
+        "description": "Buat, kelola, dan perbarui listing proyek lengkap dengan milestone dan target keuangan.",
         "benefits": [
-          "Project lifecycle",
-          "Milestone tracking",
-          "Progress updates"
+          "Siklus hidup proyek",
+          "Pelacakan milestone",
+          "Pembaruan progres"
         ]
       },
       "investors": {
-        "title": "Investor Dashboard",
-        "description": "Investors get a transparent view of their portfolio, returns, and project status.",
+        "title": "Dashboard Investor",
+        "description": "Investor melihat portofolio, imbal hasil, dan status proyek secara transparan.",
         "benefits": [
-          "Portfolio view",
-          "Return tracking",
-          "Real-time updates"
+          "Tampilan portofolio",
+          "Pelacakan imbal hasil",
+          "Pembaruan real-time"
         ]
       },
       "distribution": {
-        "title": "Profit Distribution",
-        "description": "Automated profit sharing calculations and distributions to all participating investors.",
+        "title": "Distribusi Keuntungan",
+        "description": "Hitung bagi hasil dan salurkan ke semua investor peserta secara otomatis.",
         "benefits": [
-          "Auto calculation",
-          "Batch distribution",
-          "Distribution logs"
+          "Perhitungan otomatis",
+          "Distribusi massal",
+          "Log distribusi"
         ]
       },
       "kyc": {
-        "title": "KYC Verification",
-        "description": "Integrated identity verification to ensure compliance and investor eligibility.",
+        "title": "Verifikasi KYC",
+        "description": "Verifikasi identitas terintegrasi untuk memeriksa kelayakan investor dan memenuhi ketentuan yang berlaku.",
         "benefits": [
-          "ID verification",
-          "Compliance checks",
-          "Risk profiling"
+          "Verifikasi identitas",
+          "Pemeriksaan kepatuhan",
+          "Profil risiko"
         ]
       },
       "documents": {
-        "title": "Document Management",
-        "description": "Securely store and share legal documents, agreements, and project reports.",
+        "title": "Manajemen Dokumen",
+        "description": "Simpan dan bagikan dokumen hukum, perjanjian, dan laporan proyek dengan aman.",
         "benefits": [
-          "Secure storage",
-          "E-signatures",
-          "Version control"
+          "Penyimpanan aman",
+          "Tanda tangan elektronik",
+          "Kontrol versi"
         ]
       },
       "transactions": {
-        "title": "Transaction Tracking",
-        "description": "Full audit trail of all investment transactions, distributions, and fee records.",
+        "title": "Pelacakan Transaksi",
+        "description": "Jejak audit lengkap untuk semua transaksi investasi, distribusi, dan biaya.",
         "benefits": [
-          "Full audit trail",
-          "Fee tracking",
-          "Export reports"
+          "Jejak audit lengkap",
+          "Pelacakan biaya",
+          "Ekspor laporan"
         ]
       }
     },
     "screenshots": {
-      "title": "ECF Platform Excellence",
-      "subtitle": "Transparent, professional interfaces for operators and investors alike.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow ECF",
+      "subtitle": "Antarmuka yang jelas untuk operator dan investor.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Operator Dashboard",
-        "description": "Manage all projects, monitor funding progress, and trigger profit distributions.",
+        "title": "Dashboard Operator",
+        "description": "Kelola semua proyek, pantau progres pendanaan, dan jalankan distribusi keuntungan.",
         "features": [
-          "Funding progress",
-          "Investor count",
-          "Distribution status",
-          "Documents"
+          "Progres pendanaan",
+          "Jumlah investor",
+          "Status distribusi",
+          "Dokumen"
         ]
       },
       "investor": {
-        "title": "Investor Portal",
-        "description": "Investors browse opportunities, track investments, and monitor returns in real-time.",
+        "title": "Portal Investor",
+        "description": "Investor melihat peluang investasi, memantau investasinya, dan mengikuti imbal hasil secara real-time.",
         "features": [
-          "Project browser",
-          "Investment tracker",
-          "Return history",
-          "KYC status"
+          "Daftar proyek",
+          "Pelacak investasi",
+          "Riwayat imbal hasil",
+          "Status KYC"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Detailed financial reporting for auditors, regulators, and stakeholders.",
+        "title": "Laporan Keuangan",
+        "description": "Laporan keuangan rinci untuk auditor, regulator, dan pemangku kepentingan.",
         "features": [
-          "P&L summary",
-          "Distribution reports",
-          "Investor ledger",
-          "Tax docs"
+          "Ringkasan laba rugi",
+          "Laporan distribusi",
+          "Buku besar investor",
+          "Dokumen pajak"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow ECF",
-      "subtitle": "Platform paling transparan dan terstruktur untuk equity crowdfunding di Asia Tenggara.",
-      "badge": "Platform Benefits",
+      "subtitle": "Platform equity crowdfunding yang transparan dan terstruktur untuk operator dan investor.",
+      "badge": "Keunggulan Modul",
       "transparency": {
-        "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
+        "title": "Transparansi Penuh",
+        "description": "Setiap transaksi, pembaruan, dan distribusi tercatat dan bisa dilihat semua pihak terkait."
       },
       "compliance": {
-        "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations."
+        "title": "Mendukung Kepatuhan Regulasi",
+        "description": "Fitur KYC dan jejak audit bawaan membantu Anda memenuhi regulasi yang berlaku."
       },
       "speed": {
-        "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
+        "title": "Pendanaan Lebih Cepat",
+        "description": "Proses yang serba digital mempersingkat siklus pendanaan dibanding jalur konvensional."
       },
       "reach": {
-        "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects."
+        "title": "Jangkauan Investor",
+        "description": "Terhubung dengan jaringan investor terverifikasi yang tertarik pada proyek nyata."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Start Fundraising",
-      "title": "Siap Mendemokratisasi Pendanaan Bisnis?",
-      "subtitle": "Lihat bagaimana Omniflow ECF membuat crowdfunding terstruktur menjadi sederhana, transparan, dan patuh regulasi.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Mulai Galang Dana",
+      "title": "Siap Mempertemukan Proyek dengan Investor?",
+      "subtitle": "Lihat cara Omniflow ECF membuat crowdfunding terstruktur menjadi sederhana dan transparan.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free platform setup",
-        "setup": "Compliance-ready",
-        "support": "Dedicated support"
+        "trial": "Setup platform gratis",
+        "setup": "Fitur KYC dan jejak audit",
+        "support": "Dukungan khusus"
       },
       "stats": {
-        "users": "Active Users",
-        "reduction": "Faster Funding"
+        "users": "Pengguna Aktif",
+        "reduction": "Pendanaan Lebih Cepat"
       }
     }
   },
   "eventTicketing": {
     "title": "Sistem Tiket & Registrasi Acara",
-    "subtitle": "Kelola acara dari ujung ke ujung — dari penjualan tiket dan registrasi hingga check-in QR code dan analitik pasca acara.",
+    "subtitle": "Kelola acara dari awal sampai akhir: penjualan tiket, registrasi, check-in QR code, hingga analitik setelah acara.",
     "badge": "Untuk penyelenggara acara",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Event Ticketing Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard tiket acara",
       "stats": {
-        "users": "Active Users",
-        "tickets": "Tickets Processed",
-        "satisfaction": "Attendee Satisfaction"
+        "users": "Pengguna Aktif",
+        "tickets": "Tiket Diproses",
+        "satisfaction": "Kepuasan Peserta"
       },
-      "checkInBoost": "Check-in Speed"
+      "checkInBoost": "Kecepatan Check-in"
     },
     "features": {
       "title": "Solusi Manajemen Acara Lengkap",
-      "subtitle": "Semua yang Anda butuhkan untuk menjalankan acara profesional dari registrasi hingga pelaporan pasca acara.",
-      "badge": "Event Features",
+      "subtitle": "Semua yang Anda perlukan untuk menjalankan acara, dari registrasi sampai laporan setelah acara.",
+      "badge": "Fitur Acara",
       "events": {
-        "title": "Event Management",
-        "description": "Create and manage events with flexible ticket types, pricing tiers, and capacity limits.",
+        "title": "Manajemen Acara",
+        "description": "Buat dan kelola acara dengan berbagai jenis tiket, tingkat harga, dan batas kapasitas.",
         "benefits": [
-          "Multi-tier tickets",
-          "Capacity management",
-          "Promo codes"
+          "Tiket bertingkat",
+          "Pengelolaan kapasitas",
+          "Kode promo"
         ]
       },
       "checkin": {
-        "title": "QR Code Check-in",
-        "description": "Fast, reliable QR code scanning for contactless attendee check-in at any scale.",
+        "title": "Check-in QR Code",
+        "description": "Pindai QR code untuk check-in peserta tanpa kontak, untuk acara kecil maupun besar.",
         "benefits": [
-          "QR scanning",
-          "Offline mode",
-          "Bulk check-in"
+          "Pemindaian QR",
+          "Mode offline",
+          "Check-in massal"
         ]
       },
       "attendees": {
-        "title": "Attendee Management",
-        "description": "Manage attendee data, dietary preferences, and special requirements effortlessly.",
+        "title": "Manajemen Peserta",
+        "description": "Kelola data peserta, preferensi makanan, dan kebutuhan khusus dengan mudah.",
         "benefits": [
-          "Attendee profiles",
-          "Badge printing",
-          "Special requirements"
+          "Profil peserta",
+          "Cetak badge",
+          "Kebutuhan khusus"
         ]
       },
       "payments": {
-        "title": "Payment Processing",
-        "description": "Accept online payments with support for cards, bank transfer, and digital wallets.",
+        "title": "Pembayaran",
+        "description": "Terima pembayaran online lewat kartu, transfer bank, dan dompet digital.",
         "benefits": [
-          "Online payment",
-          "Refund handling",
-          "Revenue tracking"
+          "Pembayaran online",
+          "Penanganan refund",
+          "Pelacakan pendapatan"
         ]
       },
       "communications": {
-        "title": "Event Communications",
-        "description": "Send invitations, confirmations, reminders, and post-event follow-ups automatically.",
+        "title": "Komunikasi Acara",
+        "description": "Kirim undangan, konfirmasi, pengingat, dan tindak lanjut setelah acara secara otomatis.",
         "benefits": [
-          "Email invites",
-          "WhatsApp alerts",
-          "Post-event survey"
+          "Undangan email",
+          "Notifikasi WhatsApp",
+          "Survei setelah acara"
         ]
       },
       "analytics": {
-        "title": "Event Analytics",
-        "description": "Measure event success with attendance rates, revenue, and engagement metrics.",
+        "title": "Analitik Acara",
+        "description": "Ukur hasil acara lewat tingkat kehadiran, pendapatan, dan metrik keterlibatan.",
         "benefits": [
-          "Attendance reports",
-          "Revenue analytics",
-          "Engagement metrics"
+          "Laporan kehadiran",
+          "Analitik pendapatan",
+          "Metrik keterlibatan"
         ]
       }
     },
     "screenshots": {
-      "title": "Event Excellence",
-      "subtitle": "Professional tools for organizers and a smooth experience for attendees.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow Event Ticketing",
+      "subtitle": "Alat untuk penyelenggara, dan pengalaman yang lancar untuk peserta.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Event Dashboard",
-        "description": "Monitor registrations, sales, and check-ins in real-time as your event unfolds.",
+        "title": "Dashboard Acara",
+        "description": "Pantau registrasi, penjualan, dan check-in secara real-time selama acara berlangsung.",
         "features": [
-          "Live registrations",
-          "Revenue tracker",
-          "Check-in status",
-          "Capacity"
+          "Registrasi langsung",
+          "Pelacak pendapatan",
+          "Status check-in",
+          "Kapasitas"
         ]
       },
       "checkin": {
-        "title": "QR Check-in App",
-        "description": "Mobile check-in app for fast, contactless attendee verification at the gate.",
+        "title": "Aplikasi Check-in QR",
+        "description": "Aplikasi check-in di ponsel untuk verifikasi peserta tanpa kontak di pintu masuk.",
         "features": [
-          "QR scanning",
-          "Instant validation",
-          "Offline mode",
-          "Stats"
+          "Pemindaian QR",
+          "Validasi instan",
+          "Mode offline",
+          "Statistik"
         ]
       },
       "reports": {
-        "title": "Post-Event Reports",
-        "description": "Comprehensive event performance reports to inform future event planning.",
+        "title": "Laporan Setelah Acara",
+        "description": "Laporan hasil acara untuk bahan perencanaan acara berikutnya.",
         "features": [
-          "Attendance data",
-          "Revenue report",
-          "Feedback summary",
-          "Export"
+          "Data kehadiran",
+          "Laporan pendapatan",
+          "Ringkasan masukan",
+          "Ekspor"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow Event Ticketing",
-      "subtitle": "Dari workshop kecil hingga konferensi besar — dibangun untuk berkembang sesuai acara Anda.",
-      "badge": "Event Benefits",
+      "subtitle": "Dari workshop kecil sampai konferensi besar, sistemnya menyesuaikan skala acara Anda.",
+      "badge": "Keunggulan Modul",
       "speed": {
-        "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning."
+        "title": "Check-in Lebih Cepat",
+        "description": "Pindai QR code untuk memproses banyak peserta dalam waktu singkat."
       },
       "revenue": {
-        "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
+        "title": "Pendapatan Bertambah",
+        "description": "Tingkatkan pendapatan tiket lewat harga dinamis dan penawaran tambahan."
       },
       "satisfaction": {
-        "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love."
+        "title": "Kepuasan Peserta",
+        "description": "Registrasi dan check-in yang lancar membuat peserta nyaman."
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours."
+        "title": "Admin Lebih Efisien",
+        "description": "Otomatiskan komunikasi, pembayaran, dan pelaporan agar tim hemat waktu."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Start Selling Tickets",
-      "title": "Siap Mentransformasi Acara Anda?",
-      "subtitle": "Lihat bagaimana Omniflow Event Ticketing memudahkan penjualan tiket, pengelolaan peserta, dan pengukuran kesuksesan.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Mulai Jual Tiket",
+      "title": "Siap Mengelola Acara Anda?",
+      "subtitle": "Lihat cara Omniflow Event Ticketing memudahkan penjualan tiket, pengelolaan peserta, dan pengukuran hasil acara.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Launch in minutes",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Siap dipakai dalam hitungan menit",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Events Managed",
-        "reduction": "Faster Check-in"
+        "users": "Acara Terkelola",
+        "reduction": "Check-in Lebih Cepat"
       }
     }
   },
@@ -3246,296 +3125,296 @@
     "subtitle": "Kelola lingkungan hunian dan komunitas dengan alat digital untuk fasilitas, pengumuman, tagihan, dan keterlibatan penghuni.",
     "badge": "Untuk pengelola hunian dan komunitas",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Community Management Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard manajemen komunitas",
       "stats": {
-        "users": "Active Users",
-        "communities": "Communities Managed",
-        "satisfaction": "Resident Satisfaction"
+        "users": "Pengguna Aktif",
+        "communities": "Komunitas Terkelola",
+        "satisfaction": "Kepuasan Penghuni"
       },
-      "engagementBoost": "Resident Engagement"
+      "engagementBoost": "Keterlibatan Penghuni"
     },
     "features": {
       "title": "Platform Manajemen Komunitas Lengkap",
-      "subtitle": "Semua yang dibutuhkan manajer komunitas untuk menjalankan lingkungan hunian yang lancar dan terhubung.",
-      "badge": "Habitat Features",
+      "subtitle": "Semua yang dibutuhkan pengelola untuk menjalankan lingkungan hunian yang tertib dan terhubung.",
+      "badge": "Fitur Habitat",
       "members": {
-        "title": "Member Management",
-        "description": "Manage resident profiles, unit assignments, and household data in one place.",
+        "title": "Manajemen Anggota",
+        "description": "Kelola profil penghuni, penempatan unit, dan data rumah tangga di satu tempat.",
         "benefits": [
-          "Resident profiles",
-          "Unit management",
-          "Household data"
+          "Profil penghuni",
+          "Manajemen unit",
+          "Data rumah tangga"
         ]
       },
       "facilities": {
-        "title": "Facility Booking",
-        "description": "Let residents book shared facilities — pool, gym, meeting rooms — online.",
+        "title": "Pemesanan Fasilitas",
+        "description": "Penghuni bisa memesan fasilitas bersama seperti kolam renang, gym, dan ruang rapat secara online.",
         "benefits": [
-          "Online booking",
-          "Availability calendar",
-          "Usage limits"
+          "Pemesanan online",
+          "Kalender ketersediaan",
+          "Batas pemakaian"
         ]
       },
       "announcements": {
-        "title": "Announcements",
-        "description": "Send community-wide or targeted announcements via app, email, or SMS.",
+        "title": "Pengumuman",
+        "description": "Kirim pengumuman ke seluruh komunitas atau kelompok tertentu lewat aplikasi, email, atau SMS.",
         "benefits": [
-          "Push notifications",
-          "Targeted alerts",
-          "Broadcast history"
+          "Notifikasi push",
+          "Peringatan tertarget",
+          "Riwayat siaran"
         ]
       },
       "billing": {
-        "title": "Bills & Payments",
-        "description": "Generate and collect maintenance fees, utility bills, and facility charges digitally.",
+        "title": "Tagihan & Pembayaran",
+        "description": "Terbitkan dan tagih iuran pengelolaan, tagihan utilitas, dan biaya fasilitas secara digital.",
         "benefits": [
-          "Auto billing",
-          "Online payment",
-          "Payment history"
+          "Tagihan otomatis",
+          "Pembayaran online",
+          "Riwayat pembayaran"
         ]
       },
       "visitors": {
-        "title": "Visitor Management",
-        "description": "Pre-register visitors and log all gate entries and exits for security.",
+        "title": "Manajemen Tamu",
+        "description": "Daftarkan tamu sebelum datang dan catat semua keluar masuk di gerbang untuk keamanan.",
         "benefits": [
-          "Visitor pre-registration",
-          "Gate log",
-          "Vehicle tracking"
+          "Pra-registrasi tamu",
+          "Log gerbang",
+          "Pelacakan kendaraan"
         ]
       },
       "reports": {
-        "title": "Community Reports",
-        "description": "Track financial health, facility usage, and resident satisfaction with reports.",
+        "title": "Laporan Komunitas",
+        "description": "Pantau kondisi keuangan, pemakaian fasilitas, dan kepuasan penghuni lewat laporan.",
         "benefits": [
-          "Financial reports",
-          "Usage analytics",
-          "Satisfaction surveys"
+          "Laporan keuangan",
+          "Analitik pemakaian",
+          "Survei kepuasan"
         ]
       }
     },
     "screenshots": {
-      "title": "Habitat Excellence",
-      "subtitle": "Modern tools for modern community management.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow Habitat",
+      "subtitle": "Alat modern untuk mengelola komunitas hunian.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Management Dashboard",
-        "description": "Overview of community health — payments, facilities, announcements, and visitors.",
+        "title": "Dashboard Pengelola",
+        "description": "Ringkasan kondisi komunitas: pembayaran, fasilitas, pengumuman, dan tamu.",
         "features": [
-          "Payment status",
-          "Facility usage",
-          "Pending issues",
-          "Announcements"
+          "Status pembayaran",
+          "Pemakaian fasilitas",
+          "Masalah tertunda",
+          "Pengumuman"
         ]
       },
       "resident": {
-        "title": "Resident App",
-        "description": "Mobile-friendly portal for residents to pay bills, book facilities, and stay updated.",
+        "title": "Aplikasi Penghuni",
+        "description": "Portal ramah ponsel agar penghuni bisa membayar tagihan, memesan fasilitas, dan mengikuti informasi terbaru.",
         "features": [
-          "Bill payment",
-          "Facility booking",
-          "Announcements",
-          "Visitor pass"
+          "Pembayaran tagihan",
+          "Pemesanan fasilitas",
+          "Pengumuman",
+          "Pass tamu"
         ]
       },
       "reports": {
-        "title": "Community Reports",
-        "description": "Comprehensive reports on financial performance and community engagement.",
+        "title": "Laporan Komunitas",
+        "description": "Laporan kinerja keuangan dan keterlibatan komunitas.",
         "features": [
-          "Revenue report",
-          "Facility usage",
-          "Visitor logs",
-          "Satisfaction"
+          "Laporan pendapatan",
+          "Pemakaian fasilitas",
+          "Log tamu",
+          "Kepuasan"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow Habitat",
       "subtitle": "Manajemen komunitas modern untuk apartemen, kondominium, perumahan, dan co-living space.",
-      "badge": "Community Benefits",
+      "badge": "Keunggulan Modul",
       "collection": {
-        "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
+        "title": "Tingkat Penagihan",
+        "description": "Tagihan digital dan pengingat otomatis membantu penghuni membayar tepat waktu."
       },
       "satisfaction": {
-        "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy."
+        "title": "Kepuasan Penghuni",
+        "description": "Layanan mandiri dan kanal komunikasi yang cepat membuat penghuni lebih nyaman."
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
+        "title": "Admin Lebih Efisien",
+        "description": "Tinggalkan proses berbasis kertas dan kurangi beban kerja administrasi pengelola."
       },
       "security": {
-        "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards."
+        "title": "Standar Keamanan",
+        "description": "Log tamu digital dan pengelolaan gerbang membantu menjaga keamanan lingkungan."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Manage Smarter",
-      "title": "Siap Mendigitalisasi Komunitas Anda?",
-      "subtitle": "Lihat bagaimana Omniflow Habitat mengubah manajemen komunitas menjadi pengalaman digital yang mulus.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Kelola Lebih Rapi",
+      "title": "Siap Mengelola Hunian Secara Digital?",
+      "subtitle": "Lihat cara Omniflow Habitat membantu mendigitalkan pengelolaan komunitas Anda.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Easy onboarding",
-        "support": "Dedicated support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Onboarding mudah",
+        "support": "Dukungan khusus"
       },
       "stats": {
-        "users": "Communities Active",
-        "reduction": "Admin Time Saved"
+        "users": "Komunitas Aktif",
+        "reduction": "Waktu Admin Terhemat"
       }
     }
   },
   "helpdesk": {
     "title": "Sistem Helpdesk & Dukungan Pelanggan",
-    "subtitle": "Berikan dukungan pelanggan yang luar biasa dengan platform helpdesk canggih — dari manajemen tiket hingga pelacakan SLA dan basis pengetahuan.",
+    "subtitle": "Layani pelanggan dengan platform helpdesk untuk manajemen tiket, pelacakan SLA, dan basis pengetahuan.",
     "badge": "Untuk tim layanan pelanggan",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Helpdesk Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard Helpdesk",
       "stats": {
-        "users": "Active Users",
-        "tickets": "Tickets Resolved",
-        "satisfaction": "Customer Satisfaction"
+        "users": "Pengguna Aktif",
+        "tickets": "Tiket Terselesaikan",
+        "satisfaction": "Kepuasan Pelanggan"
       },
-      "resolutionBoost": "Resolution Speed"
+      "resolutionBoost": "Kecepatan Penyelesaian"
     },
     "features": {
       "title": "Platform Dukungan Lengkap",
-      "subtitle": "Semua yang dibutuhkan tim support Anda untuk memberikan layanan pelanggan yang cepat, konsisten, dan terukur.",
-      "badge": "Helpdesk Features",
+      "subtitle": "Semua yang dibutuhkan tim support Anda untuk melayani pelanggan dengan cepat, konsisten, dan terukur.",
+      "badge": "Fitur Helpdesk",
       "tickets": {
-        "title": "Ticket Management",
-        "description": "Centralize all customer requests with smart routing, prioritization, and status tracking.",
+        "title": "Manajemen Tiket",
+        "description": "Kumpulkan semua permintaan pelanggan di satu tempat dengan perutean otomatis, prioritas, dan pelacakan status.",
         "benefits": [
-          "Smart routing",
-          "Priority queues",
-          "Status tracking"
+          "Perutean otomatis",
+          "Antrean prioritas",
+          "Pelacakan status"
         ]
       },
       "multichannel": {
-        "title": "Multi-channel Support",
-        "description": "Handle tickets from email, live chat, WhatsApp, and web forms in one unified inbox.",
+        "title": "Dukungan Multi-channel",
+        "description": "Tangani tiket dari email, live chat, WhatsApp, dan formulir web di satu inbox.",
         "benefits": [
-          "Unified inbox",
-          "Email integration",
-          "WhatsApp support"
+          "Inbox terpadu",
+          "Integrasi email",
+          "Dukungan WhatsApp"
         ]
       },
       "sla": {
-        "title": "SLA Management",
-        "description": "Define response and resolution SLAs with automated escalations and alerts.",
+        "title": "Manajemen SLA",
+        "description": "Tentukan SLA respons dan penyelesaian, lengkap dengan eskalasi dan peringatan otomatis.",
         "benefits": [
-          "SLA policies",
-          "Auto escalation",
-          "Breach alerts"
+          "Kebijakan SLA",
+          "Eskalasi otomatis",
+          "Peringatan pelanggaran SLA"
         ]
       },
       "knowledge": {
-        "title": "Knowledge Base",
-        "description": "Build a searchable self-service knowledge base to deflect common support requests.",
+        "title": "Basis Pengetahuan",
+        "description": "Susun basis pengetahuan yang bisa dicari pelanggan sendiri agar pertanyaan umum tidak perlu masuk sebagai tiket.",
         "benefits": [
-          "Article editor",
-          "Search indexing",
-          "Self-service portal"
+          "Editor artikel",
+          "Indeks pencarian",
+          "Portal mandiri"
         ]
       },
       "collaboration": {
-        "title": "Team Collaboration",
-        "description": "Internal notes, ticket assignment, and real-time collaboration tools for support teams.",
+        "title": "Kolaborasi Tim",
+        "description": "Catatan internal, penugasan tiket, dan alat kolaborasi real-time untuk tim support.",
         "benefits": [
-          "Internal notes",
-          "Team assignments",
-          "Live collaboration"
+          "Catatan internal",
+          "Penugasan tim",
+          "Kolaborasi langsung"
         ]
       },
       "reports": {
-        "title": "Support Analytics",
-        "description": "Track team performance, resolution rates, and customer satisfaction scores.",
+        "title": "Analitik Support",
+        "description": "Pantau kinerja tim, tingkat penyelesaian, dan skor kepuasan pelanggan.",
         "benefits": [
-          "CSAT scores",
-          "Resolution time",
-          "Agent performance"
+          "Skor CSAT",
+          "Waktu penyelesaian",
+          "Kinerja agen"
         ]
       }
     },
     "screenshots": {
-      "title": "Helpdesk Excellence",
-      "subtitle": "Clean, efficient interfaces that help support teams do their best work.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow Helpdesk",
+      "subtitle": "Antarmuka yang rapi agar tim support bisa bekerja lebih cepat.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Support Dashboard",
-        "description": "Real-time view of open tickets, team workload, SLA status, and key metrics.",
+        "title": "Dashboard Support",
+        "description": "Pantau tiket terbuka, beban kerja tim, status SLA, dan metrik utama secara real-time.",
         "features": [
-          "Open tickets",
-          "SLA status",
-          "Agent workload",
+          "Tiket terbuka",
+          "Status SLA",
+          "Beban kerja agen",
           "CSAT"
         ]
       },
       "inbox": {
-        "title": "Unified Inbox",
-        "description": "All customer messages from every channel in one organized, prioritized inbox.",
+        "title": "Inbox Terpadu",
+        "description": "Semua pesan pelanggan dari setiap kanal masuk ke satu inbox yang tertata dan berprioritas.",
         "features": [
           "Email",
           "Live chat",
           "WhatsApp",
-          "Web form"
+          "Formulir web"
         ]
       },
       "analytics": {
-        "title": "Support Analytics",
-        "description": "Comprehensive reporting to identify bottlenecks and optimize team performance.",
+        "title": "Analitik Support",
+        "description": "Laporan untuk menemukan hambatan dan meningkatkan kinerja tim.",
         "features": [
-          "Volume trends",
-          "Resolution time",
-          "Agent stats",
-          "CSAT trends"
+          "Tren volume",
+          "Waktu penyelesaian",
+          "Statistik agen",
+          "Tren CSAT"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow Helpdesk",
-      "subtitle": "Kurangi waktu respons, tingkatkan skor CSAT, dan skalakan operasi support Anda dengan mudah.",
-      "badge": "Support Benefits",
+      "subtitle": "Kurangi waktu respons, tingkatkan skor CSAT, dan kembangkan operasi support Anda.",
+      "badge": "Keunggulan Modul",
       "speed": {
-        "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
+        "title": "Penyelesaian Lebih Cepat",
+        "description": "Perutean otomatis dan basis pengetahuan membantu memperpendek rata-rata waktu penyelesaian."
       },
       "satisfaction": {
         "title": "Kepuasan Pelanggan",
         "description": "Tiket dari semua kanal masuk ke satu inbox, dan skor CSAT bisa dipantau di laporan support."
       },
       "deflection": {
-        "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
+        "title": "Tiket Masuk Berkurang",
+        "description": "Basis pengetahuan mandiri mengurangi jumlah tiket yang masuk."
       },
       "efficiency": {
-        "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time."
+        "title": "Tim Lebih Efisien",
+        "description": "Otomatisasi dan alur kerja membantu agen menangani lebih banyak tiket dalam waktu lebih singkat."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Upgrade Your Support",
-      "title": "Siap Mentransformasi Dukungan Pelanggan?",
+      "badge": "Tingkatkan Layanan Support",
+      "title": "Siap Merapikan Layanan Pelanggan Anda?",
       "subtitle": "Lihat bagaimana Omniflow Helpdesk membantu tim Anda menyelesaikan masalah lebih cepat dan membuat pelanggan senang.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Quick setup",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Setup cepat",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Support Teams",
-        "reduction": "Faster Resolution"
+        "users": "Tim Support",
+        "reduction": "Penyelesaian Lebih Cepat"
       }
     }
   },
@@ -3680,296 +3559,296 @@
     "subtitle": "Kelola properti, penyewa, sewa, dan permintaan perawatan dalam satu platform terintegrasi yang dirancang untuk manajer properti dan pemilik.",
     "badge": "Untuk pengelola properti dan pemilik",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Property Management Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard manajemen properti",
       "stats": {
-        "users": "Active Users",
-        "units": "Units Managed",
-        "collection": "Rent Collection Rate"
+        "users": "Pengguna Aktif",
+        "units": "Unit Terkelola",
+        "collection": "Tingkat Penagihan Sewa"
       },
-      "collectionBoost": "Collection Rate"
+      "collectionBoost": "Tingkat Penagihan"
     },
     "features": {
       "title": "Manajemen Properti Lengkap",
-      "subtitle": "Dari listing unit hingga manajemen penyewa dan perawatan — semuanya dalam satu tempat.",
-      "badge": "PMS Features",
+      "subtitle": "Dari daftar unit sampai pengelolaan penyewa dan perawatan, semuanya di satu tempat.",
+      "badge": "Fitur PMS",
       "listings": {
-        "title": "Property Listings",
-        "description": "Manage your entire property portfolio with detailed unit profiles and availability tracking.",
+        "title": "Daftar Properti",
+        "description": "Kelola seluruh portofolio properti dengan profil unit yang rinci dan pelacakan ketersediaan.",
         "benefits": [
-          "Unit profiles",
-          "Availability calendar",
-          "Photo management"
+          "Profil unit",
+          "Kalender ketersediaan",
+          "Pengelolaan foto"
         ]
       },
       "tenants": {
-        "title": "Tenant Management",
-        "description": "Maintain complete tenant records, screening history, and communication logs.",
+        "title": "Manajemen Penyewa",
+        "description": "Simpan data penyewa lengkap, riwayat seleksi, dan catatan komunikasi.",
         "benefits": [
-          "Tenant profiles",
-          "Screening records",
-          "Communication log"
+          "Profil penyewa",
+          "Catatan seleksi",
+          "Log komunikasi"
         ]
       },
       "leases": {
-        "title": "Lease Management",
-        "description": "Create, track, and renew leases digitally with automated expiry alerts.",
+        "title": "Manajemen Kontrak Sewa",
+        "description": "Buat, pantau, dan perpanjang kontrak sewa secara digital dengan peringatan masa berlaku otomatis.",
         "benefits": [
-          "Digital leases",
-          "Auto-renewal alerts",
-          "E-signatures"
+          "Kontrak digital",
+          "Peringatan perpanjangan",
+          "Tanda tangan elektronik"
         ]
       },
       "maintenance": {
-        "title": "Maintenance Requests",
-        "description": "Track and resolve maintenance requests with vendor management and cost tracking.",
+        "title": "Permintaan Perawatan",
+        "description": "Lacak dan selesaikan permintaan perawatan, lengkap dengan pengelolaan vendor dan pencatatan biaya.",
         "benefits": [
-          "Request tracking",
-          "Vendor assignment",
-          "Cost records"
+          "Pelacakan permintaan",
+          "Penugasan vendor",
+          "Catatan biaya"
         ]
       },
       "payments": {
-        "title": "Rent Collection",
-        "description": "Collect rent online, automate reminders, and track payment status across all units.",
+        "title": "Penagihan Sewa",
+        "description": "Tagih sewa secara online, kirim pengingat otomatis, dan pantau status pembayaran semua unit.",
         "benefits": [
-          "Online payment",
-          "Auto reminders",
-          "Arrears tracking"
+          "Pembayaran online",
+          "Pengingat otomatis",
+          "Pelacakan tunggakan"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Track revenue, occupancy rates, and expenses across your entire property portfolio.",
+        "title": "Laporan Keuangan",
+        "description": "Pantau pendapatan, tingkat hunian, dan pengeluaran di seluruh portofolio properti Anda.",
         "benefits": [
-          "Revenue reports",
-          "Occupancy analytics",
-          "Expense tracking"
+          "Laporan pendapatan",
+          "Analitik hunian",
+          "Pelacakan pengeluaran"
         ]
       }
     },
     "screenshots": {
-      "title": "PMS Excellence",
-      "subtitle": "Professional tools for modern property management operations.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow PMS",
+      "subtitle": "Alat untuk menjalankan operasional manajemen properti.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Portfolio Dashboard",
-        "description": "Bird's eye view of all properties, occupancy, rent collection, and maintenance.",
+        "title": "Dashboard Portofolio",
+        "description": "Gambaran menyeluruh semua properti, hunian, penagihan sewa, dan perawatan.",
         "features": [
-          "Occupancy rate",
-          "Rent due",
-          "Maintenance queue",
-          "Revenue"
+          "Tingkat hunian",
+          "Sewa jatuh tempo",
+          "Antrean perawatan",
+          "Pendapatan"
         ]
       },
       "tenant": {
-        "title": "Tenant Portal",
-        "description": "Self-service tenant portal for rent payment, maintenance requests, and documents.",
+        "title": "Portal Penyewa",
+        "description": "Portal mandiri bagi penyewa untuk membayar sewa, mengajukan perawatan, dan melihat dokumen.",
         "features": [
-          "Pay rent",
-          "Submit requests",
-          "View documents",
-          "Message manager"
+          "Bayar sewa",
+          "Ajukan permintaan",
+          "Lihat dokumen",
+          "Pesan ke pengelola"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Comprehensive property financial reports for owners and managers.",
+        "title": "Laporan Keuangan",
+        "description": "Laporan keuangan properti untuk pemilik dan pengelola.",
         "features": [
-          "Revenue report",
-          "Expense log",
-          "Occupancy trends",
-          "Tax docs"
+          "Laporan pendapatan",
+          "Log pengeluaran",
+          "Tren hunian",
+          "Dokumen pajak"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow PMS",
-      "subtitle": "Software manajemen properti modern yang menghemat waktu, meningkatkan koleksi, dan berkembang sesuai portofolio Anda.",
-      "badge": "Property Benefits",
+      "subtitle": "Software manajemen properti untuk menghemat waktu, memperlancar penagihan, dan mengikuti pertumbuhan portofolio Anda.",
+      "badge": "Keunggulan Modul",
       "collection": {
-        "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
+        "title": "Penagihan Sewa",
+        "description": "Pembayaran digital dan pengingat otomatis membantu sewa terbayar tepat waktu."
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time."
+        "title": "Admin Lebih Efisien",
+        "description": "Otomatiskan pemantauan kontrak, pengingat, dan pelaporan agar pengelola punya lebih banyak waktu."
       },
       "occupancy": {
-        "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
+        "title": "Tingkat Hunian",
+        "description": "Ketersediaan unit yang terlihat jelas dan seleksi penyewa yang lebih cepat membantu menjaga hunian tetap tinggi."
       },
       "satisfaction": {
-        "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
+        "title": "Kepuasan Penyewa",
+        "description": "Portal mandiri dan penanganan perawatan yang cepat membantu penyewa bertahan."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Manage Properties Smarter",
-      "title": "Siap Mentransformasi Operasi Properti Anda?",
-      "subtitle": "Lihat bagaimana Omniflow PMS menyederhanakan manajemen penyewa, pengumpulan sewa, dan perawatan.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Kelola Properti Lebih Rapi",
+      "title": "Siap Mengelola Properti di Satu Tempat?",
+      "subtitle": "Lihat cara Omniflow PMS menyederhanakan pengelolaan penyewa, penagihan sewa, dan perawatan.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Quick data import",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Impor data cepat",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Units Managed",
-        "reduction": "Admin Time Saved"
+        "users": "Unit Terkelola",
+        "reduction": "Waktu Admin Terhemat"
       }
     }
   },
   "simklinik": {
     "title": "Sistem Informasi Manajemen Klinik",
-    "subtitle": "Digitalisasi operasional klinik atau rumah sakit Anda dengan manajemen pasien, rekam medis, apotek, dan penagihan yang terintegrasi — dalam satu sistem.",
+    "subtitle": "Digitalkan operasional klinik atau rumah sakit Anda dengan manajemen pasien, rekam medis, apotek, dan penagihan dalam satu sistem.",
     "badge": "Untuk klinik dan rumah sakit",
     "hero": {
-      "scheduleDemo": "Schedule Demo",
-      "watchOverview": "Watch Overview",
-      "imageAlt": "Clinic Management Dashboard",
+      "scheduleDemo": "Jadwalkan Demo",
+      "watchOverview": "Tonton Ringkasan",
+      "imageAlt": "Dashboard manajemen klinik",
       "stats": {
-        "users": "Active Users",
-        "patients": "Patients Managed",
-        "satisfaction": "Patient Satisfaction"
+        "users": "Pengguna Aktif",
+        "patients": "Pasien Terkelola",
+        "satisfaction": "Kepuasan Pasien"
       },
-      "efficiencyBoost": "Operational Efficiency"
+      "efficiencyBoost": "Efisiensi Operasional"
     },
     "features": {
       "title": "Manajemen Klinik Lengkap",
-      "subtitle": "Dari registrasi pasien hingga rekam medis dan penagihan — sistem informasi klinik yang sepenuhnya terintegrasi.",
-      "badge": "SIMKlinik Features",
+      "subtitle": "Dari pendaftaran pasien sampai rekam medis dan penagihan, semuanya terhubung dalam satu sistem informasi klinik.",
+      "badge": "Fitur SIMKlinik",
       "patients": {
-        "title": "Patient Management",
-        "description": "Register and manage patient records with complete medical history and contact details.",
+        "title": "Manajemen Pasien",
+        "description": "Daftarkan dan kelola data pasien lengkap dengan riwayat medis dan kontak.",
         "benefits": [
-          "Patient registry",
-          "Medical history",
-          "Contact management"
+          "Registri pasien",
+          "Riwayat medis",
+          "Pengelolaan kontak"
         ]
       },
       "appointments": {
-        "title": "Appointment Scheduling",
-        "description": "Book, manage, and remind patients of appointments across multiple doctors and departments.",
+        "title": "Penjadwalan Kunjungan",
+        "description": "Atur jadwal dan kirim pengingat kunjungan pasien untuk banyak dokter dan poli.",
         "benefits": [
-          "Online booking",
-          "Doctor scheduling",
-          "Automated reminders"
+          "Pendaftaran online",
+          "Jadwal dokter",
+          "Pengingat otomatis"
         ]
       },
       "records": {
-        "title": "Medical Records",
-        "description": "Digital EMR with SOAP notes, diagnoses, prescriptions, and lab results.",
+        "title": "Rekam Medis",
+        "description": "Rekam medis elektronik dengan catatan SOAP, diagnosis, resep, dan hasil lab.",
         "benefits": [
-          "SOAP notes",
-          "Diagnosis history",
-          "Lab results"
+          "Catatan SOAP",
+          "Riwayat diagnosis",
+          "Hasil lab"
         ]
       },
       "pharmacy": {
-        "title": "Pharmacy Module",
-        "description": "Manage drug inventory, dispense prescriptions, and track medication usage.",
+        "title": "Modul Apotek",
+        "description": "Kelola stok obat, layani resep, dan catat pemakaian obat.",
         "benefits": [
-          "Drug inventory",
-          "Prescription dispensing",
-          "Stock alerts"
+          "Stok obat",
+          "Pelayanan resep",
+          "Peringatan stok"
         ]
       },
       "billing": {
-        "title": "Billing & Payments",
-        "description": "Generate invoices, process insurance claims, and collect payments digitally.",
+        "title": "Penagihan & Pembayaran",
+        "description": "Terbitkan faktur, proses klaim asuransi, dan terima pembayaran secara digital.",
         "benefits": [
-          "Invoice generation",
-          "Insurance claims",
-          "Payment tracking"
+          "Penerbitan faktur",
+          "Klaim asuransi",
+          "Pelacakan pembayaran"
         ]
       },
       "doctors": {
-        "title": "Doctor Management",
-        "description": "Manage doctor profiles, specializations, schedules, and patient assignments.",
+        "title": "Manajemen Dokter",
+        "description": "Kelola profil dokter, spesialisasi, jadwal praktik, dan pasien yang ditangani.",
         "benefits": [
-          "Doctor profiles",
-          "Scheduling",
-          "Performance reports"
+          "Profil dokter",
+          "Penjadwalan",
+          "Laporan kinerja"
         ]
       }
     },
     "screenshots": {
-      "title": "SIMKlinik Excellence",
-      "subtitle": "Modern clinical interfaces designed for healthcare efficiency.",
-      "badge": "Platform Overview",
-      "exploreFeature": "Explore Feature",
+      "title": "Tampilan Omniflow SIMKlinik",
+      "subtitle": "Antarmuka klinis untuk membantu pekerjaan layanan kesehatan.",
+      "badge": "Tinjauan Platform",
+      "exploreFeature": "Jelajahi Fitur",
       "dashboard": {
-        "title": "Clinic Dashboard",
-        "description": "Real-time clinic overview — today's appointments, waiting patients, and billing status.",
+        "title": "Dashboard Klinik",
+        "description": "Ringkasan klinik secara real-time: kunjungan hari ini, pasien yang menunggu, dan status penagihan.",
         "features": [
-          "Daily appointments",
-          "Queue management",
-          "Billing status",
-          "Doctor schedule"
+          "Kunjungan harian",
+          "Manajemen antrean",
+          "Status penagihan",
+          "Jadwal dokter"
         ]
       },
       "emr": {
-        "title": "Electronic Medical Records",
-        "description": "Clean EMR interface for doctors to record diagnoses, prescriptions, and notes.",
+        "title": "Rekam Medis Elektronik",
+        "description": "Antarmuka rekam medis elektronik yang rapi untuk dokter mencatat diagnosis, resep, dan catatan.",
         "features": [
-          "SOAP notes",
+          "Catatan SOAP",
           "Diagnosis ICD-10",
-          "e-Prescription",
-          "Lab orders"
+          "Resep elektronik",
+          "Permintaan lab"
         ]
       },
       "reports": {
-        "title": "Clinical Reports",
-        "description": "Comprehensive reports on patient visits, revenue, and clinical performance.",
+        "title": "Laporan Klinis",
+        "description": "Laporan kunjungan pasien, pendapatan, dan kinerja klinis.",
         "features": [
-          "Visit reports",
-          "Revenue analytics",
-          "Doctor performance",
-          "Drug usage"
+          "Laporan kunjungan",
+          "Analitik pendapatan",
+          "Kinerja dokter",
+          "Pemakaian obat"
         ]
       }
     },
     "benefits": {
       "title": "Mengapa Memilih Omniflow SIMKlinik",
-      "subtitle": "Dibangun untuk penyedia layanan kesehatan Indonesia — klinik, rumah sakit, dan praktik spesialis.",
-      "badge": "Healthcare Benefits",
+      "subtitle": "Dibuat untuk penyedia layanan kesehatan di Indonesia: klinik, rumah sakit, dan praktik spesialis.",
+      "badge": "Keunggulan Modul",
       "efficiency": {
-        "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly."
+        "title": "Pekerjaan Klinis Lebih Efisien",
+        "description": "Rekam digital dan alur kerja otomatis mengurangi beban administrasi."
       },
       "accuracy": {
-        "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR."
+        "title": "Catatan Lebih Akurat",
+        "description": "Tinggalkan catatan kertas dan kurangi salah salin dengan rekam medis elektronik."
       },
       "satisfaction": {
-        "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience."
+        "title": "Kepuasan Pasien",
+        "description": "Waktu tunggu yang lebih singkat dan komunikasi yang lebih baik memperbaiki pengalaman pasien."
       },
       "revenue": {
-        "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage."
+        "title": "Pendapatan Lebih Terjaga",
+        "description": "Penagihan dan proses klaim asuransi yang lebih cepat membantu mengurangi pendapatan yang terlewat."
       },
-      "support": "24/7 Support"
+      "support": "Dukungan 24/7"
     },
     "cta": {
-      "badge": "Digitize Your Clinic",
-      "title": "Siap Memodernisasi Operasional Kesehatan Anda?",
-      "subtitle": "Lihat bagaimana Omniflow SIMKlinik mengubah alur kerja klinis dan meningkatkan perawatan pasien.",
-      "scheduleDemo": "Schedule Demo",
-      "contactSales": "Contact Sales",
+      "badge": "Digitalkan Klinik Anda",
+      "title": "Siap Memodernisasi Operasional Klinik Anda?",
+      "subtitle": "Lihat cara Omniflow SIMKlinik merapikan alur kerja klinis dan layanan pasien.",
+      "scheduleDemo": "Jadwalkan Demo",
+      "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free 30-day trial",
-        "setup": "Guided implementation",
-        "support": "24/7 support"
+        "trial": "Uji coba gratis 30 hari",
+        "setup": "Implementasi terpandu",
+        "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Healthcare Providers",
-        "reduction": "Admin Time Saved"
+        "users": "Penyedia Layanan Kesehatan",
+        "reduction": "Waktu Admin Terhemat"
       }
     }
   },
@@ -3998,49 +3877,131 @@
       "subtitle": "Komisi meningkat seiring jumlah modul yang dibeli klien Anda.",
       "popular": "Paling Diminati",
       "items": [
-        { "name": "BRONZE", "mods": "1–2 modul", "pct": "10%", "desc": "Komisi Rp 2–4jt per modul" },
-        { "name": "SILVER", "mods": "3–4 modul", "pct": "12%", "desc": "Komisi Rp 5–8jt per modul", "featured": true },
-        { "name": "GOLD", "mods": "5+ modul", "pct": "15%", "desc": "Rp 10.5jt untuk full suite (Rp 70jt)" }
+        {
+          "name": "BRONZE",
+          "mods": "1–2 modul",
+          "pct": "10%",
+          "desc": "Komisi Rp 2–4jt per modul"
+        },
+        {
+          "name": "SILVER",
+          "mods": "3–4 modul",
+          "pct": "12%",
+          "desc": "Komisi Rp 5–8jt per modul",
+          "featured": true
+        },
+        {
+          "name": "GOLD",
+          "mods": "5+ modul",
+          "pct": "15%",
+          "desc": "Rp 10.5jt untuk full suite (Rp 70jt)"
+        }
       ]
     },
     "schemes": {
       "title": "Tiga Skema Kerja Sama",
       "subtitle": "Pilih skema yang sesuai dengan model bisnis Anda.",
       "items": [
-        { "icon": "Users", "title": "Afiliasi", "desc": "Referensikan klien, dapatkan komisi per modul terjual. Kami yang presentasi, demo, dan support teknis.", "audience": "Cocok untuk: konsultan IT, akuntan publik, agency" },
-        { "icon": "TrendingUp", "title": "Reseller", "desc": "Jual dengan harga spesial, ambil margin sendiri. Dapatkan materi marketing dan technical briefing eksklusif.", "audience": "Cocok untuk: software house, vendor IT, system integrator" },
-        { "icon": "Globe", "title": "Whitelabel", "desc": "Branding penuh dengan nama perusahaan Anda. Dedicated instance dan custom domain.", "audience": "Cocok untuk: korporasi besar, holding company, multi-brand" }
+        {
+          "icon": "Users",
+          "title": "Afiliasi",
+          "desc": "Referensikan klien, dapatkan komisi per modul terjual. Kami yang presentasi, demo, dan support teknis.",
+          "audience": "Cocok untuk: konsultan IT, akuntan publik, agency"
+        },
+        {
+          "icon": "TrendingUp",
+          "title": "Reseller",
+          "desc": "Jual dengan harga spesial, ambil margin sendiri. Dapatkan materi marketing dan technical briefing eksklusif.",
+          "audience": "Cocok untuk: software house, vendor IT, system integrator"
+        },
+        {
+          "icon": "Globe",
+          "title": "Whitelabel",
+          "desc": "Branding penuh dengan nama perusahaan Anda. Dedicated instance dan custom domain.",
+          "audience": "Cocok untuk: korporasi besar, holding company, multi-brand"
+        }
       ]
     },
     "benefits": {
       "title": "Kenapa Bergabung dengan Omniflow Affiliate?",
       "subtitle": "Kami yang kerjakan — Anda yang dapat hasilnya.",
       "items": [
-        { "icon": "BadgePercent", "title": "Komisi Kompetitif", "desc": "10-15% dari nilai lisensi, ditransfer langsung ke rekening Anda." },
-        { "icon": "Infinity", "title": "Tanpa Target Minimum", "desc": "Tidak ada kuota. Satu referral sukses pun sudah menghasilkan komisi." },
-        { "icon": "Shield", "title": "Berlaku Selamanya", "desc": "Komisi berlaku untuk setiap pembelian klien yang Anda referensikan, tanpa batas waktu." },
-        { "icon": "Award", "title": "Kredibilitas Brand", "desc": "Rekomendasikan produk dari PT. Algonacci Sobat Nusantara di Jakarta. Demo dan dukungan teknis ditangani tim kami." },
-        { "icon": "Zap", "title": "Daftar Gratis", "desc": "Pendaftaran gratis. Tidak ada biaya tersembunyi, tidak ada komitmen." },
-        { "icon": "Star", "title": "Pembayaran Cepat", "desc": "Komisi ditransfer maksimal 7 hari kerja setelah klien melunasi." }
+        {
+          "icon": "BadgePercent",
+          "title": "Komisi Kompetitif",
+          "desc": "10-15% dari nilai lisensi, ditransfer langsung ke rekening Anda."
+        },
+        {
+          "icon": "Infinity",
+          "title": "Tanpa Target Minimum",
+          "desc": "Tidak ada kuota. Satu referral sukses pun sudah menghasilkan komisi."
+        },
+        {
+          "icon": "Shield",
+          "title": "Berlaku Selamanya",
+          "desc": "Komisi berlaku untuk setiap pembelian klien yang Anda referensikan, tanpa batas waktu."
+        },
+        {
+          "icon": "Award",
+          "title": "Kredibilitas Brand",
+          "desc": "Rekomendasikan produk dari PT. Algonacci Sobat Nusantara di Jakarta. Demo dan dukungan teknis ditangani tim kami."
+        },
+        {
+          "icon": "Zap",
+          "title": "Daftar Gratis",
+          "desc": "Pendaftaran gratis. Tidak ada biaya tersembunyi, tidak ada komitmen."
+        },
+        {
+          "icon": "Star",
+          "title": "Pembayaran Cepat",
+          "desc": "Komisi ditransfer maksimal 7 hari kerja setelah klien melunasi."
+        }
       ]
     },
     "steps": {
       "title": "Cara Bergabung",
       "subtitle": "Tiga langkah mudah untuk mulai menghasilkan.",
       "items": [
-        { "step": "1", "title": "Daftar via WhatsApp", "desc": "Kirim pesan singkat. Kami verifikasi dan berikan kode referral unik. Gratis." },
-        { "step": "2", "title": "Referensikan Klien", "desc": "Bagikan kode referral Anda ke jaringan. Klien menyebutkan kode saat inquiry." },
-        { "step": "3", "title": "Dapatkan Komisi", "desc": "Komisi ditransfer maks 7 hari kerja setelah klien melunasi pembayaran." }
+        {
+          "step": "1",
+          "title": "Daftar via WhatsApp",
+          "desc": "Kirim pesan singkat. Kami verifikasi dan berikan kode referral unik. Gratis."
+        },
+        {
+          "step": "2",
+          "title": "Referensikan Klien",
+          "desc": "Bagikan kode referral Anda ke jaringan. Klien menyebutkan kode saat inquiry."
+        },
+        {
+          "step": "3",
+          "title": "Dapatkan Komisi",
+          "desc": "Komisi ditransfer maks 7 hari kerja setelah klien melunasi pembayaran."
+        }
       ]
     },
     "faq": {
       "title": "Pertanyaan Umum",
       "items": [
-        { "q": "Apakah ada biaya pendaftaran?", "a": "Tidak. Pendaftaran 100% gratis." },
-        { "q": "Bagaimana cara tracking referral?", "a": "Klien menyebutkan kode referral Anda saat inquiry. Sistem kami mencatat atribusi dan Anda mendapat notifikasi real-time." },
-        { "q": "Kapan komisi dibayarkan?", "a": "Maksimal 7 hari kerja setelah klien melunasi pembayaran lisensi." },
-        { "q": "Apakah ada minimal penjualan?", "a": "Tidak ada. Satu klien pun sudah menghasilkan komisi." },
-        { "q": "Apakah whitelabel tersedia untuk semua partner?", "a": "Whitelabel tersedia untuk partner reseller level Gold (5+ modul). Hubungi kami untuk detailnya." }
+        {
+          "q": "Apakah ada biaya pendaftaran?",
+          "a": "Tidak. Pendaftaran 100% gratis."
+        },
+        {
+          "q": "Bagaimana cara tracking referral?",
+          "a": "Klien menyebutkan kode referral Anda saat inquiry. Sistem kami mencatat atribusi dan Anda mendapat notifikasi real-time."
+        },
+        {
+          "q": "Kapan komisi dibayarkan?",
+          "a": "Maksimal 7 hari kerja setelah klien melunasi pembayaran lisensi."
+        },
+        {
+          "q": "Apakah ada minimal penjualan?",
+          "a": "Tidak ada. Satu klien pun sudah menghasilkan komisi."
+        },
+        {
+          "q": "Apakah whitelabel tersedia untuk semua partner?",
+          "a": "Whitelabel tersedia untuk partner reseller level Gold (5+ modul). Hubungi kami untuk detailnya."
+        }
       ]
     },
     "cta": {

@@ -797,26 +797,6 @@
       "badge": "Why Omniflow E-Commerce?",
       "title": "Platform Advantages",
       "subtitle": "Elevate your online store operations with superior features of Omniflow E-Commerce platform.",
-      "conversion": {
-        "title": "Payment options",
-        "description": "Customers can choose how to pay at checkout."
-      },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
-      },
-      "compliance": {
-        "title": "Order History",
-        "description": "Each order's status and history are recorded, so orders are easy to trace."
-      },
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
-      },
       "support": "Expert Support",
       "easy": {
         "title": "Easy to Use",
@@ -980,22 +960,6 @@
       "badge": "Why Accounting?",
       "title": "Platform Advantages",
       "subtitle": "Transform your financial management with superior features of Omniflow Accounting.",
-      "conversion": {
-        "title": "Payment options",
-        "description": "Customers can choose how to pay at checkout."
-      },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
-      },
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
-      },
       "support": "Expert Support",
       "accuracy": {
         "title": "Financial Accuracy",
@@ -1107,14 +1071,6 @@
       "reliability": {
         "title": "Link availability",
         "description": "Redundant infrastructure helps keep links available."
-      },
-      "stats": {
-        "fast": "50ms",
-        "fastLabel": "Avg Redirect",
-        "secure": "256-bit",
-        "secureLabel": "SSL Encryption",
-        "support": "24/7",
-        "supportLabel": "Expert Support"
       }
     },
     "cta": {
@@ -1202,16 +1158,6 @@
       "professional": {
         "title": "Professional Look",
         "description": "Make a lasting impression with modern, interactive digital business cards."
-      },
-      "stats": {
-        "scans": "1M+",
-        "scansLabel": "Total Scans",
-        "saved": "$2M+",
-        "savedLabel": "Printing Saved",
-        "time": "50K+",
-        "timeLabel": "Hours Saved",
-        "support": "24/7",
-        "supportLabel": "Expert Support"
       }
     },
     "cta": {
@@ -1272,26 +1218,6 @@
       "badge": "Why PoS?",
       "title": "Platform Advantages",
       "subtitle": "Transform your retail operations with superior features of Omniflow Point of Sale.",
-      "conversion": {
-        "title": "Payment options",
-        "description": "Customers can choose how to pay at checkout."
-      },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
-      },
-      "compliance": {
-        "title": "Centralized Reporting",
-        "description": "Sales and stock for every store are reported from one dashboard."
-      },
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
-      },
       "support": "Expert Support",
       "fast": {
         "title": "Fast Checkout",
@@ -1398,26 +1324,6 @@
     "benefits": {
       "title": "Platform Advantages",
       "subtitle": "Transform your learning programs with superior features of Omniflow LMS.",
-      "conversion": {
-        "title": "Payment options",
-        "description": "Customers can choose how to pay at checkout."
-      },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
-      },
-      "compliance": {
-        "title": "Role-Based Access",
-        "description": "Each organization's data is kept separate, and access follows each user's role."
-      },
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
-      },
       "support": "Expert Support",
       "efficiency": {
         "title": "Improved Efficiency",
@@ -1509,21 +1415,9 @@
         "title": "Campaign calls",
         "description": "Use scripts and automatic dialing to reach prospects."
       },
-      "fastSettlement": {
-        "title": "Fast Settlement",
-        "description": "Funds deposited to your account within 1-2 business days. Smoother cashflow for business operations."
-      },
-      "fraudProtection": {
-        "title": "Fraud Protection",
-        "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
-      },
       "compliance": {
         "title": "Regulatory Compliance",
         "description": "System designed with telemarketing regulations in mind. Integrated DNC (Do Not Call) and opt-out management features."
-      },
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
       "support": "Expert Support",
       "efficiency": {
@@ -1533,14 +1427,6 @@
       "reach": {
         "title": "Wider Reach",
         "description": "Call through a campaign's contact list with the autodialer instead of dialing numbers one by one. Integration with global telecommunications networks."
-      },
-      "automation": {
-        "title": "Full Automation",
-        "description": "From TTS audio creation to result reporting, all processes are automated for maximum efficiency."
-      },
-      "team": {
-        "title": "Team Management",
-        "description": "Allocate leads to telemarketing agents, monitor team performance, and set KPI targets easily from one dashboard."
       }
     },
     "cta": {
@@ -1612,9 +1498,6 @@
     "benefits": {
       "title": "Payment Gateway Advantages",
       "subtitle": "Increase conversion rates and manage payments easily with our integrated payment gateway solution.",
-      "badge": {
-        "title": "Complete Payment Methods"
-      },
       "conversion": {
         "title": "Payment options",
         "description": "Customers can choose how to pay at checkout."
@@ -1632,10 +1515,6 @@
         "description": "Payment status, refunds, and chargebacks are recorded in one dashboard, so every transaction is easy to trace."
       },
       "support": "24/7 Support",
-      "costEffective": {
-        "title": "Affordable Pricing",
-        "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
-      },
       "uptime": "24/7"
     },
     "cta": {

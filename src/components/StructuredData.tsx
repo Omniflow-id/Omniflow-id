@@ -166,7 +166,6 @@ export default function StructuredData({
 			"@type": "Organization",
 			name: langContent.companyName,
 		},
-		datePublished: "2020-01-01",
 		dateModified: new Date().toISOString().split("T")[0],
 		screenshot:
 			"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
