@@ -27,7 +27,6 @@ export default function AssetManagementPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("assetManagement.cta.features.trial"),
 					},
 					featureList: [
 						t("assetManagement.features.tracking.title"),

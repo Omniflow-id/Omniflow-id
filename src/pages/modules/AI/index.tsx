@@ -27,7 +27,6 @@ export default function AIPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("ai.cta.features.trial"),
 					},
 					featureList: [
 						t("ai.features.predictive.title"),

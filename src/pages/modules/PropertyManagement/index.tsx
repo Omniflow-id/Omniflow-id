@@ -27,7 +27,6 @@ export default function PropertyManagementPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("propertyManagement.cta.features.trial"),
 					},
 					featureList: [
 						t("propertyManagement.features.listings.title"),

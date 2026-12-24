@@ -27,7 +27,6 @@ export default function SalesPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("sales.cta.features.trial"),
 					},
 					featureList: [
 						t("sales.features.pipeline.title"),

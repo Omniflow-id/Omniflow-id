@@ -32,7 +32,6 @@ export default function HRISPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("hris.cta.features.trial"),
 					},
 					featureList: [
 						t("hris.features.recruitment.title"),

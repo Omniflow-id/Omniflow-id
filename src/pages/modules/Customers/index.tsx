@@ -27,7 +27,6 @@ export default function CustomersPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("customers.cta.features.trial"),
 					},
 					featureList: [
 						t("customers.features.profiles.title"),

@@ -27,7 +27,6 @@ export default function ECFPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("ecf.cta.features.trial"),
 					},
 					featureList: [
 						t("ecf.features.projects.title"),
@@ -45,7 +44,7 @@ export default function ECFPage() {
 				<Features />
 				<ModuleDetails
 					moduleKey="ecf"
-					benefits={["transparency", "compliance", "speed", "reach"]}
+					benefits={["transparency", "compliance", "speed"]}
 					examples={["dashboard", "investor", "reports"]}
 				/>
 			</div>

@@ -27,7 +27,6 @@ export default function HabitatPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("habitat.cta.features.trial"),
 					},
 					featureList: [
 						t("habitat.features.members.title"),

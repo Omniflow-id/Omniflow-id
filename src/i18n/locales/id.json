@@ -748,7 +748,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -831,7 +830,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -994,7 +992,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -1252,7 +1249,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -1358,7 +1354,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -1445,7 +1440,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -1533,7 +1527,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Dukungan 24/7"
       },
@@ -1681,7 +1674,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free trial 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Support 24/7"
       },
@@ -1831,7 +1823,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free trial 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Support 24/7"
       },
@@ -1980,7 +1971,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free trial 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Support 24/7"
       },
@@ -2129,7 +2119,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Free trial 30 hari",
         "setup": "Tanpa biaya setup",
         "support": "Support 24/7"
       },
@@ -2514,7 +2503,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Pendampingan awal",
         "support": "Dukungan ahli AI 24/7"
       },
@@ -2663,7 +2651,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Setup cepat",
         "support": "Dukungan 24/7"
       },
@@ -2812,7 +2799,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Impor data mudah",
         "support": "Dukungan 24/7"
       },
@@ -2948,10 +2934,6 @@
         "title": "Pendanaan Lebih Cepat",
         "description": "Proses yang serba digital mempersingkat siklus pendanaan dibanding jalur konvensional."
       },
-      "reach": {
-        "title": "Jangkauan Investor",
-        "description": "Terhubung dengan jaringan investor terverifikasi yang tertarik pada proyek nyata."
-      },
       "support": "Dukungan 24/7"
     },
     "cta": {
@@ -2961,7 +2943,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Setup platform gratis",
         "setup": "Fitur KYC dan jejak audit",
         "support": "Dukungan khusus"
       },
@@ -3110,7 +3091,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Siap dipakai dalam hitungan menit",
         "support": "Dukungan 24/7"
       },
@@ -3259,7 +3239,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Onboarding mudah",
         "support": "Dukungan khusus"
       },
@@ -3408,7 +3387,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Setup cepat",
         "support": "Dukungan 24/7"
       },
@@ -3693,7 +3671,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Impor data cepat",
         "support": "Dukungan 24/7"
       },
@@ -3842,7 +3819,6 @@
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
-        "trial": "Uji coba gratis 30 hari",
         "setup": "Implementasi terpandu",
         "support": "Dukungan 24/7"
       },
