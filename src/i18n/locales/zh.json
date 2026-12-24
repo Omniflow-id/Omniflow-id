@@ -134,8 +134,7 @@
     "viewFeatures": "查看功能",
     "examples": "使用场景",
     "demoTitle": "讨论团队需求",
-    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。",
-    "customers": "客户体验"
+    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。"
   },
   "industriesPage": {
     "badge": "支持的行业",
@@ -739,16 +738,6 @@
         "description": "在员工档案中查找相关文件和任职记录。"
       }
     },
-    "testimonials": {
-      "title": "受全球人力资源领导者信赖",
-      "subtitle": "了解像您这样的组织如何通过我们的HRIS平台转型人力资源运营并取得显著成果。",
-      "badge": "客户成功案例",
-      "joinSuccess": {
-        "title": "加入我们的成功案例",
-        "description": "准备转型您的人力资源运营？预约个性化演示，看看我们的HRIS如何使您的组织受益。",
-        "scheduleDemo": "预约您的演示"
-      }
-    },
     "cta": {
       "title": "今天就转型您的人力资源运营",
       "subtitle": "加入数千家已经通过Omniflow HRIS现代化人力资源流程的公司。体验自动化、合规性和数据驱动洞察的力量。",
@@ -855,17 +844,6 @@
         "title": "自动化流程",
         "description": "自动更新库存、订单状态和客户通知。"
       }
-    },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名企业选择Omniflow电子商务来管理他们的在线商店运营。加入他们，看看我们的平台如何帮助您的业务转型。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其电子商务运营的公司。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "安排您的演示"
-      },
-      "scheduleDemo": "安排演示"
     },
     "cta": {
       "badge": "准备开始？",
@@ -1053,17 +1031,6 @@
         "description": "即时访问财务数据和可定制的报告，以支持更好的决策。",
         "stat": "洞察"
       }
-    },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名企业选择Omniflow会计来管理他们的财务运营。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其会计运营的公司。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "预约演示"
-      },
-      "scheduleDemo": "安排演示"
     },
     "cta": {
       "badge": "准备开始？",
@@ -1373,17 +1340,6 @@
         "stat": "灵活支付"
       }
     },
-    "testimonials": {
-      "badge": "我们的客户",
-      "title": "他们怎么说",
-      "subtitle": "知名零售商选择Omniflow POS来管理他们的运营。",
-      "joinSuccess": {
-        "title": "准备开始？",
-        "description": "加入数千家已通过Omniflow转型其POS运营的零售商。安排演示，看看我们的平台如何帮助您的业务。",
-        "scheduleDemo": "Jadwalkan Demo"
-      },
-      "scheduleDemo": "安排演示"
-    },
     "cta": {
       "badge": "准备开始？",
       "title": "准备开始？",
@@ -1518,30 +1474,6 @@
         "description": "通过移动响应式设计随时随地交付学习内容。",
         "stat": "灵活"
       }
-    },
-    "testimonials": {
-      "title": "我们的客户怎么说",
-      "subtitle": "值得信赖的组织选择Omniflow LMS来推动他们的学习计划。",
-      "items": [
-        {
-          "quote": "Omniflow LMS改变了我们的企业培训。评估工具非常强大，分析帮助我们有效跟踪员工进度。",
-          "author": "Sarah Johnson",
-          "role": "培训经理",
-          "company": "TechCorp Inc."
-        },
-        {
-          "quote": "批量上传功能为我们节省了无数时间。我们现在可以在几分钟而不是几天内创建全面的评估。",
-          "author": "Michael Chen",
-          "role": "教育总监",
-          "company": "Global Learning Academy"
-        },
-        {
-          "quote": "我们用过的最好的LMS。多租户架构允许我们从单一平台管理多个客户的培训。",
-          "author": "Lisa Wong",
-          "role": "首席执行官",
-          "company": "EduTech Solutions"
-        }
-      ]
     },
     "cta": {
       "badge": "准备转变您的学习？",
@@ -1916,42 +1848,6 @@
       "uptime": "稳定性保障",
       "support": "专家支持"
     },
-    "testimonials": {
-      "title": "销售团队负责人都在用",
-      "subtitle": "看看领先团队如何借助 Omniflow 加速增长。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 销售模块彻底改变了我们管理商机的方式。上线后，成交率明显提升。",
-          "author": "David Wilson",
-          "position": "销售总监",
-          "company": "Enterprise Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "现在我们对销售管道有了非常清晰的可视化。管理层能够依靠实时数据和预测更快做决策。",
-          "author": "Jessica Martinez",
-          "position": "销售副总裁",
-          "company": "Growth Accelerators",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "移动应用对外勤销售团队来说是个巨大提升。他们可以随时更新商机，邮件集成也非常顺畅。",
-          "author": "Robert Thompson",
-          "position": "销售经理",
-          "company": "Tech Innovations Ltd",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想加速销售增长？",
-        "description": "预约演示，看看 Omniflow 如何帮助您的销售组织升级。",
-        "scheduleDemo": "预约您的演示"
-      }
-    },
     "cta": {
       "title": "升级您的销售组织",
       "subtitle": "加入已经借助 Omniflow Sales 加速增长的团队。",
@@ -2108,42 +2004,6 @@
       "vendors": "活跃供应商",
       "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "采购负责人都在用",
-      "subtitle": "看看企业如何借助 Omniflow 降低成本并提升效率。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 采购模块让我们的采购流程清晰了很多。采购周期缩短，供应商协作也明显更顺畅。",
-          "author": "Lisa Anderson",
-          "position": "采购经理",
-          "company": "Supply Chain Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "供应商管理和合规功能帮助我们在控制成本的同时维持质量标准。RFQ 流程现在已经完全自动化。",
-          "author": "James Mitchell",
-          "position": "供应链总监",
-          "company": "Manufacturing Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "报告和分析让我们对支出有了更清晰的了解，也更容易识别节省空间。",
-          "author": "Patricia Brown",
-          "position": "采购总监",
-          "company": "Industrial Enterprises",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化采购流程？",
-        "description": "预约演示，看看我们如何帮助您降低采购成本。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "优化您的采购流程",
@@ -2302,42 +2162,6 @@
       "uptime": "稳定性保障",
       "support": "专家支持"
     },
-    "testimonials": {
-      "title": "资产管理团队都在用",
-      "subtitle": "看看企业如何提升资产利用率并降低维护成本。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 资产管理模块改变了我们跟踪和维护公司资产的方式。自动折旧计算为财务团队节省了大量时间。",
-          "author": "Thomas Wilson",
-          "position": "财务经理",
-          "company": "Industrial Solutions",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "维护排程和跟踪功能大幅降低了停机时间。运营团队现在对资产健康状态有了完整视图。",
-          "author": "Margaret Chen",
-          "position": "运营总监",
-          "company": "Manufacturing Excellence",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "报表能力让我们能更好地做长期资产规划。投入回报很明显，实施过程也很顺畅。",
-          "author": "Richard Thompson",
-          "position": "资产经理",
-          "company": "Enterprise Corp",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化资产管理？",
-        "description": "预约演示，体验更高效的资产管理方式。",
-        "scheduleDemo": "预约您的演示"
-      }
-    },
     "cta": {
       "title": "升级您的资产管理能力",
       "subtitle": "加入已经借助 Omniflow 提升资产效率的组织。",
@@ -2494,42 +2318,6 @@
       "organizations": "使用中的组织",
       "uptime": "稳定性保障",
       "support": "专家支持"
-    },
-    "testimonials": {
-      "title": "库存负责人都在用",
-      "subtitle": "看看企业如何借助 Omniflow 优化库存与仓库运营。",
-      "badge": "客户成功",
-      "items": [
-        {
-          "quote": "Omniflow 库存模块彻底提升了我们的仓库运营。实时跟踪和自动补货显著减少了缺货。",
-          "author": "Michael Torres",
-          "position": "仓库经理",
-          "company": "Distribution Hub Inc",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "多仓能力和库存预测彻底改变了我们的供应链管理。现在我们对所有地点都拥有完整可视化。",
-          "author": "Christina Williams",
-          "position": "物流总监",
-          "company": "Global Supply Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150"
-        },
-        {
-          "quote": "条码扫描和移动应用让盘点更快也更准确。团队效率提升非常明显。",
-          "author": "Kevin Anderson",
-          "position": "运营经理",
-          "company": "Retail Solutions Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
-        }
-      ],
-      "joinSuccess": {
-        "title": "想优化库存运营？",
-        "description": "预约演示，看看 Omniflow 如何让库存管理更高效。",
-        "scheduleDemo": "预约您的演示"
-      }
     },
     "cta": {
       "title": "升级您的库存运营",
@@ -2912,42 +2700,6 @@
       "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "客户的评价",
-      "subtitle": "全球各地的组织信任Omniflow AI驱动他们的智能运营。",
-      "items": [
-        {
-          "quote": "Omniflow AI reduced our manual forecasting time by 80%. Our team now focuses on strategy instead of spreadsheets.",
-          "author": "Budi Santoso",
-          "position": "Chief Data Officer",
-          "company": "TechCorp Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The recommendation engine boosted our cross-sell revenue by 35% within the first quarter.",
-          "author": "Sari Dewi",
-          "position": "VP of Product",
-          "company": "Nusantara Retail",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "AI-powered document processing cut our admin workload in half. Incredible ROI from day one.",
-          "author": "Ahmad Fauzi",
-          "position": "Operations Director",
-          "company": "Maju Bersama Group",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Transform with AI?",
-        "description": "Join thousands of organizations using Omniflow AI to build smarter businesses.",
-        "scheduleDemo": "Schedule a Demo"
-      }
-    },
     "cta": {
       "badge": "Get Started with AI",
       "title": "准备好释放AI的力量了吗？",
@@ -3104,42 +2856,6 @@
       "organizations": "Active Businesses",
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "预订业务的信赖之选",
-      "subtitle": "从酒店到诊所，企业依靠Omniflow预订引擎顺畅运营。",
-      "items": [
-        {
-          "quote": "Our reservation process went from chaotic spreadsheets to a fully automated system. Game changer.",
-          "author": "Dewi Rahayu",
-          "position": "General Manager",
-          "company": "Villa Harmonia Bali",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Patient scheduling has never been easier. No-shows dropped by 40% thanks to automated reminders.",
-          "author": "Dr. Rizal Hakim",
-          "position": "Clinic Director",
-          "company": "Klinik Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We manage 200+ room bookings daily. Omniflow handles it all effortlessly.",
-          "author": "Hendra Kurniawan",
-          "position": "Operations Manager",
-          "company": "CoWork Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Booking?",
-        "description": "Join thousands of businesses already using Omniflow Booking Engine.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Booking Smarter",
@@ -3298,42 +3014,6 @@
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
-    "testimonials": {
-      "badge": "Customer Success",
-      "title": "以客户为中心的企业信赖之选",
-      "subtitle": "各行业的企业依靠Omniflow Customers了解并扩大其客户群。",
-      "items": [
-        {
-          "quote": "We finally have a single source of truth for all customer data. Our team collaborates better than ever.",
-          "author": "Indah Permata",
-          "position": "Head of Customer Success",
-          "company": "Belanja.id",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Churn prediction alone saved us hundreds of accounts last quarter. Remarkable platform.",
-          "author": "Reza Pratama",
-          "position": "VP Growth",
-          "company": "SaaS Nusantara",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Our loyalty program runs on autopilot now. Customers love the rewards and we love the retention.",
-          "author": "Fitriani Sari",
-          "position": "Marketing Director",
-          "company": "Toko Rasa",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Know Your Customers Better?",
-        "description": "Join thousands of businesses building stronger customer relationships with Omniflow.",
-        "scheduleDemo": "Schedule a Demo"
-      }
-    },
     "cta": {
       "badge": "Build Better Relationships",
       "title": "准备好改变客户管理了吗？",
@@ -3490,42 +3170,6 @@
       "organizations": "Projects Funded",
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Success Stories",
-      "title": "运营商与投资者信赖Omniflow ECF",
-      "subtitle": "通过透明众筹筹集真实资本的真实企业。",
-      "items": [
-        {
-          "quote": "We raised our F&B expansion capital in 3 weeks. The transparency gave investors the confidence to commit.",
-          "author": "Andi Wijaya",
-          "position": "Founder & CEO",
-          "company": "Warung Nusantara Chain",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As an investor, the profit distribution dashboard gives me complete peace of mind about my returns.",
-          "author": "Lina Hartati",
-          "position": "Private Investor",
-          "company": "Individual Investor",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "KYC and document management built into the platform saved us months of compliance setup.",
-          "author": "Bagas Nugroho",
-          "position": "Operations Lead",
-          "company": "PropertyFund Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Launch Your Crowdfunding Campaign?",
-        "description": "Join operators and investors building transparent funding relationships with Omniflow ECF.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Start Fundraising",
@@ -3684,42 +3328,6 @@
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
-    "testimonials": {
-      "badge": "Organizer Success",
-      "title": "活动主办方的信赖之选",
-      "subtitle": "从企业会议到音乐节，主办方信赖Omniflow。",
-      "items": [
-        {
-          "quote": "We checked in 2,000 attendees in under 20 minutes. The QR system is incredibly fast and reliable.",
-          "author": "Maya Sari",
-          "position": "Event Director",
-          "company": "TechConf Jakarta",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Online ticket sales and automated WhatsApp reminders boosted our attendance rate by 25%.",
-          "author": "Dian Pratiwi",
-          "position": "Event Manager",
-          "company": "Festival Budaya Nasional",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Post-event analytics help us plan better every time. Revenue grew 40% after switching to Omniflow.",
-          "author": "Rizki Aditya",
-          "position": "CEO",
-          "company": "EduSeminar Indonesia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Run Better Events?",
-        "description": "Join thousands of organizers using Omniflow to manage events of all sizes.",
-        "scheduleDemo": "Schedule a Demo"
-      }
-    },
     "cta": {
       "badge": "Start Selling Tickets",
       "title": "准备好改变您的活动了吗？",
@@ -3877,42 +3485,6 @@
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
-    "testimonials": {
-      "badge": "Community Success",
-      "title": "社区喜爱Omniflow Habitat",
-      "subtitle": "居民和管理者都享受数字化社区管理的便利。",
-      "items": [
-        {
-          "quote": "Bill collection improved from 65% to 96% after switching to digital billing. Residents pay on time now.",
-          "author": "Pak Surya",
-          "position": "Estate Manager",
-          "company": "Perumahan Griya Asri",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "As a resident, I love booking facilities from my phone without going to the management office.",
-          "author": "Nita Anggraini",
-          "position": "Resident",
-          "company": "Apartemen Green Park",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Visitor management alone has made our security team 3x more efficient. Great system.",
-          "author": "Bp. Harianto",
-          "position": "Security Coordinator",
-          "company": "Cluster Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Your Community?",
-        "description": "Join thousands of communities already running on Omniflow Habitat.",
-        "scheduleDemo": "Schedule a Demo"
-      }
-    },
     "cta": {
       "badge": "Manage Smarter",
       "title": "准备好数字化您的社区了吗？",
@@ -4069,42 +3641,6 @@
       "organizations": "Support Teams",
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Support Success",
-      "title": "支持团队喜爱Omniflow Helpdesk",
-      "subtitle": "从初创公司到企业，支持团队信赖Omniflow管理客户关系。",
-      "items": [
-        {
-          "quote": "Our average response time dropped from 4 hours to under 30 minutes after implementing Omniflow Helpdesk.",
-          "author": "Rina Kurniasih",
-          "position": "Head of Customer Support",
-          "company": "Logistik Cepat",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "The knowledge base alone deflected 35% of our tickets. Our team can now focus on complex cases.",
-          "author": "Tono Susilo",
-          "position": "Support Manager",
-          "company": "Fintech Andalan",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "SLA management and escalation alerts ensure we never miss a critical customer commitment.",
-          "author": "Siti Nurhaliza",
-          "position": "VP Customer Experience",
-          "company": "E-Commerce Maju",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Deliver World-Class Support?",
-        "description": "Join thousands of support teams using Omniflow Helpdesk to delight customers.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Upgrade Your Support",
@@ -4399,42 +3935,6 @@
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
-    "testimonials": {
-      "badge": "Property Success",
-      "title": "物业经理信赖Omniflow PMS",
-      "subtitle": "从住宅到商业物业，经理依靠Omniflow高效运营。",
-      "items": [
-        {
-          "quote": "Managing 200+ units used to require 3 full-time admin staff. Now 1 person handles it all with Omniflow.",
-          "author": "Bp. Kusuma",
-          "position": "Property Manager",
-          "company": "Properti Sejahtera",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Rent collection rate went from 78% to 97% after implementing online payments and auto reminders.",
-          "author": "Ibu Lastri",
-          "position": "Landlord",
-          "company": "Kost Harmoni",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Maintenance request tracking gave us full visibility. Tenants see updates in real-time now.",
-          "author": "Farid Setiawan",
-          "position": "Facilities Director",
-          "company": "Gedung Komersial Utama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Modernize Property Management?",
-        "description": "Join thousands of property managers running efficiently on Omniflow PMS.",
-        "scheduleDemo": "Schedule a Demo"
-      }
-    },
     "cta": {
       "badge": "Manage Properties Smarter",
       "title": "准备好改变您的物业运营了吗？",
@@ -4591,42 +4091,6 @@
       "organizations": "Healthcare Providers",
       "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
-    },
-    "testimonials": {
-      "badge": "Healthcare Success",
-      "title": "医疗机构信赖SIMKlinik",
-      "subtitle": "印度尼西亚各地的诊所和医院依靠Omniflow SIMKlinik进行日常运营。",
-      "items": [
-        {
-          "quote": "Patient waiting time dropped by 50% after implementing the digital queue and appointment system.",
-          "author": "dr. Bambang Suryadi",
-          "position": "Medical Director",
-          "company": "Klinik Sehat Bersama",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "We eliminated paper records entirely. Doctors can access complete patient history in seconds.",
-          "author": "dr. Aisyah Putri",
-          "position": "Chief of Medicine",
-          "company": "RS Harapan Mulia",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1494790108755-2616b612b1c0?auto=format&fit=crop&q=80&w=100"
-        },
-        {
-          "quote": "Pharmacy inventory management alone saved us from stock-outs and overstock simultaneously.",
-          "author": "Apoteker Sari",
-          "position": "Head Pharmacist",
-          "company": "Apotek Sehat Prima",
-          "rating": 5,
-          "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
-        }
-      ],
-      "joinSuccess": {
-        "title": "Ready to Digitize Your Clinic?",
-        "description": "Join hundreds of healthcare providers running on Omniflow SIMKlinik.",
-        "scheduleDemo": "Schedule a Demo"
-      }
     },
     "cta": {
       "badge": "Digitize Your Clinic",
@@ -4796,21 +4260,6 @@
         {
           "q": "所有合作伙伴都能使用贴牌吗？",
           "a": "贴牌面向 Gold 级经销商合作伙伴（5 个以上模块）。详情请联系我们。"
-        }
-      ]
-    },
-    "testimonials": {
-      "title": "合作伙伴怎么说",
-      "items": [
-        {
-          "quote": "我是一名 IT 顾问，经常有人向我咨询 ERP 方案。以前因为手上没有产品，我只能拒绝。现在我直接把他们推荐给 Omniflow，剩下的都由他们处理。",
-          "name": "Hendra Gunawan",
-          "role": "IT 顾问，2024 年起成为合作伙伴"
-        },
-        {
-          "quote": "Omniflow 贴牌改变了我们的业务。我们用自己的品牌、自己的定价销售 ERP，所有技术后端都由 Omniflow 团队负责。",
-          "name": "Mira Andini",
-          "role": "软件公司 CEO，贴牌合作伙伴"
         }
       ]
     },

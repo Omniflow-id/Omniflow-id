@@ -11,7 +11,6 @@ export default function AffiliatePage() {
   const benefits = t("affiliate.benefits.items", { returnObjects: true }) as Array<{ icon: string; title: string; desc: string }>;
   const steps = t("affiliate.steps.items", { returnObjects: true }) as Array<{ step: string; title: string; desc: string }>;
   const faq = t("affiliate.faq.items", { returnObjects: true }) as Array<{ q: string; a: string }>;
-  const testimonials = t("affiliate.testimonials.items", { returnObjects: true }) as Array<{ quote: string; name: string; role: string }>;
 
   const iconMap: Record<string, React.ReactNode> = {
     TrendingUp: <TrendingUp className="w-6 h-6 text-blue-600" />,
@@ -245,31 +244,6 @@ export default function AffiliatePage() {
                   </summary>
                   <p className="mt-3 text-slate-600 text-sm leading-relaxed">{item.a}</p>
                 </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Testimonials ── */}
-        <section className="section-enterprise">
-          <div className="container-enterprise">
-            <div className="text-center mb-12">
-              <h2 className="text-enterprise-primary text-3xl lg:text-4xl font-bold mb-4">{t("affiliate.testimonials.title")}</h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {Array.isArray(testimonials) && testimonials.map((tItem) => (
-                <div key={tItem.name} className="card-enterprise p-6">
-                  <div className="flex gap-1 mb-4">
-                    {Array.from({ length: 5 }, (_, i) => i + 1).map((star) => (
-                      <Star key={star} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-slate-600 italic mb-4">"{tItem.quote}"</p>
-                  <div>
-                    <div className="font-semibold text-slate-900">{tItem.name}</div>
-                    <div className="text-sm text-slate-500">{tItem.role}</div>
-                  </div>
-                </div>
               ))}
             </div>
           </div>
