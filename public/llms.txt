@@ -2,7 +2,7 @@
 
 ## About
 
-Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designed to streamline business operations, boost productivity, and accelerate growth for organizations of all sizes. The company was founded in 2020 and is based in Jakarta, Indonesia.
+Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designed to streamline business operations, boost productivity, and accelerate growth for organizations of all sizes. The company was founded on December 4, 2024 and is based in Jakarta, Indonesia.
 
 ## Products & Services
 
@@ -61,7 +61,7 @@ Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designe
    - [Multi payment gateway integration](https://omniflow.id/en/modules/payment-gateway) with Midtrans
    - [Various payment methods](https://omniflow.id/en/modules/payment-gateway): Virtual Account, QRIS, Credit Card, E-Wallet
    - [Real-time transaction notifications](https://omniflow.id/en/modules/payment-gateway) via webhook
-   - [Secure payment processing](https://omniflow.id/en/modules/payment-gateway) with PCI DSS compliance
+   - [Secure payment processing](https://omniflow.id/en/modules/payment-gateway) with sensitive data encryption and automatic fraud detection
    - [Payment analytics](https://omniflow.id/en/modules/payment-gateway) and reporting
    - [Ready for e-commerce](https://omniflow.id/en/modules/payment-gateway) and online selling
 
@@ -81,7 +81,6 @@ Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designe
 - **Deployment**: Web browser, iOS, Android
 - **Architecture**: Microservices with [Redis caching](https://omniflow.id/en/modules/xrm)
 - **Database**: Scalable enterprise-grade database
-- **Compliance**: GDPR
 
 ## Contact Information
 
