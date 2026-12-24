@@ -4,7 +4,13 @@ import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import { calculatePayslip } from "../../lib/tools/payslip";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
-import { ToolForm, ToolPage, ToolWorkspace } from "./ToolLayout";
+import {
+	RupiahInput,
+	ToolForm,
+	ToolPage,
+	ToolPeek,
+	ToolWorkspace,
+} from "./ToolLayout";
 
 interface RowInput {
 	id: string;
@@ -83,6 +89,19 @@ export default function PayslipGeneratorPage() {
 		}
 	};
 
+	const clearExample = () => {
+		setCompanyName("");
+		setCompanyAddress("");
+		setPeriod("");
+		setEmployeeName("");
+		setEmployeeRole("");
+		setEmployeeId("");
+		const clearAmounts = (rows: RowInput[]) =>
+			rows.map((row) => ({ ...row, amountRaw: "" }));
+		setEarnings(clearAmounts);
+		setDeductions(clearAmounts);
+	};
+
 	const removeRow = (kind: "earnings" | "deductions", id: string) => {
 		const updater = (prev: RowInput[]) => prev.filter((row) => row.id !== id);
 		if (kind === "earnings") {
@@ -123,13 +142,7 @@ export default function PayslipGeneratorPage() {
 				path="/id/tools/slip-gaji-online"
 				title="Slip Gaji Online Gratis"
 				printable
-				intro={
-					<>
-						Susun slip gaji profesional dengan rincian pendapatan dan potongan
-						otomatis. Tekan <strong>Cetak / Simpan PDF</strong> untuk mengunduh
-						dokumen bersih tanpa header situs.
-					</>
-				}
+				intro="Isi data karyawan, pendapatan, dan potongan. Total dihitung otomatis, lalu slip bisa dicetak atau disimpan sebagai PDF."
 				promo={{
 					title: "Ingin slip gaji terkirim otomatis tiap bulan?",
 					text: "Omniflow HRIS menghitung absensi, lembur, dan potongan secara terintegrasi sehingga tim HR tidak perlu menyusun slip manual.",
@@ -137,7 +150,7 @@ export default function PayslipGeneratorPage() {
 			>
 				<ToolWorkspace>
 					{/* Form panel */}
-					<ToolForm printable>
+					<ToolForm printable onClear={clearExample}>
 						<section>
 							<h2>Identitas & Periode</h2>
 							<div className="tool-fields">
@@ -230,7 +243,10 @@ export default function PayslipGeneratorPage() {
 							</div>
 							<div className="mt-3 space-y-2">
 								{earnings.map((row) => (
-									<div key={row.id} className="flex items-center gap-2">
+									<div
+										key={row.id}
+										className="flex items-center gap-1.5 sm:gap-2"
+									>
 										<input
 											type="text"
 											aria-label="Nama pendapatan"
@@ -238,22 +254,16 @@ export default function PayslipGeneratorPage() {
 											onChange={(e) =>
 												updateRow("earnings", row.id, "label", e.target.value)
 											}
-											className="tool-input !mt-0"
+											className="tool-input !mt-0 max-sm:!px-2"
 										/>
-										<input
-											type="text"
-											inputMode="numeric"
+										<RupiahInput
 											aria-label="Nominal pendapatan"
 											value={row.amountRaw}
-											onChange={(e) =>
-												updateRow(
-													"earnings",
-													row.id,
-													"amountRaw",
-													e.target.value
-												)
+											onChange={(value) =>
+												updateRow("earnings", row.id, "amountRaw", value)
 											}
-											className="tool-input !mt-0 !w-28 sm:!w-32 shrink-0 text-right"
+											placeholder="0"
+											className="!mt-0 !w-28 max-sm:!px-2 sm:!w-32 shrink-0 text-right"
 										/>
 										<button
 											type="button"
@@ -282,7 +292,10 @@ export default function PayslipGeneratorPage() {
 							</div>
 							<div className="mt-3 space-y-2">
 								{deductions.map((row) => (
-									<div key={row.id} className="flex items-center gap-2">
+									<div
+										key={row.id}
+										className="flex items-center gap-1.5 sm:gap-2"
+									>
 										<input
 											type="text"
 											aria-label="Nama potongan"
@@ -290,22 +303,16 @@ export default function PayslipGeneratorPage() {
 											onChange={(e) =>
 												updateRow("deductions", row.id, "label", e.target.value)
 											}
-											className="tool-input !mt-0"
+											className="tool-input !mt-0 max-sm:!px-2"
 										/>
-										<input
-											type="text"
-											inputMode="numeric"
+										<RupiahInput
 											aria-label="Nominal potongan"
 											value={row.amountRaw}
-											onChange={(e) =>
-												updateRow(
-													"deductions",
-													row.id,
-													"amountRaw",
-													e.target.value
-												)
+											onChange={(value) =>
+												updateRow("deductions", row.id, "amountRaw", value)
 											}
-											className="tool-input !mt-0 !w-28 sm:!w-32 shrink-0 text-right"
+											placeholder="0"
+											className="!mt-0 !w-28 max-sm:!px-2 sm:!w-32 shrink-0 text-right"
 										/>
 										<button
 											type="button"
@@ -338,7 +345,16 @@ export default function PayslipGeneratorPage() {
 					</ToolForm>
 
 					{/* Live printable preview */}
-					<div className="tool-result">
+					<div className="tool-result" id="hasil">
+						<ToolPeek
+							label="Gaji bersih"
+							value={
+								calculation.status === "invalid"
+									? "Periksa isian"
+									: formatIdr(calculation.netPay)
+							}
+							action="Lihat slip"
+						/>
 						{calculation.status === "invalid" && (
 							<div className="tool-note tool-note-error !mt-0 mb-3 print:hidden">
 								{calculation.message}

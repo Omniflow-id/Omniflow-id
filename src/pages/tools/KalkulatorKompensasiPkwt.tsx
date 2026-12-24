@@ -13,6 +13,8 @@ import {
 } from "../../lib/tools/pkwt";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
+	RupiahInput,
+	ToolDisclosure,
 	ToolFaq,
 	ToolForm,
 	ToolPage,
@@ -75,19 +77,19 @@ function PeriodResultCard({
 		<div className="rounded-md border border-slate-200 bg-white px-3 pt-3 pb-1">
 			<div className="flex flex-wrap items-baseline justify-between gap-2">
 				<p className="font-semibold text-slate-900">{item.label}</p>
-				<p className="text-xs text-slate-500">
+				<p className="tool-fineprint">
 					{formatTanggalIndonesia(item.mulai)} s.d.{" "}
 					{formatTanggalIndonesia(item.berakhirDihitung)}
 				</p>
 			</div>
 			{item.jedaHari > 0 && (
-				<p className="mt-2 text-xs text-amber-700">
+				<p className="mt-2 text-[0.8125rem] text-amber-800">
 					Ada jeda {item.jedaHari} hari; UU 27/2026 tidak mengatur pembaruan
 					setelah jeda.
 				</p>
 			)}
 			{dipotong && (
-				<p className="mt-2 text-xs text-slate-500">
+				<p className="tool-fineprint mt-2">
 					Dihitung sampai tanggal berakhir sebenarnya (rencana:{" "}
 					{formatTanggalIndonesia(item.berakhirRencana)}).
 				</p>
@@ -106,9 +108,7 @@ function PeriodResultCard({
 				{!tka && (
 					<div>
 						<dt>Rumus</dt>
-						<dd className="text-right font-mono text-xs text-slate-700">
-							{item.rumus}
-						</dd>
+						<dd className="text-sm">{item.rumus}</dd>
 					</div>
 				)}
 				<div>
@@ -121,20 +121,23 @@ function PeriodResultCard({
 				</div>
 			</dl>
 			{!tka && item.kurangDariSebulan && (
-				<p className="mt-2 text-xs text-slate-600">
+				<p className="tool-fineprint mt-2">
 					Rp0 karena masa kerja kurang dari 1 bulan (PP 35/2021 Pasal 15 ayat
 					3).
 				</p>
 			)}
 			{!tka && usahaMikroKecil && !item.kurangDariSebulan && (
-				<p className="mt-2 text-xs text-slate-600">
+				<p className="tool-fineprint mt-2">
 					Angka acuan rumus; besaran untuk usaha mikro dan kecil sesuai
 					kesepakatan (PP 35/2021 Pasal 16 ayat 6).
 				</p>
 			)}
-			<p className="mt-3 text-xs text-slate-600">
-				Pemberitahuan tertulis perpanjangan paling lambat{" "}
-				{formatTanggalIndonesia(item.batasPemberitahuan)}.
+			<p className="tool-fineprint my-2">
+				Bila diperpanjang, beri tahu karyawan secara tertulis paling lambat{" "}
+				{formatTanggalIndonesia(item.batasPemberitahuan)}.{" "}
+				<Link to="/id/tools/surat-perpanjangan-kontrak" className="tool-link">
+					Buat suratnya
+				</Link>
 			</p>
 		</div>
 	);
@@ -244,7 +247,7 @@ export default function KalkulatorKompensasiPkwtPage() {
 				path="/id/tools/kalkulator-kompensasi-pkwt"
 				title="Kalkulator Kompensasi PKWT"
 				basis="UU 27/2026 dan PP 35/2021"
-				intro="Hitung uang kompensasi karyawan kontrak untuk setiap periode PKWT dan perpanjangannya, lalu cek apakah susunan kontrak melewati batas 2 tahun dan 2 kali perpanjangan."
+				intro="Isi tanggal dan upah tiap periode kontrak. Uang kompensasi langsung terhitung, dan kontrak yang melewati batas 2 tahun atau 2 kali perpanjangan ditandai."
 				promo={{
 					title: "Pantau tanggal kontrak di satu tempat",
 					text: "Di Omniflow HRIS, tanggal kontrak dan perpanjangan karyawan tersimpan bersama data payroll.",
@@ -355,18 +358,13 @@ export default function KalkulatorKompensasiPkwtPage() {
 														? "Upah per bulan (Rp)"
 														: "Upah pokok per bulan (Rp)"}
 												</label>
-												<input
+												<RupiahInput
 													id={`upah-${period.id}`}
-													type="text"
-													inputMode="numeric"
 													value={period.upahPokok}
-													onChange={(e) =>
-														updatePeriod(period.id, {
-															upahPokok: e.target.value,
-														})
+													onChange={(upahPokok) =>
+														updatePeriod(period.id, { upahPokok })
 													}
 													placeholder="Contoh: 5.000.000"
-													className="tool-input"
 												/>
 												<FieldError
 													message={fieldError(errors, `${prefix}.upahPokok`)}
@@ -382,18 +380,13 @@ export default function KalkulatorKompensasiPkwtPage() {
 															? "Tunjangan tetap per bulan (Rp)"
 															: "Tunjangan tidak tetap per bulan (Rp)"}
 													</label>
-													<input
+													<RupiahInput
 														id={`tunjangan-${period.id}`}
-														type="text"
-														inputMode="numeric"
 														value={period.tunjangan}
-														onChange={(e) =>
-															updatePeriod(period.id, {
-																tunjangan: e.target.value,
-															})
+														onChange={(tunjangan) =>
+															updatePeriod(period.id, { tunjangan })
 														}
 														placeholder="Isi 0 jika tidak ada"
-														className="tool-input"
 													/>
 													{period.jenisUpah ===
 														"pokok-tunjangan-tidak-tetap" && (
@@ -471,17 +464,58 @@ export default function KalkulatorKompensasiPkwtPage() {
 
 					<ToolResult
 						title="Total uang kompensasi"
+						peek={
+							result.status === "invalid"
+								? "Periksa isian"
+								: result.tka || result.total === null
+									? "Tidak berlaku"
+									: formatIdr(result.total)
+						}
+						explain={{
+							title: "Cara menghitung uang kompensasi PKWT",
+							content: (
+								<>
+									<p>
+										<strong>Masa kerja (bulan) ÷ 12 × 1 bulan upah</strong>,
+										dihitung untuk tiap periode kontrak dan dibayar saat periode
+										itu berakhir. Masa kerja paling sedikit 1 bulan.
+									</p>
+									<h3>Upah yang dipakai</h3>
+									<ul className="tool-list">
+										<li>
+											Ada tunjangan tetap: upah pokok ditambah tunjangan tetap.
+										</li>
+										<li>Hanya ada tunjangan tidak tetap: upah pokok saja.</li>
+										<li>Upah tidak dipecah ke komponen: seluruh upah.</li>
+									</ul>
+									<h3>Bulan yang tidak genap</h3>
+									<p>
+										Sisa hari dihitung sebagai pecahan dari panjang bulan itu.
+									</p>
+								</>
+							),
+						}}
 						legal={
 							<>
-								<p className="font-semibold text-slate-700">Dasar hukum</p>
-								<p className="mt-1">
+								<p>
 									UU 27/2026 tentang Pelindungan Ketenagakerjaan Pasal 82, 88,
 									90, dan 310; PP 35/2021 Pasal 15 sampai 17.
 								</p>
-								<p className="mt-2">
+								<p>
 									Tanggal data: 20 Desember 2026. Rumus dapat berubah saat
 									peraturan pemerintah pelaksana UU 27/2026 terbit, paling
 									lambat 28 Oktober 2027 (Pasal 312).
+								</p>
+								<p>
+									Perubahan pasal PKWT lainnya, seperti pencatatan kontrak dan
+									larangan masa percobaan, dirangkum di artikel{" "}
+									<Link
+										to="/id/blog/aturan-pkwt-uu-27-2026"
+										className="tool-link"
+									>
+										aturan PKWT terbaru UU 27/2026
+									</Link>
+									.
 								</p>
 							</>
 						}
@@ -556,72 +590,44 @@ export default function KalkulatorKompensasiPkwtPage() {
 					</ToolResult>
 				</ToolWorkspace>
 
-				<section className="tool-section">
-					<h2>Cara menghitung uang kompensasi PKWT</h2>
-					<div className="tool-cells md:grid-cols-3">
-						<p className="tool-cell">
-							Uang kompensasi dibayar saat PKWT berakhir, untuk setiap periode
-							kontrak termasuk periode sebelum perpanjangan. Rumusnya{" "}
-							<strong>masa kerja (bulan) ÷ 12 × 1 bulan upah</strong>, dengan
-							masa kerja paling sedikit 1 bulan (PP 35/2021 Pasal 15 dan 16).
-						</p>
-						<p className="tool-cell">
-							Dasar upah adalah upah pokok ditambah tunjangan tetap. Bila upah
-							terdiri dari upah pokok dan tunjangan tidak tetap, dasarnya upah
-							pokok saja. Bila upah tidak dipecah ke komponen, dasarnya seluruh
-							upah. Kalkulator ini menghitung bulan yang tidak genap sebagai
-							pecahan hari terhadap panjang bulan itu.
-						</p>
-						<p className="tool-cell">
-							Pasal PKWT lain yang berubah, seperti pencatatan kontrak dan
-							larangan masa percobaan, dirangkum di artikel{" "}
-							<Link to="/id/blog/aturan-pkwt-uu-27-2026" className="tool-link">
-								aturan PKWT terbaru UU 27/2026
-							</Link>
-							. Untuk pemberitahuan perpanjangan 7 hari sebelum kontrak
-							berakhir, pakai{" "}
-							<Link
-								to="/id/tools/surat-perpanjangan-kontrak"
-								className="tool-link"
-							>
-								generator surat perpanjangan kontrak kerja
-							</Link>
-							.
-						</p>
-					</div>
-				</section>
-				<section className="tool-section">
-					<h2>Batas waktu PKWT: UU 27/2026 dan PP 35/2021</h2>
-					<div className="tool-panel mt-3 overflow-x-auto">
-						<table className="tool-table min-w-[480px]">
-							<thead>
-								<tr>
-									<th>Ketentuan</th>
-									<th>UU 27/2026 Pasal 82</th>
-									<th>PP 35/2021</th>
-								</tr>
-							</thead>
-							<tbody>
-								<tr>
-									<td>Kontrak awal</td>
-									<td>Paling lama 2 tahun</td>
-									<td rowSpan={2}>
-										Total paling lama 5 tahun termasuk perpanjangan
-									</td>
-								</tr>
-								<tr>
-									<td>Perpanjangan</td>
-									<td>2 kali, masing-masing paling lama 1 tahun</td>
-								</tr>
-								<tr>
-									<td>Total</td>
-									<td>4 tahun</td>
-									<td>5 tahun</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-				</section>
+				<div className="tool-section tool-disclosures">
+					<ToolDisclosure
+						title={"Batas waktu PKWT: UU\u00a027/2026 dan PP\u00a035/2021"}
+					>
+						<div className="tool-panel overflow-hidden">
+							<table className="tool-table tool-table-fit">
+								<thead>
+									<tr>
+										<th scope="col">Ketentuan</th>
+										<th scope="col">UU 27/2026 Pasal 82</th>
+										<th scope="col">PP 35/2021</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>Kontrak awal</td>
+										<td>Paling lama 2 tahun</td>
+										<td rowSpan={2}>
+											Total paling lama 5 tahun termasuk perpanjangan
+										</td>
+									</tr>
+									<tr>
+										<td>Perpanjangan</td>
+										<td className="!text-left !font-normal !whitespace-normal !text-inherit">
+											2 kali, masing-masing paling lama 1 tahun
+										</td>
+									</tr>
+									<tr>
+										<td>Total</td>
+										<td>4 tahun</td>
+										<td>5 tahun</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</ToolDisclosure>
+				</div>
+
 				<ToolFaq
 					id="pkwt-faq"
 					title="Pertanyaan umum"
@@ -667,10 +673,9 @@ export default function KalkulatorKompensasiPkwtPage() {
 					]}
 				/>
 
-				<p className="mt-2 text-xs text-slate-500">
-					Kalkulator ini memberi estimasi informasional, bukan nasihat hukum.
-					Ketentuan perjanjian kerja yang lebih menguntungkan pekerja tetap
-					berlaku.
+				<p className="tool-fineprint mt-4">
+					Hasil ini estimasi, bukan nasihat hukum. Perjanjian kerja yang lebih
+					menguntungkan pekerja tetap berlaku.
 				</p>
 			</ToolPage>
 		</>

@@ -12,6 +12,8 @@ import {
 } from "../../lib/tools/lembur";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
+	RupiahInput,
+	ToolDisclosure,
 	ToolFaq,
 	ToolForm,
 	ToolPage,
@@ -23,7 +25,7 @@ const ROUTE = "/id/tools/kalkulator-lembur";
 
 const JENIS_HARI_LABEL: Record<JenisHariLembur, string> = {
 	"hari-kerja": "Hari kerja",
-	"hari-libur": "Hari istirahat mingguan atau libur resmi",
+	"hari-libur": "Hari istirahat atau libur resmi",
 	"libur-hari-terpendek": "Libur resmi di hari kerja terpendek",
 };
 
@@ -90,14 +92,11 @@ function RupiahField({
 			<label htmlFor={id} className="tool-label">
 				{label}
 			</label>
-			<input
+			<RupiahInput
 				id={id}
-				type="text"
-				inputMode="numeric"
 				value={value}
-				onChange={(event) => onChange(event.target.value)}
+				onChange={onChange}
 				placeholder={placeholder}
-				className="tool-input"
 			/>
 			{hint && <p className="tool-hint">{hint}</p>}
 			<FieldError errors={errors} field={field} />
@@ -204,7 +203,7 @@ export default function KalkulatorLemburPage() {
 				path={ROUTE}
 				title="Kalkulator Lembur"
 				basis="UU 27/2026 Pasal 116 dan 125"
-				intro="Hitung upah lembur karyawan per jam, di hari kerja maupun di hari istirahat dan hari libur resmi. Isi upah sebulan, lalu tambahkan jam lembur untuk setiap jenis hari."
+				intro="Isi upah sebulan, lalu jam lembur di hari kerja, hari istirahat, atau libur resmi. Upah lembur langsung terhitung."
 			>
 				<ToolWorkspace>
 					<ToolForm>
@@ -265,10 +264,10 @@ export default function KalkulatorLemburPage() {
 										/>
 										<RupiahField
 											id="tunjangan-tidak-tetap-lembur"
-											label="Tunjangan tidak tetap per bulan (Rp)"
+											label="Tunjangan tidak tetap (Rp, opsional)"
 											value={tunjanganTidakTetap}
 											onChange={setTunjanganTidakTetap}
-											hint="Tidak masuk dasar perhitungan, hanya untuk cek batas 75%."
+											hint="Per bulan. Tidak menambah upah lembur, hanya untuk mengecek batas 75%."
 											errors={errors}
 											field="tunjanganTidakTetap"
 										/>
@@ -314,9 +313,9 @@ export default function KalkulatorLemburPage() {
 
 						<section aria-labelledby="jam-lembur">
 							<h2 id="jam-lembur">Jam lembur</h2>
-							<p className="mt-1 text-sm text-slate-500">
-								Satu baris untuk setiap pola lembur, misalnya 3 jam di hari
-								kerja selama 4 hari.
+							<p className="mt-1 text-sm text-slate-600">
+								Contoh: 3 jam di hari kerja selama 4 hari. Tambah lembur bila
+								jenis hari atau jamnya beda.
 							</p>
 							<div className="mt-3 space-y-3">
 								{baris.map((b, index) => {
@@ -436,17 +435,54 @@ export default function KalkulatorLemburPage() {
 
 					<ToolResult
 						title="Total upah lembur"
+						peek={
+							result.status === "invalid"
+								? "Periksa isian"
+								: formatIdr(result.total ?? 0)
+						}
+						explain={{
+							title: "Cara hitung lembur per jam",
+							content: (
+								<>
+									<ol className="tool-list">
+										<li>Upah sejam = (upah pokok + tunjangan tetap) ÷ 173.</li>
+										<li>
+											Di hari kerja, jam pertama dibayar 1,5 kali upah sejam.
+										</li>
+										<li>Jam berikutnya dibayar 2 kali upah sejam.</li>
+									</ol>
+									<p>
+										Contoh: upah pokok Rp5.000.000 dan tunjangan tetap
+										Rp190.000. Upah sejam Rp5.190.000 ÷ 173 = Rp30.000. Lembur 3
+										jam di hari kerja = (1 × 1,5 + 2 × 2) × Rp30.000 =
+										Rp165.000.
+									</p>
+									<p>
+										Lembur di hari kerja paling lama 4 jam sehari dan 18 jam
+										seminggu. Perlu persetujuan pekerja dan perintah tertulis
+										atau lewat media digital.
+									</p>
+								</>
+							),
+						}}
 						legal={
 							<>
-								<p className="font-semibold text-slate-700">Dasar hukum</p>
-								<p className="mt-1">
-									UU 27/2026 Pasal 115 dan 116 untuk lembur di hari kerja, dan
-									Pasal 125 ayat 3 sampai 5 untuk hari istirahat mingguan dan
-									hari libur resmi. Upah harian dan satuan hasil memakai PP
-									35/2021 Pasal 33, yang tetap berlaku selama tidak bertentangan
-									(UU 27/2026 Pasal 310).
-								</p>
-								<p className="mt-2">
+								<ul className="tool-list">
+									<li>
+										Hari kerja: UU 27/2026 Pasal 115 dan 116. Pembagi 173 ada di
+										Pasal 116 ayat 3 dan Pasal 125 ayat 5.
+									</li>
+									<li>
+										Hari istirahat mingguan dan libur resmi: UU 27/2026 Pasal
+										125 ayat 3 sampai 5.
+									</li>
+									<li>
+										Upah harian dan satuan hasil: PP 35/2021 Pasal 33, yang
+										tetap berlaku selama tidak bertentangan (UU 27/2026 Pasal
+										310).
+									</li>
+								</ul>
+								<p>
 									Tanggal data: 24 Desember 2026. Rumus dapat berubah saat
 									peraturan pemerintah tentang waktu kerja lembur terbit (Pasal
 									116 ayat 5).
@@ -472,7 +508,7 @@ export default function KalkulatorLemburPage() {
 										<dt>
 											Upah sebulan
 											{result.upahSebulanMemakaiUpahMinimum && (
-												<span className="mt-0.5 block text-xs text-slate-500">
+												<span className="tool-detail">
 													Memakai upah minimum
 												</span>
 											)}
@@ -482,9 +518,7 @@ export default function KalkulatorLemburPage() {
 									<div>
 										<dt>
 											Upah sejam
-											<span className="mt-0.5 block text-xs text-slate-500">
-												Upah sebulan ÷ 173
-											</span>
+											<span className="tool-detail">Upah sebulan ÷ 173</span>
 										</dt>
 										<dd>{formatIdr(result.upahSejam)}</dd>
 									</div>
@@ -493,7 +527,7 @@ export default function KalkulatorLemburPage() {
 											<dt>
 												Lembur {b.index + 1}:{" "}
 												{JENIS_HARI_LABEL[b.jenisHari].toLowerCase()}
-												<span className="mt-0.5 block text-xs text-slate-500">
+												<span className="tool-detail">
 													({b.rincian}) × {b.jumlahHari} hari
 												</span>
 											</dt>
@@ -519,79 +553,55 @@ export default function KalkulatorLemburPage() {
 								{result.dasar75Persen !== null && (
 									<p className="tool-note">
 										Upah pokok dan tunjangan tetap kurang dari 75% upah
-										keseluruhan. PP 35/2021 Pasal 32 ayat 4 memakai 75% upah
-										keseluruhan ({formatIdr(result.dasar75Persen)}) sebagai
-										dasar. UU 27/2026 Pasal 116 ayat 3 dan Pasal 125 ayat 5
-										menyebut upah pokok dan tunjangan tetap. Total di atas
-										memakai rumus UU 27/2026.
+										keseluruhan. Total di atas memakai rumus UU 27/2026, yaitu
+										upah pokok dan tunjangan tetap. PP 35/2021 Pasal 32 ayat 4
+										memakai dasar lain: 75% upah keseluruhan, atau{" "}
+										{formatIdr(result.dasar75Persen)}.
 									</p>
 								)}
 							</>
 						)}
-						<section
-							className="tool-explain"
-							aria-labelledby="cara-hitung-lembur"
-						>
-							<h2 id="cara-hitung-lembur">Cara hitung lembur per jam</h2>
-							<p>
-								Upah sejam adalah upah pokok ditambah tunjangan tetap, dibagi
-								173 (UU 27/2026 Pasal 116 ayat 3 dan Pasal 125 ayat 5). Di hari
-								kerja, jam lembur pertama dibayar 1,5 kali upah sejam dan setiap
-								jam berikutnya 2 kali upah sejam.
-							</p>
-							<p>
-								Contoh: upah pokok Rp5.000.000 dan tunjangan tetap Rp190.000.
-								Upah sejam Rp5.190.000 ÷ 173 = Rp30.000. Lembur 3 jam di hari
-								kerja = (1 × 1,5 + 2 × 2) × Rp30.000 = Rp165.000.
-							</p>
-							<p>
-								Lembur di hari kerja paling lama 4 jam sehari dan 18 jam
-								seminggu, dengan persetujuan pekerja dan perintah tertulis atau
-								lewat media digital (Pasal 116 ayat 1).
-							</p>
-						</section>
 					</ToolResult>
 				</ToolWorkspace>
 
-				<section className="tool-section" aria-labelledby="lembur-hari-libur">
-					<h2 id="lembur-hari-libur">
-						Lembur di hari istirahat dan hari libur resmi
-					</h2>
-					<p className="tool-lead">
-						Tarifnya diatur UU 27/2026 Pasal 125 ayat 3 untuk 6 hari kerja dan
-						ayat 4 untuk 5 hari kerja per minggu.
-					</p>
-					<div className="mt-3 grid gap-4 md:grid-cols-2">
-						{(["5-hari", "6-hari"] as SistemKerja[]).map((sistem) => (
-							<div key={sistem} className="tool-panel overflow-hidden">
-								<table className="tool-table">
-									<caption>
-										{sistem === "5-hari" ? "5 hari kerja" : "6 hari kerja"}
-									</caption>
-									<thead className="sr-only">
-										<tr>
-											<th scope="col">Jam lembur</th>
-											<th scope="col">Upah</th>
-										</tr>
-									</thead>
-									<tbody>
-										{TABEL_LIBUR[sistem].map(([jam, upah]) => (
-											<tr key={jam}>
-												<td>{jam}</td>
-												<td>{upah}</td>
+				<div className="tool-section tool-disclosures">
+					<ToolDisclosure title="Tarif lembur di hari istirahat dan hari libur resmi">
+						<div className="grid gap-4 md:grid-cols-2">
+							{(["5-hari", "6-hari"] as SistemKerja[]).map((sistem) => (
+								<div key={sistem} className="tool-panel overflow-hidden">
+									<table className="tool-table">
+										<caption>
+											{sistem === "5-hari" ? "5 hari kerja" : "6 hari kerja"}
+										</caption>
+										<thead className="sr-only">
+											<tr>
+												<th scope="col">Jam lembur</th>
+												<th scope="col">Upah</th>
 											</tr>
-										))}
-									</tbody>
-								</table>
-							</div>
-						))}
-					</div>
-					<p className="mt-2 text-xs text-slate-500">
-						Pada 6 hari kerja, bila libur resmi jatuh di hari kerja terpendek:
-						jam ke-1 sampai ke-5 dibayar 2 kali, jam ke-6 3 kali, jam ke-7
-						sampai ke-9 4 kali upah sejam (Pasal 125 ayat 3).
-					</p>
-				</section>
+										</thead>
+										<tbody>
+											{TABEL_LIBUR[sistem].map(([jam, upah]) => (
+												<tr key={jam}>
+													<td>{jam}</td>
+													<td>{upah}</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</div>
+							))}
+						</div>
+						<p className="tool-fineprint">
+							Pada 6 hari kerja, bila libur resmi jatuh di hari kerja terpendek:
+							jam ke-1 sampai ke-5 dibayar 2 kali, jam ke-6 3 kali, jam ke-7
+							sampai ke-9 4 kali upah sejam.
+						</p>
+						<p className="tool-fineprint">
+							Dasar: UU 27/2026 Pasal 125 ayat 3 (6 hari kerja) dan ayat 4 (5
+							hari kerja).
+						</p>
+					</ToolDisclosure>
+				</div>
 
 				<ToolFaq
 					id="faq-lembur"

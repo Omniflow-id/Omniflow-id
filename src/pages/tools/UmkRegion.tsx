@@ -66,7 +66,7 @@ export default function UmkRegionPage() {
 				parent={{ to: UMK_LIST_PATH, label: "UMK & UMP 2027" }}
 				title={`${page.jenis} ${page.label} 2027`}
 				basis={isProvince ? undefined : `Provinsi ${page.provinsi}`}
-				intro={`Angka ${page.jenis} ${page.label} 2027 beserta nomor SK, sumber, dan pembanding 2026. Sering dicari sebagai UMR ${umrName}.`}
+				intro={`${page.jenis} ${page.label} 2027, nomor SK, sumbernya, dan kenaikannya dari 2026. Sering dicari sebagai UMR ${umrName}.`}
 				promo={{
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
@@ -78,9 +78,7 @@ export default function UmkRegionPage() {
 						aria-labelledby="umk-main-title"
 						className="tool-cell"
 					>
-						<h2 id="umk-main-title">
-							{page.jenis} {page.label} 2027
-						</h2>
+						<h2 id="umk-main-title">Berlaku 1 Januari 2027</h2>
 						<UmkNominalCard row={view.row2027} display={view.display2027} />
 					</section>
 
@@ -90,7 +88,7 @@ export default function UmkRegionPage() {
 							aria-labelledby="umk-comparison-title"
 							className="tool-cell"
 						>
-							<h2 id="umk-comparison-title">Pembanding 2026</h2>
+							<h2 id="umk-comparison-title">{page.jenis} 2026</h2>
 							<UmkNominalCard row={view.row2026} display={view.display2026} />
 						</section>
 					)}
@@ -101,12 +99,9 @@ export default function UmkRegionPage() {
 							aria-labelledby="umk-increase-title"
 							className="tool-cell"
 						>
-							<h2 id="umk-increase-title">Kenaikan 2026 ke 2027</h2>
+							<h2 id="umk-increase-title">Kenaikan dari 2026</h2>
 							<p data-umk-increase-value className="umk-figure">
 								{view.kenaikan.rupiah} ({view.kenaikan.persen})
-							</p>
-							<p className="text-xs text-slate-500">
-								Dihitung dari nominal 2027 dan pembanding 2026 pada halaman ini.
 							</p>
 						</section>
 					)}
@@ -114,8 +109,7 @@ export default function UmkRegionPage() {
 
 				{!view.row2026 && (
 					<p className="tool-hint">
-						Pembanding 2026 tidak ditampilkan karena data 2026 belum berstatus
-						ok.
+						Angka 2026 belum ditampilkan karena sumbernya belum bisa dipastikan.
 					</p>
 				)}
 				{siblings.length > 0 && (

@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import umkScript from "../scripts/umk-data.cjs";
+import { formatTanggalIndonesia } from "../src/lib/tools/employment-letter.ts";
 import * as umk from "../src/lib/tools/umk.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -396,7 +397,9 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 			entry.sourceHrefs.includes(display.referencedRow.url_sumber),
 			`${row.wilayah}: url UMP`
 		);
-		assert.ok(entry.sourceText.includes(row.tanggal_akses));
+		assert.ok(
+			entry.sourceText.includes(formatTanggalIndonesia(row.tanggal_akses))
+		);
 		const slug = umk.slugify(row.wilayah);
 		assert.equal(umk.getRegionPage(slug), null);
 		assert.ok(!regionRoutes.includes(`${listRoute}/${slug}`));
@@ -434,7 +437,9 @@ test("UMK-007: pembanding 2026 hanya dari baris ok dan tampil di semua halaman w
 		assert.ok(textOf(block).includes(umk.formatRupiah(row2026.nominal)));
 		assert.ok(textOf(block).includes(normalize(umk.sourceText(row2026))));
 		assert.ok(hrefsIn(block).includes(row2026.url_sumber));
-		assert.ok(textOf(block).includes(row2026.tanggal_akses));
+		assert.ok(
+			textOf(block).includes(formatTanggalIndonesia(row2026.tanggal_akses))
+		);
 	}
 	for (const row of dataset.baris.filter((item) => item.tahun === 2026)) {
 		if (row.verifikasi === "ok") {
@@ -509,7 +514,7 @@ test("UMK-009: setiap angka memuat SK, tautan sumber, dan tanggal dari CSV", () 
 			`${entry.wilayah}: url`
 		);
 		assert.ok(
-			entry.sourceText.includes(row.tanggal_akses),
+			entry.sourceText.includes(formatTanggalIndonesia(row.tanggal_akses)),
 			`${entry.wilayah}: tanggal`
 		);
 		const display = umk.describeNominal(dataset, row);
@@ -538,7 +543,11 @@ test("UMK-009: setiap angka memuat SK, tautan sumber, dan tanggal dari CSV", () 
 			textOf(mainBlock).includes(normalize(umk.sourceText(view.row2027)))
 		);
 		assert.ok(hrefsIn(mainBlock).includes(view.row2027.url_sumber));
-		assert.ok(textOf(mainBlock).includes(view.row2027.tanggal_akses));
+		assert.ok(
+			textOf(mainBlock).includes(
+				formatTanggalIndonesia(view.row2027.tanggal_akses)
+			)
+		);
 	}
 });
 

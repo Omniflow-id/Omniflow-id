@@ -8,7 +8,11 @@ import {
 } from "../src/lib/tools/employment-letter.ts";
 import { calculatePayslip } from "../src/lib/tools/payslip.ts";
 import { buildResignationLetter } from "../src/lib/tools/resignation-letter.ts";
-import { calculateThr, parseIdrInput } from "../src/lib/tools/thr.ts";
+import {
+	calculateThr,
+	formatIdrInput,
+	parseIdrInput,
+} from "../src/lib/tools/thr.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -434,4 +438,16 @@ test("TOOLS-015: sumber dan prerender bebas klaim hukum serta em dash", () => {
 		assert.doesNotMatch(content, /kurang dari 30 hari/i);
 	}
 	assert.doesNotMatch(source, /FAQPage|dangerouslySetInnerHTML/);
+});
+
+test("TOOLS-016: ketikan dan tempelan rupiah selalu bisa dihitung", () => {
+	for (const [raw, expected] of [
+		["6.00.000", 600_000],
+		["05", 5],
+		["Rp 6.000.000,00", 6_000_000],
+		["6,000,000", 6_000_000],
+		["abc", 0],
+	]) {
+		assert.equal(parseIdrInput(formatIdrInput(raw)), expected, raw);
+	}
 });

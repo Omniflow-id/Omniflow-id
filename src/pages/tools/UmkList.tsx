@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router";
 import JsonLd from "../../components/JsonLd";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
@@ -12,18 +13,43 @@ import {
 	type UmkDirectoryEntry,
 	type UmkProvinceGroup,
 } from "../../lib/tools/umk";
-import { ToolPage, ToolSection } from "./ToolLayout";
-import { UmkLegalNote, UmkNominalCard, UmkSourceInfo } from "./UmkShared";
+import { ToolDisclosure, ToolPage, ToolSection } from "./ToolLayout";
+import { UmkLegalNote, UmkSourceInfo } from "./UmkShared";
 
 const ENTRIES = getDirectoryEntries(UMK_DATASET);
 const UMK_TOTAL = ENTRIES.filter((entry) => entry.row.jenis === "UMK").length;
-const PROVINCE_TOTAL = new Set(
-	ENTRIES.filter((entry) => entry.row.jenis === "UMK").map(
-		(entry) => entry.row.provinsi
-	)
-).size;
 
-function DirectoryCard({ entry }: { entry: UmkDirectoryEntry }) {
+function EntryName({ entry }: { entry: UmkDirectoryEntry }) {
+	return entry.page ? (
+		<Link
+			to={`${UMK_LIST_PATH}/${entry.page.slug}`}
+			data-umk-region-link
+			className="tool-link inline-flex min-h-11 items-center"
+		>
+			{entry.label}
+		</Link>
+	) : (
+		<span className="inline-flex min-h-11 items-center font-semibold text-slate-900">
+			{entry.label}
+		</span>
+	);
+}
+
+function EntryNominal({ entry }: { entry: UmkDirectoryEntry }) {
+	return (
+		<span
+			className={
+				entry.display.kind === "nominal"
+					? "ml-auto py-1.5 font-medium whitespace-nowrap text-slate-900 tabular-nums"
+					: "pb-2 text-[0.8125rem] text-slate-600 md:py-1.5"
+			}
+		>
+			{entry.display.label}
+		</span>
+	);
+}
+
+function UmpRow({ entry }: { entry: UmkDirectoryEntry }) {
 	return (
 		<article
 			data-umk-entry
@@ -31,110 +57,77 @@ function DirectoryCard({ entry }: { entry: UmkDirectoryEntry }) {
 			data-wilayah={entry.row.wilayah}
 			data-provinsi={entry.row.provinsi}
 			data-tahun={entry.row.tahun}
-			className="tool-cell"
+			className="bg-white px-4 pt-1 pb-3"
 		>
-			<div className="flex flex-wrap items-baseline justify-between gap-x-3">
-				<h3>
-					{entry.page ? (
-						<Link
-							to={`${UMK_LIST_PATH}/${entry.page.slug}`}
-							data-umk-region-link
-							className="tool-link"
-						>
-							{entry.label}
-						</Link>
-					) : (
-						<span>{entry.label}</span>
-					)}
-				</h3>
+			<div className="flex flex-wrap items-center justify-between gap-x-4">
+				<EntryName entry={entry} />
+				<EntryNominal entry={entry} />
 			</div>
-			<UmkNominalCard row={entry.row} display={entry.display} />
+			<UmkSourceInfo row={entry.row} />
 		</article>
 	);
 }
 
-function DirectoryGrid({ entries }: { entries: UmkDirectoryEntry[] }) {
+function ProvinceGroup({
+	group,
+	open,
+}: {
+	group: UmkProvinceGroup;
+	open: boolean;
+}) {
 	return (
-		<div className="tool-cells tool-pairs md:grid-cols-2">
-			{entries.map((entry) => (
-				<DirectoryCard
-					key={`${entry.row.jenis}|${entry.row.wilayah}|${entry.row.provinsi}`}
-					entry={entry}
-				/>
-			))}
-		</div>
-	);
-}
-
-function ProvinceGroup({ group }: { group: UmkProvinceGroup }) {
-	return (
-		<section
-			data-umk-province={group.provinsi}
-			aria-labelledby={group.id}
-			className="mt-6"
-		>
-			<h3 id={group.id} className="scroll-mt-6">
-				{group.provinsi} ({group.entries.length})
-			</h3>
-			{group.sources.map(({ row, wilayah }) => (
-				<UmkSourceInfo
-					key={`${row.url_sumber}|${row.tanggal_akses}`}
-					row={row}
-					caption={
-						group.sources.length > 1 && wilayah.length === 1
-							? `Khusus ${wilayah[0]}`
-							: undefined
-					}
-				/>
-			))}
-			{group.ump && (
-				<UmkSourceInfo
-					row={group.ump}
-					caption={`UMP ${group.provinsi} 2027, untuk wilayah yang tidak menetapkan UMK`}
-				/>
-			)}
-			<ul className="tool-cells tool-pairs md:grid-cols-2">
-				{group.entries.map((entry) => (
-					<li
-						key={entry.row.wilayah}
-						data-umk-entry
-						data-jenis={entry.row.jenis}
-						data-wilayah={entry.row.wilayah}
-						data-provinsi={entry.row.provinsi}
-						data-tahun={entry.row.tahun}
-						className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 bg-white px-4 py-2"
-					>
-						{entry.page ? (
-							<Link
-								to={`${UMK_LIST_PATH}/${entry.page.slug}`}
-								data-umk-region-link
-								className="tool-link"
-							>
-								{entry.label}
-							</Link>
-						) : (
-							<span className="font-semibold text-slate-900">
-								{entry.label}
-							</span>
-						)}
-						<span
-							className={
-								entry.display.kind === "nominal"
-									? "font-medium text-slate-900 tabular-nums"
-									: "text-xs text-slate-600"
-							}
+		<section data-umk-province={group.provinsi} aria-labelledby={group.id}>
+			<ToolDisclosure
+				as="h3"
+				id={group.id}
+				title={group.provinsi}
+				aside={`${group.entries.length} wilayah`}
+				open={open}
+			>
+				<ul className="tool-cells tool-pairs tool-cells-flush md:grid-cols-2">
+					{group.entries.map((entry) => (
+						<li
+							key={entry.row.wilayah}
+							data-umk-entry
+							data-jenis={entry.row.jenis}
+							data-wilayah={entry.row.wilayah}
+							data-provinsi={entry.row.provinsi}
+							data-tahun={entry.row.tahun}
+							className="flex flex-wrap items-center justify-between gap-x-4 bg-white px-4 py-1"
 						>
-							{entry.display.label}
-						</span>
-					</li>
+							<EntryName entry={entry} />
+							<EntryNominal entry={entry} />
+						</li>
+					))}
+				</ul>
+				{group.sources.map(({ row, wilayah }) => (
+					<UmkSourceInfo
+						key={`${row.url_sumber}|${row.tanggal_akses}`}
+						row={row}
+						caption={
+							group.sources.length > 1 && wilayah.length === 1
+								? `Khusus ${wilayah[0]}`
+								: undefined
+						}
+					/>
 				))}
-			</ul>
+				{group.ump && (
+					<UmkSourceInfo
+						row={group.ump}
+						caption={`UMP ${group.provinsi} 2027, untuk wilayah yang tidak menetapkan UMK`}
+					/>
+				)}
+			</ToolDisclosure>
 		</section>
 	);
 }
 
 export default function UmkListPage() {
 	const [query, setQuery] = useState("");
+	const [linkedProvince, setLinkedProvince] = useState("");
+	const { hash } = useLocation();
+	useEffect(() => setLinkedProvince(hash.slice(1)), [hash]);
+	const searching = query.trim() !== "";
 	const filtered = useMemo(() => searchDirectory(ENTRIES, query), [query]);
 	const provinces = groupByProvince(
 		filtered.filter((entry) => entry.row.jenis === "UMK")
@@ -168,7 +161,7 @@ export default function UmkListPage() {
 				path={UMK_LIST_PATH}
 				title="UMK & UMP 2027 per Kota dan Provinsi"
 				basis="Data 22 Desember 2026"
-				intro={`Daftar UMK 2027 di ${UMK_TOTAL} kota dan kabupaten serta UMP 2027 seluruh provinsi, dengan nomor SK, tautan sumber, dan tanggal data. Istilah UMR sering dipakai masyarakat untuk mencari angka yang sama.`}
+				intro={`Cari UMK 2027 di ${UMK_TOTAL} kota dan kabupaten atau UMP 2027 di semua provinsi, lengkap dengan nomor SK dan sumbernya. UMR adalah sebutan populer untuk angka yang sama.`}
 				promo={{
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
@@ -176,7 +169,7 @@ export default function UmkListPage() {
 			>
 				<div className="tool-panel p-4 sm:px-5">
 					<label htmlFor="umk-search" className="tool-label">
-						Cari wilayah atau provinsi
+						Cari kota, kabupaten, atau provinsi
 					</label>
 					<div className="flex flex-col gap-x-4 gap-y-2 sm:flex-row sm:items-center">
 						<div className="relative flex-1">
@@ -189,12 +182,14 @@ export default function UmkListPage() {
 								type="search"
 								value={query}
 								onChange={(event) => setQuery(event.target.value)}
-								placeholder="Contoh: umr cikarang 2027, umr jakarta, umr bali"
+								placeholder="Contoh: cikarang, jakarta, bali"
 								className="tool-input !pl-9"
 							/>
 						</div>
 						<p data-umk-count aria-live="polite">
-							Menampilkan {filtered.length} dari {ENTRIES.length} wilayah.
+							{searching
+								? `${filtered.length} hasil`
+								: `${ENTRIES.length} wilayah`}
 						</p>
 					</div>
 				</div>
@@ -210,34 +205,40 @@ export default function UmkListPage() {
 					<ToolSection
 						id="umk-daftar-title"
 						title="UMK 2027 per provinsi"
-						lead={`${UMK_TOTAL} kota dan kabupaten di ${PROVINCE_TOTAL} provinsi, urut dari UMK tertinggi. Wilayah yang angkanya belum bisa dicek ke sumber tidak dimuat.`}
+						lead={
+							searching
+								? undefined
+								: "Buka provinsi untuk melihat angkanya, urut dari yang tertinggi. Wilayah yang belum bisa dicek ke sumbernya tidak dimuat."
+						}
 					>
-						{provinces.length === PROVINCE_TOTAL && (
-							<nav aria-label="Pilih provinsi">
-								<ul className="tool-cells grid-cols-2 sm:grid-cols-3 max-sm:[&>:last-child:nth-child(odd)]:col-span-2">
-									{provinces.map((group) => (
-										<li key={group.id}>
-											<a href={`#${group.id}`} className="tool-cell-link">
-												{group.provinsi} ({group.entries.length})
-											</a>
-										</li>
-									))}
-								</ul>
-							</nav>
-						)}
-						{provinces.map((group) => (
-							<ProvinceGroup key={group.id} group={group} />
-						))}
+						<div className="tool-disclosures">
+							{provinces.map((group) => (
+								<ProvinceGroup
+									key={group.id}
+									group={group}
+									open={searching || group.id === linkedProvince}
+								/>
+							))}
+						</div>
 					</ToolSection>
 				)}
 
 				{umpEntries.length > 0 && (
-					<ToolSection
-						id="ump-provinces-title"
-						title={<>UMP 2027 semua provinsi ({umpEntries.length})</>}
-						lead="Provinsi dengan angka diragukan ditandai tanpa nominal final."
-					>
-						<DirectoryGrid entries={umpEntries} />
+					<ToolSection id="ump-provinces-title" title="UMP 2027 semua provinsi">
+						<div className="tool-disclosures">
+							<ToolDisclosure
+								as="h3"
+								title="Daftar UMP per provinsi"
+								aside={`${umpEntries.length} provinsi`}
+								open={searching}
+							>
+								<div className="tool-cells tool-pairs tool-cells-flush md:grid-cols-2">
+									{umpEntries.map((entry) => (
+										<UmpRow key={entry.row.provinsi} entry={entry} />
+									))}
+								</div>
+							</ToolDisclosure>
+						</div>
 					</ToolSection>
 				)}
 

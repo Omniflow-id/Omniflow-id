@@ -7,7 +7,15 @@ import {
 	type ResignationLetter,
 	type ResignationLetterInput,
 } from "../../lib/tools/resignation-letter";
-import { ToolFaq, ToolForm, ToolPage, ToolWorkspace } from "./ToolLayout";
+import {
+	LetterErrors,
+	ToolDisclosure,
+	ToolFaq,
+	ToolForm,
+	ToolPage,
+	ToolPeek,
+	ToolWorkspace,
+} from "./ToolLayout";
 
 const EXAMPLE_INPUT: ResignationLetterInput = {
 	namaKaryawan: "Budi Santoso",
@@ -23,6 +31,22 @@ const EXAMPLE_INPUT: ResignationLetterInput = {
 	alasan: "pengembangan karier",
 	bersediaSerahTerima: true,
 	kontakPribadi: "budi.santoso@example.com",
+};
+
+const EMPTY_INPUT: ResignationLetterInput = {
+	namaKaryawan: "",
+	jabatan: "",
+	namaPerusahaan: "",
+	penerimaSurat: "",
+	tempatSurat: "",
+	tanggalSurat: "",
+	hariKerjaTerakhir: "",
+	divisi: "",
+	nomorIndukKaryawan: "",
+	alamatPerusahaan: "",
+	alasan: "",
+	bersediaSerahTerima: true,
+	kontakPribadi: "",
 };
 
 const EXAMPLE_RESULT = buildResignationLetter(EXAMPLE_INPUT);
@@ -161,16 +185,10 @@ export default function SuratPengunduranDiriPage() {
 				path="/id/tools/surat-pengunduran-diri"
 				title="Contoh Surat Pengunduran Diri Kerja (Surat Resign)"
 				printable
-				intro={
-					<>
-						Isi data Anda untuk membuat surat resign dengan format formal.
-						Periksa pratinjau, lalu tekan <strong>Cetak / Simpan PDF</strong>{" "}
-						untuk mencetak surat saja tanpa formulir.
-					</>
-				}
+				intro="Isi data Anda, periksa pratinjaunya, lalu cetak atau simpan sebagai PDF."
 			>
 				<ToolWorkspace>
-					<ToolForm printable>
+					<ToolForm printable onClear={() => setForm(EMPTY_INPUT)}>
 						<section aria-labelledby="employee-data">
 							<h2 id="employee-data">Data Karyawan dan Perusahaan</h2>
 							<div className="tool-fields">
@@ -335,14 +353,14 @@ export default function SuratPengunduranDiriPage() {
 						)}
 					</ToolForm>
 
-					<div className="tool-result">
+					<div className="tool-result" id="hasil">
+						<ToolPeek
+							label="Surat pengunduran diri"
+							value={letter ? "Siap dicetak" : "Belum lengkap"}
+							action="Lihat surat"
+						/>
 						{result.status === "invalid" && (
-							<div
-								role="alert"
-								className="tool-note tool-note-error !mt-0 mb-3 print:hidden"
-							>
-								{result.message}
-							</div>
+							<LetterErrors errors={result.errors} />
 						)}
 
 						<div className="mb-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -367,24 +385,18 @@ export default function SuratPengunduranDiriPage() {
 							/>
 						) : (
 							<div className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center print:hidden">
-								Lengkapi field wajib untuk melihat pratinjau surat.
+								Pratinjau surat muncul di sini setelah isian lengkap.
 							</div>
 						)}
 					</div>
 				</ToolWorkspace>
 
 				<div className="print:hidden">
-					<div className="mt-8 grid gap-x-4 gap-y-8 lg:grid-cols-2">
-						<section
-							className="flex min-w-0 flex-col"
-							aria-labelledby="resignation-example"
-						>
-							<h2 id="resignation-example">
-								Contoh surat pengunduran diri kerja
-							</h2>
-							<p className="mt-1 mb-3">
-								Contoh berikut memakai data fiktif untuk menunjukkan susunan
-								surat yang lengkap, termasuk alasan dan kesediaan serah terima.
+					<div className="tool-section tool-disclosures">
+						<ToolDisclosure title="Contoh surat pengunduran diri kerja">
+							<p>
+								Contoh ini memakai data fiktif, lengkap dengan alasan dan
+								kesediaan serah terima.
 							</p>
 							{EXAMPLE_RESULT.letter && (
 								<LetterDocument
@@ -393,96 +405,72 @@ export default function SuratPengunduranDiriPage() {
 									compact
 								/>
 							)}
-						</section>
-						<div className="flex min-w-0 flex-col">
-							<section aria-labelledby="resignation-elements">
-								<h2 id="resignation-elements">
-									Yang perlu ada di surat resign
-								</h2>
-								<p>
-									Cek delapan hal ini sebelum surat ditandatangani dan
-									diserahkan.
-								</p>
-								<ul className="tool-cells">
-									<li className="tool-cell !py-2">
-										Nama, jabatan, dan perusahaan tempat Anda bekerja.
-									</li>
-									<li className="tool-cell !py-2">
-										Tempat dan tanggal surat dibuat.
-									</li>
-									<li className="tool-cell !py-2">
-										Nama atau jabatan penerima surat.
-									</li>
-									<li className="tool-cell !py-2">
-										Pernyataan pengunduran diri yang jelas.
-									</li>
-									<li className="tool-cell !py-2">
-										Hari kerja terakhir agar proses transisi dapat direncanakan.
-									</li>
-									<li className="tool-cell !py-2">
-										Alasan singkat bila Anda ingin mencantumkannya.
-									</li>
-									<li className="tool-cell !py-2">
-										Kesediaan serah terima pekerjaan bila sesuai.
-									</li>
-									<li className="tool-cell !py-2">
-										Tanda tangan dan nama Anda.
-									</li>
-								</ul>
-							</section>
-							<ToolFaq
-								stacked
-								id="resignation-faq"
-								title="Pertanyaan tentang surat pengunduran diri"
-								items={[
-									{
-										q: "Kapan surat resign sebaiknya diserahkan?",
-										a: (
-											<>
-												Bicarakan rencana pengunduran diri dengan atasan atau
-												HR, lalu serahkan surat sesuai waktu yang disepakati.
-												Periksa perjanjian kerja dan peraturan perusahaan agar
-												jadwalnya sesuai.
-											</>
-										),
-									},
-									{
-										q: "Apakah surat resign harus mencantumkan alasan?",
-										a: (
-											<>
-												Tidak selalu. Anda dapat membiarkan bagian alasan kosong
-												dan tetap membuat surat yang menjelaskan keputusan serta
-												hari kerja terakhir. Jika ingin mencantumkannya, gunakan
-												alasan yang singkat dan netral.
-											</>
-										),
-									},
-									{
-										q: "Apakah surat resign boleh dikirim lewat email?",
-										a: (
-											<>
-												Kebijakan setiap perusahaan dapat berbeda. Tanyakan
-												kepada HR apakah surat melalui email diterima dan apakah
-												salinan cetak juga diperlukan. Simpan bukti pengiriman
-												untuk catatan Anda.
-											</>
-										),
-									},
-									{
-										q: "Apa beda surat resign dan surat keterangan kerja?",
-										a: (
-											<>
-												Surat resign dibuat oleh karyawan untuk menyampaikan
-												pengunduran diri. Surat keterangan kerja diterbitkan
-												oleh perusahaan untuk menerangkan riwayat atau status
-												kerja karyawan. Keduanya memiliki fungsi yang berbeda.
-											</>
-										),
-									},
-								]}
-							/>
-						</div>
+						</ToolDisclosure>
+						<ToolDisclosure title="Yang perlu ada di surat resign">
+							<ul className="tool-list">
+								<li>Nama, jabatan, dan perusahaan tempat Anda bekerja.</li>
+								<li>Tempat dan tanggal surat dibuat.</li>
+								<li>Nama atau jabatan penerima surat.</li>
+								<li>Pernyataan pengunduran diri yang jelas.</li>
+								<li>
+									Hari kerja terakhir agar proses transisi dapat direncanakan.
+								</li>
+								<li>Alasan singkat bila Anda ingin mencantumkannya.</li>
+								<li>Kesediaan serah terima pekerjaan bila sesuai.</li>
+								<li>Tanda tangan dan nama Anda.</li>
+							</ul>
+						</ToolDisclosure>
 					</div>
+					<ToolFaq
+						id="resignation-faq"
+						title="Pertanyaan tentang surat pengunduran diri"
+						items={[
+							{
+								q: "Kapan surat resign sebaiknya diserahkan?",
+								a: (
+									<>
+										Bicarakan rencana pengunduran diri dengan atasan atau HR,
+										lalu serahkan surat sesuai waktu yang disepakati. Periksa
+										perjanjian kerja dan peraturan perusahaan agar jadwalnya
+										sesuai.
+									</>
+								),
+							},
+							{
+								q: "Apakah surat resign harus mencantumkan alasan?",
+								a: (
+									<>
+										Tidak selalu. Anda dapat membiarkan bagian alasan kosong dan
+										tetap membuat surat yang menjelaskan keputusan serta hari
+										kerja terakhir. Jika ingin mencantumkannya, gunakan alasan
+										yang singkat dan netral.
+									</>
+								),
+							},
+							{
+								q: "Apakah surat resign boleh dikirim lewat email?",
+								a: (
+									<>
+										Kebijakan setiap perusahaan dapat berbeda. Tanyakan kepada
+										HR apakah surat melalui email diterima dan apakah salinan
+										cetak juga diperlukan. Simpan bukti pengiriman untuk catatan
+										Anda.
+									</>
+								),
+							},
+							{
+								q: "Apa beda surat resign dan surat keterangan kerja?",
+								a: (
+									<>
+										Surat resign dibuat oleh karyawan untuk menyampaikan
+										pengunduran diri. Surat keterangan kerja diterbitkan oleh
+										perusahaan untuk menerangkan riwayat atau status kerja
+										karyawan. Keduanya memiliki fungsi yang berbeda.
+									</>
+								),
+							},
+						]}
+					/>
 				</div>
 			</ToolPage>
 		</>

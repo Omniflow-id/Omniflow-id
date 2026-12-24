@@ -3,7 +3,13 @@ import { useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
 import SEOHead from "../../components/SEOHead";
 import { calculateThr, formatIdr, parseIdrInput } from "../../lib/tools/thr";
-import { ToolForm, ToolPage, ToolResult, ToolWorkspace } from "./ToolLayout";
+import {
+	RupiahInput,
+	ToolForm,
+	ToolPage,
+	ToolResult,
+	ToolWorkspace,
+} from "./ToolLayout";
 
 export default function ThrCalculatorPage() {
 	const [gajiPokokRaw, setGajiPokokRaw] = useState("6.000.000");
@@ -69,7 +75,7 @@ export default function ThrCalculatorPage() {
 				path="/id/tools/kalkulator-thr"
 				title="Kalkulator THR Online"
 				basis="Permenaker No. 6 Tahun 2016"
-				intro="Hitung estimasi Tunjangan Hari Raya (THR) keagamaan penuh maupun proporsional berdasarkan gaji pokok, tunjangan tetap, dan masa kerja karyawan."
+				intro="Isi gaji pokok, tunjangan tetap, dan masa kerja. Tunjangan Hari Raya (THR) penuh atau proporsional langsung terhitung."
 				promo={{
 					title: "Perlu hitung THR untuk puluhan karyawan sekaligus?",
 					text: "Di Omniflow HRIS, komponen upah tetap dan masa kerja tersimpan otomatis untuk perhitungan payroll dan slip gaji.",
@@ -77,45 +83,38 @@ export default function ThrCalculatorPage() {
 			>
 				<ToolWorkspace>
 					<ToolForm>
-						<h2>Masukkan Data Karyawan</h2>
+						<h2>Data karyawan</h2>
 						<div className="tool-fields">
 							<div>
 								<label htmlFor="gaji-pokok" className="tool-label">
-									Gaji Pokok per Bulan (Rp)
+									Gaji pokok per bulan (Rp)
 								</label>
-								<input
+								<RupiahInput
 									id="gaji-pokok"
-									type="text"
-									inputMode="numeric"
 									value={gajiPokokRaw}
-									onChange={(e) => setGajiPokokRaw(e.target.value)}
+									onChange={setGajiPokokRaw}
 									placeholder="Contoh: 6.000.000"
-									className="tool-input"
 								/>
 							</div>
 
 							<div>
 								<label htmlFor="tunjangan-tetap" className="tool-label">
-									Tunjangan Tetap per Bulan (Rp)
+									Tunjangan tetap per bulan (Rp)
 								</label>
-								<input
+								<RupiahInput
 									id="tunjangan-tetap"
-									type="text"
-									inputMode="numeric"
 									value={tunjanganRaw}
-									onChange={(e) => setTunjanganRaw(e.target.value)}
-									placeholder="Contoh: 500.000 (isi 0 jika tidak ada)"
-									className="tool-input"
+									onChange={setTunjanganRaw}
+									placeholder="Isi 0 jika tidak ada"
 								/>
 								<p className="tool-hint">
-									Tunjangan tidak tetap (seperti uang makan berbasis kehadiran
-									atau lembur) tidak dihitung dalam upah dasar THR.
+									Uang makan per kehadiran dan lembur tidak dihitung.
 								</p>
 							</div>
 
 							<div>
 								<label htmlFor="masa-kerja" className="tool-label">
-									Masa Kerja Terus-Menerus (Bulan Penuh)
+									Masa kerja (bulan)
 								</label>
 								<input
 									id="masa-kerja"
@@ -127,11 +126,21 @@ export default function ThrCalculatorPage() {
 									placeholder="Contoh: 6"
 									className="tool-input"
 								/>
+								<p className="tool-hint">
+									Bulan penuh tanpa terputus. 1 tahun = 12 bulan.
+								</p>
 							</div>
 						</div>
 					</ToolForm>
 
-					<ToolResult title="Estimasi THR Keagamaan">
+					<ToolResult
+						title="Estimasi THR"
+						peek={
+							result.status === "invalid"
+								? "Periksa isian"
+								: formatIdr(result.thrAmount)
+						}
+					>
 						{result.status === "invalid" ? (
 							<div className="tool-note tool-note-error">{result.message}</div>
 						) : (
@@ -158,9 +167,7 @@ export default function ThrCalculatorPage() {
 									</div>
 									<div>
 										<span>Rumus</span>
-										<span className="text-right font-mono text-xs text-slate-700">
-											{result.formula}
-										</span>
+										<span className="text-right text-sm">{result.formula}</span>
 									</div>
 								</div>
 								<p className="mt-3">{result.message}</p>
@@ -197,7 +204,7 @@ export default function ThrCalculatorPage() {
 				</ToolWorkspace>
 
 				<section className="tool-section">
-					<h2>Dasar Perhitungan THR (Permenaker No. 6 Tahun 2016)</h2>
+					<h2>Dasar perhitungan THR (Permenaker No. 6 Tahun 2016)</h2>
 					<div className="tool-cells md:grid-cols-3">
 						<div className="tool-cell">
 							<h3>Masa kerja ≥ 12 bulan</h3>
@@ -215,16 +222,12 @@ export default function ThrCalculatorPage() {
 						</div>
 						<div className="tool-cell">
 							<h3>Masa kerja &lt; 1 bulan</h3>
-							<p>
-								Belum memenuhi syarat minimum penerima THR keagamaan menurut
-								regulasi.
-							</p>
+							<p>Belum berhak atas THR.</p>
 						</div>
 					</div>
-					<p className="mt-2 text-xs text-slate-500">
-						Disclaimer: Kalkulator ini memberikan estimasi informasional dan
-						bukan nasihat hukum atau pajak. Ketentuan perjanjian kerja atau
-						peraturan perusahaan yang lebih menguntungkan tetap berlaku.
+					<p className="tool-fineprint mt-2">
+						Hasil ini estimasi, bukan nasihat hukum atau pajak. Aturan
+						perusahaan yang lebih menguntungkan tetap berlaku.
 					</p>
 				</section>
 			</ToolPage>

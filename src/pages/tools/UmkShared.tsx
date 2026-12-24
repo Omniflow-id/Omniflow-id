@@ -1,8 +1,10 @@
+import { formatTanggalIndonesia } from "../../lib/tools/employment-letter";
 import {
 	sourceText,
 	type UmkNominalDisplay,
 	type UmkRow,
 } from "../../lib/tools/umk";
+import { ToolDisclosure } from "./ToolLayout";
 
 export function UmkSourceInfo({
 	row,
@@ -18,13 +20,10 @@ export function UmkSourceInfo({
 			data-wilayah={row.wilayah}
 			data-provinsi={row.provinsi}
 			data-tahun={row.tahun}
-			className="mt-1 text-xs text-slate-500"
+			className="tool-detail"
 		>
 			{caption && <p className="font-medium text-slate-700">{caption}</p>}
-			<p>
-				<span>Dasar hukum / nomor SK: </span>
-				<span data-umk-dasar-hukum>{sourceText(row)}</span>
-			</p>
+			<p data-umk-dasar-hukum>{sourceText(row)}</p>
 			<p>
 				{row.url_sumber ? (
 					<a
@@ -38,8 +37,10 @@ export function UmkSourceInfo({
 				) : (
 					<span>Sumber belum tersedia</span>
 				)}
-				<span>, data diambil </span>
-				<time dateTime={row.tanggal_akses}>{row.tanggal_akses}</time>
+				<span>, diambil </span>
+				<time dateTime={row.tanggal_akses}>
+					{formatTanggalIndonesia(row.tanggal_akses)}
+				</time>
 			</p>
 		</div>
 	);
@@ -71,15 +72,13 @@ export function UmkNominalCard({
 			{display.referencedRow && (
 				<UmkSourceInfo
 					row={display.referencedRow}
-					caption={`Baris UMP ${display.referencedRow.provinsi} ${display.referencedRow.tahun}`}
+					caption={`UMP ${display.referencedRow.provinsi} ${display.referencedRow.tahun}`}
 				/>
 			)}
 			<UmkSourceInfo
 				row={row}
 				caption={
-					display.referencedRow
-						? `Baris UMK ${row.wilayah} ${row.tahun}`
-						: undefined
+					display.referencedRow ? `UMK ${row.wilayah} ${row.tahun}` : undefined
 				}
 			/>
 		</div>
@@ -89,29 +88,45 @@ export function UmkNominalCard({
 export function UmkLegalNote() {
 	return (
 		<section aria-labelledby="umk-legal-title" className="tool-section">
-			<h2 id="umk-legal-title">Istilah UMR, UMP, dan UMK</h2>
-			<div className="tool-cells md:grid-cols-2">
-				<p className="tool-cell">
-					Regulasi saat ini memakai istilah resmi UMP (upah minimum provinsi)
-					dan UMK (upah minimum kabupaten/kota).
-				</p>
-				<p className="tool-cell">
-					UMR adalah sebutan populer yang dipakai masyarakat untuk menyebut upah
-					minimum.
-				</p>
-				<p className="tool-cell">
-					Dasar hukum dari bahan riset: UU 27/2026 tentang Pelindungan
-					Ketenagakerjaan, diundangkan 28 Oktober 2026, LN 2026/179, mencabut UU
-					13/2003, Pasal 137 sampai 139, dengan pelaksana PP 36/2021 jo. PP
-					49/2025 dan pedoman surat Menaker No. B-M/209/HI.01.00/XI/2026 tanggal
-					16 November 2026.
-				</p>
-				<p className="tool-cell">
-					Batas penetapan 2027: UMP 21 November, UMSP 26 November, UMK 25
-					November, UMSK 30 November 2026. Semua berlaku 1 Januari 2027.
-					Kepmenakertrans KEP-226/MEN/2000 menjadi dasar pergantian UMR ke UMP
-					dan UMK.
-				</p>
+			<h2 id="umk-legal-title">Apa beda UMR, UMP, dan UMK?</h2>
+			<dl className="tool-cells md:grid-cols-3">
+				<div className="tool-cell">
+					<dt className="font-semibold text-slate-900">UMP</dt>
+					<dd>Upah minimum provinsi, istilah resmi dalam regulasi.</dd>
+				</div>
+				<div className="tool-cell">
+					<dt className="font-semibold text-slate-900">UMK</dt>
+					<dd>Upah minimum kabupaten/kota, juga istilah resmi.</dd>
+				</div>
+				<div className="tool-cell">
+					<dt className="font-semibold text-slate-900">UMR</dt>
+					<dd>Upah minimum regional, sebutan populer untuk upah minimum.</dd>
+				</div>
+			</dl>
+			<div className="tool-disclosures">
+				<ToolDisclosure as="h3" title="Dasar hukum dan batas penetapan 2027">
+					<ul className="tool-list">
+						<li>
+							UU 27/2026 tentang Pelindungan Ketenagakerjaan Pasal 137 sampai
+							139. Diundangkan 28 Oktober 2026 (LN 2026/179) dan mencabut UU
+							13/2003.
+						</li>
+						<li>Aturan pelaksana: PP 36/2021 jo. PP 49/2025.</li>
+						<li>
+							Pedoman: surat Menaker No. B-M/209/HI.01.00/XI/2026 tanggal 16
+							November 2026.
+						</li>
+						<li>
+							Pergantian istilah UMR menjadi UMP dan UMK: Kepmenakertrans
+							KEP-226/MEN/2000.
+						</li>
+						<li>
+							Batas penetapan di tahun 2026: UMP 21 November, UMK 25 November,
+							upah sektoral provinsi (UMSP) 26 November, upah sektoral
+							kabupaten/kota (UMSK) 30 November. Semua berlaku 1 Januari 2027.
+						</li>
+					</ul>
+				</ToolDisclosure>
 			</div>
 		</section>
 	);
