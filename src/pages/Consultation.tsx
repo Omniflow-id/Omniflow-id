@@ -6,7 +6,6 @@ import {
 	Headphones,
 	MessageSquare,
 	Shield,
-	Users,
 } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
@@ -80,7 +79,6 @@ export default function ConsultationPage() {
 	];
 
 	const stats = [
-		{ icon: Users, value: "10,000+", label: t("consultation.stats.customers") },
 		{ icon: Headphones, value: "24/7", label: t("consultation.stats.support") },
 		{ icon: CheckCircle, value: "30 min", label: t("consultation.stats.session") },
 	];
@@ -133,7 +131,7 @@ export default function ConsultationPage() {
 								{t("consultation.subtitle")}
 							</p>
 
-							<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+							<div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 md:grid-cols-2">
 								{stats.map((stat) => (
 									<div
 										key={stat.label}

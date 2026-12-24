@@ -436,11 +436,11 @@
       },
       "support": {
         "question": "您提供什么样的支持和培训？",
-        "answer": "我们提供全面的支持，包括24/7技术援助、定期系统更新、个性化培训课程和专门的客户经理。我们的支持团队包括了解您业务需求并能提供战略指导的认证专家。"
+        "answer": "我们提供全面的支持，包括24/7技术援助、定期系统更新、个性化培训课程和专门的客户经理。我们的支持团队会了解您的业务运作方式，以指导系统的部署。"
       },
       "security": {
         "question": "我的数据在Omniflow.id中有多安全？",
-        "answer": "安全是我们的首要任务。我们维护ISO 27001认证，使用企业级加密，实施多因素身份验证，并进行定期安全审计。您的数据存储在安全、合规的数据中心，保证99.9%的正常运行时间。"
+        "answer": "与 Omniflow 的连接使用 HTTPS。在 Omniflow CRM 中，管理员按角色设置访问权限，用户可以开启双重身份验证，用户操作会记录在活动日志中。我们的隐私政策说明了本网站接收哪些数据以及数据的去向。"
       },
       "integration": {
         "question": "我可以将Omniflow.id与现有系统集成吗？",
@@ -451,7 +451,7 @@
   "contact": {
     "title": "联系 Omniflow 团队",
     "subtitle": "请选择咨询主题并简述团队需求。如需预约演示，请注明想了解的模块。",
-    "badge": "受企业领导者信赖",
+    "badge": "联系 Omniflow 团队",
     "form": {
       "title": "让我们开始对话",
       "subtitle": "请填写表单，以便团队回复您的问题。",
@@ -537,21 +537,16 @@
     "whyChoose": {
       "title": "为什么选择我们",
       "hours": "小时",
-      "responseTime": "平均响应时间",
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证"
+      "responseTime": "平均响应时间"
     },
     "cta": {
       "title": "准备开始了吗？",
-      "subtitle": "加入数千家信任Omniflow.id简化运营和提高生产力的企业。让我们讨论如何帮助转型您的业务。",
+      "subtitle": "告诉我们您团队目前的工作方式，我们会为您介绍合适的 Omniflow 模块。",
       "scheduleDemo": "预约演示",
       "viewPricing": "查看定价计划"
     },
     "features": {
       "security": "企业级安全",
-      "customers": "10,000+满意客户",
-      "certified": "ISO 27001认证",
-      "uptime": "99.9%正常运行时间保证",
       "support": "全球支持覆盖",
       "roi": "经验证的ROI结果"
     }
@@ -611,13 +606,12 @@
   "hris": {
     "title": "员工档案与人力资源管理",
     "subtitle": "使用 Omniflow HRIS 管理招聘、保存员工文件并跟踪休假和考勤。",
-    "badge": "受10,000+人力资源专业人士信赖",
+    "badge": "适用于人力资源和薪资团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "观看概述",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -740,7 +734,7 @@
     },
     "cta": {
       "title": "今天就转型您的人力资源运营",
-      "subtitle": "加入数千家已经通过Omniflow HRIS现代化人力资源流程的公司。体验自动化、合规性和数据驱动洞察的力量。",
+      "subtitle": "了解 Omniflow HRIS 如何为您的团队管理招聘、员工文件、休假和考勤。",
       "badge": "准备开始了吗？",
       "scheduleDemo": "预约演示",
       "contactSales": "联系销售",
@@ -750,9 +744,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -766,7 +758,6 @@
       "subtitle": "Omniflow电商平台为管理您的在线商店提供综合解决方案。在一个易于使用的平台上管理产品、库存、订单和付款，并与您的ERP系统无缝集成。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -825,8 +816,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "easy": {
         "title": "操作简单",
@@ -858,9 +847,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -949,7 +936,6 @@
       "subtitle": "在一个可靠的平台上管理总账、交易和财务报告。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1013,8 +999,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "accuracy": {
         "title": "财务准确性",
@@ -1045,9 +1029,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1058,7 +1040,6 @@
       "subtitle": "缩短 URL、跟踪点击、管理自定义域名并轻松监控营销表现。",
       "stats": {
         "linksCreated": "已创建链接",
-        "uptime": "正常运行SLA",
         "redirectSpeed": "重定向速度",
         "clicks": "总点击量"
       },
@@ -1098,7 +1079,7 @@
       },
       "security": {
         "title": "企业级安全",
-        "description": "SSL加密、速率限制和欺诈检测。符合SOC 2标准的基础设施。"
+        "description": "SSL加密、速率限制和欺诈检测。"
       }
     },
     "benefits": {
@@ -1130,8 +1111,6 @@
         "fastLabel": "平均重定向",
         "secure": "256位",
         "secureLabel": "SSL加密",
-        "sla": "99.9%",
-        "slaLabel": "正常运行SLA",
         "support": "24/7",
         "supportLabel": "专家支持"
       },
@@ -1142,7 +1121,7 @@
     },
     "cta": {
       "title": "立即开始缩短链接",
-      "subtitle": "加入数百万信任Omniflow URLs进行链接管理的用户。",
+      "subtitle": "使用 Omniflow URLs 为您的营销活动创建短链接、自定义域名和二维码。",
       "getStarted": "免费开始",
       "contactSales": "联系销售",
       "tryDemo": "试用演示"
@@ -1239,7 +1218,7 @@
     },
     "cta": {
       "title": "立即创建您的数字名片",
-      "subtitle": "加入数千位通过Omniflow Bizzcard提升社交能力的专业人士。",
+      "subtitle": "通过 NFC 或二维码分享您的资料，一张数字名片始终保持最新。",
       "getStarted": "免费开始",
       "contactSales": "联系销售",
       "tryDemo": "试用演示"
@@ -1252,7 +1231,6 @@
       "subtitle": "利用进阶在线/离线 PoS 加速零售结账，支持实时同步和多种支付。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1316,8 +1294,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "fast": {
         "title": "快速结账",
@@ -1353,9 +1329,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1369,7 +1343,6 @@
       "subtitle": "通过我们全面的LMS转变您的培训和评估计划。创建测验、管理题库、跟踪学习者进度，并提供引人入胜的学习体验。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1451,8 +1424,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "efficiency": {
         "title": "提高效率",
@@ -1478,7 +1449,7 @@
     "cta": {
       "badge": "准备转变您的学习？",
       "title": "准备转变您的学习？",
-      "subtitle": "加入数千个已通过Omniflow LMS现代化培训的机构。",
+      "subtitle": "了解 Omniflow LMS 如何为您的机构管理课程、测评和题库。",
       "getStarted": "立即开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1488,9 +1459,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1501,7 +1470,6 @@
       "subtitle": "管理联系人、运行自动拨号活动，并使用直接集成在ERP中的TTS。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1567,8 +1535,6 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "满意客户",
-      "uptime": "正常运行时间保证",
       "support": "专家支持",
       "efficiency": {
         "title": "运营效率",
@@ -1591,7 +1557,7 @@
     "cta": {
       "badge": "准备提升销售？",
       "title": "今天开始您的电话营销活动",
-      "subtitle": "加入数千家已通过Omniflow优化电话营销运营的公司。安排演示以了解我们的平台如何帮助您的业务。",
+      "subtitle": "预约演示，了解与 ERP 数据相连的自动拨号和文字转语音功能。",
       "getStarted": "免费开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1601,9 +1567,7 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
@@ -1614,7 +1578,6 @@
       "subtitle": "在您的 Omniflow 系统中自动接受 QRIS、虚拟账户和电子钱包付款。",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
         "saved": "节省/周",
         "reduction": "成本降低"
       },
@@ -1687,13 +1650,12 @@
         "title": "价格实惠",
         "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
-      "customers": "99.9%",
       "uptime": "24/7"
     },
     "cta": {
       "badge": "准备接受在线付款？",
       "title": "今天开始接受付款",
-      "subtitle": "加入使用Omniflow支付网关的数千商家。集成简单，数小时内即可准备就绪。",
+      "subtitle": "通过 Omniflow 支付网关接收虚拟账户、QRIS、信用卡和电子钱包付款。",
       "getStarted": "免费开始",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
@@ -1703,23 +1665,20 @@
         "support": "24/7支持"
       },
       "stats": {
-        "users": "活跃用户",
-        "uptime": "正常运行时间SLA",
-        "security": "认证安全"
+        "users": "活跃用户"
       }
     }
   },
   "sales": {
     "title": "现代销售管理平台",
     "subtitle": "通过强大的销售自动化工具梳理销售管道、跟进商机并加速收入增长。",
-    "badge": "受到 50,000+ 销售专业人士信赖",
+    "badge": "适用于销售团队和销售经理",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "销售仪表盘界面",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "increase": "收入增长",
         "implementation": "部署时间"
       },
@@ -1844,8 +1803,6 @@
         "description": "实时掌握销售管道和团队表现。",
         "stat": "100% 可见"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
     },
     "cta": {
@@ -1861,7 +1818,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "growth": "平均增长"
       }
     }
@@ -1869,14 +1825,13 @@
   "purchasing": {
     "title": "智能采购管理平台",
     "subtitle": "优化采购流程、管理供应商，并通过自动化能力降低采购成本。",
-    "badge": "受到 30,000+ 采购专业人士信赖",
+    "badge": "适用于采购团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "采购仪表盘界面",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "savings": "成本节省",
         "efficiency": "流程效率"
       },
@@ -2002,7 +1957,6 @@
         "stat": "100% 可见"
       },
       "vendors": "活跃供应商",
-      "uptime": "稳定性保障",
       "support": "专家支持"
     },
     "cta": {
@@ -2018,7 +1972,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "savings": "成本节省"
       }
     }
@@ -2026,14 +1979,13 @@
   "assetManagement": {
     "title": "企业资产管理平台",
     "subtitle": "通过智能资产管理平台跟踪、维护并优化企业资产的完整生命周期。",
-    "badge": "受到 25,000+ 组织信赖",
+    "badge": "适用于管理公司资产的团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "资产管理仪表盘",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "efficiency": "效率提升",
         "accuracy": "数据准确率"
       },
@@ -2158,8 +2110,6 @@
         "description": "随时掌握资产组合和使用状态。",
         "stat": "100% 可见"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
     },
     "cta": {
@@ -2175,7 +2125,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "efficiency": "效率提升"
       }
     }
@@ -2183,14 +2132,13 @@
   "inventory": {
     "title": "智能库存管理系统",
     "subtitle": "通过更智能的库存管理优化库存水平、减少缺货并提升仓库运营效率。",
-    "badge": "受到 40,000+ 组织信赖",
+    "badge": "适用于仓库和库存团队",
     "hero": {
       "scheduleDemo": "预约演示",
       "watchOverview": "查看概览",
       "imageAlt": "库存管理仪表盘",
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "reduction": "成本下降",
         "accuracy": "库存准确率"
       },
@@ -2315,8 +2263,6 @@
         "description": "实时查看所有地点的库存状态。",
         "stat": "100% 可见"
       },
-      "organizations": "使用中的组织",
-      "uptime": "稳定性保障",
       "support": "专家支持"
     },
     "cta": {
@@ -2332,7 +2278,6 @@
       },
       "stats": {
         "users": "活跃用户",
-        "uptime": "正常运行 SLA",
         "reduction": "成本下降"
       }
     }
@@ -2457,7 +2402,7 @@
     "description": "Omniflow 将销售、库存、财务和人力资源整合到一套 ERP 系统中。",
     "seo": {
       "title": "Omniflow.id - 企业成功的集成ERP解决方案",
-      "description": "通过Omniflow.id的综合ERP平台转型您的业务。简化运营、提高生产力，并通过我们受全球10,000+企业信赖的企业级解决方案加速增长。",
+      "description": "Omniflow.id 是来自印度尼西亚的模块化ERP平台。在一个系统中管理销售、库存、会计、人力资源和薪资，并随业务发展添加模块。",
       "keywords": "ERP软件, 人力资源信息系统, 业务管理, 企业解决方案, Omniflow, 印度尼西亚, 业务管理系统, 人力资源, 会计软件, 客户关系管理系统, 数字化转型, 业务自动化, 云ERP, 企业软件"
     },
     "solutions": "解决方案",
@@ -2564,14 +2509,13 @@
   "ai": {
     "title": "AI 驱动的商业智能平台",
     "subtitle": "利用人工智能的力量自动化流程、获取预测性洞察，并推动更智能的商业决策。",
-    "badge": "受到5,000+企业信赖",
+    "badge": "适用于企业管理者和数据团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "AI Business Intelligence Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "automation": "Automation Rate",
         "accuracy": "AI Accuracy"
       },
@@ -2682,8 +2626,8 @@
         "stat": "70%"
       },
       "accuracy": {
-        "title": "Prediction Accuracy",
-        "description": "Industry-leading ML models trained on millions of business data points.",
+        "title": "基于您数据的预测",
+        "description": "根据贵公司自己的数据预测需求、趋势和业务结果，并在同一个仪表板中查看模型表现和实时预测。",
         "stat": "94%"
       },
       "cost": {
@@ -2696,8 +2640,6 @@
         "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
         "stat": "10x"
       },
-      "organizations": "Organizations Transformed",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2713,7 +2655,6 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2721,14 +2662,13 @@
   "bookingEngine": {
     "title": "智能预订与预约管理",
     "subtitle": "通过为现代企业打造的强大预订引擎简化预约、管理资源并让客户满意。",
-    "badge": "受到8,000+企业信赖",
+    "badge": "适用于接受预订的企业",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Booking Engine Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "bookings": "Monthly Bookings",
         "satisfaction": "Customer Satisfaction"
       },
@@ -2853,8 +2793,6 @@
         "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
         "stat": "45%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -2870,7 +2808,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "No-Show Reduction"
       }
     }
@@ -2878,14 +2815,13 @@
   "customers": {
     "title": "客户数据管理平台",
     "subtitle": "集中客户数据，构建更丰富的客户档案，提供个性化体验以促进忠诚度和留存率。",
-    "badge": "受到12,000+企业信赖",
+    "badge": "适用于管理客户关系的团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Customer Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "customers": "Customers Managed",
         "retention": "Retention Rate"
       },
@@ -3010,8 +2946,6 @@
         "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
         "stat": "50%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3027,7 +2961,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "Churn Reduction"
       }
     }
@@ -3035,14 +2968,13 @@
   "ecf": {
     "title": "股权众筹平台",
     "subtitle": "通过透明、结构化、全生命周期追踪的融资平台，将现实世界的项目运营商与投资者联系起来。",
-    "badge": "受到3,000+投资者和运营商信赖",
+    "badge": "适用于项目运营方和投资者",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Equity Crowdfunding Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "funded": "Projects Funded",
         "distributed": "Profit Distributed"
       },
@@ -3167,8 +3099,6 @@
         "description": "Connect with a network of verified investors interested in real-world projects.",
         "stat": "10x"
       },
-      "organizations": "Projects Funded",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3184,7 +3114,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Funding"
       }
     }
@@ -3192,14 +3121,13 @@
   "eventTicketing": {
     "title": "活动票务与报名系统",
     "subtitle": "端到端管理活动 — 从票务和报名到二维码签到和活动后分析。",
-    "badge": "受到6,000+活动主办方信赖",
+    "badge": "适用于活动主办方",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Event Ticketing Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Processed",
         "satisfaction": "Attendee Satisfaction"
       },
@@ -3324,8 +3252,6 @@
         "description": "Automate communications, payments, and reporting to save your team hours.",
         "stat": "65%"
       },
-      "organizations": "Events Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3341,7 +3267,6 @@
       },
       "stats": {
         "users": "Events Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Check-in"
       }
     }
@@ -3349,14 +3274,13 @@
   "habitat": {
     "title": "社区环境管理",
     "subtitle": "利用数字化工具管理住宅和社区环境，包括设施、公告、账单和居民互动。",
-    "badge": "受到2,000+社区信赖",
+    "badge": "适用于住宅和社区管理者",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Community Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "communities": "Communities Managed",
         "satisfaction": "Resident Satisfaction"
       },
@@ -3481,8 +3405,6 @@
         "description": "Digital visitor logs and gate management improve community security standards.",
         "stat": "100%"
       },
-      "organizations": "Communities Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3498,7 +3420,6 @@
       },
       "stats": {
         "users": "Communities Active",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3506,14 +3427,13 @@
   "helpdesk": {
     "title": "帮助台与客户支持系统",
     "subtitle": "通过强大的帮助台平台提供卓越的客户支持 — 从工单管理到SLA跟踪和知识库。",
-    "badge": "受到7,000+支持团队信赖",
+    "badge": "适用于客户支持团队",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Helpdesk Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Resolved",
         "satisfaction": "Customer Satisfaction"
       },
@@ -3638,8 +3558,6 @@
         "description": "Automation and smart workflows help agents handle more tickets in less time.",
         "stat": "55%"
       },
-      "organizations": "Support Teams",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3655,7 +3573,6 @@
       },
       "stats": {
         "users": "Support Teams",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Resolution"
       }
     }
@@ -3799,14 +3716,13 @@
   "propertyManagement": {
     "title": "物业管理系统",
     "subtitle": "在一个为物业经理和房东设计的集成平台中管理房产、租户、租约和维护请求。",
-    "badge": "受到3,500+物业经理信赖",
+    "badge": "适用于物业经理和业主",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Property Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
@@ -3931,8 +3847,6 @@
         "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
         "stat": "94%"
       },
-      "organizations": "Properties Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3948,7 +3862,6 @@
       },
       "stats": {
         "users": "Units Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3956,14 +3869,13 @@
   "simklinik": {
     "title": "诊所信息管理系统",
     "subtitle": "通过集成的患者管理、病历、药房和账单数字化您的诊所或医院运营 — 全部在一个系统中。",
-    "badge": "受到1,500+医疗机构信赖",
+    "badge": "适用于诊所和医院",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Clinic Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "patients": "Patients Managed",
         "satisfaction": "Patient Satisfaction"
       },
@@ -4088,8 +4000,6 @@
         "description": "Faster billing and insurance claim processing reduces revenue leakage.",
         "stat": "25%"
       },
-      "organizations": "Healthcare Providers",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -4105,7 +4015,6 @@
       },
       "stats": {
         "users": "Healthcare Providers",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4126,7 +4035,6 @@
       "stats": {
         "commission": "最高佣金",
         "lifetime": "永久归属",
-        "businesses": "信赖企业",
         "payout": "快速付款"
       }
     },
@@ -4203,7 +4111,7 @@
         {
           "icon": "Award",
           "title": "品牌信誉",
-          "desc": "Omniflow 受到 10,000 多家企业信赖，市场口碑良好。"
+          "desc": "推荐来自雅加达 PT. Algonacci Sobat Nusantara 的产品，演示和技术支持由我们的团队负责。"
         },
         {
           "icon": "Zap",
@@ -4283,7 +4191,6 @@
       "quick": "直接从运行中的系统进行现场演示"
     },
     "stats": {
-      "customers": "信赖的企业",
       "support": "支持服务",
       "session": "会议时长"
     },

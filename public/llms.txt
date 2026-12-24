@@ -2,7 +2,7 @@
 
 ## About
 
-Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designed to streamline business operations, boost productivity, and accelerate growth for organizations of all sizes. Founded in 2020 and based in Jakarta, Indonesia, we serve 10,000+ businesses worldwide.
+Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designed to streamline business operations, boost productivity, and accelerate growth for organizations of all sizes. The company was founded in 2020 and is based in Jakarta, Indonesia.
 
 ## Products & Services
 
@@ -69,9 +69,9 @@ Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designe
 
 - **[All-in-One Solution](https://omniflow.id/en)**: 17+ integrated modules
 - **[Multi-Language Support](https://omniflow.id/en)**: [English](https://omniflow.id/en), [Indonesian](https://omniflow.id/id), [Chinese](https://omniflow.id/zh)
-- **[Cloud-Based](https://omniflow.id/en)**: 99.9% SLA uptime guarantee
+- **[Cloud-Based](https://omniflow.id/en)**: Runs in the browser, no local installation
 - **[Mobile Ready](https://omniflow.id/en)**: Responsive design and native mobile apps
-- **[Enterprise Security](https://omniflow.id/en)**: ISO 27001 certified, data encryption
+- **[Access Control](https://omniflow.id/en/modules/xrm)**: Role-based access, two-factor authentication and activity logs in Omniflow CRM
 - **[API-First](https://omniflow.id/en)**: RESTful APIs for custom integrations
 - **[AI-Powered](https://omniflow.id/en)**: Intelligent automation and analytics
 
@@ -81,7 +81,7 @@ Omniflow.id is an integrated ERP (Enterprise Resource Planning) platform designe
 - **Deployment**: Web browser, iOS, Android
 - **Architecture**: Microservices with [Redis caching](https://omniflow.id/en/modules/xrm)
 - **Database**: Scalable enterprise-grade database
-- **Compliance**: GDPR, ISO 27001
+- **Compliance**: GDPR
 
 ## Contact Information
 

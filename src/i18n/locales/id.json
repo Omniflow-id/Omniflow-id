@@ -432,15 +432,15 @@
       },
       "customization": {
         "question": "Bisakah software ERP ini digunakan untuk berbagai industri seperti manufaktur, retail, rumah sakit, sekolah, F&B, dan kontraktor?",
-        "answer": "Tentu saja. Omniflow.id adalah software ERP terbaik di Indonesia yang dapat disesuaikan untuk berbagai industri. Kami menyediakan ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, dan ERP sekolah. Arsitektur modular kami memungkinkan konfigurasi fleksibel dengan fitur khusus industri seperti sistem integrasi penjualan dan gudang untuk retail, aplikasi manufaktur untuk pabrik, dan modul khusus untuk rumah sakit dan sekolah."
+        "answer": "Tentu saja. Omniflow.id adalah software ERP buatan Indonesia yang dapat disesuaikan untuk berbagai industri. Kami menyediakan ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, dan ERP sekolah. Arsitektur modular kami memungkinkan konfigurasi fleksibel dengan fitur khusus industri seperti sistem integrasi penjualan dan gudang untuk retail, aplikasi manufaktur untuk pabrik, dan modul khusus untuk rumah sakit dan sekolah."
       },
       "support": {
         "question": "Jenis dukungan dan pelatihan apa yang Anda berikan?",
-        "answer": "Kami menyediakan dukungan komprehensif termasuk bantuan teknis 24/7, pembaruan sistem reguler, sesi pelatihan yang dipersonalisasi, dan manajer akun khusus. Tim dukungan kami termasuk ahli bersertifikat yang memahami kebutuhan bisnis Anda dan dapat memberikan panduan strategis."
+        "answer": "Kami menyediakan dukungan komprehensif termasuk bantuan teknis 24/7, pembaruan sistem reguler, sesi pelatihan yang dipersonalisasi, dan manajer akun khusus. Tim dukungan kami mempelajari cara kerja bisnis Anda agar bisa memandu penerapannya."
       },
       "security": {
         "question": "Seberapa aman data saya dengan Omniflow.id?",
-        "answer": "Keamanan adalah prioritas utama kami. Kami mempertahankan sertifikasi ISO 27001, menggunakan enkripsi tingkat enterprise, menerapkan autentikasi multi-faktor, dan melakukan audit keamanan reguler. Data Anda disimpan di pusat data yang aman dan patuh dengan jaminan uptime 99,9%."
+        "answer": "Koneksi ke Omniflow memakai HTTPS. Di Omniflow CRM, admin mengatur akses per peran, pengguna bisa mengaktifkan autentikasi dua faktor, dan aktivitas pengguna tercatat di log aktivitas. Kebijakan privasi kami menjelaskan data apa yang diterima situs ini dan ke mana data itu dikirim."
       },
       "integration": {
         "question": "Bisakah saya mengintegrasikan Omniflow.id dengan sistem yang ada?",
@@ -451,7 +451,7 @@
   "contact": {
     "title": "Hubungi tim Omniflow",
     "subtitle": "Pilih topik dan ceritakan kebutuhan tim Anda. Untuk menjadwalkan demo, sebutkan modul yang ingin Anda lihat.",
-    "badge": "Dipercaya oleh Pemimpin Enterprise",
+    "badge": "Bicara dengan tim Omniflow",
     "form": {
       "title": "Mari Mulai Percakapan",
       "subtitle": "Lengkapi formulir ini agar tim kami dapat menjawab pertanyaan Anda.",
@@ -537,21 +537,16 @@
     "whyChoose": {
       "title": "Mengapa Memilih Kami",
       "hours": "Jam",
-      "responseTime": "Waktu respons rata-rata",
-      "customers": "Pelanggan puas",
-      "uptime": "Jaminan uptime"
+      "responseTime": "Waktu respons rata-rata"
     },
     "cta": {
       "title": "Siap untuk Memulai?",
-      "subtitle": "Bergabunglah dengan ribuan bisnis yang mempercayai Omniflow.id untuk menyederhanakan operasi dan meningkatkan produktivitas. Mari diskusikan bagaimana kami dapat membantu mentransformasi bisnis Anda.",
+      "subtitle": "Ceritakan cara kerja tim Anda saat ini, dan kami tunjukkan modul Omniflow yang cocok.",
       "scheduleDemo": "Jadwalkan Demo",
       "viewPricing": "Lihat Paket Harga"
     },
     "features": {
       "security": "Keamanan tingkat enterprise",
-      "customers": "10.000+ pelanggan puas",
-      "certified": "Bersertifikat ISO 27001",
-      "uptime": "Jaminan uptime 99,9%",
       "support": "Dukungan global",
       "roi": "Hasil ROI terbukti"
     }
@@ -619,13 +614,12 @@
   "hris": {
     "title": "Kelola data karyawan dan proses HR",
     "subtitle": "Atur rekrutmen, simpan dokumen karyawan, dan pantau cuti serta kehadiran di Omniflow HRIS.",
-    "badge": "Dipercaya oleh 10.000+ Profesional HR",
+    "badge": "Untuk tim HR dan payroll",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Tonton Ringkasan",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -748,7 +742,7 @@
     },
     "cta": {
       "title": "Transformasi Operasi HR Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan perusahaan yang telah memodernisasi proses HR mereka dengan Omniflow HRIS. Rasakan kekuatan otomatisasi, kepatuhan, dan wawasan berbasis data.",
+      "subtitle": "Lihat cara Omniflow HRIS mengelola rekrutmen, dokumen karyawan, cuti, dan absensi untuk tim Anda.",
       "badge": "Siap untuk Memulai?",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -758,9 +752,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -774,7 +766,6 @@
       "subtitle": "Omniflow E-Commerce menyediakan solusi lengkap untuk mengelola toko online Anda. Kelola produk, stok, pesanan, dan pembayaran dalam satu platform yang mudah digunakan dan dapat diandalkan dengan sistem ERP Anda.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -833,8 +824,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "easy": {
         "title": "Mudah Digunakan",
@@ -866,9 +855,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -957,7 +944,6 @@
       "subtitle": "Kelola buku besar, pencatatan transaksi, dan laporan keuangan dalam satu platform andal.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1017,8 +1003,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "accuracy": {
         "title": "Akurasi Keuangan",
@@ -1054,9 +1038,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1067,7 +1049,6 @@
       "subtitle": "Pendekkan tautan, pantau klik, kelola domain kustom, dan lacak performa marketing dengan mudah.",
       "stats": {
         "linksCreated": "Tautan Dibuat",
-        "uptime": "SLA Uptime",
         "redirectSpeed": "Kecepatan Redirect",
         "clicks": "Total Klik"
       },
@@ -1107,7 +1088,7 @@
       },
       "security": {
         "title": "Keamanan Enterprise",
-        "description": "Enkripsi SSL, rate limiting, dan deteksi penipuan. Infrastruktur sesuai standar SOC 2."
+        "description": "Enkripsi SSL, rate limiting, dan deteksi penipuan."
       }
     },
     "benefits": {
@@ -1143,15 +1124,13 @@
         "fastLabel": "Rata-rata Redirect",
         "secure": "256-bit",
         "secureLabel": "Enkripsi SSL",
-        "sla": "99.9%",
-        "slaLabel": "SLA Uptime",
         "support": "24/7",
         "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
       "title": "Mulai Persingkat Tautan Hari Ini",
-      "subtitle": "Bergabunglah dengan jutaan pengguna yang mempercayakan Omniflow URLs untuk kebutuhan manajemen tautan mereka.",
+      "subtitle": "Buat tautan pendek, domain kustom, dan kode QR untuk kampanye Anda dengan Omniflow URLs.",
       "getStarted": "Mulai Gratis",
       "contactSales": "Hubungi Sales",
       "tryDemo": "Coba Demo"
@@ -1248,7 +1227,7 @@
     },
     "cta": {
       "title": "Buat Kartu Digital Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan profesional yang telah meningkatkan jaringan mereka dengan Omniflow Bizzcard.",
+      "subtitle": "Bagikan profil Anda lewat NFC atau kode QR dari satu kartu digital yang selalu terbaru.",
       "getStarted": "Mulai Gratis",
       "contactSales": "Hubungi Sales",
       "tryDemo": "Coba Demo"
@@ -1261,7 +1240,6 @@
       "subtitle": "Percepat transaksi ritel Anda dengan PoS offline/online, stok real-time, dan ragam metode pembayaran.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1325,8 +1303,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "fast": {
         "title": "Checkout Cepat",
@@ -1362,9 +1338,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1378,7 +1352,6 @@
       "subtitle": "Transformasikan program pelatihan dan asesmen Anda dengan LMS komprehensif kami. Buat kuis, kelola bank soal, lacak kemajuan peserta, dan berikan pengalaman pembelajaran yang menarik.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1460,8 +1433,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Meningkat",
@@ -1487,7 +1458,7 @@
     "cta": {
       "badge": "Siap Mentransformasi Pembelajaran?",
       "title": "Siap Mentransformasi Pembelajaran Anda?",
-      "subtitle": "Bergabunglah dengan ribuan organisasi yang telah memodernisasi pelatihan mereka dengan Omniflow LMS.",
+      "subtitle": "Lihat cara Omniflow LMS menjalankan kursus, asesmen, dan bank soal untuk organisasi Anda.",
       "getStarted": "Mulai Sekarang",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1497,9 +1468,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1510,7 +1479,6 @@
       "subtitle": "Kelola jutaan kontak, jalankan Auto-Dial, dan konversi teks-ke-suara terintegrasi langsung dengan ERP.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1576,8 +1544,6 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "Pelanggan Puas",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Operasional",
@@ -1600,7 +1566,7 @@
     "cta": {
       "badge": "Siap Meningkatkan Penjualan?",
       "title": "Mulai Kampanye Telemarketing Anda Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan perusahaan yang telah mengoptimalkan operasi telemarketing mereka dengan Omniflow. Jadwalkan demo untuk melihat bagaimana platform kami dapat membantu bisnis Anda.",
+      "subtitle": "Jadwalkan demo untuk melihat Auto-Dial dan teks-ke-suara yang terhubung dengan data ERP Anda.",
       "getStarted": "Mulai Gratis",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1610,9 +1576,7 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
@@ -1623,7 +1587,6 @@
       "subtitle": "Terima pembayaran QRIS, Virtual Account, dan E-Wallet langsung terotomatisasi ke Omniflow Anda.",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "saved": "Hemat/Minggu",
         "reduction": "Pengurangan Biaya"
       },
@@ -1693,13 +1656,12 @@
         "title": "Biaya Terjangkau",
         "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
-      "customers": "99.9%",
       "uptime": "24/7"
     },
     "cta": {
       "badge": "Siap Menerima Pembayaran Online?",
       "title": "Mulai Terima Pembayaran Hari Ini",
-      "subtitle": "Bergabunglah dengan ribuan merchant yang telah menggunakan Omniflow Payment Gateway. Integrasi mudah, siap dalam hitungan jam.",
+      "subtitle": "Terima pembayaran Virtual Account, QRIS, kartu kredit, dan e-wallet lewat Omniflow Payment Gateway.",
       "getStarted": "Mulai Gratis",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -1709,23 +1671,20 @@
         "support": "Dukungan 24/7"
       },
       "stats": {
-        "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
-        "security": "Keamanan Bersertifikat"
+        "users": "Pengguna Aktif"
       }
     }
   },
   "sales": {
     "title": "Platform Manajemen Penjualan Modern",
     "subtitle": "Rapikan pipeline penjualan, lacak setiap deal, dan dorong pertumbuhan revenue dengan otomasi sales yang kuat.",
-    "badge": "Dipercaya 50.000+ Profesional Sales",
+    "badge": "Untuk tim sales dan manajer penjualan",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard penjualan",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "increase": "Pertumbuhan Revenue",
         "implementation": "Waktu Implementasi"
       },
@@ -1850,8 +1809,6 @@
         "description": "Dapatkan insight real-time atas pipeline dan performa tiap anggota tim.",
         "stat": "100% terlihat"
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
     },
     "cta": {
@@ -1867,7 +1824,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "growth": "Rata-rata Pertumbuhan"
       }
     }
@@ -1875,14 +1831,13 @@
   "purchasing": {
     "title": "Manajemen Procurement yang Lebih Cerdas",
     "subtitle": "Optimalkan proses procurement, kelola vendor, dan tekan biaya lewat automasi purchasing yang rapi.",
-    "badge": "Dipercaya 30.000+ Profesional Procurement",
+    "badge": "Untuk tim procurement dan pembelian",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard procurement",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "savings": "Penghematan Biaya",
         "efficiency": "Efisiensi Proses"
       },
@@ -2008,7 +1963,6 @@
         "stat": "100% terlihat"
       },
       "vendors": "Vendor Aktif",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
     },
     "cta": {
@@ -2024,7 +1978,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "savings": "Penghematan Biaya"
       }
     }
@@ -2032,14 +1985,13 @@
   "assetManagement": {
     "title": "Platform Enterprise Asset Management",
     "subtitle": "Lacak, kelola, dan optimalkan aset perusahaan sepanjang siklus hidupnya dengan manajemen aset yang cerdas.",
-    "badge": "Dipercaya 25.000+ Organisasi",
+    "badge": "Untuk tim yang mengelola aset perusahaan",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard manajemen aset",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "efficiency": "Peningkatan Efisiensi",
         "accuracy": "Akurasi Data"
       },
@@ -2164,8 +2116,6 @@
         "description": "Pantau seluruh portofolio aset dan performanya secara langsung.",
         "stat": "100% terlihat"
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
     },
     "cta": {
@@ -2181,7 +2131,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "efficiency": "Peningkatan Efisiensi"
       }
     }
@@ -2189,14 +2138,13 @@
   "inventory": {
     "title": "Sistem Manajemen Inventaris Cerdas",
     "subtitle": "Optimalkan level stok, kurangi stockout, dan tingkatkan operasi gudang dengan inventory management yang lebih cerdas.",
-    "badge": "Dipercaya 40.000+ Organisasi",
+    "badge": "Untuk tim gudang dan stok",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
       "watchOverview": "Lihat Overview",
       "imageAlt": "Tampilan dashboard inventory management",
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "reduction": "Pengurangan Biaya",
         "accuracy": "Akurasi Inventaris"
       },
@@ -2321,8 +2269,6 @@
         "description": "Pantau kondisi inventaris di semua lokasi secara real-time.",
         "stat": "100% terlihat"
       },
-      "organizations": "Organisasi Pengguna",
-      "uptime": "Jaminan Uptime",
       "support": "Dukungan Ahli"
     },
     "cta": {
@@ -2338,7 +2284,6 @@
       },
       "stats": {
         "users": "Pengguna Aktif",
-        "uptime": "SLA Uptime",
         "reduction": "Pengurangan Biaya"
       }
     }
@@ -2462,8 +2407,8 @@
   "footer": {
     "description": "Omniflow menghubungkan pekerjaan tim penjualan, gudang, keuangan, dan HR dalam satu sistem ERP.",
     "seo": {
-      "title": "Software ERP Terbaik Indonesia 2026 | Sistem ERP Murah untuk Perusahaan & UMKM",
-      "description": "Software ERP terbaik di Indonesia untuk perusahaan dan UMKM. Aplikasi ERP lengkap dengan sistem akuntansi online, software stok barang, inventory gudang, HR payroll, manufaktur, dan multi cabang. ERP murah dengan biaya implementasi terjangkau untuk retail, distributor, kontraktor, rumah sakit, sekolah, dan F&B.",
+      "title": "Software ERP Indonesia 2026 | Sistem ERP Murah untuk Perusahaan & UMKM",
+      "description": "Software ERP buatan Indonesia untuk perusahaan dan UMKM. Aplikasi ERP lengkap dengan sistem akuntansi online, software stok barang, inventory gudang, HR payroll, manufaktur, dan multi cabang. ERP murah dengan biaya implementasi terjangkau untuk retail, distributor, kontraktor, rumah sakit, sekolah, dan F&B.",
       "keywords": "software ERP terbaik, ERP Indonesia, sistem ERP perusahaan, aplikasi ERP, ERP untuk perusahaan, software stok barang, aplikasi inventory gudang, sistem akuntansi online, software pembukuan perusahaan, aplikasi manufaktur, sistem HR payroll, software multi cabang, sistem integrasi penjualan dan gudang, ERP manufaktur, ERP distributor, ERP retail, ERP kontraktor, ERP F&B, ERP rumah sakit, ERP sekolah, ERP lokal terbaik, harga ERP, biaya implementasi ERP, ERP murah, ERP untuk UMKM, ERP gratis, software bisnis murah, aplikasi manajemen usaha kecil, software akuntansi, HRIS, manajemen bisnis, transformasi digital"
     },
     "solutions": "Solusi",
@@ -2581,14 +2526,13 @@
   "ai": {
     "title": "Platform Kecerdasan Bisnis Berbasis AI",
     "subtitle": "Manfaatkan kekuatan kecerdasan buatan untuk mengotomatisasi proses, mendapatkan wawasan prediktif, dan membuat keputusan bisnis yang lebih cerdas.",
-    "badge": "Dipercaya oleh 5.000+ Perusahaan",
+    "badge": "Untuk pimpinan bisnis dan tim data",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "AI Business Intelligence Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "automation": "Automation Rate",
         "accuracy": "AI Accuracy"
       },
@@ -2699,8 +2643,8 @@
         "stat": "70%"
       },
       "accuracy": {
-        "title": "Prediction Accuracy",
-        "description": "Industry-leading ML models trained on millions of business data points.",
+        "title": "Prediksi dari data Anda",
+        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor.",
         "stat": "94%"
       },
       "cost": {
@@ -2713,8 +2657,6 @@
         "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
         "stat": "10x"
       },
-      "organizations": "Organizations Transformed",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2730,7 +2672,6 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2738,14 +2679,13 @@
   "bookingEngine": {
     "title": "Manajemen Booking & Reservasi Cerdas",
     "subtitle": "Sederhanakan reservasi, kelola sumber daya, dan puaskan pelanggan dengan engine booking canggih untuk bisnis modern.",
-    "badge": "Dipercaya oleh 8.000+ Bisnis",
+    "badge": "Untuk bisnis yang menerima reservasi",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Booking Engine Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "bookings": "Monthly Bookings",
         "satisfaction": "Customer Satisfaction"
       },
@@ -2870,8 +2810,6 @@
         "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
         "stat": "45%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -2887,7 +2825,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "No-Show Reduction"
       }
     }
@@ -2895,14 +2832,13 @@
   "customers": {
     "title": "Platform Manajemen Data Pelanggan",
     "subtitle": "Sentralisasi data pelanggan, bangun profil yang lebih kaya, dan berikan pengalaman personal yang mendorong loyalitas dan retensi.",
-    "badge": "Dipercaya oleh 12.000+ Bisnis",
+    "badge": "Untuk tim yang mengelola hubungan pelanggan",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Customer Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "customers": "Customers Managed",
         "retention": "Retention Rate"
       },
@@ -3027,8 +2963,6 @@
         "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
         "stat": "50%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3044,7 +2978,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "Churn Reduction"
       }
     }
@@ -3052,14 +2985,13 @@
   "ecf": {
     "title": "Platform Equity Crowdfunding",
     "subtitle": "Hubungkan operator proyek dunia nyata dengan investor melalui platform pendanaan yang transparan, terstruktur, dan dapat dilacak sepanjang siklus hidupnya.",
-    "badge": "Dipercaya oleh 3.000+ Investor & Operator",
+    "badge": "Untuk operator proyek dan investor",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Equity Crowdfunding Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "funded": "Projects Funded",
         "distributed": "Profit Distributed"
       },
@@ -3184,8 +3116,6 @@
         "description": "Connect with a network of verified investors interested in real-world projects.",
         "stat": "10x"
       },
-      "organizations": "Projects Funded",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3201,7 +3131,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Funding"
       }
     }
@@ -3209,14 +3138,13 @@
   "eventTicketing": {
     "title": "Sistem Tiket & Registrasi Acara",
     "subtitle": "Kelola acara dari ujung ke ujung — dari penjualan tiket dan registrasi hingga check-in QR code dan analitik pasca acara.",
-    "badge": "Dipercaya oleh 6.000+ Penyelenggara Acara",
+    "badge": "Untuk penyelenggara acara",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Event Ticketing Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Processed",
         "satisfaction": "Attendee Satisfaction"
       },
@@ -3341,8 +3269,6 @@
         "description": "Automate communications, payments, and reporting to save your team hours.",
         "stat": "65%"
       },
-      "organizations": "Events Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3358,7 +3284,6 @@
       },
       "stats": {
         "users": "Events Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Check-in"
       }
     }
@@ -3366,14 +3291,13 @@
   "habitat": {
     "title": "Manajemen Lingkungan Komunitas",
     "subtitle": "Kelola lingkungan hunian dan komunitas dengan alat digital untuk fasilitas, pengumuman, tagihan, dan keterlibatan penghuni.",
-    "badge": "Dipercaya oleh 2.000+ Komunitas",
+    "badge": "Untuk pengelola hunian dan komunitas",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Community Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "communities": "Communities Managed",
         "satisfaction": "Resident Satisfaction"
       },
@@ -3498,8 +3422,6 @@
         "description": "Digital visitor logs and gate management improve community security standards.",
         "stat": "100%"
       },
-      "organizations": "Communities Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3515,7 +3437,6 @@
       },
       "stats": {
         "users": "Communities Active",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3523,14 +3444,13 @@
   "helpdesk": {
     "title": "Sistem Helpdesk & Dukungan Pelanggan",
     "subtitle": "Berikan dukungan pelanggan yang luar biasa dengan platform helpdesk canggih — dari manajemen tiket hingga pelacakan SLA dan basis pengetahuan.",
-    "badge": "Dipercaya oleh 7.000+ Tim Support",
+    "badge": "Untuk tim layanan pelanggan",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Helpdesk Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Resolved",
         "satisfaction": "Customer Satisfaction"
       },
@@ -3655,8 +3575,6 @@
         "description": "Automation and smart workflows help agents handle more tickets in less time.",
         "stat": "55%"
       },
-      "organizations": "Support Teams",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3672,7 +3590,6 @@
       },
       "stats": {
         "users": "Support Teams",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Resolution"
       }
     }
@@ -3816,14 +3733,13 @@
   "propertyManagement": {
     "title": "Sistem Manajemen Properti",
     "subtitle": "Kelola properti, penyewa, sewa, dan permintaan perawatan dalam satu platform terintegrasi yang dirancang untuk manajer properti dan pemilik.",
-    "badge": "Dipercaya oleh 3.500+ Manajer Properti",
+    "badge": "Untuk pengelola properti dan pemilik",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Property Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
@@ -3948,8 +3864,6 @@
         "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
         "stat": "94%"
       },
-      "organizations": "Properties Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3965,7 +3879,6 @@
       },
       "stats": {
         "users": "Units Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3973,14 +3886,13 @@
   "simklinik": {
     "title": "Sistem Informasi Manajemen Klinik",
     "subtitle": "Digitalisasi operasional klinik atau rumah sakit Anda dengan manajemen pasien, rekam medis, apotek, dan penagihan yang terintegrasi — dalam satu sistem.",
-    "badge": "Dipercaya oleh 1.500+ Penyedia Layanan Kesehatan",
+    "badge": "Untuk klinik dan rumah sakit",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Clinic Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "patients": "Patients Managed",
         "satisfaction": "Patient Satisfaction"
       },
@@ -4105,8 +4017,6 @@
         "description": "Faster billing and insurance claim processing reduces revenue leakage.",
         "stat": "25%"
       },
-      "organizations": "Healthcare Providers",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -4122,7 +4032,6 @@
       },
       "stats": {
         "users": "Healthcare Providers",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4143,7 +4052,6 @@
       "stats": {
         "commission": "Komisi Maksimal",
         "lifetime": "Berlaku Selamanya",
-        "businesses": "Bisnis Terpercaya",
         "payout": "Pembayaran Cepat"
       }
     },
@@ -4174,7 +4082,7 @@
         { "icon": "BadgePercent", "title": "Komisi Kompetitif", "desc": "10-15% dari nilai lisensi, ditransfer langsung ke rekening Anda." },
         { "icon": "Infinity", "title": "Tanpa Target Minimum", "desc": "Tidak ada kuota. Satu referral sukses pun sudah menghasilkan komisi." },
         { "icon": "Shield", "title": "Berlaku Selamanya", "desc": "Komisi berlaku untuk setiap pembelian klien yang Anda referensikan, tanpa batas waktu." },
-        { "icon": "Award", "title": "Kredibilitas Brand", "desc": "Omniflow dipercaya 10.000+ bisnis dengan reputasi pasar yang kuat." },
+        { "icon": "Award", "title": "Kredibilitas Brand", "desc": "Rekomendasikan produk dari PT. Algonacci Sobat Nusantara di Jakarta. Demo dan dukungan teknis ditangani tim kami." },
         { "icon": "Zap", "title": "Daftar Gratis", "desc": "Pendaftaran gratis. Tidak ada biaya tersembunyi, tidak ada komitmen." },
         { "icon": "Star", "title": "Pembayaran Cepat", "desc": "Komisi ditransfer maksimal 7 hari kerja setelah klien melunasi." }
       ]
@@ -4218,7 +4126,6 @@
       "quick": "Demo langsung dari sistem yang sudah berjalan"
     },
     "stats": {
-      "customers": "Bisnis Terpercaya",
       "support": "Dukungan",
       "session": "Durasi Sesi"
     },

@@ -436,11 +436,11 @@
       },
       "support": {
         "question": "What kind of support and training do you provide?",
-        "answer": "We provide comprehensive support including 24/7 technical assistance, regular system updates, personalized training sessions, and dedicated account managers. Our support team includes certified experts who understand your business needs and can provide strategic guidance."
+        "answer": "We provide comprehensive support including 24/7 technical assistance, regular system updates, personalized training sessions, and dedicated account managers. Our support team learns how your business works so it can guide your setup."
       },
       "security": {
         "question": "How secure is my data with Omniflow.id?",
-        "answer": "Security is our top priority. We maintain ISO 27001 certification, use enterprise-grade encryption, implement multi-factor authentication, and conduct regular security audits. Your data is stored in secure, compliant data centers with 99.9% uptime guarantee."
+        "answer": "Connections to Omniflow use HTTPS. In Omniflow CRM, admins set access per role, users can turn on two-factor authentication, and user actions are recorded in an activity log. Our privacy policy explains what this website receives and where it goes."
       },
       "integration": {
         "question": "Can I integrate Omniflow.id with my existing systems?",
@@ -451,7 +451,7 @@
   "contact": {
     "title": "Talk to Omniflow",
     "subtitle": "Choose a subject and tell us what your team needs. To book a demo, let us know which modules you’d like to see.",
-    "badge": "Trusted by Enterprise Leaders",
+    "badge": "Talk to the Omniflow team",
     "form": {
       "title": "Let's Start a Conversation",
       "subtitle": "Fill in the form so our team can answer your question.",
@@ -537,21 +537,16 @@
     "whyChoose": {
       "title": "Why Choose Us",
       "hours": "Hours",
-      "responseTime": "Average response time",
-      "customers": "Happy customers",
-      "uptime": "Uptime guarantee"
+      "responseTime": "Average response time"
     },
     "cta": {
       "title": "Ready to Get Started?",
-      "subtitle": "Join thousands of businesses that trust Omniflow.id to streamline their operations and boost productivity. Let's discuss how we can help transform your business.",
+      "subtitle": "Tell us how your team works today, and we will show you which Omniflow modules fit.",
       "scheduleDemo": "Schedule a Demo",
       "viewPricing": "View Pricing Plans"
     },
     "features": {
       "security": "Enterprise-grade security",
-      "customers": "10,000+ satisfied customers",
-      "certified": "ISO 27001 certified",
-      "uptime": "99.9% uptime guarantee",
       "support": "Global support coverage",
       "roi": "Proven ROI results"
     }
@@ -611,13 +606,12 @@
   "hris": {
     "title": "Employee records and HR operations",
     "subtitle": "Use Omniflow HRIS to manage hiring, store employee documents and track leave and attendance.",
-    "badge": "Trusted by 10,000+ HR Professionals",
+    "badge": "For HR and payroll teams",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -740,7 +734,7 @@
     },
     "cta": {
       "title": "Transform Your HR Operations Today",
-      "subtitle": "Join thousands of companies that have modernized their HR processes with Omniflow HRIS. Experience the power of automation, compliance, and data-driven insights.",
+      "subtitle": "See how Omniflow HRIS handles hiring, employee documents, leave and attendance for your team.",
       "badge": "Ready to Get Started?",
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
@@ -750,9 +744,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -766,7 +758,6 @@
       "subtitle": "Omniflow E-Commerce provides comprehensive solutions for managing your online store. Manage products, inventory, orders, and payments in one easy-to-use platform that integrates with your ERP system.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -825,8 +816,6 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support",
       "easy": {
         "title": "Easy to Use",
@@ -858,9 +847,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -949,7 +936,6 @@
       "subtitle": "Manage general ledger, transactions, and financial reports in one reliable platform.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -1009,8 +995,6 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support",
       "accuracy": {
         "title": "Financial Accuracy",
@@ -1046,9 +1030,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -1059,7 +1041,6 @@
       "subtitle": "Shorten URLs, track clicks, manage custom domains, and monitor marketing performance easily.",
       "stats": {
         "linksCreated": "Links Created",
-        "uptime": "Uptime SLA",
         "redirectSpeed": "Redirect Speed",
         "clicks": "Total Clicks"
       },
@@ -1099,7 +1080,7 @@
       },
       "security": {
         "title": "Enterprise Security",
-        "description": "SSL encryption, rate limiting, and fraud detection. SOC 2 compliant infrastructure."
+        "description": "SSL encryption, rate limiting, and fraud detection."
       }
     },
     "benefits": {
@@ -1135,15 +1116,13 @@
         "fastLabel": "Avg Redirect",
         "secure": "256-bit",
         "secureLabel": "SSL Encryption",
-        "sla": "99.9%",
-        "slaLabel": "Uptime SLA",
         "support": "24/7",
         "supportLabel": "Expert Support"
       }
     },
     "cta": {
       "title": "Start Shortening Links Today",
-      "subtitle": "Join millions of users who trust Omniflow URLs for their link management needs.",
+      "subtitle": "Create short links, custom domains and QR codes for your campaigns with Omniflow URLs.",
       "getStarted": "Get Started Free",
       "contactSales": "Contact Sales",
       "tryDemo": "Try Demo"
@@ -1240,7 +1219,7 @@
     },
     "cta": {
       "title": "Create Your Digital Card Today",
-      "subtitle": "Join thousands of professionals who have upgraded their networking with Omniflow Bizzcard.",
+      "subtitle": "Share your profile through NFC or a QR code from one digital card that stays up to date.",
       "getStarted": "Get Started Free",
       "contactSales": "Contact Sales",
       "tryDemo": "Try Demo"
@@ -1253,7 +1232,6 @@
       "subtitle": "Accelerate retail checkouts with online/offline PoS, real-time sync, and multi-payment support.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -1317,8 +1295,6 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support",
       "fast": {
         "title": "Fast Checkout",
@@ -1354,9 +1330,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -1370,7 +1344,6 @@
       "subtitle": "Transform your training and assessment programs with our comprehensive LMS. Create quizzes, manage question banks, track learner progress, and deliver engaging learning experiences.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -1452,8 +1425,6 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support",
       "efficiency": {
         "title": "Improved Efficiency",
@@ -1479,7 +1450,7 @@
     "cta": {
       "badge": "Ready to Transform Your Learning?",
       "title": "Ready to Transform Your Learning?",
-      "subtitle": "Join thousands of organizations that have modernized their training with Omniflow LMS.",
+      "subtitle": "See how Omniflow LMS runs courses, assessments and question banks for your organization.",
       "getStarted": "Get Started",
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
@@ -1489,9 +1460,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -1502,7 +1471,6 @@
       "subtitle": "Manage contacts, run Auto-Dial campaigns, and use built-in TTS integrated directly with your ERP.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -1568,8 +1536,6 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "Happy Customers",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support",
       "efficiency": {
         "title": "Operational Efficiency",
@@ -1592,7 +1558,7 @@
     "cta": {
       "badge": "Ready to Boost Sales?",
       "title": "Start Your Telemarketing Campaign Today",
-      "subtitle": "Join thousands of companies that have optimized their telemarketing operations with Omniflow. Schedule a demo to see how our platform can help your business.",
+      "subtitle": "Schedule a demo to see Auto-Dial and text-to-speech working with your ERP data.",
       "getStarted": "Start Free",
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
@@ -1602,9 +1568,7 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
@@ -1615,7 +1579,6 @@
       "subtitle": "Accept QRIS, Virtual Accounts, and E-Wallets automatically within your Omniflow system.",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "saved": "Saved/Week",
         "reduction": "Cost Reduction"
       },
@@ -1685,13 +1648,12 @@
         "title": "Affordable Pricing",
         "description": "Transparent fee structure with no hidden setup costs. Save money with competitive rates for your business."
       },
-      "customers": "99.9%",
       "uptime": "24/7"
     },
     "cta": {
       "badge": "Ready to Accept Online Payments?",
       "title": "Start Accepting Payments Today",
-      "subtitle": "Join thousands of merchants using Omniflow Payment Gateway. Easy integration, ready in hours.",
+      "subtitle": "Accept Virtual Account, QRIS, credit card and e-wallet payments through Omniflow Payment Gateway.",
       "getStarted": "Start Free",
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
@@ -1701,23 +1663,20 @@
         "support": "24/7 support"
       },
       "stats": {
-        "users": "Active Users",
-        "uptime": "Uptime SLA",
-        "security": "Certified Security"
+        "users": "Active Users"
       }
     }
   },
   "sales": {
     "title": "Advanced Sales Management Platform",
     "subtitle": "Streamline your sales pipeline, track deals, and accelerate revenue growth with powerful sales automation tools.",
-    "badge": "Trusted by 50,000+ Sales Professionals",
+    "badge": "For sales teams and sales managers",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Sales dashboard interface",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "increase": "Revenue Growth",
         "implementation": "Time to Deploy"
       },
@@ -1842,8 +1801,6 @@
         "description": "Real-time insights into your sales pipeline and team performance.",
         "stat": "100% visibility"
       },
-      "organizations": "Organizations Using",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -1859,7 +1816,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "growth": "Average Growth"
       }
     }
@@ -1867,14 +1823,13 @@
   "purchasing": {
     "title": "Intelligent Procurement Management",
     "subtitle": "Optimize your procurement process, manage suppliers, and reduce costs with intelligent purchasing automation.",
-    "badge": "Trusted by 30,000+ Procurement Professionals",
+    "badge": "For procurement and purchasing teams",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Purchasing dashboard interface",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "savings": "Cost Savings",
         "efficiency": "Process Efficiency"
       },
@@ -2000,7 +1955,6 @@
         "stat": "100% visible"
       },
       "vendors": "Active Vendors",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2016,7 +1970,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "savings": "Cost Savings"
       }
     }
@@ -2024,14 +1977,13 @@
   "assetManagement": {
     "title": "Enterprise Asset Management Platform",
     "subtitle": "Track, manage, and optimize your assets throughout their complete lifecycle with intelligent asset management.",
-    "badge": "Trusted by 25,000+ Organizations",
+    "badge": "For teams that look after company assets",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Asset management dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "efficiency": "Efficiency Gain",
         "accuracy": "Data Accuracy"
       },
@@ -2156,8 +2108,6 @@
         "description": "Complete visibility into asset portfolio and performance.",
         "stat": "100% visible"
       },
-      "organizations": "Organizations Using",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2173,7 +2123,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "efficiency": "Efficiency Gain"
       }
     }
@@ -2181,14 +2130,13 @@
   "inventory": {
     "title": "Intelligent Inventory Management System",
     "subtitle": "Optimize inventory levels, reduce stockouts, and improve warehouse operations with smart inventory management.",
-    "badge": "Trusted by 40,000+ Organizations",
+    "badge": "For warehouse and stock teams",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Inventory management dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction",
         "accuracy": "Inventory Accuracy"
       },
@@ -2313,8 +2261,6 @@
         "description": "Real-time visibility into inventory across all locations.",
         "stat": "100% visible"
       },
-      "organizations": "Organizations Using",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2330,7 +2276,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2455,7 +2400,7 @@
     "description": "Omniflow brings sales, inventory, accounting and HR together in one ERP system.",
     "seo": {
       "title": "Omniflow.id - Integrated ERP Solutions for Enterprise Success",
-      "description": "Transform your business with Omniflow.id's comprehensive ERP platform. Streamline operations, boost productivity, and accelerate growth with our enterprise-grade solutions trusted by 10,000+ businesses worldwide.",
+      "description": "Omniflow.id is a modular ERP platform from Indonesia. Run sales, inventory, accounting, HR and payroll in one system, and add modules as your business grows.",
       "keywords": "ERP Software, HRIS, Business Management, Enterprise Solutions, Omniflow, Indonesia, Human Resources, Accounting Software, CRM System, Digital Transformation, Business Automation, Cloud ERP, Enterprise Software"
     },
     "solutions": "Solutions",
@@ -2562,14 +2507,13 @@
   "ai": {
     "title": "AI-Powered Business Intelligence Platform",
     "subtitle": "Leverage the power of artificial intelligence to automate processes, gain predictive insights, and drive smarter business decisions.",
-    "badge": "Trusted by 5,000+ Enterprises",
+    "badge": "For business leaders and data teams",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "AI Business Intelligence Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "automation": "Automation Rate",
         "accuracy": "AI Accuracy"
       },
@@ -2680,8 +2624,8 @@
         "stat": "70%"
       },
       "accuracy": {
-        "title": "Prediction Accuracy",
-        "description": "Industry-leading ML models trained on millions of business data points.",
+        "title": "Predictions from your data",
+        "description": "Forecast demand, trends and business outcomes from your company's own data, then follow model performance and live predictions in one dashboard.",
         "stat": "94%"
       },
       "cost": {
@@ -2694,8 +2638,6 @@
         "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
         "stat": "10x"
       },
-      "organizations": "Organizations Transformed",
-      "uptime": "Uptime Guarantee",
       "support": "Expert Support"
     },
     "cta": {
@@ -2711,7 +2653,6 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "uptime": "Uptime SLA",
         "reduction": "Cost Reduction"
       }
     }
@@ -2719,14 +2660,13 @@
   "bookingEngine": {
     "title": "Smart Booking & Reservation Management",
     "subtitle": "Streamline reservations, manage resources, and delight customers with a powerful booking engine built for modern businesses.",
-    "badge": "Trusted by 8,000+ Businesses",
+    "badge": "For businesses that take reservations",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Booking Engine Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "bookings": "Monthly Bookings",
         "satisfaction": "Customer Satisfaction"
       },
@@ -2851,8 +2791,6 @@
         "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
         "stat": "45%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -2868,7 +2806,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "No-Show Reduction"
       }
     }
@@ -2876,14 +2813,13 @@
   "customers": {
     "title": "Customer Data Management Platform",
     "subtitle": "Centralize customer data, build richer profiles, and deliver personalized experiences that drive loyalty and retention.",
-    "badge": "Trusted by 12,000+ Businesses",
+    "badge": "For teams that manage customer relationships",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Customer Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "customers": "Customers Managed",
         "retention": "Retention Rate"
       },
@@ -3008,8 +2944,6 @@
         "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
         "stat": "50%"
       },
-      "organizations": "Active Businesses",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3025,7 +2959,6 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "uptime": "Uptime SLA",
         "reduction": "Churn Reduction"
       }
     }
@@ -3033,14 +2966,13 @@
   "ecf": {
     "title": "Equity Crowdfunding Platform",
     "subtitle": "Connect real-world project operators with investors through a transparent, structured, and lifecycle-tracked funding platform.",
-    "badge": "Trusted by 3,000+ Investors & Operators",
+    "badge": "For project operators and investors",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Equity Crowdfunding Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "funded": "Projects Funded",
         "distributed": "Profit Distributed"
       },
@@ -3165,8 +3097,6 @@
         "description": "Connect with a network of verified investors interested in real-world projects.",
         "stat": "10x"
       },
-      "organizations": "Projects Funded",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3182,7 +3112,6 @@
       },
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Funding"
       }
     }
@@ -3190,14 +3119,13 @@
   "eventTicketing": {
     "title": "Event Ticketing & Registration System",
     "subtitle": "Manage events end-to-end — from ticketing and registration to QR code check-in and post-event analytics.",
-    "badge": "Trusted by 6,000+ Event Organizers",
+    "badge": "For event organizers",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Event Ticketing Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Processed",
         "satisfaction": "Attendee Satisfaction"
       },
@@ -3322,8 +3250,6 @@
         "description": "Automate communications, payments, and reporting to save your team hours.",
         "stat": "65%"
       },
-      "organizations": "Events Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3339,7 +3265,6 @@
       },
       "stats": {
         "users": "Events Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Check-in"
       }
     }
@@ -3347,14 +3272,13 @@
   "habitat": {
     "title": "Community Environment Management",
     "subtitle": "Manage residential and community environments with digital tools for facilities, announcements, billing, and resident engagement.",
-    "badge": "Trusted by 2,000+ Communities",
+    "badge": "For residential and community managers",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Community Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "communities": "Communities Managed",
         "satisfaction": "Resident Satisfaction"
       },
@@ -3479,8 +3403,6 @@
         "description": "Digital visitor logs and gate management improve community security standards.",
         "stat": "100%"
       },
-      "organizations": "Communities Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3496,7 +3418,6 @@
       },
       "stats": {
         "users": "Communities Active",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3504,14 +3425,13 @@
   "helpdesk": {
     "title": "Helpdesk & Customer Support System",
     "subtitle": "Deliver exceptional customer support with a powerful helpdesk platform — from ticket management to SLA tracking and knowledge base.",
-    "badge": "Trusted by 7,000+ Support Teams",
+    "badge": "For customer support teams",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Helpdesk Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "tickets": "Tickets Resolved",
         "satisfaction": "Customer Satisfaction"
       },
@@ -3636,8 +3556,6 @@
         "description": "Automation and smart workflows help agents handle more tickets in less time.",
         "stat": "55%"
       },
-      "organizations": "Support Teams",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3653,7 +3571,6 @@
       },
       "stats": {
         "users": "Support Teams",
-        "uptime": "Uptime SLA",
         "reduction": "Faster Resolution"
       }
     }
@@ -3797,14 +3714,13 @@
   "propertyManagement": {
     "title": "Property Management System",
     "subtitle": "Manage properties, tenants, leases, and maintenance requests in one integrated platform designed for property managers and landlords.",
-    "badge": "Trusted by 3,500+ Property Managers",
+    "badge": "For property managers and landlords",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Property Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
@@ -3929,8 +3845,6 @@
         "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
         "stat": "94%"
       },
-      "organizations": "Properties Managed",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -3946,7 +3860,6 @@
       },
       "stats": {
         "users": "Units Managed",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -3954,14 +3867,13 @@
   "simklinik": {
     "title": "Clinic Information Management System",
     "subtitle": "Digitize your clinic or hospital operations with integrated patient management, medical records, pharmacy, and billing — all in one system.",
-    "badge": "Trusted by 1,500+ Healthcare Providers",
+    "badge": "For clinics and hospitals",
     "hero": {
       "scheduleDemo": "Schedule Demo",
       "watchOverview": "Watch Overview",
       "imageAlt": "Clinic Management Dashboard",
       "stats": {
         "users": "Active Users",
-        "uptime": "Uptime SLA",
         "patients": "Patients Managed",
         "satisfaction": "Patient Satisfaction"
       },
@@ -4086,8 +3998,6 @@
         "description": "Faster billing and insurance claim processing reduces revenue leakage.",
         "stat": "25%"
       },
-      "organizations": "Healthcare Providers",
-      "uptime": "Uptime Guarantee",
       "support": "24/7 Support"
     },
     "cta": {
@@ -4103,7 +4013,6 @@
       },
       "stats": {
         "users": "Healthcare Providers",
-        "uptime": "Uptime SLA",
         "reduction": "Admin Time Saved"
       }
     }
@@ -4124,7 +4033,6 @@
       "stats": {
         "commission": "Maximum Commission",
         "lifetime": "Lifetime Attribution",
-        "businesses": "Trusted Businesses",
         "payout": "Fast Payout"
       }
     },
@@ -4155,7 +4063,7 @@
         { "icon": "BadgePercent", "title": "Competitive Commission", "desc": "10-15% of license value, transferred directly to your account." },
         { "icon": "Infinity", "title": "No Minimum Target", "desc": "No quota. Even one successful referral earns you commission." },
         { "icon": "Shield", "title": "Lifetime Attribution", "desc": "Commission applies to every purchase from your referred client, forever." },
-        { "icon": "Award", "title": "Brand Credibility", "desc": "Omniflow is trusted by 10,000+ businesses with a strong market reputation." },
+        { "icon": "Award", "title": "Brand Credibility", "desc": "Refer a product from PT. Algonacci Sobat Nusantara in Jakarta. Our team handles demos and technical support." },
         { "icon": "Zap", "title": "Zero Registration Fee", "desc": "Sign up for free. No hidden costs, no commitment." },
         { "icon": "Star", "title": "Fast Payout", "desc": "Commission transferred within 7 business days after client payment." }
       ]
@@ -4199,7 +4107,6 @@
       "quick": "Live demo directly from a running system"
     },
     "stats": {
-      "customers": "Trusted Businesses",
       "support": "Support",
       "session": "Session Length"
     },

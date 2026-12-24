@@ -87,7 +87,7 @@ export default function AffiliatePage() {
                 </div>
               </div>
             </div>
-            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-white/10">
+            <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/10">
               <div className="text-center">
                 <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <BadgePercent className="w-6 h-6 text-blue-300" />
@@ -101,13 +101,6 @@ export default function AffiliatePage() {
                 </div>
                 <div className="text-2xl font-bold text-white">{t("common.affiliate")}</div>
                 <div className="text-sm text-blue-200/70">{t("affiliate.hero.stats.lifetime")}</div>
-              </div>
-              <div className="text-center">
-                <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
-                  <Award className="w-6 h-6 text-purple-300" />
-                </div>
-                <div className="text-2xl font-bold text-white">10.000+</div>
-                <div className="text-sm text-blue-200/70">{t("affiliate.hero.stats.businesses")}</div>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
