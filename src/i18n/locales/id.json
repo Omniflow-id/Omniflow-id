@@ -805,26 +805,6 @@
       "badge": "Kenapa Omniflow E-Commerce?",
       "title": "Keunggulan Platform",
       "subtitle": "Tingkatkan operasi toko online Anda dengan fitur-fitur unggulan dari Omniflow E-Commerce.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Riwayat Pesanan",
-        "description": "Status dan riwayat setiap pesanan tercatat lengkap sehingga mudah ditelusuri."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "easy": {
         "title": "Mudah Digunakan",
@@ -988,22 +968,6 @@
       "badge": "Kenapa Akuntansi?",
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi manajemen keuangan Anda dengan fitur-fitur unggulan dari Omniflow Akuntansi.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "accuracy": {
         "title": "Akurasi Keuangan",
@@ -1115,14 +1079,6 @@
       "reliability": {
         "title": "Ketersediaan tautan",
         "description": "Infrastruktur cadangan membantu menjaga tautan tetap bisa diakses."
-      },
-      "stats": {
-        "fast": "50ms",
-        "fastLabel": "Rata-rata Redirect",
-        "secure": "256-bit",
-        "secureLabel": "Enkripsi SSL",
-        "support": "24/7",
-        "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
@@ -1210,16 +1166,6 @@
       "professional": {
         "title": "Tampilan Profesional",
         "description": "Buat kesan abadi dengan kartu nama digital modern dan interaktif."
-      },
-      "stats": {
-        "scans": "1Juta+",
-        "scansLabel": "Total Pemindaian",
-        "saved": "$2M+",
-        "savedLabel": "Cetakan Hemat",
-        "time": "50rb+",
-        "timeLabel": "Jam Hemat",
-        "support": "24/7",
-        "supportLabel": "Dukungan Ahli"
       }
     },
     "cta": {
@@ -1280,26 +1226,6 @@
       "badge": "Kenapa PoS?",
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi operasi ritel Anda dengan fitur-fitur unggulan dari Omniflow Point of Sale.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Laporan Terpusat",
-        "description": "Penjualan dan stok semua toko dilaporkan dari satu dashboard."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "fast": {
         "title": "Checkout Cepat",
@@ -1406,26 +1332,6 @@
     "benefits": {
       "title": "Keunggulan Platform",
       "subtitle": "Transformasikan program pembelajaran Anda dengan fitur-fitur unggulan dari Omniflow LMS.",
-      "conversion": {
-        "title": "Pilihan pembayaran",
-        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
-      },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
-      "compliance": {
-        "title": "Akses Berbasis Peran",
-        "description": "Data tiap organisasi terpisah dan akses diatur sesuai peran pengguna."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Meningkat",
@@ -1517,21 +1423,9 @@
         "title": "Panggilan kampanye",
         "description": "Gunakan skrip dan panggilan otomatis untuk menghubungi calon pelanggan."
       },
-      "fastSettlement": {
-        "title": "Settlement Cepat",
-        "description": "Dana masuk ke rekening Anda dalam 1-2 hari kerja. Cashflow lebih lancar untuk operasional bisnis."
-      },
-      "fraudProtection": {
-        "title": "Proteksi Fraud",
-        "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
-      },
       "compliance": {
         "title": "Kepatuhan Regulasi",
         "description": "Sistem yang dirancang dengan memperhatikan regulasi telemarketing. Fitur DNC (Do Not Call) dan opt-out management terintegrasi."
-      },
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
       },
       "support": "Dukungan Ahli",
       "efficiency": {
@@ -1541,14 +1435,6 @@
       "reach": {
         "title": "Jangkauan Lebih Luas",
         "description": "Hubungi daftar kontak kampanye dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
-      },
-      "automation": {
-        "title": "Otomatisasi Penuh",
-        "description": "Dari pembuatan audio TTS hingga pelaporan hasil, semua proses diotomatisasi untuk efisiensi maksimal."
-      },
-      "team": {
-        "title": "Manajemen Tim",
-        "description": "Alokasikan leads ke agen telemarketing, pantau performa tim, dan atur target KPI dengan mudah dari satu dashboard."
       }
     },
     "cta": {
@@ -1620,9 +1506,6 @@
     "benefits": {
       "title": "Keunggulan Payment Gateway Kami",
       "subtitle": "Tingkatkan konversi dan kelola pembayaran dengan mudah menggunakan solusi payment gateway terintegrasi kami.",
-      "badge": {
-        "title": "Metode Pembayaran Lengkap"
-      },
       "conversion": {
         "title": "Pilihan pembayaran",
         "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
@@ -1640,10 +1523,6 @@
         "description": "Status pembayaran, refund, dan chargeback tercatat di satu dashboard sehingga setiap transaksi mudah ditelusuri."
       },
       "support": "Dukungan 24/7",
-      "costEffective": {
-        "title": "Biaya Terjangkau",
-        "description": "Struktur biaya transparan tanpa biaya setup tersembunyi. Hemat biaya dengan rate kompetitif untuk bisnis Anda."
-      },
       "uptime": "24/7"
     },
     "cta": {

@@ -797,26 +797,6 @@
       "badge": "为什么选择Omniflow电子商务？",
       "title": "平台优势",
       "subtitle": "通过Omniflow电子商务平台的卓越功能提升您的在线商店运营。",
-      "conversion": {
-        "title": "支付方式",
-        "description": "客户可在结账时选择支付方式。"
-      },
-      "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
-      },
-      "fraudProtection": {
-        "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
-      },
-      "compliance": {
-        "title": "订单记录",
-        "description": "每个订单的状态和历史都有完整记录，便于追溯。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
-      },
       "support": "专家支持",
       "easy": {
         "title": "操作简单",
@@ -980,25 +960,9 @@
       "badge": "为什么选择会计？",
       "title": "平台优势",
       "subtitle": "通过Omniflow会计的卓越功能转型您的财务管理。",
-      "conversion": {
-        "title": "支付方式",
-        "description": "客户可在结账时选择支付方式。"
-      },
-      "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
-      },
-      "fraudProtection": {
-        "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
-      },
       "compliance": {
         "title": "法规合规",
         "description": "内置控制和审计跟踪，确保符合会计标准。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
       "support": "专家支持",
       "accuracy": {
@@ -1104,14 +1068,6 @@
         "title": "链接可用性",
         "description": "冗余基础设施有助于保持链接可访问。"
       },
-      "stats": {
-        "fast": "50ms",
-        "fastLabel": "平均重定向",
-        "secure": "256位",
-        "secureLabel": "SSL加密",
-        "support": "24/7",
-        "supportLabel": "专家支持"
-      },
       "responsive": {
         "title": "移动友好",
         "description": "完全响应的仪表板可在任何设备上运行。移动支持让您随时随地创建和管理链接。"
@@ -1202,16 +1158,6 @@
       "professional": {
         "title": "专业形象",
         "description": "通过现代、交互式的数字名片留下持久印象。"
-      },
-      "stats": {
-        "scans": "100万+",
-        "scansLabel": "总扫描",
-        "saved": "200万美元+",
-        "savedLabel": "节省打印",
-        "time": "5万+",
-        "timeLabel": "节省时间",
-        "support": "24/7",
-        "supportLabel": "专家支持"
       }
     },
     "cta": {
@@ -1272,26 +1218,6 @@
       "badge": "为什么选择POS？",
       "title": "平台优势",
       "subtitle": "通过Omniflow销售终端的卓越功能转型您的零售运营。",
-      "conversion": {
-        "title": "支付方式",
-        "description": "客户可在结账时选择支付方式。"
-      },
-      "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
-      },
-      "fraudProtection": {
-        "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
-      },
-      "compliance": {
-        "title": "集中报表",
-        "description": "所有门店的销售和库存都在同一个仪表板中汇总。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
-      },
       "support": "专家支持",
       "fast": {
         "title": "快速结账",
@@ -1398,26 +1324,6 @@
     "benefits": {
       "title": "平台优势",
       "subtitle": "通过Omniflow LMS的卓越功能转变您的学习计划。",
-      "conversion": {
-        "title": "支付方式",
-        "description": "客户可在结账时选择支付方式。"
-      },
-      "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
-      },
-      "fraudProtection": {
-        "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
-      },
-      "compliance": {
-        "title": "基于角色的访问",
-        "description": "每个组织的数据相互隔离，访问权限按用户角色设置。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
-      },
       "support": "专家支持",
       "efficiency": {
         "title": "提高效率",
@@ -1509,21 +1415,9 @@
         "title": "营销外呼",
         "description": "使用话术和自动拨号联系潜在客户。"
       },
-      "fastSettlement": {
-        "title": "快速结算",
-        "description": "资金在1-2个工作日内存入您的账户。业务运营现金流更顺畅。"
-      },
-      "fraudProtection": {
-        "title": "欺诈保护",
-        "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
-      },
       "compliance": {
         "title": "法规合规",
         "description": "系统设计时考虑电话营销法规。集成的DNC（请勿致电）和选择退出管理功能。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
       "support": "专家支持",
       "efficiency": {
@@ -1533,14 +1427,6 @@
       "reach": {
         "title": "更广泛的覆盖",
         "description": "通过自动拨号系统拨打活动联系人列表，无需逐个手动拨号。与全球电信网络集成。"
-      },
-      "automation": {
-        "title": "完全自动化",
-        "description": "从TTS音频创建到结果报告，所有流程都实现自动化以达到最高效率。"
-      },
-      "team": {
-        "title": "团队管理",
-        "description": "将线索分配给电话营销代理，监控团队表现，并从一个仪表板轻松设置KPI目标。"
       }
     },
     "cta": {
@@ -1612,9 +1498,6 @@
     "benefits": {
       "title": "支付网关优势",
       "subtitle": "通过我们集成的支付网关解决方案提高转化率并轻松管理付款。",
-      "badge": {
-        "title": "完整支付方式"
-      },
       "conversion": {
         "title": "支付方式",
         "description": "客户可在结账时选择支付方式。"
@@ -1630,14 +1513,6 @@
       "compliance": {
         "title": "交易记录",
         "description": "支付状态、退款和拒付都记录在同一个仪表板中，每笔交易都便于追溯。"
-      },
-      "support": {
-        "title": "24/7支持",
-        "description": "我们的支持团队随时准备帮助集成和故障排除。响应迅速的技术协助。"
-      },
-      "costEffective": {
-        "title": "价格实惠",
-        "description": "透明的费用结构，无隐藏设置费用。通过为您的业务提供具有竞争力的费率来节省资金。"
       },
       "uptime": "24/7"
     },
