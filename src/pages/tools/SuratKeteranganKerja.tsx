@@ -7,7 +7,13 @@ import {
 	type EmploymentStatus,
 	type LetterIdentityRow,
 } from "../../lib/tools/employment-letter";
-import { ToolForm, ToolPage, ToolWorkspace } from "./ToolLayout";
+import {
+	LetterErrors,
+	ToolForm,
+	ToolPage,
+	ToolPeek,
+	ToolWorkspace,
+} from "./ToolLayout";
 
 const TODAY = "2026-12-20";
 
@@ -88,6 +94,27 @@ export default function SuratKeteranganKerjaPage() {
 
 	const letter = result.letter;
 
+	const clearExample = () => {
+		for (const clear of [
+			setNamaPerusahaan,
+			setAlamatPerusahaan,
+			setKotaPerusahaan,
+			setNamaPenandatangan,
+			setJabatanPenandatangan,
+			setNamaKaryawan,
+			setJabatanKaryawan,
+			setNomorIndukKaryawan,
+			setTanggalMulaiKerja,
+			setTanggalBerhenti,
+			setKeperluan,
+			setNomorSurat,
+			setTempatSurat,
+			setTanggalSurat,
+		]) {
+			clear("");
+		}
+	};
+
 	return (
 		<>
 			<SEOHead
@@ -119,21 +146,14 @@ export default function SuratKeteranganKerjaPage() {
 				path="/id/tools/surat-keterangan-kerja"
 				title="Surat Keterangan Kerja Online"
 				printable
-				intro={
-					<>
-						Isi data perusahaan, penandatangan, dan karyawan untuk melihat
-						pratinjau surat keterangan kerja atau paklaring. Tekan{" "}
-						<strong>Cetak / Simpan PDF</strong> untuk mencetak surat saja tanpa
-						formulir.
-					</>
-				}
+				intro="Isi datanya, periksa pratinjau, lalu cetak atau simpan sebagai PDF. Untuk paklaring, ubah status karyawan menjadi sudah berhenti."
 				promo={{
 					title: "Butuh data karyawan rapi untuk menerbitkan surat?",
 					text: "Omniflow HRIS menyimpan data karyawan dan status kerja, sehingga tim HR tidak perlu menyalin ulang data setiap kali membuat surat.",
 				}}
 			>
 				<ToolWorkspace>
-					<ToolForm printable>
+					<ToolForm printable onClear={clearExample}>
 						<section>
 							<h2>Perusahaan</h2>
 							<div className="tool-fields">
@@ -353,14 +373,14 @@ export default function SuratKeteranganKerjaPage() {
 						</p>
 					</ToolForm>
 
-					<div className="tool-result">
+					<div className="tool-result" id="hasil">
+						<ToolPeek
+							label="Surat keterangan kerja"
+							value={letter ? "Siap dicetak" : "Belum lengkap"}
+							action="Lihat surat"
+						/>
 						{result.status === "invalid" && (
-							<div
-								role="alert"
-								className="tool-note tool-note-error !mt-0 mb-3 print:hidden"
-							>
-								{result.message}
-							</div>
+							<LetterErrors errors={result.errors} />
 						)}
 
 						<div className="mb-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -437,7 +457,7 @@ export default function SuratKeteranganKerjaPage() {
 							</article>
 						) : (
 							<div className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center print:hidden">
-								Lengkapi field wajib untuk melihat pratinjau surat.
+								Pratinjau surat muncul di sini setelah isian lengkap.
 							</div>
 						)}
 					</div>

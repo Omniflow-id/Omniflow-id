@@ -33,6 +33,15 @@ export function parseIdrInput(raw: string): number {
 	return Number(trimmed.replace(/\./g, ""));
 }
 
+/** Merapikan ketikan atau tempelan menjadi angka bertitik ribuan. */
+export function formatIdrInput(raw: string): string {
+	const digits = raw
+		.replace(/,\d{1,2}$/, "")
+		.replace(/\D/g, "")
+		.replace(/^0+(?=\d)/, "");
+	return digits.replace(/\B(?=(\d{3})+$)/g, ".");
+}
+
 export function calculateThr(input: ThrInput): ThrResult {
 	const { gajiPokok, tunjanganTetap, masaKerjaBulan } = input;
 
@@ -57,7 +66,8 @@ export function calculateThr(input: ThrInput): ThrResult {
 			upahTetap: 0,
 			thrAmount: 0,
 			formula: "-",
-			message: "Gaji, tunjangan tetap, dan masa kerja tidak boleh bernilai negatif.",
+			message:
+				"Gaji, tunjangan tetap, dan masa kerja tidak boleh bernilai negatif.",
 			error: "negative_value",
 		};
 	}

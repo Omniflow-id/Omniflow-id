@@ -11,7 +11,15 @@ import {
 	type JenisSuratKontrak,
 } from "../../lib/tools/contract-extension-letter";
 import { formatTanggalIndonesia } from "../../lib/tools/employment-letter";
-import { ToolFaq, ToolForm, ToolPage, ToolWorkspace } from "./ToolLayout";
+import {
+	LetterErrors,
+	ToolDisclosure,
+	ToolFaq,
+	ToolForm,
+	ToolPage,
+	ToolPeek,
+	ToolWorkspace,
+} from "./ToolLayout";
 
 const ROUTE = "/id/tools/surat-perpanjangan-kontrak";
 
@@ -33,6 +41,23 @@ const EXAMPLE_INPUT: ContractExtensionInput = {
 	mintaSerahTerima: true,
 	namaPenandatangan: "Siti Rahma",
 	jabatanPenandatangan: "Manajer HRD",
+};
+
+const EMPTY_INPUT: ContractExtensionInput = {
+	...EXAMPLE_INPUT,
+	namaPerusahaan: "",
+	alamatPerusahaan: "",
+	nomorSurat: "",
+	tempatSurat: "",
+	tanggalSurat: "",
+	namaKaryawan: "",
+	jabatan: "",
+	nomorIndukKaryawan: "",
+	tanggalBerakhir: "",
+	perpanjanganBerakhir: "",
+	batasKonfirmasi: "",
+	namaPenandatangan: "",
+	jabatanPenandatangan: "",
 };
 
 const EXAMPLES: Record<JenisSuratKontrak, ContractExtensionLetter | null> = {
@@ -241,7 +266,7 @@ export default function SuratPerpanjanganKontrakPage() {
 				title="Surat Perpanjangan Kontrak Kerja (PKWT)"
 				basis="UU 27/2026 Pasal 82"
 				printable
-				intro="Buat surat pemberitahuan perpanjangan kontrak, surat kontrak tidak diperpanjang, atau surat permohonan perpanjangan dari karyawan PKWT. Generator ini mengecek batas pemberitahuan 7 hari dan batas 1 tahun per perpanjangan, lalu surat bisa dicetak atau disimpan sebagai PDF."
+				intro="Pilih jenis surat, isi datanya, lalu cetak atau simpan sebagai PDF. Batas pemberitahuan 7 hari dan batas 1 tahun per perpanjangan ikut dicek."
 				promo={{
 					title: "Lanjutkan kebutuhan HR Anda",
 					text: "Hitung kewajiban di akhir kontrak, atau simpan tanggal berakhir setiap PKWT di Omniflow HRIS bersama data payroll.",
@@ -254,7 +279,12 @@ export default function SuratPerpanjanganKontrakPage() {
 				}}
 			>
 				<ToolWorkspace>
-					<ToolForm printable>
+					<ToolForm
+						printable
+						onClear={() =>
+							setForm((current) => ({ ...EMPTY_INPUT, jenis: current.jenis }))
+						}
+					>
 						<section aria-labelledby="letter-type">
 							<h2 id="letter-type">Jenis Surat</h2>
 							<fieldset className="mt-3 grid grid-cols-1 gap-2 pb-3 sm:grid-cols-3">
@@ -499,14 +529,14 @@ export default function SuratPerpanjanganKontrakPage() {
 						</div>
 					</ToolForm>
 
-					<div className="tool-result">
+					<div className="tool-result" id="hasil">
+						<ToolPeek
+							label={JENIS_LABEL[form.jenis]}
+							value={letter ? "Siap dicetak" : "Belum lengkap"}
+							action="Lihat surat"
+						/>
 						{result.status === "invalid" && (
-							<div
-								role="alert"
-								className="tool-note tool-note-error !mt-0 mb-3 print:hidden"
-							>
-								{result.message}
-							</div>
+							<LetterErrors errors={result.errors} />
 						)}
 
 						<div className="mb-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -529,21 +559,18 @@ export default function SuratPerpanjanganKontrakPage() {
 							/>
 						) : (
 							<div className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center print:hidden">
-								Lengkapi field wajib untuk melihat pratinjau surat.
+								Pratinjau surat muncul di sini setelah isian lengkap.
 							</div>
 						)}
 					</div>
 				</ToolWorkspace>
 
 				<div className="print:hidden">
-					<div className="tool-examples lg:grid-cols-3">
-						<section aria-labelledby="extension-example">
-							<h2 id="extension-example">
-								Contoh surat perpanjangan kontrak kerja
-							</h2>
+					<div className="tool-section tool-disclosures">
+						<ToolDisclosure title="Contoh surat perpanjangan kontrak kerja">
 							<p>
-								Contoh berikut memakai data fiktif: pemberitahuan perpanjangan
-								pertama selama 12 bulan, dikirim 27 hari sebelum PKWT berakhir.
+								Contoh ini memakai data fiktif: perpanjangan pertama selama 12
+								bulan, diberitahukan 27 hari sebelum PKWT berakhir.
 							</p>
 							{EXAMPLES.perpanjang && (
 								<LetterDocument
@@ -552,14 +579,10 @@ export default function SuratPerpanjanganKontrakPage() {
 									compact
 								/>
 							)}
-						</section>
-
-						<section aria-labelledby="non-renewal-example">
-							<h2 id="non-renewal-example">
-								Contoh surat kontrak kerja tidak diperpanjang
-							</h2>
+						</ToolDisclosure>
+						<ToolDisclosure title="Contoh surat kontrak kerja tidak diperpanjang">
 							<p>
-								Untuk karyawan yang kontraknya selesai, surat menyebut tanggal
+								Untuk karyawan yang kontraknya selesai. Surat menyebut tanggal
 								berakhirnya hubungan kerja, serah terima, dan uang kompensasi.
 							</p>
 							{EXAMPLES["tidak-diperpanjang"] && (
@@ -569,15 +592,10 @@ export default function SuratPerpanjanganKontrakPage() {
 									compact
 								/>
 							)}
-						</section>
-
-						<section aria-labelledby="request-example">
-							<h2 id="request-example">
-								Contoh surat permohonan perpanjangan kontrak dari karyawan
-							</h2>
+						</ToolDisclosure>
+						<ToolDisclosure title="Contoh surat permohonan perpanjangan kontrak dari karyawan">
 							<p>
-								Karyawan PKWT yang ingin kontraknya diperpanjang dapat
-								mengajukan surat permohonan kepada HRD. Surat ini juga dikenal
+								Diajukan karyawan PKWT kepada HRD. Surat ini juga dikenal
 								sebagai surat lamaran perpanjang kontrak.
 							</p>
 							{EXAMPLES.lamaran && (
@@ -587,43 +605,42 @@ export default function SuratPerpanjanganKontrakPage() {
 									compact
 								/>
 							)}
-						</section>
+						</ToolDisclosure>
+						<ToolDisclosure title="Aturan perpanjangan kontrak menurut UU 27/2026">
+							<ul className="tool-list">
+								<li>
+									PKWT paling lama 2 tahun dan hanya dapat diperpanjang 2 kali,
+									masing-masing paling lama 1 tahun (Pasal 82 ayat 2).
+								</li>
+								<li>
+									Pemberi kerja yang akan memperpanjang PKWT wajib
+									memberitahukan rencana itu secara tertulis kepada pekerja
+									paling lambat 7 hari sebelum PKWT berakhir (Pasal 82 ayat 3).
+								</li>
+								<li>
+									Perjanjian perpanjangannya sendiri tetap dibuat tertulis dalam
+									bahasa Indonesia dan huruf latin (Pasal 83), lalu dicatatkan
+									paling lambat 3 hari kerja sejak ditandatangani (Pasal 87 ayat
+									3).
+								</li>
+								<li>
+									Uang kompensasi dibayar untuk setiap periode PKWT yang
+									selesai, termasuk periode sebelum perpanjangan (Pasal 88 UU
+									27/2026, PP 35/2021 Pasal 15).
+								</li>
+							</ul>
+							<p>
+								Ringkasan pasal PKWT lainnya ada di artikel{" "}
+								<Link
+									to="/id/blog/aturan-pkwt-uu-27-2026"
+									className="tool-link"
+								>
+									aturan PKWT terbaru UU Pelindungan Ketenagakerjaan
+								</Link>
+								.
+							</p>
+						</ToolDisclosure>
 					</div>
-
-					<section className="tool-section" aria-labelledby="extension-rules">
-						<h2 id="extension-rules">
-							Aturan perpanjangan kontrak menurut UU 27/2026
-						</h2>
-						<ul className="tool-cells md:grid-cols-2">
-							<li className="tool-cell">
-								PKWT paling lama 2 tahun dan hanya dapat diperpanjang 2 kali,
-								masing-masing paling lama 1 tahun (Pasal 82 ayat 2).
-							</li>
-							<li className="tool-cell">
-								Pemberi kerja yang akan memperpanjang PKWT wajib memberitahukan
-								rencana itu secara tertulis kepada pekerja paling lambat 7 hari
-								sebelum PKWT berakhir (Pasal 82 ayat 3).
-							</li>
-							<li className="tool-cell">
-								Perjanjian perpanjangannya sendiri tetap dibuat tertulis dalam
-								bahasa Indonesia dan huruf latin (Pasal 83), lalu dicatatkan
-								paling lambat 3 hari kerja sejak ditandatangani (Pasal 87 ayat
-								3).
-							</li>
-							<li className="tool-cell">
-								Uang kompensasi dibayar untuk setiap periode PKWT yang selesai,
-								termasuk periode sebelum perpanjangan (Pasal 88 UU 27/2026, PP
-								35/2021 Pasal 15).
-							</li>
-						</ul>
-						<p className="mt-2 text-xs text-slate-500">
-							Ringkasan pasal PKWT lainnya ada di artikel{" "}
-							<Link to="/id/blog/aturan-pkwt-uu-27-2026" className="tool-link">
-								aturan PKWT terbaru UU Pelindungan Ketenagakerjaan
-							</Link>
-							.
-						</p>
-					</section>
 
 					<ToolFaq
 						id="extension-faq"

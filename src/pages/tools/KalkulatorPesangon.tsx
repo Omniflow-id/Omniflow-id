@@ -11,6 +11,8 @@ import {
 } from "../../lib/tools/pesangon";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
+	RupiahInput,
+	ToolDisclosure,
 	ToolFaq,
 	ToolForm,
 	ToolPage,
@@ -121,14 +123,11 @@ function RupiahField({
 			<label htmlFor={id} className="tool-label">
 				{label}
 			</label>
-			<input
+			<RupiahInput
 				id={id}
-				type="text"
-				inputMode="numeric"
 				value={value}
-				onChange={(event) => onChange(event.target.value)}
+				onChange={onChange}
 				placeholder={placeholder}
-				className="tool-input"
 			/>
 			{hint && <p className="tool-hint">{hint}</p>}
 			<FieldError errors={errors} field={field} />
@@ -151,9 +150,7 @@ function Row({
 		<div>
 			<dt>
 				{label}
-				{detail && (
-					<span className="mt-0.5 block text-xs text-slate-500">{detail}</span>
-				)}
+				{detail && <span className="tool-detail">{detail}</span>}
 			</dt>
 			<dd className={strong ? "font-semibold" : undefined}>{value}</dd>
 		</div>
@@ -246,7 +243,7 @@ export default function KalkulatorPesangonPage() {
 				path={ROUTE}
 				title="Kalkulator Pesangon UU 27/2026"
 				basis="UU 27/2026 Pasal 232 sampai 250"
-				intro="Pilih alasan PHK, isi masa kerja dan upah, lalu lihat rincian uang pesangon, uang penghargaan masa kerja, uang penggantian hak, dan uang pisah sesuai UU Pelindungan Ketenagakerjaan."
+				intro="Pilih alasan PHK, lalu isi masa kerja dan upah. Uang pesangon, penghargaan masa kerja, dan hak lainnya langsung terhitung."
 			>
 				<ToolWorkspace>
 					<ToolForm>
@@ -271,7 +268,7 @@ export default function KalkulatorPesangonPage() {
 									</optgroup>
 								))}
 							</select>
-							<p className="mt-2 text-xs text-slate-500">
+							<p className="tool-hint">
 								{aturan.pasal}: pesangon {formatFaktor(aturan.faktorPesangon)},
 								penghargaan masa kerja {formatFaktor(aturan.faktorPenghargaan)}
 								{aturan.uangPisah ? ", ditambah uang pisah" : ""}.
@@ -399,6 +396,9 @@ export default function KalkulatorPesangonPage() {
 
 						<section aria-labelledby="hak-lain">
 							<h2 id="hak-lain">Uang penggantian hak</h2>
+							<p className="mt-1 text-sm text-slate-600">
+								Biarkan 0 bila tidak ada.
+							</p>
 							<div className="tool-fields">
 								<RupiahField
 									id="pengganti-cuti"
@@ -418,7 +418,8 @@ export default function KalkulatorPesangonPage() {
 								/>
 								<RupiahField
 									id="hak-lain-input"
-									label="Hak lain dari PK, PP, atau PKB (Rp)"
+									label="Hak lain sesuai aturan perusahaan (Rp)"
+									hint="Dari perjanjian kerja, peraturan perusahaan, atau perjanjian kerja bersama."
 									value={hakLain}
 									onChange={setHakLain}
 									errors={errors}
@@ -450,14 +451,58 @@ export default function KalkulatorPesangonPage() {
 
 					<ToolResult
 						title="Total hak PHK"
+						peek={
+							result.status === "invalid"
+								? "Periksa isian"
+								: result.total === null
+									? "Sesuai kesepakatan"
+									: formatIdr(result.total)
+						}
+						explain={{
+							title: "Cara menghitung pesangon menurut UU 27/2026",
+							content: (
+								<>
+									<ol className="tool-list">
+										<li>
+											Sebulan upah = upah pokok + tunjangan tetap (Pasal 234).
+										</li>
+										<li>
+											Uang pesangon = jumlah bulan dari tabel masa kerja ×
+											faktor alasan PHK × sebulan upah.
+										</li>
+										<li>
+											Uang penghargaan masa kerja dihitung dengan cara yang
+											sama, memakai tabel dan faktornya sendiri.
+										</li>
+										<li>Tambahkan uang penggantian hak.</li>
+									</ol>
+									<p>
+										Contoh: masa kerja 8 tahun, upah Rp7.000.000, perusahaan
+										tutup permanen atas keputusan pemilik. Pesangon 9 bulan × 1
+										kali = Rp63.000.000. Penghargaan masa kerja 3 bulan × 1,5
+										kali = Rp31.500.000. Totalnya Rp94.500.000 ditambah uang
+										penggantian hak.
+									</p>
+									<p>
+										Ringkasan pasal lainnya ada di artikel{" "}
+										<Link
+											to="/id/blog/uu-pelindungan-ketenagakerjaan-27-2026"
+											className="tool-link"
+										>
+											UU Pelindungan Ketenagakerjaan
+										</Link>
+										.
+									</p>
+								</>
+							),
+						}}
 						legal={
 							<>
-								<p className="font-semibold text-slate-700">Dasar hukum</p>
-								<p className="mt-1">
+								<p>
 									UU 27/2026 tentang Pelindungan Ketenagakerjaan Pasal 232
 									sampai 250.
 								</p>
-								<p className="mt-2">
+								<p>
 									Tanggal data: 21 Desember 2026. Rincian dapat berubah saat
 									peraturan pemerintah tentang PHK terbit (Pasal 252), paling
 									lambat 28 Oktober 2027.
@@ -535,8 +580,8 @@ export default function KalkulatorPesangonPage() {
 									)}
 								</dl>
 								<p className="tool-note">
-									{aturan.pasal}. Angka pesangon adalah batas paling sedikit
-									(Pasal 232 ayat 2), sebelum pajak penghasilan.
+									Angka pesangon adalah batas paling sedikit, sebelum pajak
+									penghasilan.
 									{alasan === "pensiun" &&
 										" Iuran program pensiun yang dibayar pemberi kerja dapat diperhitungkan sebagai bagian dari kewajiban ini (Pasal 248)."}
 									{alasan === "meninggal" &&
@@ -544,117 +589,94 @@ export default function KalkulatorPesangonPage() {
 								</p>
 							</>
 						)}
-						<section className="tool-explain" aria-labelledby="cara-menghitung">
-							<h2 id="cara-menghitung">
-								Cara menghitung pesangon menurut UU 27/2026
-							</h2>
-							<p>
-								Hak PHK terdiri dari uang pesangon, uang penghargaan masa kerja,
-								dan uang penggantian hak. Uang pesangon dan penghargaan masa
-								kerja dihitung dari tabel masa kerja, lalu dikalikan faktor
-								sesuai alasan PHK. Dasar upahnya adalah upah pokok ditambah
-								tunjangan tetap (Pasal 234).
-							</p>
-							<p>
-								Contoh: pekerja dengan masa kerja 8 tahun dan upah Rp7.000.000
-								terkena PHK karena perusahaan tutup permanen atas keputusan
-								pemilik. Pesangon 9 bulan × 1 kali = Rp63.000.000. Penghargaan
-								masa kerja 3 bulan × 1,5 kali = Rp31.500.000. Totalnya
-								Rp94.500.000 ditambah uang penggantian hak.
-							</p>
-							<p>
-								Ringkasan pasal UU 27/2026 lainnya ada di artikel{" "}
-								<Link
-									to="/id/blog/uu-pelindungan-ketenagakerjaan-27-2026"
-									className="tool-link"
-								>
-									UU Pelindungan Ketenagakerjaan
-								</Link>
-								.
-							</p>
-						</section>
 					</ToolResult>
 				</ToolWorkspace>
 
-				<section className="tool-section" aria-labelledby="tabel-masa-kerja">
-					<h2 id="tabel-masa-kerja">
-						Tabel pesangon dan penghargaan masa kerja
-					</h2>
-					<div className="mt-3 grid gap-4 md:grid-cols-2">
-						{[
-							{
-								judul: "Uang pesangon (Pasal 232 ayat 2)",
-								rows: TABEL_PESANGON,
-							},
-							{
-								judul: "Penghargaan masa kerja (Pasal 232 ayat 3)",
-								rows: TABEL_PENGHARGAAN,
-							},
-						].map((tabel) => (
-							<div key={tabel.judul} className="tool-panel overflow-hidden">
-								<table className="tool-table">
-									<caption>{tabel.judul}</caption>
-									<thead className="sr-only">
-										<tr>
-											<th scope="col">Masa kerja</th>
-											<th scope="col">Besaran</th>
-										</tr>
-									</thead>
-									<tbody>
-										{tabel.rows.map(([masa, besaran]) => (
-											<tr key={masa}>
-												<td>{masa}</td>
-												<td className="text-right font-medium text-slate-900">
-													{besaran}
+				<div className="tool-section tool-disclosures">
+					<ToolDisclosure title="Tabel pesangon dan penghargaan masa kerja">
+						<div className="grid gap-4 md:grid-cols-2">
+							{[
+								{
+									judul: "Uang pesangon (Pasal 232 ayat 2)",
+									rows: TABEL_PESANGON,
+								},
+								{
+									judul: "Penghargaan masa kerja (Pasal 232 ayat 3)",
+									rows: TABEL_PENGHARGAAN,
+								},
+							].map((tabel) => (
+								<div key={tabel.judul} className="tool-panel overflow-hidden">
+									<table className="tool-table">
+										<caption>{tabel.judul}</caption>
+										<thead className="sr-only">
+											<tr>
+												<th scope="col">Masa kerja</th>
+												<th scope="col">Besaran</th>
+											</tr>
+										</thead>
+										<tbody>
+											{tabel.rows.map(([masa, besaran]) => (
+												<tr key={masa}>
+													<td>{masa}</td>
+													<td className="text-right font-medium text-slate-900">
+														{besaran}
+													</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</div>
+							))}
+						</div>
+					</ToolDisclosure>
+					<ToolDisclosure title="Faktor pengali per alasan PHK">
+						<div className="tool-panel overflow-hidden">
+							<table className="tool-table tool-table-fit">
+								<thead>
+									<tr>
+										<th scope="col">Alasan PHK</th>
+										<th scope="col">Pesangon</th>
+										<th scope="col" className="max-sm:pr-4">
+											Penghargaan
+										</th>
+										<th scope="col" className="max-sm:hidden">
+											Pasal
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{GRUP_ALASAN.flatMap((grup) => grup.alasan).map((key) => {
+										const item = ATURAN_ALASAN[key];
+										return (
+											<tr key={key}>
+												<td>
+													{item.label}
+													{item.uangPisah ? " (ditambah uang pisah)" : ""}
+													<span className="tool-detail sm:hidden">
+														{item.pasal}
+													</span>
+												</td>
+												<td className="text-slate-900 sm:whitespace-nowrap">
+													{formatFaktor(item.faktorPesangon)}
+												</td>
+												<td className="text-slate-900 sm:whitespace-nowrap">
+													{formatFaktor(item.faktorPenghargaan)}
+												</td>
+												<td className="whitespace-nowrap max-sm:hidden">
+													{item.pasal}
 												</td>
 											</tr>
-										))}
-									</tbody>
-								</table>
-							</div>
-						))}
-					</div>
-				</section>
-
-				<section className="tool-section" aria-labelledby="faktor-alasan">
-					<h2 id="faktor-alasan">Faktor pengali per alasan PHK</h2>
-					<div className="tool-panel mt-3 overflow-x-auto">
-						<table className="tool-table tool-table-fit sm:min-w-[36rem]">
-							<thead>
-								<tr>
-									<th scope="col">Alasan PHK</th>
-									<th scope="col">Pesangon</th>
-									<th scope="col">Penghargaan</th>
-									<th scope="col">Pasal</th>
-								</tr>
-							</thead>
-							<tbody>
-								{GRUP_ALASAN.flatMap((grup) => grup.alasan).map((key) => {
-									const item = ATURAN_ALASAN[key];
-									return (
-										<tr key={key}>
-											<td>
-												{item.label}
-												{item.uangPisah ? " (ditambah uang pisah)" : ""}
-											</td>
-											<td className="text-slate-900">
-												{formatFaktor(item.faktorPesangon)}
-											</td>
-											<td className="text-slate-900">
-												{formatFaktor(item.faktorPenghargaan)}
-											</td>
-											<td>{item.pasal}</td>
-										</tr>
-									);
-								})}
-							</tbody>
-						</table>
-					</div>
-					<p className="mt-2 text-xs text-slate-500">
-						Semua alasan di atas juga mendapat uang penggantian hak (Pasal 232
-						ayat 4).
-					</p>
-				</section>
+										);
+									})}
+								</tbody>
+							</table>
+						</div>
+						<p className="tool-fineprint">
+							Semua alasan di atas juga mendapat uang penggantian hak (Pasal 232
+							ayat 4).
+						</p>
+					</ToolDisclosure>
+				</div>
 
 				<ToolFaq
 					id="faq-pesangon"

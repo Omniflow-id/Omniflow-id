@@ -12,6 +12,8 @@ import {
 import { formatTanggalIndonesia } from "../../lib/tools/employment-letter";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
+	RupiahInput,
+	ToolDisclosure,
 	ToolFaq,
 	ToolForm,
 	ToolPage,
@@ -81,7 +83,7 @@ function Field({
 	label: string;
 	value: string;
 	onChange: (value: string) => void;
-	type?: "text" | "date";
+	type?: "text" | "date" | "rupiah";
 	hint?: string;
 	errors?: CutiError[];
 	field?: string;
@@ -92,15 +94,24 @@ function Field({
 			<label htmlFor={id} className="tool-label">
 				{label}
 			</label>
-			<input
-				id={id}
-				type={type}
-				inputMode={type === "text" ? "numeric" : undefined}
-				value={value}
-				onChange={(event) => onChange(event.target.value)}
-				placeholder={placeholder}
-				className="tool-input"
-			/>
+			{type === "rupiah" ? (
+				<RupiahInput
+					id={id}
+					value={value}
+					onChange={onChange}
+					placeholder={placeholder}
+				/>
+			) : (
+				<input
+					id={id}
+					type={type}
+					inputMode={type === "text" ? "numeric" : undefined}
+					value={value}
+					onChange={(event) => onChange(event.target.value)}
+					placeholder={placeholder}
+					className="tool-input"
+				/>
+			)}
 			{hint && <p className="tool-hint">{hint}</p>}
 			{errors && field && <FieldError errors={errors} field={field} />}
 		</div>
@@ -130,9 +141,7 @@ function Row({
 		<div>
 			<dt>
 				{label}
-				{detail && (
-					<span className="mt-0.5 block text-xs text-slate-500">{detail}</span>
-				)}
+				{detail && <span className="tool-detail">{detail}</span>}
 			</dt>
 			<dd className="shrink-0 whitespace-nowrap">{value}</dd>
 		</div>
@@ -238,13 +247,13 @@ export default function KalkulatorCutiPage() {
 									label="Hak cuti tahunan (hari kerja)"
 									value={hakCuti}
 									onChange={setHakCuti}
-									hint="Paling sedikit 12 hari; PK, PP, atau PKB boleh memberi lebih."
+									hint="Paling sedikit 12 hari. Aturan perusahaan boleh memberi lebih."
 									errors={errors}
 									field="hakCutiTahunan"
 								/>
 								<Field
 									id="cuti-terpakai"
-									label="Cuti yang sudah diambil periode ini"
+									label="Cuti yang sudah diambil (hari)"
 									value={terpakai}
 									onChange={setTerpakai}
 									errors={errors}
@@ -252,10 +261,10 @@ export default function KalkulatorCutiPage() {
 								/>
 								<Field
 									id="sisa-lalu"
-									label="Sisa cuti periode lalu yang belum hangus"
+									label="Sisa cuti tahun lalu (hari)"
 									value={sisaLalu}
 									onChange={setSisaLalu}
-									hint="Isi 0 bila perusahaan tidak mengizinkan cuti dibawa ke periode berikutnya."
+									hint="Isi 0 bila sudah hangus."
 									errors={errors}
 									field="sisaTahunLalu"
 								/>
@@ -280,6 +289,7 @@ export default function KalkulatorCutiPage() {
 							<div className="tool-fields">
 								<Field
 									id="upah-pokok-cuti"
+									type="rupiah"
 									label="Upah pokok per bulan (Rp)"
 									value={upahPokok}
 									onChange={setUpahPokok}
@@ -289,6 +299,7 @@ export default function KalkulatorCutiPage() {
 								/>
 								<Field
 									id="tunjangan-tetap-cuti"
+									type="rupiah"
 									label="Tunjangan tetap per bulan (Rp)"
 									value={tunjanganTetap}
 									onChange={setTunjanganTetap}
@@ -315,14 +326,45 @@ export default function KalkulatorCutiPage() {
 
 					<ToolResult
 						title="Sisa cuti tahunan"
+						peek={
+							result.status === "invalid"
+								? "Periksa isian"
+								: result.berhakCutiTahunan
+									? `${result.sisaCuti} hari kerja`
+									: "Belum berhak"
+						}
+						explain={
+							result.status !== "invalid" &&
+							result.berhakCutiTahunan &&
+							result.upahSehari > 0
+								? {
+										title: "Cara menghitung uang pengganti cuti",
+										content: (
+											<>
+												<p>Sisa cuti × upah sebulan ÷ {result.pembagi}.</p>
+												<p>
+													UU 27/2026 tidak menetapkan rumus upah sehari untuk
+													uang pengganti cuti. Pembagi {result.pembagi} adalah
+													kebalikan konversi upah harian di PP 35/2021 Pasal 33.
+													Bila perjanjian kerja atau peraturan perusahaan
+													mengatur lain, ikuti aturan itu.
+												</p>
+												<p>
+													Cuti yang belum diambil dan belum gugur dibayar saat
+													PHK (Pasal 232 ayat 4).
+												</p>
+											</>
+										),
+									}
+								: undefined
+						}
 						legal={
 							<>
-								<p className="font-semibold text-slate-700">Dasar hukum</p>
-								<p className="mt-1">
+								<p>
 									UU 27/2026 tentang Pelindungan Ketenagakerjaan Pasal 118, 120,
 									121, dan 232 ayat 4.
 								</p>
-								<p className="mt-2">Tanggal data: 21 Desember 2026.</p>
+								<p>Tanggal data: 21 Desember 2026.</p>
 							</>
 						}
 					>
@@ -361,7 +403,7 @@ export default function KalkulatorCutiPage() {
 										value={formatTanggalIndonesia(
 											result.istirahatPanjangBerikutnya
 										)}
-										detail="30 hari kalender; pada tahun itu tidak ada cuti tahunan bila istirahat panjang diambil (Pasal 118 ayat 4)"
+										detail="30 hari kalender. Bila diambil, tidak ada cuti tahunan di tahun itu."
 									/>
 									{result.istirahatPanjangTerakhir && (
 										<Row
@@ -388,10 +430,7 @@ export default function KalkulatorCutiPage() {
 										</p>
 										<ul className="mt-2 list-disc space-y-1 pl-5">
 											{result.hakDiBawahMinimum && (
-												<li>
-													Hak cuti tahunan paling sedikit 12 hari kerja (UU
-													27/2026 Pasal 118 ayat 5).
-												</li>
+												<li>Hak cuti tahunan paling sedikit 12 hari kerja.</li>
 											)}
 											{result.cutiMinus && (
 												<li>Cuti yang diambil melebihi hak yang tersedia.</li>
@@ -399,31 +438,21 @@ export default function KalkulatorCutiPage() {
 										</ul>
 									</div>
 								)}
-
-								{result.berhakCutiTahunan && result.upahSehari > 0 && (
-									<p className="tool-note">
-										UU 27/2026 tidak menetapkan rumus upah sehari untuk uang
-										pengganti cuti. Kalkulator memakai pembagi {result.pembagi},
-										kebalikan konversi upah harian di PP 35/2021 Pasal 33. Ikuti
-										PK, PP, atau PKB bila mengatur lain. Cuti yang belum diambil
-										dan belum gugur dibayar saat PHK (Pasal 232 ayat 4).
-									</p>
-								)}
 							</>
 						)}
-						<section className="tool-explain">
+						<section className="tool-result-extra">
 							<h2>Cuti melahirkan</h2>
 							{akhir3 ? (
 								<dl className="tool-rows">
 									<Row
 										label="Cuti 3 bulan berakhir"
 										value={formatTanggalIndonesia(akhir3)}
-										detail="Paling singkat 3 bulan (Pasal 121 ayat 2 huruf a)"
+										detail="Lama paling singkat"
 									/>
 									<Row
 										label="Bila diperpanjang 3 bulan"
 										value={formatTanggalIndonesia(akhir6)}
-										detail="Dengan surat keterangan dokter untuk kondisi khusus ibu atau anak (Pasal 121 ayat 2 huruf b dan ayat 3)"
+										detail="Perlu surat keterangan dokter untuk kondisi khusus ibu atau anak"
 									/>
 								</dl>
 							) : (
@@ -435,39 +464,34 @@ export default function KalkulatorCutiPage() {
 					</ToolResult>
 				</ToolWorkspace>
 
-				<section className="tool-section" aria-labelledby="hak-cuti-karyawan">
-					<h2 id="hak-cuti-karyawan">Hak cuti karyawan menurut UU 27/2026</h2>
-					<div className="tool-panel mt-3 overflow-x-auto">
-						<table className="tool-table min-w-[32rem]">
-							<thead>
-								<tr>
-									<th scope="col">Jenis</th>
-									<th scope="col">Ketentuan</th>
-									<th scope="col">Pasal</th>
-								</tr>
-							</thead>
-							<tbody>
-								{RINGKASAN_CUTI.map(([jenis, ketentuan, pasal]) => (
-									<tr key={jenis}>
-										<td className="font-medium text-slate-900">{jenis}</td>
-										<td>{ketentuan}</td>
-										<td>{pasal}</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-					<p className="mt-2 text-xs text-slate-500">
-						Ringkasan pasal UU 27/2026 lainnya ada di artikel{" "}
-						<Link
-							to="/id/blog/uu-pelindungan-ketenagakerjaan-27-2026"
-							className="tool-link"
-						>
-							UU Pelindungan Ketenagakerjaan
-						</Link>
-						.
-					</p>
-				</section>
+				<div className="tool-section tool-disclosures">
+					<ToolDisclosure title="Hak cuti karyawan menurut UU 27/2026">
+						<dl className="divide-y divide-slate-200">
+							{RINGKASAN_CUTI.map(([jenis, ketentuan, pasal]) => (
+								<div
+									key={jenis}
+									className="grid gap-x-6 py-2.5 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]"
+								>
+									<dt className="font-medium text-slate-900">{jenis}</dt>
+									<dd>
+										{ketentuan}
+										<span className="tool-detail">{pasal}</span>
+									</dd>
+								</div>
+							))}
+						</dl>
+						<p>
+							Ringkasan pasal lainnya ada di artikel{" "}
+							<Link
+								to="/id/blog/uu-pelindungan-ketenagakerjaan-27-2026"
+								className="tool-link"
+							>
+								UU Pelindungan Ketenagakerjaan
+							</Link>
+							.
+						</p>
+					</ToolDisclosure>
+				</div>
 
 				<ToolFaq
 					id="faq-cuti"
@@ -478,8 +502,9 @@ export default function KalkulatorCutiPage() {
 							a: (
 								<>
 									Paling sedikit 12 hari kerja setelah karyawan bekerja 12 bulan
-									terus-menerus. Pelaksanaannya diatur dalam PK, PP, atau PKB
-									(Pasal 118 ayat 5 dan 7).
+									terus-menerus. Pelaksanaannya diatur dalam perjanjian kerja,
+									peraturan perusahaan, atau perjanjian kerja bersama (Pasal 118
+									ayat 5 dan 7).
 								</>
 							),
 						},

@@ -1,6 +1,13 @@
-import { ShieldCheck } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowDown, Minus, Plus, ShieldCheck } from "lucide-react";
+import {
+	type InputHTMLAttributes,
+	type ReactNode,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import { Link } from "../../components/Link";
+import { formatIdrInput } from "../../lib/tools/thr";
 
 const TOOL_LINKS = [
 	{ to: "/id/tools/kalkulator-thr", label: "Kalkulator THR" },
@@ -153,41 +160,209 @@ export function ToolWorkspace({ children }: { children: ReactNode }) {
 export function ToolForm({
 	children,
 	printable = false,
+	onClear,
 	privacy = "Data hanya diproses di browser Anda dan tidak dikirim ke server.",
 }: {
 	children: ReactNode;
 	printable?: boolean;
+	/** Mengosongkan data contoh di halaman surat dan slip. */
+	onClear?: () => void;
 	privacy?: ReactNode;
 }) {
+	const form = useRef<HTMLDivElement>(null);
+	const [cleared, setCleared] = useState(false);
+
 	return (
-		<div className={`tool-form ${printable ? "print:hidden" : ""}`}>
+		<div ref={form} className={`tool-form ${printable ? "print:hidden" : ""}`}>
+			{onClear && !cleared && (
+				<div className="tool-example-bar">
+					<p>Isian ini hanya contoh.</p>
+					<button
+						type="button"
+						className="tool-btn"
+						onClick={() => {
+							onClear();
+							setCleared(true);
+							form.current
+								?.querySelector<HTMLInputElement>("input:not([type=radio])")
+								?.focus();
+						}}
+					>
+						Kosongkan
+					</button>
+				</div>
+			)}
 			{children}
 			<p className="tool-privacy">
-				<ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+				<ShieldCheck
+					className="h-4 w-4 shrink-0 text-emerald-600"
+					aria-hidden="true"
+				/>
 				<span>{privacy}</span>
 			</p>
 		</div>
 	);
 }
 
-export function ToolResult({
+/** Input rupiah; titik ribuan muncul saat mengetik. */
+export function RupiahInput({
+	onChange,
+	className = "",
+	...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
+	onChange: (value: string) => void;
+}) {
+	return (
+		<input
+			type="text"
+			inputMode="numeric"
+			autoComplete="off"
+			className={`tool-input ${className}`}
+			{...props}
+			onChange={(event) => {
+				const input = event.currentTarget;
+				const caret = input.selectionStart ?? input.value.length;
+				let digitsAfter = input.value.slice(caret).replace(/\D/g, "").length;
+				const next = formatIdrInput(input.value);
+				let position = next.length;
+				while (digitsAfter > 0 && position > 0) {
+					position -= 1;
+					if (next[position] !== ".") digitsAfter -= 1;
+				}
+				// Berhenti sebelum titik supaya Backspace menghapus angka, bukan titiknya.
+				if (next[position - 1] === ".") position -= 1;
+				input.value = next;
+				input.setSelectionRange(position, position);
+				onChange(next);
+			}}
+		/>
+	);
+}
+
+/** Bilah hasil di bawah layar ponsel selama panel hasil belum terlihat. */
+export function ToolPeek({
+	label,
+	value,
+	action = "Lihat rincian",
+}: {
+	label: string;
+	value: string;
+	action?: string;
+}) {
+	const bar = useRef<HTMLAnchorElement>(null);
+	const [below, setBelow] = useState(false);
+
+	useEffect(() => {
+		const panel = bar.current?.parentElement;
+		if (!panel) return;
+		const observer = new IntersectionObserver(
+			([entry]) => setBelow(!entry.isIntersecting),
+			{ rootMargin: "100000px 0px -128px 0px" }
+		);
+		observer.observe(panel);
+		return () => observer.disconnect();
+	}, []);
+
+	return (
+		<a ref={bar} href="#hasil" className="tool-peek" hidden={!below}>
+			<span className="min-w-0">
+				<span className="block text-[0.8125rem] text-slate-600">{label}</span>
+				<strong>{value}</strong>
+			</span>
+			<span className="tool-peek-action">
+				{action}
+				<ArrowDown className="size-4" aria-hidden="true" />
+			</span>
+		</a>
+	);
+}
+
+/** Isian yang masih kosong diringkas satu kalimat; hanya kesalahan yang merah. */
+export function LetterErrors({ errors }: { errors: string[] }) {
+	const suffix = " wajib diisi.";
+	const missing = errors
+		.filter((error) => error.endsWith(suffix))
+		.map((error) => error[0].toLowerCase() + error.slice(1, -suffix.length));
+	const mistakes = errors.filter((error) => !error.endsWith(suffix));
+
+	return (
+		<div className="mb-3 space-y-2 print:hidden">
+			{missing.length > 0 && (
+				<p role="status" className="tool-note !mt-0">
+					Belum diisi: {missing.join(", ")}.
+				</p>
+			)}
+			{mistakes.length > 0 && (
+				<p role="alert" className="tool-note tool-note-error !mt-0">
+					{mistakes.join(" ")}
+				</p>
+			)}
+		</div>
+	);
+}
+
+/** Isi yang tertutup tetap ada di HTML, jadi tetap terbaca mesin pencari. */
+export function ToolDisclosure({
 	title,
-	legal,
+	as: Heading = "h2",
+	id,
+	aside,
+	open,
 	children,
 }: {
 	title: ReactNode;
+	as?: "h2" | "h3";
+	id?: string;
+	aside?: ReactNode;
+	open?: boolean;
+	children: ReactNode;
+}) {
+	return (
+		<details className="tool-disclosure group" open={open}>
+			<summary>
+				<Heading id={id}>{title}</Heading>
+				{aside && <span className="tool-disclosure-aside">{aside}</span>}
+				<Plus className="group-open:hidden" aria-hidden="true" />
+				<Minus className="hidden group-open:block" aria-hidden="true" />
+			</summary>
+			<div className="tool-disclosure-body">{children}</div>
+		</details>
+	);
+}
+
+export function ToolResult({
+	title,
+	peek,
+	explain,
+	legal,
+	children,
+}: {
+	title: string;
+	/** Hasil singkat untuk bilah di ponsel. */
+	peek?: string;
+	explain?: { title: string; content: ReactNode };
 	legal?: ReactNode;
 	children: ReactNode;
 }) {
 	return (
-		<div className="tool-result">
-			<div className="flex-1">
-				<div className="lg:sticky lg:top-24">
-					<h2>{title}</h2>
-					{children}
-				</div>
+		<div className="tool-result" id="hasil">
+			{peek && <ToolPeek label={title} value={peek} />}
+			<div className="lg:sticky lg:top-6">
+				<h2>{title}</h2>
+				{children}
+				{(explain || legal) && (
+					<div className="tool-disclosures">
+						{explain && (
+							<ToolDisclosure title={explain.title}>
+								{explain.content}
+							</ToolDisclosure>
+						)}
+						{legal && (
+							<ToolDisclosure title="Dasar hukum">{legal}</ToolDisclosure>
+						)}
+					</div>
+				)}
 			</div>
-			{legal && <div className="tool-legal">{legal}</div>}
 		</div>
 	);
 }
@@ -212,30 +387,25 @@ export function ToolSection({
 	);
 }
 
-/** Pertanyaan dalam dua kolom, atau satu kolom bila `stacked`. */
 export function ToolFaq({
 	id,
 	title,
 	items,
-	stacked = false,
 }: {
 	id: string;
 	title: string;
 	items: { q: string; a: ReactNode }[];
-	stacked?: boolean;
 }) {
 	return (
-		<ToolSection id={id} title={title}>
-			<div
-				className={`tool-cells ${stacked ? "" : "tool-pairs md:grid-cols-2"}`}
-			>
+		<section className="tool-section tool-faq" aria-labelledby={id}>
+			<h2 id={id}>{title}</h2>
+			<div className="tool-disclosures">
 				{items.map((item) => (
-					<article key={item.q} className="tool-cell">
-						<h3>{item.q}</h3>
+					<ToolDisclosure key={item.q} as="h3" title={item.q}>
 						<p>{item.a}</p>
-					</article>
+					</ToolDisclosure>
 				))}
 			</div>
-		</ToolSection>
+		</section>
 	);
 }
