@@ -1003,18 +1003,15 @@
       "support": "专家支持",
       "accuracy": {
         "title": "财务准确性",
-        "description": "自动计算和对账确保无错误的财务记录。",
-        "stat": "财务准确性"
+        "description": "自动计算和对账确保无错误的财务记录。"
       },
       "automation": {
         "title": "流程自动化",
-        "description": "自动化循环分录、开票和对账以节省时间。",
-        "stat": "流程自动化"
+        "description": "自动化循环分录、开票和对账以节省时间。"
       },
       "insights": {
         "title": "实时洞察",
-        "description": "即时访问财务数据和可定制的报告，以支持更好的决策。",
-        "stat": "洞察"
+        "description": "即时访问财务数据和可定制的报告，以支持更好的决策。"
       }
     },
     "cta": {
@@ -1298,23 +1295,19 @@
       "support": "专家支持",
       "fast": {
         "title": "快速结账",
-        "description": "通过优化的工作流程和条形码扫描，在几秒钟内处理交易。",
-        "stat": "快速结账"
+        "description": "通过优化的工作流程和条形码扫描，在几秒钟内处理交易。"
       },
       "reliable": {
         "title": "离线可靠性",
-        "description": "即使互联网中断也不会错过销售。数据自动同步。",
-        "stat": "离线可靠性"
+        "description": "即使互联网中断也不会错过销售。数据自动同步。"
       },
       "integrated": {
         "title": "完全集成",
-        "description": "与库存、会计和客户管理无缝集成。",
-        "stat": "完全集成"
+        "description": "与库存、会计和客户管理无缝集成。"
       },
       "flexible": {
         "title": "灵活支付",
-        "description": "接受所有支付方式，包括现金、卡、电子钱包等。",
-        "stat": "灵活支付"
+        "description": "接受所有支付方式，包括现金、卡、电子钱包等。"
       }
     },
     "cta": {
@@ -1428,23 +1421,19 @@
       "support": "专家支持",
       "efficiency": {
         "title": "提高效率",
-        "description": "自动创建评估、评分和报告，节省时间和资源。",
-        "stat": "效率提升"
+        "description": "自动创建评估、评分和报告，节省时间和资源。"
       },
       "scalable": {
         "title": "高度可扩展",
-        "description": "通过我们可扩展的云基础设施同时支持数千名学习者。",
-        "stat": "可扩展性"
+        "description": "通过我们可扩展的云基础设施同时支持数千名学习者。"
       },
       "insights": {
         "title": "学习洞察",
-        "description": "通过详细的分析和报告获得学习者绩效的宝贵洞察。",
-        "stat": "洞察"
+        "description": "通过详细的分析和报告获得学习者绩效的宝贵洞察。"
       },
       "flexible": {
         "title": "灵活交付",
-        "description": "通过移动响应式设计随时随地交付学习内容。",
-        "stat": "灵活"
+        "description": "通过移动响应式设计随时随地交付学习内容。"
       }
     },
     "cta": {
@@ -1543,8 +1532,7 @@
       },
       "reach": {
         "title": "更广泛的覆盖",
-        "description": "通过可靠的自动拨号系统在短时间内联系数千个联系人。与全球电信网络集成。",
-        "stat": "覆盖更广"
+        "description": "通过可靠的自动拨号系统在短时间内联系数千个联系人。与全球电信网络集成。"
       },
       "automation": {
         "title": "完全自动化",
@@ -1786,23 +1774,19 @@
       "badge": "成功案例",
       "productivity": {
         "title": "销售跟进",
-        "description": "查看每笔商机的进展，确定接下来需要联系的客户。",
-        "stat": "+45%"
+        "description": "查看每笔商机的进展，确定接下来需要联系的客户。"
       },
       "speed": {
         "title": "销售周期更短",
-        "description": "自动化重复工作，缩短整体销售周期。",
-        "stat": "快 30%"
+        "description": "自动化重复工作，缩短整体销售周期。"
       },
       "increase": {
         "title": "收入增长",
-        "description": "通过更好的管道可视化和商机管理推动收入增长。",
-        "stat": "+35%"
+        "description": "通过更好的管道可视化和商机管理推动收入增长。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时掌握销售管道和团队表现。",
-        "stat": "100% 可见"
+        "description": "实时掌握销售管道和团队表现。"
       },
       "support": "专家支持"
     },
@@ -1939,23 +1923,19 @@
       "badge": "已验证的收益",
       "savings": {
         "title": "节省成本",
-        "description": "通过更好的谈判和自动化降低采购支出。",
-        "stat": "-40%"
+        "description": "通过更好的谈判和自动化降低采购支出。"
       },
       "speed": {
         "title": "处理更快",
-        "description": "缩短采购周期并提升供应商响应速度。",
-        "stat": "快 50%"
+        "description": "缩短采购周期并提升供应商响应速度。"
       },
       "compliance": {
         "title": "合规更稳",
-        "description": "确保采购流程持续符合制度与法规。",
-        "stat": "100% 合规"
+        "description": "确保采购流程持续符合制度与法规。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时掌握支出与供应商表现。",
-        "stat": "100% 可见"
+        "description": "实时掌握支出与供应商表现。"
       },
       "vendors": "活跃供应商",
       "support": "专家支持"
@@ -2093,23 +2073,19 @@
       "badge": "已验证成果",
       "efficiency": {
         "title": "效率提升",
-        "description": "简化资产管理流程并减少行政负担。",
-        "stat": "+50%"
+        "description": "简化资产管理流程并减少行政负担。"
       },
       "accuracy": {
         "title": "资产跟踪",
-        "description": "在同一份记录中查看资产位置和维护历史。",
-        "stat": "+95%"
+        "description": "在同一份记录中查看资产位置和维护历史。"
       },
       "cost": {
         "title": "降低成本",
-        "description": "通过预防性维护减少维修和停机成本。",
-        "stat": "-30%"
+        "description": "通过预防性维护减少维修和停机成本。"
       },
       "visibility": {
         "title": "实时可见",
-        "description": "随时掌握资产组合和使用状态。",
-        "stat": "100% 可见"
+        "description": "随时掌握资产组合和使用状态。"
       },
       "support": "专家支持"
     },
@@ -2246,23 +2222,19 @@
       "badge": "已验证成果",
       "accuracy": {
         "title": "库存核对",
-        "description": "扫描条形码，核对仓库中的实物和库存记录。",
-        "stat": "+85%"
+        "description": "扫描条形码，核对仓库中的实物和库存记录。"
       },
       "efficiency": {
         "title": "运营更高效",
-        "description": "减少人工操作，提升仓库作业效率。",
-        "stat": "快 40%"
+        "description": "减少人工操作，提升仓库作业效率。"
       },
       "cost": {
         "title": "降低成本",
-        "description": "通过优化库存降低持有成本和缺货风险。",
-        "stat": "-30%"
+        "description": "通过优化库存降低持有成本和缺货风险。"
       },
       "visibility": {
         "title": "全局可见",
-        "description": "实时查看所有地点的库存状态。",
-        "stat": "100% 可见"
+        "description": "实时查看所有地点的库存状态。"
       },
       "support": "专家支持"
     },
@@ -2624,23 +2596,19 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation.",
-        "stat": "70%"
+        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
       },
       "accuracy": {
         "title": "基于您数据的预测",
-        "description": "根据贵公司自己的数据预测需求、趋势和业务结果，并在同一个仪表板中查看模型表现和实时预测。",
-        "stat": "94%"
+        "description": "根据贵公司自己的数据预测需求、趋势和业务结果，并在同一个仪表板中查看模型表现和实时预测。"
       },
       "cost": {
         "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes.",
-        "stat": "40%"
+        "description": "Cut operational costs by automating high-volume, repetitive business processes."
       },
       "speed": {
         "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
-        "stat": "10x"
+        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
       },
       "support": "Expert Support"
     },
@@ -2777,23 +2745,19 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders.",
-        "stat": "60%"
+        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
       },
       "revenue": {
         "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking.",
-        "stat": "35%"
+        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience.",
-        "stat": "98%"
+        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
       },
       "noshow": {
         "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
-        "stat": "45%"
+        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
       },
       "support": "24/7 Support"
     },
@@ -2930,23 +2894,19 @@
       "badge": "Business Benefits",
       "retention": {
         "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns.",
-        "stat": "25%"
+        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
       },
       "revenue": {
         "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards.",
-        "stat": "40%"
+        "description": "Increase average order value with personalized recommendations and loyalty rewards."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint.",
-        "stat": "97%"
+        "description": "Deliver consistent, personalized experiences across every touchpoint."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
-        "stat": "50%"
+        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
       },
       "support": "24/7 Support"
     },
@@ -3083,23 +3043,19 @@
       "badge": "Platform Benefits",
       "transparency": {
         "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders.",
-        "stat": "100%"
+        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
       },
       "compliance": {
         "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations.",
-        "stat": "99%"
+        "description": "Built-in KYC and audit trail features to meet local and international regulations."
       },
       "speed": {
         "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels.",
-        "stat": "3x"
+        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
       },
       "reach": {
         "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects.",
-        "stat": "10x"
+        "description": "Connect with a network of verified investors interested in real-world projects."
       },
       "support": "24/7 Support"
     },
@@ -3236,23 +3192,19 @@
       "badge": "Event Benefits",
       "speed": {
         "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning.",
-        "stat": "5x"
+        "description": "Process hundreds of attendees per minute with QR code scanning."
       },
       "revenue": {
         "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities.",
-        "stat": "30%"
+        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
       },
       "satisfaction": {
         "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love.",
-        "stat": "98%"
+        "description": "Smooth registration and check-in experience that attendees love."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours.",
-        "stat": "65%"
+        "description": "Automate communications, payments, and reporting to save your team hours."
       },
       "support": "24/7 Support"
     },
@@ -3389,23 +3341,19 @@
       "badge": "Community Benefits",
       "collection": {
         "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates.",
-        "stat": "95%"
+        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
       },
       "satisfaction": {
         "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy.",
-        "stat": "92%"
+        "description": "Self-service tools and fast communication channels keep residents happy."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly.",
-        "stat": "70%"
+        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
       },
       "security": {
         "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards.",
-        "stat": "100%"
+        "description": "Digital visitor logs and gate management improve community security standards."
       },
       "support": "24/7 Support"
     },
@@ -3542,23 +3490,19 @@
       "badge": "Support Benefits",
       "speed": {
         "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly.",
-        "stat": "60%"
+        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores.",
-        "stat": "96%"
+        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores."
       },
       "deflection": {
         "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically.",
-        "stat": "40%"
+        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time.",
-        "stat": "55%"
+        "description": "Automation and smart workflows help agents handle more tickets in less time."
       },
       "support": "24/7 Support"
     },
@@ -3831,23 +3775,19 @@
       "badge": "Property Benefits",
       "collection": {
         "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates.",
-        "stat": "98%"
+        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time.",
-        "stat": "65%"
+        "description": "Automate lease tracking, reminders, and reporting to free up management time."
       },
       "occupancy": {
         "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high.",
-        "stat": "95%"
+        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
       },
       "satisfaction": {
         "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
-        "stat": "94%"
+        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
       },
       "support": "24/7 Support"
     },
@@ -3984,23 +3924,19 @@
       "badge": "Healthcare Benefits",
       "efficiency": {
         "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly.",
-        "stat": "60%"
+        "description": "Digital records and automated workflows reduce administrative burden significantly."
       },
       "accuracy": {
         "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR.",
-        "stat": "99%"
+        "description": "Eliminate paper records and transcription errors with digital EMR."
       },
       "satisfaction": {
         "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience.",
-        "stat": "93%"
+        "description": "Shorter wait times and better communication improve the patient experience."
       },
       "revenue": {
         "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage.",
-        "stat": "25%"
+        "description": "Faster billing and insurance claim processing reduces revenue leakage."
       },
       "support": "24/7 Support"
     },

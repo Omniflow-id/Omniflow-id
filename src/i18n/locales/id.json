@@ -1007,23 +1007,19 @@
       "support": "Dukungan Ahli",
       "accuracy": {
         "title": "Akurasi Keuangan",
-        "description": "Perhitungan dan rekonsiliasi otomatis memastikan catatan keuangan tanpa kesalahan.",
-        "stat": "Akurasi Keuangan"
+        "description": "Perhitungan dan rekonsiliasi otomatis memastikan catatan keuangan tanpa kesalahan."
       },
       "automation": {
         "title": "Otomasi Proses",
-        "description": "Otomatiskan entri berulang, penagihan, dan rekonsiliasi untuk menghemat waktu.",
-        "stat": "Otomatisasi Proses"
+        "description": "Otomatiskan entri berulang, penagihan, dan rekonsiliasi untuk menghemat waktu."
       },
       "insights": {
         "title": "Wawasan Real-time",
-        "description": "Akses instan ke data keuangan dan laporan yang dapat disesuaikan untuk pengambilan keputusan yang lebih baik.",
-        "stat": "Wawasan"
+        "description": "Akses instan ke data keuangan dan laporan yang dapat disesuaikan untuk pengambilan keputusan yang lebih baik."
       },
       "compliance": {
         "title": "Kepatuhan Regulasi",
-        "description": "Kontrol bawaan dan jejak audit untuk memastikan kepatuhan dengan standar akuntansi.",
-        "stat": "Kepatuhan Regulasi"
+        "description": "Kontrol bawaan dan jejak audit untuk memastikan kepatuhan dengan standar akuntansi."
       }
     },
     "cta": {
@@ -1307,23 +1303,19 @@
       "support": "Dukungan Ahli",
       "fast": {
         "title": "Checkout Cepat",
-        "description": "Proses transaksi dalam hitungan detik dengan alur kerja yang dioptimalkan dan pemindaian barcode.",
-        "stat": "Checkout Cepat"
+        "description": "Proses transaksi dalam hitungan detik dengan alur kerja yang dioptimalkan dan pemindaian barcode."
       },
       "reliable": {
         "title": "Keandalan Offline",
-        "description": "Jangan pernah kehilangan penjualan bahkan saat internet mati. Data disinkronkan secara otomatis.",
-        "stat": "Keandalan Offline"
+        "description": "Jangan pernah kehilangan penjualan bahkan saat internet mati. Data disinkronkan secara otomatis."
       },
       "integrated": {
         "title": "Terintegrasi Penuh",
-        "description": "Integrasi yang mulus dengan inventaris, akuntansi, dan manajemen pelanggan.",
-        "stat": "Terintegrasi Penuh"
+        "description": "Integrasi yang mulus dengan inventaris, akuntansi, dan manajemen pelanggan."
       },
       "flexible": {
         "title": "Pembayaran Fleksibel",
-        "description": "Terima semua metode pembayaran termasuk tunai, kartu, e-wallet, dan lainnya.",
-        "stat": "Pembayaran Fleksibel"
+        "description": "Terima semua metode pembayaran termasuk tunai, kartu, e-wallet, dan lainnya."
       }
     },
     "cta": {
@@ -1437,23 +1429,19 @@
       "support": "Dukungan Ahli",
       "efficiency": {
         "title": "Efisiensi Meningkat",
-        "description": "Otomatisasi pembuatan asesmen, penilaian, dan pelaporan untuk menghemat waktu dan sumber daya.",
-        "stat": "Efisiensi Meningkat"
+        "description": "Otomatisasi pembuatan asesmen, penilaian, dan pelaporan untuk menghemat waktu dan sumber daya."
       },
       "scalable": {
         "title": "Sangat Skalabel",
-        "description": "Dukung ribuan peserta secara bersamaan dengan infrastruktur cloud yang skalabel.",
-        "stat": "Skalabilitas"
+        "description": "Dukung ribuan peserta secara bersamaan dengan infrastruktur cloud yang skalabel."
       },
       "insights": {
         "title": "Wawasan Pembelajaran",
-        "description": "Dapatkan wawasan berharga tentang kinerja peserta dengan analitik dan laporan terperinci.",
-        "stat": "Wawasan"
+        "description": "Dapatkan wawasan berharga tentang kinerja peserta dengan analitik dan laporan terperinci."
       },
       "flexible": {
         "title": "Pengiriman Fleksibel",
-        "description": "Berikan konten pembelajaran kapan saja, di mana saja dengan desain yang responsif di perangkat mobile.",
-        "stat": "Fleksibel"
+        "description": "Berikan konten pembelajaran kapan saja, di mana saja dengan desain yang responsif di perangkat mobile."
       }
     },
     "cta": {
@@ -1552,8 +1540,7 @@
       },
       "reach": {
         "title": "Jangkauan Lebih Luas",
-        "description": "Jangkau ribuan kontak dalam waktu singkat dengan sistem autodial yang handal. Integrasi dengan jaringan telekomunikasi global.",
-        "stat": "Jangkauan Lebih Luas"
+        "description": "Jangkau ribuan kontak dalam waktu singkat dengan sistem autodial yang handal. Integrasi dengan jaringan telekomunikasi global."
       },
       "automation": {
         "title": "Otomatisasi Penuh",
@@ -1792,23 +1779,19 @@
       "badge": "Hasil yang Terbukti",
       "productivity": {
         "title": "Tindak lanjut penjualan",
-        "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi.",
-        "stat": "+45%"
+        "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi."
       },
       "speed": {
         "title": "Siklus Sales Lebih Singkat",
-        "description": "Kurangi durasi proses penjualan dengan automasi tugas rutin dan minim kerja manual.",
-        "stat": "30% lebih cepat"
+        "description": "Kurangi durasi proses penjualan dengan automasi tugas rutin dan minim kerja manual."
       },
       "increase": {
         "title": "Revenue Bertumbuh",
-        "description": "Dorong pertumbuhan revenue dengan visibilitas pipeline dan pengelolaan deal yang lebih baik.",
-        "stat": "+35%"
+        "description": "Dorong pertumbuhan revenue dengan visibilitas pipeline dan pengelolaan deal yang lebih baik."
       },
       "visibility": {
         "title": "Visibilitas Penuh",
-        "description": "Dapatkan insight real-time atas pipeline dan performa tiap anggota tim.",
-        "stat": "100% terlihat"
+        "description": "Dapatkan insight real-time atas pipeline dan performa tiap anggota tim."
       },
       "support": "Dukungan Ahli"
     },
@@ -1945,23 +1928,19 @@
       "badge": "Benefit yang Terbukti",
       "savings": {
         "title": "Biaya Lebih Hemat",
-        "description": "Kurangi biaya procurement lewat negosiasi yang lebih baik dan proses otomatis.",
-        "stat": "-40%"
+        "description": "Kurangi biaya procurement lewat negosiasi yang lebih baik dan proses otomatis."
       },
       "speed": {
         "title": "Proses Lebih Cepat",
-        "description": "Percepat siklus procurement dan respons supplier lewat workflow yang rapi.",
-        "stat": "50% lebih cepat"
+        "description": "Percepat siklus procurement dan respons supplier lewat workflow yang rapi."
       },
       "compliance": {
         "title": "Compliance Terjaga",
-        "description": "Pastikan proses tetap sesuai regulasi dan kebijakan internal perusahaan.",
-        "stat": "100% compliant"
+        "description": "Pastikan proses tetap sesuai regulasi dan kebijakan internal perusahaan."
       },
       "visibility": {
         "title": "Visibilitas Penuh",
-        "description": "Lihat seluruh pengeluaran dan performa supplier secara real-time.",
-        "stat": "100% terlihat"
+        "description": "Lihat seluruh pengeluaran dan performa supplier secara real-time."
       },
       "vendors": "Vendor Aktif",
       "support": "Dukungan Ahli"
@@ -2099,23 +2078,19 @@
       "badge": "Hasil yang Terbukti",
       "efficiency": {
         "title": "Efisiensi Meningkat",
-        "description": "Rapikan pengelolaan aset dan kurangi beban administrasi manual.",
-        "stat": "+50%"
+        "description": "Rapikan pengelolaan aset dan kurangi beban administrasi manual."
       },
       "accuracy": {
         "title": "Pelacakan aset",
-        "description": "Periksa lokasi aset dan riwayat perawatannya dari catatan yang sama.",
-        "stat": "+95%"
+        "description": "Periksa lokasi aset dan riwayat perawatannya dari catatan yang sama."
       },
       "cost": {
         "title": "Biaya Menurun",
-        "description": "Optimalkan biaya maintenance lewat penjadwalan preventif yang lebih baik.",
-        "stat": "-30%"
+        "description": "Optimalkan biaya maintenance lewat penjadwalan preventif yang lebih baik."
       },
       "visibility": {
         "title": "Visibilitas Real-time",
-        "description": "Pantau seluruh portofolio aset dan performanya secara langsung.",
-        "stat": "100% terlihat"
+        "description": "Pantau seluruh portofolio aset dan performanya secara langsung."
       },
       "support": "Dukungan Ahli"
     },
@@ -2252,23 +2227,19 @@
       "badge": "Hasil yang Terbukti",
       "accuracy": {
         "title": "Pencatatan barang",
-        "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok.",
-        "stat": "+85%"
+        "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok."
       },
       "efficiency": {
         "title": "Operasional Lebih Efisien",
-        "description": "Rapikan proses gudang dan kurangi pekerjaan manual yang berulang.",
-        "stat": "40% lebih cepat"
+        "description": "Rapikan proses gudang dan kurangi pekerjaan manual yang berulang."
       },
       "cost": {
         "title": "Biaya Berkurang",
-        "description": "Tekan biaya penyimpanan dan carrying cost lewat optimasi stok.",
-        "stat": "-30%"
+        "description": "Tekan biaya penyimpanan dan carrying cost lewat optimasi stok."
       },
       "visibility": {
         "title": "Visibilitas Menyeluruh",
-        "description": "Pantau kondisi inventaris di semua lokasi secara real-time.",
-        "stat": "100% terlihat"
+        "description": "Pantau kondisi inventaris di semua lokasi secara real-time."
       },
       "support": "Dukungan Ahli"
     },
@@ -2641,23 +2612,19 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation.",
-        "stat": "70%"
+        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
       },
       "accuracy": {
         "title": "Prediksi dari data Anda",
-        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor.",
-        "stat": "94%"
+        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor."
       },
       "cost": {
         "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes.",
-        "stat": "40%"
+        "description": "Cut operational costs by automating high-volume, repetitive business processes."
       },
       "speed": {
         "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports.",
-        "stat": "10x"
+        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
       },
       "support": "Expert Support"
     },
@@ -2794,23 +2761,19 @@
       "badge": "Business Benefits",
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders.",
-        "stat": "60%"
+        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
       },
       "revenue": {
         "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking.",
-        "stat": "35%"
+        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience.",
-        "stat": "98%"
+        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
       },
       "noshow": {
         "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows.",
-        "stat": "45%"
+        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
       },
       "support": "24/7 Support"
     },
@@ -2947,23 +2910,19 @@
       "badge": "Business Benefits",
       "retention": {
         "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns.",
-        "stat": "25%"
+        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
       },
       "revenue": {
         "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards.",
-        "stat": "40%"
+        "description": "Increase average order value with personalized recommendations and loyalty rewards."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint.",
-        "stat": "97%"
+        "description": "Deliver consistent, personalized experiences across every touchpoint."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles.",
-        "stat": "50%"
+        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
       },
       "support": "24/7 Support"
     },
@@ -3100,23 +3059,19 @@
       "badge": "Platform Benefits",
       "transparency": {
         "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders.",
-        "stat": "100%"
+        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
       },
       "compliance": {
         "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations.",
-        "stat": "99%"
+        "description": "Built-in KYC and audit trail features to meet local and international regulations."
       },
       "speed": {
         "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels.",
-        "stat": "3x"
+        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
       },
       "reach": {
         "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects.",
-        "stat": "10x"
+        "description": "Connect with a network of verified investors interested in real-world projects."
       },
       "support": "24/7 Support"
     },
@@ -3253,23 +3208,19 @@
       "badge": "Event Benefits",
       "speed": {
         "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning.",
-        "stat": "5x"
+        "description": "Process hundreds of attendees per minute with QR code scanning."
       },
       "revenue": {
         "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities.",
-        "stat": "30%"
+        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
       },
       "satisfaction": {
         "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love.",
-        "stat": "98%"
+        "description": "Smooth registration and check-in experience that attendees love."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours.",
-        "stat": "65%"
+        "description": "Automate communications, payments, and reporting to save your team hours."
       },
       "support": "24/7 Support"
     },
@@ -3406,23 +3357,19 @@
       "badge": "Community Benefits",
       "collection": {
         "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates.",
-        "stat": "95%"
+        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
       },
       "satisfaction": {
         "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy.",
-        "stat": "92%"
+        "description": "Self-service tools and fast communication channels keep residents happy."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly.",
-        "stat": "70%"
+        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
       },
       "security": {
         "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards.",
-        "stat": "100%"
+        "description": "Digital visitor logs and gate management improve community security standards."
       },
       "support": "24/7 Support"
     },
@@ -3559,23 +3506,19 @@
       "badge": "Support Benefits",
       "speed": {
         "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly.",
-        "stat": "60%"
+        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores.",
-        "stat": "96%"
+        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores."
       },
       "deflection": {
         "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically.",
-        "stat": "40%"
+        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
       },
       "efficiency": {
         "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time.",
-        "stat": "55%"
+        "description": "Automation and smart workflows help agents handle more tickets in less time."
       },
       "support": "24/7 Support"
     },
@@ -3848,23 +3791,19 @@
       "badge": "Property Benefits",
       "collection": {
         "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates.",
-        "stat": "98%"
+        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
       },
       "efficiency": {
         "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time.",
-        "stat": "65%"
+        "description": "Automate lease tracking, reminders, and reporting to free up management time."
       },
       "occupancy": {
         "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high.",
-        "stat": "95%"
+        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
       },
       "satisfaction": {
         "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention.",
-        "stat": "94%"
+        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
       },
       "support": "24/7 Support"
     },
@@ -4001,23 +3940,19 @@
       "badge": "Healthcare Benefits",
       "efficiency": {
         "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly.",
-        "stat": "60%"
+        "description": "Digital records and automated workflows reduce administrative burden significantly."
       },
       "accuracy": {
         "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR.",
-        "stat": "99%"
+        "description": "Eliminate paper records and transcription errors with digital EMR."
       },
       "satisfaction": {
         "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience.",
-        "stat": "93%"
+        "description": "Shorter wait times and better communication improve the patient experience."
       },
       "revenue": {
         "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage.",
-        "stat": "25%"
+        "description": "Faster billing and insurance claim processing reduces revenue leakage."
       },
       "support": "24/7 Support"
     },
