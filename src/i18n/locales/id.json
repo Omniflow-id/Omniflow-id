@@ -1540,7 +1540,7 @@
       },
       "reach": {
         "title": "Jangkauan Lebih Luas",
-        "description": "Hubungi daftar kontak kampanye secara berurutan dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
+        "description": "Hubungi daftar kontak kampanye dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
       },
       "automation": {
         "title": "Otomatisasi Penuh",
@@ -3510,7 +3510,7 @@
       },
       "satisfaction": {
         "title": "Kepuasan Pelanggan",
-        "description": "Tiket dari semua kanal ditangani dengan alur yang sama, dan skor CSAT bisa dipantau di laporan support."
+        "description": "Tiket dari semua kanal masuk ke satu inbox, dan skor CSAT bisa dipantau di laporan support."
       },
       "deflection": {
         "title": "Ticket Deflection",

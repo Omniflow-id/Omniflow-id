@@ -1532,7 +1532,7 @@
       },
       "reach": {
         "title": "更广泛的覆盖",
-        "description": "通过自动拨号系统依次拨打活动联系人列表，无需逐个手动拨号。与全球电信网络集成。"
+        "description": "通过自动拨号系统拨打活动联系人列表，无需逐个手动拨号。与全球电信网络集成。"
       },
       "automation": {
         "title": "完全自动化",
@@ -3494,7 +3494,7 @@
       },
       "satisfaction": {
         "title": "客户满意度",
-        "description": "来自各渠道的工单遵循同一流程，CSAT分数可在支持报表中跟踪。"
+        "description": "来自各渠道的工单汇总到同一个收件箱，CSAT分数可在支持报表中跟踪。"
       },
       "deflection": {
         "title": "Ticket Deflection",

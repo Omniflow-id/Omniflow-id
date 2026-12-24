@@ -3491,7 +3491,7 @@
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Tickets from every channel follow the same workflow, and CSAT scores are tracked in support reports."
+        "description": "Tickets from every channel arrive in one inbox, and CSAT scores are tracked in support reports."
       },
       "deflection": {
         "title": "Ticket Deflection",
