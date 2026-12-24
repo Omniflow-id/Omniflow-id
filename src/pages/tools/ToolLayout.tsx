@@ -288,9 +288,9 @@ export function LetterErrors({ errors }: { errors: string[] }) {
 	return (
 		<div className="mb-3 space-y-2 print:hidden">
 			{missing.length > 0 && (
-				<p role="status" className="tool-note !mt-0">
+				<output className="tool-note !mt-0 block">
 					Belum diisi: {missing.join(", ")}.
-				</p>
+				</output>
 			)}
 			{mistakes.length > 0 && (
 				<p role="alert" className="tool-note tool-note-error !mt-0">
