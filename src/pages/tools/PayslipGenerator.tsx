@@ -19,7 +19,8 @@ const INITIAL_EARNINGS: RowInput[] = [
 
 const INITIAL_DEDUCTIONS: RowInput[] = [
 	{ id: "d-1", label: "BPJS Kesehatan (1%)", amountRaw: "70.000" },
-	{ id: "d-2", label: "BPJS Ketenagakerjaan (2%)", amountRaw: "140.000" },
+	{ id: "d-2", label: "Jaminan Hari Tua (2%)", amountRaw: "140.000" },
+	{ id: "d-3", label: "Jaminan Pensiun (1%)", amountRaw: "70.000" },
 ];
 
 export default function PayslipGeneratorPage() {
