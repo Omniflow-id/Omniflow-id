@@ -549,7 +549,7 @@
     "features": {
       "security": "Enterprise-grade security",
       "support": "Global support coverage",
-      "roi": "Proven ROI results"
+      "roi": "Business needs consultation"
     }
   },
   "blog": {
@@ -563,7 +563,7 @@
       },
       "practices": {
         "title": "Best Practices",
-        "description": "Proven strategies from industry leaders"
+        "description": "Practical guides for business operations"
       },
       "stories": {
         "title": "Success Stories",
@@ -798,8 +798,8 @@
       "title": "Platform Advantages",
       "subtitle": "Elevate your online store operations with superior features of Omniflow E-Commerce platform.",
       "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options increase the likelihood of customers completing transactions by up to 40%."
+        "title": "Payment options",
+        "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -810,8 +810,8 @@
         "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
       },
       "compliance": {
-        "title": "Regulation & Compliance",
-        "description": "Meets PCI DSS security standards and Bank Indonesia regulations for safe and legal transactions."
+        "title": "Order History",
+        "description": "Each order's status and history are recorded, so orders are easy to trace."
       },
       "costEffective": {
         "title": "Affordable Pricing",
@@ -981,8 +981,8 @@
       "title": "Platform Advantages",
       "subtitle": "Transform your financial management with superior features of Omniflow Accounting.",
       "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options increase the likelihood of customers completing transactions by up to 40%."
+        "title": "Payment options",
+        "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -1273,8 +1273,8 @@
       "title": "Platform Advantages",
       "subtitle": "Transform your retail operations with superior features of Omniflow Point of Sale.",
       "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options increase the likelihood of customers completing transactions by up to 40%."
+        "title": "Payment options",
+        "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -1285,8 +1285,8 @@
         "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
       },
       "compliance": {
-        "title": "Regulation & Compliance",
-        "description": "Meets PCI DSS security standards and Bank Indonesia regulations for safe and legal transactions."
+        "title": "Centralized Reporting",
+        "description": "Sales and stock for every store are reported from one dashboard."
       },
       "costEffective": {
         "title": "Affordable Pricing",
@@ -1399,8 +1399,8 @@
       "title": "Platform Advantages",
       "subtitle": "Transform your learning programs with superior features of Omniflow LMS.",
       "conversion": {
-        "title": "Increase Conversion",
-        "description": "Various payment method options increase the likelihood of customers completing transactions by up to 40%."
+        "title": "Payment options",
+        "description": "Customers can choose how to pay at checkout."
       },
       "fastSettlement": {
         "title": "Fast Settlement",
@@ -1411,8 +1411,8 @@
         "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
       },
       "compliance": {
-        "title": "Regulation & Compliance",
-        "description": "Meets PCI DSS security standards and Bank Indonesia regulations for safe and legal transactions."
+        "title": "Role-Based Access",
+        "description": "Each organization's data is kept separate, and access follows each user's role."
       },
       "costEffective": {
         "title": "Affordable Pricing",
@@ -1424,8 +1424,8 @@
         "description": "Automate assessment creation, grading, and reporting to save time and resources."
       },
       "scalable": {
-        "title": "Highly Scalable",
-        "description": "Support thousands of learners simultaneously with our scalable cloud infrastructure."
+        "title": "Runs in the Cloud",
+        "description": "Learners open materials and assessments in the browser, with no local installation."
       },
       "insights": {
         "title": "Learning Insights",
@@ -1532,7 +1532,7 @@
       },
       "reach": {
         "title": "Wider Reach",
-        "description": "Reach thousands of contacts in a short time with a reliable autodial system. Integration with global telecommunications networks."
+        "description": "Call through a campaign's contact list with the autodialer instead of dialing numbers one by one. Integration with global telecommunications networks."
       },
       "automation": {
         "title": "Full Automation",
@@ -1585,8 +1585,8 @@
         "description": "Accept payments via Virtual Account, QRIS, Credit Card, E-Wallet (GoPay, OVO, DANA, LinkAja), Bank Transfer, and Cash Retail."
       },
       "security": {
-        "title": "Guaranteed Security",
-        "description": "Sensitive data encryption, automatic fraud detection, and PCI DSS compliance for secure transactions."
+        "title": "Transaction Security",
+        "description": "Sensitive data encryption and automatic fraud detection to protect every transaction."
       },
       "instantNotification": {
         "title": "Real-time Notifications",
@@ -1628,8 +1628,8 @@
         "description": "Advanced fraud detection system with machine learning to protect your business from suspicious transactions."
       },
       "compliance": {
-        "title": "Regulation & Compliance",
-        "description": "Meets PCI DSS security standards and Bank Indonesia regulations for safe and legal transactions."
+        "title": "Transaction Records",
+        "description": "Payment status, refunds, and chargebacks are recorded in one dashboard, so every transaction is easy to trace."
       },
       "support": "24/7 Support",
       "costEffective": {
@@ -1766,9 +1766,9 @@
       "exploreFeature": "Explore Feature"
     },
     "benefits": {
-      "title": "Proven Sales Results",
-      "subtitle": "See measurable improvements in your sales performance with our platform.",
-      "badge": "Sales Success Stories",
+      "title": "What Your Sales Team Gets",
+      "subtitle": "Pipeline, follow-ups, and sales reports in one platform.",
+      "badge": "Module Benefits",
       "productivity": {
         "title": "Sales follow-up",
         "description": "Check the stage of each deal and decide which customers to contact next."
@@ -1917,7 +1917,7 @@
     "benefits": {
       "title": "Procurement Impact",
       "subtitle": "Achieve measurable improvements in procurement performance.",
-      "badge": "Proven Benefits",
+      "badge": "Module Benefits",
       "savings": {
         "title": "Cost Savings",
         "description": "Reduce procurement costs through better negotiations and automation."
@@ -2067,7 +2067,7 @@
     "benefits": {
       "title": "Asset Management Value",
       "subtitle": "Achieve significant improvements in asset visibility and operational efficiency.",
-      "badge": "Proven Results",
+      "badge": "Module Benefits",
       "efficiency": {
         "title": "Increased Efficiency",
         "description": "Streamline asset management and reduce administrative overhead."
@@ -2216,7 +2216,7 @@
     "benefits": {
       "title": "Inventory Management Value",
       "subtitle": "Achieve measurable improvements in inventory operations.",
-      "badge": "Proven Results",
+      "badge": "Module Benefits",
       "accuracy": {
         "title": "Stock checks",
         "description": "Scan barcodes to match items in the warehouse to your stock records."
@@ -3491,7 +3491,7 @@
       },
       "satisfaction": {
         "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores."
+        "description": "Tickets from every channel follow the same workflow, and CSAT scores are tracked in support reports."
       },
       "deflection": {
         "title": "Ticket Deflection",

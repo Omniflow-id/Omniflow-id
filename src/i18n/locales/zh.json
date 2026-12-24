@@ -549,7 +549,7 @@
     "features": {
       "security": "企业级安全",
       "support": "全球支持覆盖",
-      "roi": "经验证的ROI结果"
+      "roi": "业务需求咨询"
     }
   },
   "blog": {
@@ -563,7 +563,7 @@
       },
       "practices": {
         "title": "最佳实践",
-        "description": "来自行业领导者的经验证策略"
+        "description": "企业运营实用指南"
       },
       "stories": {
         "title": "成功案例",
@@ -798,8 +798,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow电子商务平台的卓越功能提升您的在线商店运营。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -810,8 +810,8 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "订单记录",
+        "description": "每个订单的状态和历史都有完整记录，便于追溯。"
       },
       "costEffective": {
         "title": "价格实惠",
@@ -981,8 +981,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow会计的卓越功能转型您的财务管理。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1273,8 +1273,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow销售终端的卓越功能转型您的零售运营。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1285,8 +1285,8 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "集中报表",
+        "description": "所有门店的销售和库存都在同一个仪表板中汇总。"
       },
       "costEffective": {
         "title": "价格实惠",
@@ -1399,8 +1399,8 @@
       "title": "平台优势",
       "subtitle": "通过Omniflow LMS的卓越功能转变您的学习计划。",
       "conversion": {
-        "title": "提高转化率",
-        "description": "多种支付方式选项可使客户完成交易的可能性提高多达40%。"
+        "title": "支付方式",
+        "description": "客户可在结账时选择支付方式。"
       },
       "fastSettlement": {
         "title": "快速结算",
@@ -1411,8 +1411,8 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "基于角色的访问",
+        "description": "每个组织的数据相互隔离，访问权限按用户角色设置。"
       },
       "costEffective": {
         "title": "价格实惠",
@@ -1424,8 +1424,8 @@
         "description": "自动创建评估、评分和报告，节省时间和资源。"
       },
       "scalable": {
-        "title": "高度可扩展",
-        "description": "通过我们可扩展的云基础设施同时支持数千名学习者。"
+        "title": "云端运行",
+        "description": "学员通过浏览器访问学习内容和测评，无需本地安装。"
       },
       "insights": {
         "title": "学习洞察",
@@ -1532,7 +1532,7 @@
       },
       "reach": {
         "title": "更广泛的覆盖",
-        "description": "通过可靠的自动拨号系统在短时间内联系数千个联系人。与全球电信网络集成。"
+        "description": "通过自动拨号系统依次拨打活动联系人列表，无需逐个手动拨号。与全球电信网络集成。"
       },
       "automation": {
         "title": "完全自动化",
@@ -1585,8 +1585,8 @@
         "description": "通过虚拟账户、QRIS、信用卡、电子钱包（GoPay、OVO、DANA、LinkAja）、银行转账和现金零售接受付款。"
       },
       "security": {
-        "title": "保证安全",
-        "description": "敏感数据加密、自动欺诈检测和PCI DSS合规性，确保交易安全。"
+        "title": "交易安全",
+        "description": "敏感数据加密和自动欺诈检测，保护每笔交易。"
       },
       "instantNotification": {
         "title": "实时通知",
@@ -1628,8 +1628,8 @@
         "description": "先进的欺诈检测系统，使用机器学习保护您的业务免受可疑交易侵害。"
       },
       "compliance": {
-        "title": "法规与合规",
-        "description": "符合PCI DSS安全标准和印度尼西亚银行法规，确保交易安全合法。"
+        "title": "交易记录",
+        "description": "支付状态、退款和拒付都记录在同一个仪表板中，每笔交易都便于追溯。"
       },
       "support": {
         "title": "24/7支持",
@@ -1769,9 +1769,9 @@
       "exploreFeature": "查看功能"
     },
     "benefits": {
-      "title": "销售结果看得见",
-      "subtitle": "平台上线后，销售效率和收入表现都会出现可衡量的提升。",
-      "badge": "成功案例",
+      "title": "销售团队能得到什么",
+      "subtitle": "销售管道、跟进和销售报表集中在一个平台。",
+      "badge": "模块优势",
       "productivity": {
         "title": "销售跟进",
         "description": "查看每笔商机的进展，确定接下来需要联系的客户。"
@@ -1920,7 +1920,7 @@
     "benefits": {
       "title": "采购成效更直观",
       "subtitle": "在成本控制和流程效率上获得可衡量的提升。",
-      "badge": "已验证的收益",
+      "badge": "模块优势",
       "savings": {
         "title": "节省成本",
         "description": "通过更好的谈判和自动化降低采购支出。"
@@ -2070,7 +2070,7 @@
     "benefits": {
       "title": "资产管理带来的价值",
       "subtitle": "在资产可视化和运营效率上获得显著提升。",
-      "badge": "已验证成果",
+      "badge": "模块优势",
       "efficiency": {
         "title": "效率提升",
         "description": "简化资产管理流程并减少行政负担。"
@@ -2219,7 +2219,7 @@
     "benefits": {
       "title": "库存管理带来的价值",
       "subtitle": "在库存准确率和仓库效率上获得可衡量提升。",
-      "badge": "已验证成果",
+      "badge": "模块优势",
       "accuracy": {
         "title": "库存核对",
         "description": "扫描条形码，核对仓库中的实物和库存记录。"
@@ -3493,8 +3493,8 @@
         "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores."
+        "title": "客户满意度",
+        "description": "来自各渠道的工单遵循同一流程，CSAT分数可在支持报表中跟踪。"
       },
       "deflection": {
         "title": "Ticket Deflection",

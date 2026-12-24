@@ -549,7 +549,7 @@
     "features": {
       "security": "Keamanan tingkat enterprise",
       "support": "Dukungan global",
-      "roi": "Hasil ROI terbukti"
+      "roi": "Konsultasi kebutuhan bisnis"
     }
   },
   "blog": {
@@ -563,7 +563,7 @@
       },
       "practices": {
         "title": "Praktik Terbaik",
-        "description": "Strategi terbukti dari pemimpin industri"
+        "description": "Panduan praktis untuk operasional bisnis"
       },
       "stories": {
         "title": "Kisah Sukses",
@@ -806,8 +806,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Tingkatkan operasi toko online Anda dengan fitur-fitur unggulan dari Omniflow E-Commerce.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -818,8 +818,8 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Regulasi & Compliance",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Riwayat Pesanan",
+        "description": "Status dan riwayat setiap pesanan tercatat lengkap sehingga mudah ditelusuri."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
@@ -989,8 +989,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi manajemen keuangan Anda dengan fitur-fitur unggulan dari Omniflow Akuntansi.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1281,8 +1281,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasi operasi ritel Anda dengan fitur-fitur unggulan dari Omniflow Point of Sale.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1293,8 +1293,8 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Kepatuhan Regulasi",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Laporan Terpusat",
+        "description": "Penjualan dan stok semua toko dilaporkan dari satu dashboard."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
@@ -1407,8 +1407,8 @@
       "title": "Keunggulan Platform",
       "subtitle": "Transformasikan program pembelajaran Anda dengan fitur-fitur unggulan dari Omniflow LMS.",
       "conversion": {
-        "title": "Tingkatkan Konversi",
-        "description": "Berbagai pilihan metode pembayaran meningkatkan kemungkinan customer menyelesaikan transaksi hingga 40%."
+        "title": "Pilihan pembayaran",
+        "description": "Pelanggan bisa memilih metode pembayaran saat menyelesaikan pesanan."
       },
       "fastSettlement": {
         "title": "Settlement Cepat",
@@ -1419,8 +1419,8 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Kepatuhan Regulasi",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Akses Berbasis Peran",
+        "description": "Data tiap organisasi terpisah dan akses diatur sesuai peran pengguna."
       },
       "costEffective": {
         "title": "Biaya Terjangkau",
@@ -1432,8 +1432,8 @@
         "description": "Otomatisasi pembuatan asesmen, penilaian, dan pelaporan untuk menghemat waktu dan sumber daya."
       },
       "scalable": {
-        "title": "Sangat Skalabel",
-        "description": "Dukung ribuan peserta secara bersamaan dengan infrastruktur cloud yang skalabel."
+        "title": "Berjalan di Cloud",
+        "description": "Peserta membuka materi dan asesmen lewat browser tanpa instalasi lokal."
       },
       "insights": {
         "title": "Wawasan Pembelajaran",
@@ -1465,7 +1465,7 @@
     "hero": {
       "badge": "Telemarketing & Auto Dialer",
       "title": "Platform Telemarketing Otomatis",
-      "subtitle": "Kelola jutaan kontak, jalankan Auto-Dial, dan konversi teks-ke-suara terintegrasi langsung dengan ERP.",
+      "subtitle": "Kelola kontak, jalankan Auto-Dial, dan konversi teks-ke-suara terintegrasi langsung dengan ERP.",
       "stats": {
         "users": "Pengguna Aktif",
         "saved": "Hemat/Minggu",
@@ -1540,7 +1540,7 @@
       },
       "reach": {
         "title": "Jangkauan Lebih Luas",
-        "description": "Jangkau ribuan kontak dalam waktu singkat dengan sistem autodial yang handal. Integrasi dengan jaringan telekomunikasi global."
+        "description": "Hubungi daftar kontak kampanye secara berurutan dengan sistem autodial, tanpa memutar nomor satu per satu. Integrasi dengan jaringan telekomunikasi global."
       },
       "automation": {
         "title": "Otomatisasi Penuh",
@@ -1593,8 +1593,8 @@
         "description": "Terima pembayaran via Virtual Account, QRIS, Credit Card, E-Wallet (GoPay, OVO, DANA, LinkAja), Transfer Bank, dan Cash Retail."
       },
       "security": {
-        "title": "Keamanan Terjamin",
-        "description": "Enkripsi data sensitif, fraud detection otomatis, dan compliance dengan standar keamanan PCI DSS untuk transaksi yang aman."
+        "title": "Keamanan Transaksi",
+        "description": "Enkripsi data sensitif dan fraud detection otomatis untuk menjaga setiap transaksi."
       },
       "instantNotification": {
         "title": "Notifikasi Real-time",
@@ -1636,8 +1636,8 @@
         "description": "Sistem deteksi fraud canggih dengan machine learning untuk melindungi bisnis dari transaksi mencurigakan."
       },
       "compliance": {
-        "title": "Regulasi & Compliance",
-        "description": "Memenuhi standar keamanan PCI DSS dan regulasi Bank Indonesia untuk transaksi yang aman dan legal."
+        "title": "Jejak Transaksi",
+        "description": "Status pembayaran, refund, dan chargeback tercatat di satu dashboard sehingga setiap transaksi mudah ditelusuri."
       },
       "support": "Dukungan 24/7",
       "costEffective": {
@@ -1774,9 +1774,9 @@
       "exploreFeature": "Lihat Fitur"
     },
     "benefits": {
-      "title": "Dampak Nyata untuk Tim Sales",
-      "subtitle": "Lihat peningkatan terukur pada performa penjualan setelah memakai platform kami.",
-      "badge": "Hasil yang Terbukti",
+      "title": "Yang Didapat Tim Sales",
+      "subtitle": "Pipeline, tindak lanjut, dan laporan penjualan ada di satu platform.",
+      "badge": "Keunggulan Modul",
       "productivity": {
         "title": "Tindak lanjut penjualan",
         "description": "Lihat tahap tiap peluang penjualan dan tentukan pelanggan yang perlu dihubungi."
@@ -1925,7 +1925,7 @@
     "benefits": {
       "title": "Dampak Langsung ke Procurement",
       "subtitle": "Capai peningkatan terukur pada efisiensi procurement dan pengendalian biaya.",
-      "badge": "Benefit yang Terbukti",
+      "badge": "Keunggulan Modul",
       "savings": {
         "title": "Biaya Lebih Hemat",
         "description": "Kurangi biaya procurement lewat negosiasi yang lebih baik dan proses otomatis."
@@ -2075,7 +2075,7 @@
     "benefits": {
       "title": "Nilai Tambah Asset Management",
       "subtitle": "Capai peningkatan signifikan pada visibilitas aset dan efisiensi operasional.",
-      "badge": "Hasil yang Terbukti",
+      "badge": "Keunggulan Modul",
       "efficiency": {
         "title": "Efisiensi Meningkat",
         "description": "Rapikan pengelolaan aset dan kurangi beban administrasi manual."
@@ -2224,7 +2224,7 @@
     "benefits": {
       "title": "Nilai Tambah Inventory Management",
       "subtitle": "Dapatkan peningkatan terukur dalam akurasi stok dan efisiensi operasional gudang.",
-      "badge": "Hasil yang Terbukti",
+      "badge": "Keunggulan Modul",
       "accuracy": {
         "title": "Pencatatan barang",
         "description": "Pindai kode batang untuk mencocokkan barang di gudang dengan catatan stok."
@@ -2470,7 +2470,7 @@
       }
     },
     "benefits": {
-      "badge": "Hasil Terbukti",
+      "badge": "Keunggulan Modul",
       "title": "Cara tim memakai data penjualan",
       "subtitle": "Pilih data yang sesuai dengan keputusan yang perlu diambil.",
       "b1": {
@@ -3509,8 +3509,8 @@
         "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Consistent, fast support across all channels drives industry-leading CSAT scores."
+        "title": "Kepuasan Pelanggan",
+        "description": "Tiket dari semua kanal ditangani dengan alur yang sama, dan skor CSAT bisa dipantau di laporan support."
       },
       "deflection": {
         "title": "Ticket Deflection",
