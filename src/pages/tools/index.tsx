@@ -51,7 +51,7 @@ const CALCULATORS: ToolEntry[] = [
 		slug: "/id/tools/kalkulator-lembur",
 		title: "Kalkulator Lembur",
 		description: "Upah lembur hari kerja, hari istirahat, dan libur resmi.",
-		basis: "UU 27/2026, PP 35/2021",
+		basis: "UU 27/2026",
 		icon: Clock,
 	},
 	{
