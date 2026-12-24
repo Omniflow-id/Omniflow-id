@@ -740,7 +740,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -823,7 +822,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -986,7 +984,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1244,7 +1241,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1350,7 +1346,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1437,7 +1432,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1525,7 +1519,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1673,7 +1666,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1823,7 +1815,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -1972,7 +1963,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -2121,7 +2111,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "No setup fees",
         "support": "24/7 support"
       },
@@ -2495,7 +2484,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Guided onboarding",
         "support": "24/7 AI expert support"
       },
@@ -2644,7 +2632,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Quick setup",
         "support": "24/7 support"
       },
@@ -2793,7 +2780,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Easy data import",
         "support": "24/7 support"
       },
@@ -2929,10 +2915,6 @@
         "title": "Faster Funding",
         "description": "Digital-first process reduces funding cycle time compared to traditional channels."
       },
-      "reach": {
-        "title": "Investor Reach",
-        "description": "Connect with a network of verified investors interested in real-world projects."
-      },
       "support": "24/7 Support"
     },
     "cta": {
@@ -2942,7 +2924,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free platform setup",
         "setup": "Compliance-ready",
         "support": "Dedicated support"
       },
@@ -3091,7 +3072,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Launch in minutes",
         "support": "24/7 support"
       },
@@ -3240,7 +3220,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Easy onboarding",
         "support": "Dedicated support"
       },
@@ -3389,7 +3368,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Quick setup",
         "support": "24/7 support"
       },
@@ -3674,7 +3652,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Quick data import",
         "support": "24/7 support"
       },
@@ -3823,7 +3800,6 @@
       "scheduleDemo": "Schedule Demo",
       "contactSales": "Contact Sales",
       "features": {
-        "trial": "Free 30-day trial",
         "setup": "Guided implementation",
         "support": "24/7 support"
       },

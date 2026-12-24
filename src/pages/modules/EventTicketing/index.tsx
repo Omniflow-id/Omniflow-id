@@ -27,7 +27,6 @@ export default function EventTicketingPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("eventTicketing.cta.features.trial"),
 					},
 					featureList: [
 						t("eventTicketing.features.events.title"),

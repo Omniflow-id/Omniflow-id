@@ -27,7 +27,6 @@ export default function PurchasingPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("purchasing.cta.features.trial"),
 					},
 					featureList: [
 						t("purchasing.features.requisition.title"),

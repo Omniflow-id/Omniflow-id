@@ -27,7 +27,6 @@ export default function SIMKlinikPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("simklinik.cta.features.trial"),
 					},
 					featureList: [
 						t("simklinik.features.patients.title"),

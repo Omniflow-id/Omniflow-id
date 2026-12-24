@@ -27,7 +27,6 @@ export default function BookingEnginePage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("bookingEngine.cta.features.trial"),
 					},
 					featureList: [
 						t("bookingEngine.features.online.title"),

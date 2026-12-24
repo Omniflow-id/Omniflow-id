@@ -27,7 +27,6 @@ export default function InventoryPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("inventory.cta.features.trial"),
 					},
 					featureList: [
 						t("inventory.features.tracking.title"),

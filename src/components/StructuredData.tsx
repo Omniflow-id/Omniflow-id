@@ -153,7 +153,6 @@ export default function StructuredData({
 			"@type": "Offer",
 			price: "0",
 			priceCurrency: "USD",
-			description: "Free trial available",
 		},
 		aggregateRating: {
 			"@type": "AggregateRating",

@@ -27,7 +27,6 @@ export default function HelpdeskPage() {
 						"@type": "Offer",
 						price: "0",
 						priceCurrency: "USD",
-						description: t("helpdesk.cta.features.trial"),
 					},
 					featureList: [
 						t("helpdesk.features.tickets.title"),
