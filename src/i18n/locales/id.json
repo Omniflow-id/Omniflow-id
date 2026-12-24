@@ -2445,7 +2445,7 @@
         "benefits": [
           "Narasi otomatis",
           "Laporan terjadwal",
-          "Templat kustom"
+          "Template kustom"
         ]
       }
     },
@@ -2495,7 +2495,7 @@
       },
       "accuracy": {
         "title": "Prediksi dari data Anda",
-        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dasbor."
+        "description": "Perkirakan permintaan, tren, dan hasil bisnis dari data perusahaan Anda sendiri, lalu pantau performa model dan prediksi terbaru di satu dashboard."
       },
       "cost": {
         "title": "Biaya Berkurang",
@@ -2509,7 +2509,7 @@
     },
     "cta": {
       "badge": "Mulai dengan AI",
-      "title": "Siap Membuka Kekuatan AI?",
+      "title": "Siap Memakai AI di Bisnis Anda?",
       "subtitle": "Mulai dengan demo personal yang disesuaikan dengan kebutuhan bisnis Anda.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -2807,7 +2807,7 @@
     },
     "cta": {
       "badge": "Bangun Hubungan Lebih Baik",
-      "title": "Siap Mentransformasi Manajemen Pelanggan?",
+      "title": "Siap Merapikan Data Pelanggan Anda?",
       "subtitle": "Lihat cara Omniflow Customers menampilkan gambaran lengkap tiap hubungan pelanggan.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -2956,13 +2956,13 @@
     },
     "cta": {
       "badge": "Mulai Galang Dana",
-      "title": "Siap Mendemokratisasi Pendanaan Bisnis?",
+      "title": "Siap Mempertemukan Proyek dengan Investor?",
       "subtitle": "Lihat cara Omniflow ECF membuat crowdfunding terstruktur menjadi sederhana dan transparan.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
       "features": {
         "trial": "Setup platform gratis",
-        "setup": "Siap untuk kepatuhan",
+        "setup": "Fitur KYC dan jejak audit",
         "support": "Dukungan khusus"
       },
       "stats": {
@@ -3105,7 +3105,7 @@
     },
     "cta": {
       "badge": "Mulai Jual Tiket",
-      "title": "Siap Mentransformasi Acara Anda?",
+      "title": "Siap Mengelola Acara Anda?",
       "subtitle": "Lihat cara Omniflow Event Ticketing memudahkan penjualan tiket, pengelolaan peserta, dan pengukuran hasil acara.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -3254,7 +3254,7 @@
     },
     "cta": {
       "badge": "Kelola Lebih Rapi",
-      "title": "Siap Mendigitalisasi Komunitas Anda?",
+      "title": "Siap Mengelola Hunian Secara Digital?",
       "subtitle": "Lihat cara Omniflow Habitat membantu mendigitalkan pengelolaan komunitas Anda.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -3403,7 +3403,7 @@
     },
     "cta": {
       "badge": "Tingkatkan Layanan Support",
-      "title": "Siap Mentransformasi Dukungan Pelanggan?",
+      "title": "Siap Merapikan Layanan Pelanggan Anda?",
       "subtitle": "Lihat bagaimana Omniflow Helpdesk membantu tim Anda menyelesaikan masalah lebih cepat dan membuat pelanggan senang.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -3688,7 +3688,7 @@
     },
     "cta": {
       "badge": "Kelola Properti Lebih Rapi",
-      "title": "Siap Mentransformasi Operasi Properti Anda?",
+      "title": "Siap Mengelola Properti di Satu Tempat?",
       "subtitle": "Lihat cara Omniflow PMS menyederhanakan pengelolaan penyewa, penagihan sewa, dan perawatan.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
@@ -3837,7 +3837,7 @@
     },
     "cta": {
       "badge": "Digitalkan Klinik Anda",
-      "title": "Siap Memodernisasi Operasional Kesehatan Anda?",
+      "title": "Siap Memodernisasi Operasional Klinik Anda?",
       "subtitle": "Lihat cara Omniflow SIMKlinik merapikan alur kerja klinis dan layanan pasien.",
       "scheduleDemo": "Jadwalkan Demo",
       "contactSales": "Hubungi Sales",
