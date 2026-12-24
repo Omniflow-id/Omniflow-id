@@ -122,7 +122,7 @@ function Row({
 		return (
 			<div className="!block">
 				<dt>{label}</dt>
-				<dd className="!text-left">{value}</dd>
+				<dd className="!max-w-none !text-left">{value}</dd>
 			</div>
 		);
 	}
