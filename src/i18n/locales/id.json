@@ -474,6 +474,7 @@
       "selectCompanySize": "Pilih ukuran perusahaan",
       "whatsapp": "Lanjutkan di WhatsApp",
       "sendMessage": "Kirim Pesan",
+      "privacyNote": "Data ini hanya kami pakai untuk membalas permintaan Anda. Baca <0>kebijakan privasi</0> kami.",
       "sending": "Mengirim Pesan...",
       "subjects": {
         "general": "Pertanyaan Umum",
@@ -2294,6 +2295,7 @@
     "questions": "Jika ada pertanyaan, tulis ke",
     "form": "Formulir kontak",
     "consultation": "Konsultasi",
+    "whatsappMessage": "Halo Omniflow, saya menghubungi dari halaman {{page}} di omniflow.id.",
     "modules": "Pilih modul Omniflow",
     "about": {
       "title": "Tentang Omniflow",

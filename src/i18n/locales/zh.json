@@ -474,6 +474,7 @@
       "selectCompanySize": "选择公司规模",
       "whatsapp": "通过 WhatsApp 继续联系",
       "sendMessage": "发送消息",
+      "privacyNote": "这些信息仅用于回复您的此次请求。请参阅我们的<0>隐私政策</0>。",
       "sending": "发送消息中...",
       "subjects": {
         "general": "一般咨询",
@@ -2288,6 +2289,7 @@
     "questions": "如有疑问，请发邮件至",
     "form": "联系表单",
     "consultation": "业务咨询",
+    "whatsappMessage": "您好 Omniflow，我是从 omniflow.id 的「{{page}}」页面联系您的。",
     "modules": "选择 Omniflow 模块",
     "about": {
       "title": "关于 Omniflow",

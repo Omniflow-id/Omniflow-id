@@ -474,6 +474,7 @@
       "selectCompanySize": "Select company size",
       "whatsapp": "Continue on WhatsApp",
       "sendMessage": "Send Message",
+      "privacyNote": "We use these details only to reply to this request. See our <0>privacy policy</0>.",
       "sending": "Sending Message...",
       "subjects": {
         "general": "General Inquiry",
@@ -2286,6 +2287,7 @@
     "questions": "For questions, email",
     "form": "Contact form",
     "consultation": "Consultation",
+    "whatsappMessage": "Hi Omniflow, I'm contacting you from the {{page}} page on omniflow.id.",
     "modules": "Choose an Omniflow module",
     "about": {
       "title": "About Omniflow",

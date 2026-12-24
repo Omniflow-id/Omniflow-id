@@ -118,7 +118,7 @@ export default function FooterPage() {
 		{
 			key: "whatsapp",
 			icon: MessageCircle,
-			href: "https://wa.me/6282125609413",
+			href: `https://wa.me/6282125609413?text=${encodeURIComponent(t("footerPages.whatsappMessage", { page: title }))}`,
 			label: "WhatsApp · +62 821 2560 9413",
 		},
 		{ key: "email", icon: Mail, href: `mailto:${email}`, label: email },
