@@ -474,7 +474,7 @@
       "selectCompanySize": "选择公司规模",
       "whatsapp": "通过 WhatsApp 继续联系",
       "sendMessage": "发送消息",
-      "privacyNote": "这些信息仅用于回复您的此次请求。请参阅我们的<0>隐私政策</0>。",
+      "privacyNote": "我们会使用这些信息回复您的此次请求，具体处理方式请参阅<0>隐私政策</0>。",
       "sending": "发送消息中...",
       "subjects": {
         "general": "一般咨询",

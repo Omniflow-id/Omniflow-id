@@ -474,7 +474,7 @@
       "selectCompanySize": "Select company size",
       "whatsapp": "Continue on WhatsApp",
       "sendMessage": "Send Message",
-      "privacyNote": "We use these details only to reply to this request. See our <0>privacy policy</0>.",
+      "privacyNote": "We use these details to reply to this request, and our <0>privacy policy</0> explains how we handle them.",
       "sending": "Sending Message...",
       "subjects": {
         "general": "General Inquiry",
