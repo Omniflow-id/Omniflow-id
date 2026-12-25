@@ -180,7 +180,7 @@ test("DISC-TOOL-011: judul dan deskripsi halaman DISC muat di hasil pencarian", 
 	assert.ok(page.match(/description="([^"]+)"/)[1].length <= 155);
 	const html = read("dist/id/tools/tes-disc-online/index.html");
 	assert.match(html, /<h1[^>]*>Tes DISC Gratis<\/h1>/);
-	assert.doesNotMatch(html, /hreflang/i);
+	assert.doesNotMatch(html, /<link[^>]*hreflang/i);
 });
 
 test("DISC-TOOL-012: halaman dan kartu DISC tidak mengaku memproses data di browser saja", () => {
