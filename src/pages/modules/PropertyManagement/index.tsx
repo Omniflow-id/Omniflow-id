@@ -23,11 +23,6 @@ export default function PropertyManagementPage() {
 					description: t("propertyManagement.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("propertyManagement.features.listings.title"),
 						t("propertyManagement.features.tenants.title"),

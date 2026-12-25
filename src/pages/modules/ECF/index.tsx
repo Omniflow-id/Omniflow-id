@@ -23,11 +23,6 @@ export default function ECFPage() {
 					description: t("ecf.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("ecf.features.projects.title"),
 						t("ecf.features.investors.title"),

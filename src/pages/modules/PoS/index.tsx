@@ -23,12 +23,6 @@ export default function PoSPage() {
 					description: t("pos.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser, iOS, Android",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("pos.cta.getStarted"),
-					},
 					featureList: [
 						t("pos.features.posSystem.title"),
 						t("pos.features.inventory.title"),

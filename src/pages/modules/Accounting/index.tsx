@@ -23,12 +23,6 @@ export default function AccountingPage() {
 					description: t("accounting.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("accounting.cta.getStarted"),
-					},
 					featureList: [
 						t("accounting.features.generalLedger.title"),
 						t("accounting.features.chartOfAccounts.title"),

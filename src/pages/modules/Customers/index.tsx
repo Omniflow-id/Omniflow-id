@@ -23,11 +23,6 @@ export default function CustomersPage() {
 					description: t("customers.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("customers.features.profiles.title"),
 						t("customers.features.segmentation.title"),

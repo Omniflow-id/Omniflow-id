@@ -23,11 +23,6 @@ export default function SalesPage() {
 					description: t("sales.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("sales.features.pipeline.title"),
 						t("sales.features.leads.title"),

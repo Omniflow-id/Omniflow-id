@@ -23,12 +23,6 @@ export default function PaymentGatewayPage() {
 					description: t("paymentGateway.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("paymentGateway.cta.scheduleDemo"),
-					},
 					featureList: [
 						t("paymentGateway.features.multipleGateways.title"),
 						t("paymentGateway.features.paymentMethods.title"),

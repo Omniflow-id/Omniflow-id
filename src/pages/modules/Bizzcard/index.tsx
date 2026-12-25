@@ -23,12 +23,6 @@ export default function BizzcardPage() {
 					description: t("bizzcard.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("bizzcard.cta.getStarted"),
-					},
 					featureList: [
 						t("bizzcard.features.digitalCard.title"),
 						t("bizzcard.features.qrCode.title"),

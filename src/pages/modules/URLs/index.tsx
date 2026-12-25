@@ -23,12 +23,6 @@ export default function URLsPage() {
 					description: t("urls.hero.subtitle"),
 					applicationCategory: "UtilitiesApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("urls.cta.getStarted"),
-					},
 					featureList: [
 						t("urls.features.shortener.title"),
 						t("urls.features.analytics.title"),
