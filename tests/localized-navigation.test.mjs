@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import routes from "../scripts/routes.cjs";
@@ -63,5 +63,39 @@ test("Katalog, blog, dan halaman modul tidak menampilkan kunci terjemahan yang h
 			assert.deepEqual(keys, [], route);
 			assert.doesNotMatch(content, /\{\{[\w.]+\}\}/, route);
 		}
+	}
+});
+
+test("Pilihan bahasa berupa tautan ke halaman yang ada", () => {
+	const dist = path.join(import.meta.dirname, "..", "dist");
+	const shared = (page) =>
+		/^\/(?:tools|404)/.test(page) ? "" : page.replace(/^(\/blog)\/.+/, "$1");
+	const files = readdirSync(dist, { recursive: true })
+		.map(String)
+		.filter((file) => /^(?:en|id|zh)\/(?:.+\/)?index\.html$/.test(file));
+	assert.ok(files.length > 0);
+	for (const file of [...files, "404.html"]) {
+		const [, current, page] = file.match(/^(en|id|zh)(.*)\/index\.html$/) ?? [
+			"",
+			"en",
+			"/404",
+		];
+		const html = readFileSync(path.join(dist, file), "utf8");
+		if (!html.includes('id="site-languages"')) {
+			assert.match(html, /http-equiv="refresh"/i, file);
+			continue;
+		}
+		const menu = html.match(/<ul id="site-languages"[\s\S]*?<\/ul>/)[0];
+		const links = [...menu.matchAll(/<a href="([^"]+)" hrefLang="(\w+)"/gi)];
+		assert.deepEqual(
+			links.map(([, href, lang]) => [lang, href]),
+			routes.LOCALES.filter((lang) => lang !== current).map((lang) => [
+				lang,
+				`/${lang}${shared(page)}`,
+			]),
+			file
+		);
+		for (const [, href] of links)
+			assert.ok(existsSync(path.join(dist, href, "index.html")), href);
 	}
 });
