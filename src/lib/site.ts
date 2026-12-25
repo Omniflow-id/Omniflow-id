@@ -4,3 +4,11 @@
 export const SITE_ORIGIN = (
 	import.meta.env.VITE_SITE_URL?.trim() || "https://omniflow.id"
 ).replace(/\/$/, "");
+
+export const OFFICE_ADDRESS = {
+	"@type": "PostalAddress",
+	streetAddress: "Jl. Letjen S. Parman No. 28",
+	addressLocality: "Grogol Petamburan, Jakarta Barat",
+	postalCode: "11470",
+	addressCountry: "ID",
+};
