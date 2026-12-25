@@ -29,12 +29,6 @@ export default function AnalyticsPage() {
 					),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "IDR",
-						description: t("common.scheduleDemo", "Schedule Demo"),
-					},
 					featureList: [
 						"BCA Integration",
 						"OrderOnline Integration",

@@ -23,11 +23,6 @@ export default function EventTicketingPage() {
 					description: t("eventTicketing.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("eventTicketing.features.events.title"),
 						t("eventTicketing.features.checkin.title"),

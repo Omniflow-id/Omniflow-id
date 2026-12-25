@@ -23,11 +23,6 @@ export default function InventoryPage() {
 					description: t("inventory.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("inventory.features.tracking.title"),
 						t("inventory.features.warehouse.title"),

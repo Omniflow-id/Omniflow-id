@@ -23,11 +23,6 @@ export default function SIMKlinikPage() {
 					description: t("simklinik.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("simklinik.features.patients.title"),
 						t("simklinik.features.appointments.title"),

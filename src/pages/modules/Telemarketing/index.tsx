@@ -23,12 +23,6 @@ export default function TelemarketingPage() {
 					description: t("telemarketing.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("telemarketing.cta.scheduleDemo"),
-					},
 					featureList: [
 						t("telemarketing.features.contacts.title"),
 						t("telemarketing.features.audio.title"),

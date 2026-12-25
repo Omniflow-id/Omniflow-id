@@ -23,12 +23,6 @@ export default function CommercePage() {
 					description: t("commerce.hero.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("commerce.cta.subtitle"),
-					},
 					featureList: [
 						t("commerce.features.products.title"),
 						t("commerce.features.inventory.title"),

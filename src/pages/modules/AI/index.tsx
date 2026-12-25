@@ -23,11 +23,6 @@ export default function AIPage() {
 					description: t("ai.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("ai.features.predictive.title"),
 						t("ai.features.automation.title"),

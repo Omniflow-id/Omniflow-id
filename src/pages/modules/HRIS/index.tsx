@@ -28,11 +28,6 @@ export default function HRISPage() {
 					description: t("hris.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("hris.features.recruitment.title"),
 						t("hris.features.records.title"),

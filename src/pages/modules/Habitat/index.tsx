@@ -23,11 +23,6 @@ export default function HabitatPage() {
 					description: t("habitat.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("habitat.features.members.title"),
 						t("habitat.features.facilities.title"),

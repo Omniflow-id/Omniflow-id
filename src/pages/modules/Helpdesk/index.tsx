@@ -23,11 +23,6 @@ export default function HelpdeskPage() {
 					description: t("helpdesk.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("helpdesk.features.tickets.title"),
 						t("helpdesk.features.multichannel.title"),

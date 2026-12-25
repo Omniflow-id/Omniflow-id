@@ -23,11 +23,6 @@ export default function PurchasingPage() {
 					description: t("purchasing.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("purchasing.features.requisition.title"),
 						t("purchasing.features.rfq.title"),

@@ -23,12 +23,6 @@ export default function LMSPage() {
 					description: t("lmsModule.hero.subtitle"),
 					applicationCategory: "EducationApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-						description: t("lmsModule.cta.getStarted"),
-					},
 					featureList: [
 						t("lmsModule.features.assessments.title"),
 						t("lmsModule.features.questionBank.title"),

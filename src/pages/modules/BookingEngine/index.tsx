@@ -23,11 +23,6 @@ export default function BookingEnginePage() {
 					description: t("bookingEngine.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("bookingEngine.features.online.title"),
 						t("bookingEngine.features.calendar.title"),

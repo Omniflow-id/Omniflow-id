@@ -143,11 +143,6 @@ export default function StructuredData({
 		applicationCategory: "BusinessApplication",
 		operatingSystem: "Web Browser",
 		inLanguage: i18n.language,
-		offers: {
-			"@type": "Offer",
-			price: "0",
-			priceCurrency: "USD",
-		},
 		aggregateRating: {
 			"@type": "AggregateRating",
 			ratingValue: "4.8",

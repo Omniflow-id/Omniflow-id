@@ -23,11 +23,6 @@ export default function AssetManagementPage() {
 					description: t("assetManagement.subtitle"),
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
-					offers: {
-						"@type": "Offer",
-						price: "0",
-						priceCurrency: "USD",
-					},
 					featureList: [
 						t("assetManagement.features.tracking.title"),
 						t("assetManagement.features.depreciation.title"),
