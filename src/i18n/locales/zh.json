@@ -47,10 +47,10 @@
     "telemarketing": "电话营销",
     "paymentGateway": "支付网关",
     "analytics": "分析",
-    "sales": "Sales Management",
-    "purchasing": "Purchasing",
-    "assetManagement": "Asset Management",
-    "inventory": "Inventory Management",
+    "sales": "销售管理",
+    "purchasing": "采购管理",
+    "assetManagement": "资产管理",
+    "inventory": "库存管理",
     "insights": "洞察",
     "resources": "资源",
     "support": "支持",
@@ -115,10 +115,10 @@
       "telemarketing": "外呼管理和潜在客户跟踪解决方案。",
       "payment-gateway": "安全的支付处理，支持多种支付方式。",
       "analytics": "集成 BCA、OrderOnline、Majoo 和 Moka 等服务的集中式分析平台。",
-      "sales": "Modern sales management with visual pipeline, deal tracking, and revenue forecasting.",
-      "purchasing": "Smarter procurement management with vendor control, RFQ workflows, and cost optimization.",
-      "assetManagement": "End-to-end asset management with tracking, depreciation, maintenance, and lifecycle control.",
-      "inventory": "Multi-location inventory management with real-time stock visibility and warehouse optimization.",
+      "sales": "现代化销售管理，支持可视化销售管道、交易跟踪和收入预测。",
+      "purchasing": "更高效的采购管理，支持供应商管控、RFQ 询价流程和成本优化。",
+      "assetManagement": "端到端资产管理，涵盖跟踪、折旧、维护和生命周期管控。",
+      "inventory": "多地点库存管理，实时掌握库存情况并优化仓储。",
       "ai": "AI驱动的商业智能和自动化平台。",
       "bookingEngine": "适合任何业务的智能预订和预约管理。",
       "customers": "集中客户数据，提供360°档案和忠诚度计划。",
@@ -980,7 +980,7 @@
       "badge": "准备开始？",
       "title": "准备开始？",
       "subtitle": "今天迁移到Omniflow会计，体验差异。我们的平台与Omniflow ERP系统无缝集成，实现卓越的业务管理。",
-      "getStarted": "免费开始",
+      "getStarted": "讨论您的会计需求",
       "scheduleDemo": "安排演示",
       "contactSales": "联系销售",
       "features": {
@@ -2364,57 +2364,57 @@
       "subtitle": "从预测分析到智能自动化 — 构建更智能组织所需的一切。",
       "badge": "AI Features",
       "predictive": {
-        "title": "Predictive Analytics",
-        "description": "Forecast trends, demand, and business outcomes with machine learning models.",
+        "title": "预测分析",
+        "description": "利用机器学习模型预测趋势、需求和业务结果。",
         "benefits": [
-          "Demand forecasting",
-          "Risk prediction",
-          "Revenue projections"
+          "需求预测",
+          "风险预测",
+          "收入预测"
         ]
       },
       "automation": {
-        "title": "Intelligent Automation",
-        "description": "Automate repetitive tasks and workflows with AI-driven decision engines.",
+        "title": "智能自动化",
+        "description": "借助 AI 决策引擎，自动处理重复性任务和工作流程。",
         "benefits": [
-          "Workflow automation",
-          "Smart routing",
-          "Auto-classification"
+          "工作流自动化",
+          "智能分配",
+          "自动分类"
         ]
       },
       "nlp": {
-        "title": "Natural Language Processing",
-        "description": "Analyze text, extract insights, and understand customer sentiment at scale.",
+        "title": "自然语言处理",
+        "description": "批量分析文本、提取洞察并了解客户情绪。",
         "benefits": [
-          "Sentiment analysis",
-          "Text extraction",
-          "Chatbot integration"
+          "情感分析",
+          "文本提取",
+          "聊天机器人集成"
         ]
       },
       "vision": {
-        "title": "Computer Vision",
-        "description": "Process images and video for quality control, recognition, and monitoring.",
+        "title": "计算机视觉",
+        "description": "处理图像和视频，用于质量控制、识别和监控。",
         "benefits": [
-          "Image recognition",
-          "Quality inspection",
-          "OCR processing"
+          "图像识别",
+          "质量检测",
+          "OCR 文字识别"
         ]
       },
       "recommendation": {
-        "title": "Recommendation Engine",
-        "description": "Deliver personalized recommendations to customers and internal users.",
+        "title": "推荐引擎",
+        "description": "为客户和内部用户提供个性化推荐。",
         "benefits": [
-          "Product recommendations",
-          "Content personalization",
-          "Upsell suggestions"
+          "产品推荐",
+          "内容个性化",
+          "追加销售建议"
         ]
       },
       "reports": {
-        "title": "AI-Generated Reports",
-        "description": "Auto-generate business reports with narrative summaries powered by AI.",
+        "title": "AI 生成报告",
+        "description": "自动生成附有 AI 文字摘要的业务报告。",
         "benefits": [
-          "Auto narratives",
-          "Scheduled reports",
-          "Custom templates"
+          "自动文字摘要",
+          "定时报告",
+          "自定义模板"
         ]
       }
     },
@@ -2424,33 +2424,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "AI Command Center",
-        "description": "Monitor all AI models, predictions, and automation workflows in one place.",
+        "title": "AI 指挥中心",
+        "description": "在一处监控所有 AI 模型、预测和自动化流程。",
         "features": [
-          "Model performance",
-          "Live predictions",
-          "Automation logs",
-          "Alerts"
+          "模型表现",
+          "实时预测",
+          "自动化日志",
+          "提醒"
         ]
       },
       "insights": {
-        "title": "Business Insights",
-        "description": "Deep-dive analytics with AI-generated narratives for executive reporting.",
+        "title": "业务洞察",
+        "description": "深入分析数据，并由 AI 生成文字说明，供管理层汇报使用。",
         "features": [
-          "Trend charts",
-          "Anomaly detection",
-          "KPI tracking",
-          "Narratives"
+          "趋势图表",
+          "异常检测",
+          "KPI 跟踪",
+          "文字说明"
         ]
       },
       "automation": {
-        "title": "Automation Studio",
-        "description": "Design and monitor AI-powered automation workflows visually.",
+        "title": "自动化工作室",
+        "description": "以可视化方式设计和监控 AI 自动化流程。",
         "features": [
-          "Flow designer",
-          "Trigger rules",
-          "Action logs",
-          "Performance"
+          "流程设计器",
+          "触发规则",
+          "操作日志",
+          "性能表现"
         ]
       }
     },
@@ -2459,20 +2459,20 @@
       "subtitle": "以企业级AI转型您的业务，专为规模化而构建。",
       "badge": "Business Benefits",
       "efficiency": {
-        "title": "Operational Efficiency",
-        "description": "Reduce manual effort and accelerate decision-making with intelligent automation."
+        "title": "运营效率",
+        "description": "通过智能自动化减少人工操作，加快决策。"
       },
       "accuracy": {
         "title": "基于您数据的预测",
         "description": "根据贵公司自己的数据预测需求、趋势和业务结果，并在同一个仪表板中查看模型表现和实时预测。"
       },
       "cost": {
-        "title": "Cost Reduction",
-        "description": "Cut operational costs by automating high-volume, repetitive business processes."
+        "title": "降低成本",
+        "description": "自动处理大量重复的业务流程，降低运营成本。"
       },
       "speed": {
-        "title": "Faster Insights",
-        "description": "Get actionable insights in seconds instead of waiting days for manual reports."
+        "title": "更快获得洞察",
+        "description": "几秒内获得可执行的洞察，无需花数天等待人工报告。"
       },
       "support": "Expert Support"
     },
@@ -2488,7 +2488,7 @@
       },
       "stats": {
         "users": "Active Enterprise Users",
-        "reduction": "Cost Reduction"
+        "reduction": "降低成本"
       }
     }
   },
@@ -2503,7 +2503,7 @@
       "stats": {
         "users": "Active Users",
         "bookings": "Monthly Bookings",
-        "satisfaction": "Customer Satisfaction"
+        "satisfaction": "客户满意度"
       },
       "bookingBoost": "Booking Efficiency"
     },
@@ -2512,57 +2512,57 @@
       "subtitle": "从在线预约到资源管理 — 适合任何预订型业务的完整平台。",
       "badge": "Booking Features",
       "online": {
-        "title": "Online Booking",
-        "description": "Accept reservations 24/7 through a branded booking portal accessible on any device.",
+        "title": "在线预订",
+        "description": "通过可在任何设备上访问的品牌预订门户，全天候接受预订。",
         "benefits": [
-          "24/7 availability",
-          "Custom branding",
-          "Mobile-friendly"
+          "全天候可预订",
+          "自定义品牌",
+          "适配移动设备"
         ]
       },
       "calendar": {
-        "title": "Calendar Management",
-        "description": "Visual calendar to manage availability, bookings, and scheduling conflicts effortlessly.",
+        "title": "日历管理",
+        "description": "通过可视化日历轻松管理可用时段、预订和时间冲突。",
         "benefits": [
-          "Drag-and-drop",
-          "Multi-view",
-          "Conflict detection"
+          "拖放操作",
+          "多种视图",
+          "冲突检测"
         ]
       },
       "resources": {
-        "title": "Resource Allocation",
-        "description": "Assign rooms, equipment, or staff to bookings automatically to maximize utilization.",
+        "title": "资源分配",
+        "description": "自动为预订分配房间、设备或员工，提高资源利用率。",
         "benefits": [
-          "Auto-assignment",
-          "Utilization reports",
-          "Capacity planning"
+          "自动分配",
+          "利用率报告",
+          "容量规划"
         ]
       },
       "payments": {
-        "title": "Payment Processing",
-        "description": "Accept deposits, full payments, and refunds with integrated payment gateway support.",
+        "title": "支付处理",
+        "description": "通过集成的支付网关处理定金、全额付款和退款。",
         "benefits": [
-          "Deposit collection",
-          "Refund management",
-          "Multi-currency"
+          "定金收取",
+          "退款管理",
+          "多币种"
         ]
       },
       "notifications": {
-        "title": "Automated Notifications",
-        "description": "Send confirmation, reminder, and follow-up messages automatically to customers.",
+        "title": "自动通知",
+        "description": "自动向客户发送确认、提醒和跟进消息。",
         "benefits": [
-          "Email alerts",
-          "SMS reminders",
-          "WhatsApp integration"
+          "邮件提醒",
+          "短信提醒",
+          "WhatsApp 集成"
         ]
       },
       "analytics": {
-        "title": "Booking Analytics",
-        "description": "Track revenue, occupancy rates, and customer patterns with detailed reports.",
+        "title": "预订分析",
+        "description": "通过详细报告跟踪收入、入住率和客户行为模式。",
         "benefits": [
-          "Revenue reports",
-          "Occupancy rates",
-          "Customer insights"
+          "收入报告",
+          "入住率",
+          "客户洞察"
         ]
       }
     },
@@ -2572,33 +2572,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Booking Dashboard",
-        "description": "Real-time overview of today's bookings, availability, and revenue.",
+        "title": "预订仪表板",
+        "description": "实时概览当日预订、可用时段和收入。",
         "features": [
-          "Live bookings",
-          "Revenue metrics",
-          "Availability view",
-          "Quick actions"
+          "实时预订",
+          "收入指标",
+          "可用时段视图",
+          "快捷操作"
         ]
       },
       "calendar": {
-        "title": "Smart Calendar",
-        "description": "Manage all reservations with an intuitive drag-and-drop calendar interface.",
+        "title": "智能日历",
+        "description": "通过直观的拖放式日历界面管理所有预订。",
         "features": [
-          "Daily view",
-          "Weekly view",
-          "Resource view",
-          "Conflict alerts"
+          "日视图",
+          "周视图",
+          "资源视图",
+          "冲突提醒"
         ]
       },
       "customer": {
-        "title": "Customer Portal",
-        "description": "Self-service booking portal branded to your business for seamless customer experience.",
+        "title": "客户门户",
+        "description": "采用您企业品牌的自助预订门户，让客户顺畅完成预订。",
         "features": [
-          "Easy booking",
-          "Modification",
-          "Cancellation",
-          "Payment"
+          "轻松预订",
+          "修改预订",
+          "取消预订",
+          "付款"
         ]
       }
     },
@@ -2607,20 +2607,20 @@
       "subtitle": "专为酒店、医疗、美容、联合办公等资源型业务而构建。",
       "badge": "Business Benefits",
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Eliminate manual booking management and reduce no-shows with automated reminders."
+        "title": "行政效率",
+        "description": "免去人工管理预订，并通过自动提醒减少客户爽约。"
       },
       "revenue": {
-        "title": "Revenue Growth",
-        "description": "Maximize occupancy and upsell add-ons to increase revenue per booking."
+        "title": "收入增长",
+        "description": "提高入住率并推荐附加服务，增加每笔预订的收入。"
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Self-service booking and instant confirmations create a frictionless customer experience."
+        "title": "客户满意度",
+        "description": "自助预订和即时确认让客户体验更加顺畅。"
       },
       "noshow": {
-        "title": "No-Show Reduction",
-        "description": "Automated reminders and deposit requirements significantly reduce no-shows."
+        "title": "减少爽约",
+        "description": "自动提醒和定金要求可显著减少爽约。"
       },
       "support": "24/7 Support"
     },
@@ -2636,7 +2636,7 @@
       },
       "stats": {
         "users": "Active Businesses",
-        "reduction": "No-Show Reduction"
+        "reduction": "减少爽约"
       }
     }
   },
@@ -2660,57 +2660,57 @@
       "subtitle": "了解您的客户并建立持久关系所需的一切。",
       "badge": "Customer Features",
       "profiles": {
-        "title": "Customer Profiles",
-        "description": "Build complete 360° customer profiles with contact info, preferences, and history.",
+        "title": "客户档案",
+        "description": "建立包含联系方式、偏好和历史记录的 360° 完整客户档案。",
         "benefits": [
-          "360° view",
-          "Custom fields",
-          "Profile enrichment"
+          "360° 视图",
+          "自定义字段",
+          "档案信息补充"
         ]
       },
       "segmentation": {
-        "title": "Smart Segmentation",
-        "description": "Group customers by behavior, demographics, or value for targeted campaigns.",
+        "title": "智能分群",
+        "description": "按行为、人口特征或价值对客户分组，开展精准营销。",
         "benefits": [
-          "Dynamic segments",
-          "RFM analysis",
-          "Custom criteria"
+          "动态分群",
+          "RFM 分析",
+          "自定义条件"
         ]
       },
       "history": {
-        "title": "Purchase History",
-        "description": "Track every transaction, interaction, and touchpoint across the customer lifecycle.",
+        "title": "购买记录",
+        "description": "跟踪客户生命周期中的每笔交易、每次互动和每个接触点。",
         "benefits": [
-          "Full transaction log",
-          "Interaction timeline",
-          "Lifecycle tracking"
+          "完整交易日志",
+          "互动时间线",
+          "生命周期跟踪"
         ]
       },
       "loyalty": {
-        "title": "Loyalty Programs",
-        "description": "Reward loyal customers with points, tiers, and exclusive benefits automatically.",
+        "title": "忠诚度计划",
+        "description": "自动以积分、等级和专属权益回馈忠实客户。",
         "benefits": [
-          "Points system",
-          "Tier management",
-          "Reward redemption"
+          "积分系统",
+          "等级管理",
+          "奖励兑换"
         ]
       },
       "communication": {
-        "title": "Communication Logs",
-        "description": "Record all customer communications across email, phone, chat, and social channels.",
+        "title": "沟通记录",
+        "description": "记录通过邮件、电话、聊天和社交渠道进行的所有客户沟通。",
         "benefits": [
-          "Omnichannel log",
-          "Team visibility",
-          "Follow-up tracking"
+          "全渠道记录",
+          "团队共享可见",
+          "跟进跟踪"
         ]
       },
       "analytics": {
-        "title": "Customer Analytics",
-        "description": "Analyze customer lifetime value, churn risk, and behavior patterns at scale.",
+        "title": "客户分析",
+        "description": "批量分析客户生命周期价值、流失风险和行为模式。",
         "benefits": [
-          "CLV analysis",
-          "Churn prediction",
-          "Cohort analysis"
+          "客户生命周期价值分析",
+          "流失预测",
+          "同期群分析"
         ]
       }
     },
@@ -2720,33 +2720,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Customer Overview",
-        "description": "Real-time dashboard showing customer activity, segments, and key metrics.",
+        "title": "客户概览",
+        "description": "实时仪表板，展示客户活动、分群和关键指标。",
         "features": [
-          "Active customers",
-          "New acquisitions",
-          "Churn alerts",
-          "Revenue"
+          "活跃客户",
+          "新增客户",
+          "流失预警",
+          "收入"
         ]
       },
       "profile": {
-        "title": "Customer Profile",
-        "description": "Deep-dive into individual customer profiles with full history and preferences.",
+        "title": "客户档案",
+        "description": "深入查看单个客户档案，包括完整历史记录和偏好。",
         "features": [
-          "Contact details",
-          "Purchase history",
-          "Interactions",
-          "Loyalty points"
+          "联系方式",
+          "购买记录",
+          "互动记录",
+          "忠诚度积分"
         ]
       },
       "analytics": {
-        "title": "Customer Analytics",
-        "description": "Comprehensive analytics to understand behavior and optimize customer strategy.",
+        "title": "客户分析",
+        "description": "通过全面分析了解客户行为，优化客户策略。",
         "features": [
-          "CLV trends",
-          "Segment reports",
-          "Cohort analysis",
-          "Churn map"
+          "客户生命周期价值趋势",
+          "分群报告",
+          "同期群分析",
+          "流失分布图"
         ]
       }
     },
@@ -2755,20 +2755,20 @@
       "subtitle": "建立更强的客户关系，推动可持续的业务增长。",
       "badge": "Business Benefits",
       "retention": {
-        "title": "Customer Retention",
-        "description": "Identify at-risk customers early and engage them with targeted retention campaigns."
+        "title": "客户留存",
+        "description": "及早识别有流失风险的客户，并开展有针对性的留存活动。"
       },
       "revenue": {
-        "title": "Revenue per Customer",
-        "description": "Increase average order value with personalized recommendations and loyalty rewards."
+        "title": "单客收入",
+        "description": "通过个性化推荐和忠诚度奖励提高平均订单金额。"
       },
       "satisfaction": {
-        "title": "Customer Satisfaction",
-        "description": "Deliver consistent, personalized experiences across every touchpoint."
+        "title": "客户满意度",
+        "description": "在每个接触点提供一致的个性化体验。"
       },
       "efficiency": {
-        "title": "Team Efficiency",
-        "description": "Reduce time spent on manual data entry and customer lookups with unified profiles."
+        "title": "团队效率",
+        "description": "借助统一的客户档案，减少手动录入数据和查找客户的时间。"
       },
       "support": "24/7 Support"
     },
@@ -2808,57 +2808,57 @@
       "subtitle": "从项目上架到利润分配 — 全透明的资金生命周期平台。",
       "badge": "ECF Features",
       "projects": {
-        "title": "Project Management",
-        "description": "Create, manage, and update project listings with milestones and financial targets.",
+        "title": "项目管理",
+        "description": "创建、管理和更新项目信息，并设定里程碑和财务目标。",
         "benefits": [
-          "Project lifecycle",
-          "Milestone tracking",
-          "Progress updates"
+          "项目生命周期",
+          "里程碑跟踪",
+          "进度更新"
         ]
       },
       "investors": {
-        "title": "Investor Dashboard",
-        "description": "Investors get a transparent view of their portfolio, returns, and project status.",
+        "title": "投资者仪表板",
+        "description": "投资者可清晰查看自己的投资组合、回报和项目状态。",
         "benefits": [
-          "Portfolio view",
-          "Return tracking",
-          "Real-time updates"
+          "投资组合视图",
+          "回报跟踪",
+          "实时更新"
         ]
       },
       "distribution": {
-        "title": "Profit Distribution",
-        "description": "Automated profit sharing calculations and distributions to all participating investors.",
+        "title": "利润分配",
+        "description": "自动计算分红，并分配给所有参与的投资者。",
         "benefits": [
-          "Auto calculation",
-          "Batch distribution",
-          "Distribution logs"
+          "自动计算",
+          "批量分配",
+          "分配记录"
         ]
       },
       "kyc": {
-        "title": "KYC Verification",
-        "description": "Integrated identity verification to ensure compliance and investor eligibility.",
+        "title": "KYC 验证",
+        "description": "集成身份验证，用于核查合规性和投资者资格。",
         "benefits": [
-          "ID verification",
-          "Compliance checks",
-          "Risk profiling"
+          "身份验证",
+          "合规检查",
+          "风险评估"
         ]
       },
       "documents": {
-        "title": "Document Management",
-        "description": "Securely store and share legal documents, agreements, and project reports.",
+        "title": "文档管理",
+        "description": "安全存储和共享法律文件、协议和项目报告。",
         "benefits": [
-          "Secure storage",
-          "E-signatures",
-          "Version control"
+          "安全存储",
+          "电子签名",
+          "版本控制"
         ]
       },
       "transactions": {
-        "title": "Transaction Tracking",
-        "description": "Full audit trail of all investment transactions, distributions, and fee records.",
+        "title": "交易跟踪",
+        "description": "完整记录所有投资交易、分配和费用，便于审计。",
         "benefits": [
-          "Full audit trail",
-          "Fee tracking",
-          "Export reports"
+          "完整审计记录",
+          "费用跟踪",
+          "导出报告"
         ]
       }
     },
@@ -2868,33 +2868,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Operator Dashboard",
-        "description": "Manage all projects, monitor funding progress, and trigger profit distributions.",
+        "title": "运营方仪表板",
+        "description": "管理所有项目、监控融资进度并发起利润分配。",
         "features": [
-          "Funding progress",
-          "Investor count",
-          "Distribution status",
-          "Documents"
+          "融资进度",
+          "投资者人数",
+          "分配状态",
+          "文档"
         ]
       },
       "investor": {
-        "title": "Investor Portal",
-        "description": "Investors browse opportunities, track investments, and monitor returns in real-time.",
+        "title": "投资者门户",
+        "description": "投资者可浏览投资机会、跟踪投资并实时查看回报。",
         "features": [
-          "Project browser",
-          "Investment tracker",
-          "Return history",
-          "KYC status"
+          "项目浏览",
+          "投资跟踪",
+          "回报历史",
+          "KYC 状态"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Detailed financial reporting for auditors, regulators, and stakeholders.",
+        "title": "财务报告",
+        "description": "为审计方、监管机构和利益相关方提供详细的财务报告。",
         "features": [
-          "P&L summary",
-          "Distribution reports",
-          "Investor ledger",
-          "Tax docs"
+          "损益摘要",
+          "分配报告",
+          "投资者账簿",
+          "税务文件"
         ]
       }
     },
@@ -2903,16 +2903,16 @@
       "subtitle": "东南亚最透明、最结构化的股权众筹平台。",
       "badge": "Platform Benefits",
       "transparency": {
-        "title": "Full Transparency",
-        "description": "Every transaction, update, and distribution is logged and visible to all stakeholders."
+        "title": "完全透明",
+        "description": "每笔交易、更新和分配都有记录，所有利益相关方均可查看。"
       },
       "compliance": {
-        "title": "Regulatory Compliance",
-        "description": "Built-in KYC and audit trail features to meet local and international regulations."
+        "title": "法规合规",
+        "description": "内置 KYC 和审计记录功能，以满足当地和国际法规要求。"
       },
       "speed": {
-        "title": "Faster Funding",
-        "description": "Digital-first process reduces funding cycle time compared to traditional channels."
+        "title": "更快融资",
+        "description": "与传统渠道相比，数字化流程可缩短融资周期。"
       },
       "support": "24/7 Support"
     },
@@ -2928,7 +2928,7 @@
       },
       "stats": {
         "users": "Active Users",
-        "reduction": "Faster Funding"
+        "reduction": "更快融资"
       }
     }
   },
@@ -2943,66 +2943,66 @@
       "stats": {
         "users": "Active Users",
         "tickets": "Tickets Processed",
-        "satisfaction": "Attendee Satisfaction"
+        "satisfaction": "参会者满意度"
       },
-      "checkInBoost": "Check-in Speed"
+      "checkInBoost": "签到速度"
     },
     "features": {
       "title": "完整的活动管理解决方案",
       "subtitle": "从报名到活动后报告，运营专业活动所需的一切。",
       "badge": "Event Features",
       "events": {
-        "title": "Event Management",
-        "description": "Create and manage events with flexible ticket types, pricing tiers, and capacity limits.",
+        "title": "活动管理",
+        "description": "创建和管理活动，灵活设置票种、价格档位和人数上限。",
         "benefits": [
-          "Multi-tier tickets",
-          "Capacity management",
-          "Promo codes"
+          "多档票种",
+          "人数管理",
+          "优惠码"
         ]
       },
       "checkin": {
-        "title": "QR Code Check-in",
-        "description": "Fast, reliable QR code scanning for contactless attendee check-in at any scale.",
+        "title": "二维码签到",
+        "description": "快速可靠的二维码扫描，适用于各种规模活动的无接触签到。",
         "benefits": [
-          "QR scanning",
-          "Offline mode",
-          "Bulk check-in"
+          "二维码扫描",
+          "离线模式",
+          "批量签到"
         ]
       },
       "attendees": {
-        "title": "Attendee Management",
-        "description": "Manage attendee data, dietary preferences, and special requirements effortlessly.",
+        "title": "参会者管理",
+        "description": "轻松管理参会者信息、饮食偏好和特殊需求。",
         "benefits": [
-          "Attendee profiles",
-          "Badge printing",
-          "Special requirements"
+          "参会者档案",
+          "胸牌打印",
+          "特殊需求"
         ]
       },
       "payments": {
-        "title": "Payment Processing",
-        "description": "Accept online payments with support for cards, bank transfer, and digital wallets.",
+        "title": "支付处理",
+        "description": "支持银行卡、银行转账和电子钱包等在线付款方式。",
         "benefits": [
-          "Online payment",
-          "Refund handling",
-          "Revenue tracking"
+          "在线付款",
+          "退款处理",
+          "收入跟踪"
         ]
       },
       "communications": {
-        "title": "Event Communications",
-        "description": "Send invitations, confirmations, reminders, and post-event follow-ups automatically.",
+        "title": "活动沟通",
+        "description": "自动发送邀请、确认、提醒和活动后跟进消息。",
         "benefits": [
-          "Email invites",
-          "WhatsApp alerts",
-          "Post-event survey"
+          "邮件邀请",
+          "WhatsApp 提醒",
+          "活动后问卷"
         ]
       },
       "analytics": {
-        "title": "Event Analytics",
-        "description": "Measure event success with attendance rates, revenue, and engagement metrics.",
+        "title": "活动分析",
+        "description": "通过出席率、收入和参与度指标衡量活动成效。",
         "benefits": [
-          "Attendance reports",
-          "Revenue analytics",
-          "Engagement metrics"
+          "出席报告",
+          "收入分析",
+          "参与度指标"
         ]
       }
     },
@@ -3012,33 +3012,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Event Dashboard",
-        "description": "Monitor registrations, sales, and check-ins in real-time as your event unfolds.",
+        "title": "活动仪表板",
+        "description": "在活动进行期间实时监控报名、销售和签到情况。",
         "features": [
-          "Live registrations",
-          "Revenue tracker",
-          "Check-in status",
-          "Capacity"
+          "实时报名",
+          "收入跟踪",
+          "签到状态",
+          "人数容量"
         ]
       },
       "checkin": {
-        "title": "QR Check-in App",
-        "description": "Mobile check-in app for fast, contactless attendee verification at the gate.",
+        "title": "二维码签到应用",
+        "description": "移动签到应用，在入口处快速、无接触地核验参会者。",
         "features": [
-          "QR scanning",
-          "Instant validation",
-          "Offline mode",
-          "Stats"
+          "二维码扫描",
+          "即时核验",
+          "离线模式",
+          "统计数据"
         ]
       },
       "reports": {
-        "title": "Post-Event Reports",
-        "description": "Comprehensive event performance reports to inform future event planning.",
+        "title": "活动后报告",
+        "description": "全面的活动成效报告，为今后的活动策划提供参考。",
         "features": [
-          "Attendance data",
-          "Revenue report",
-          "Feedback summary",
-          "Export"
+          "出席数据",
+          "收入报告",
+          "反馈摘要",
+          "导出"
         ]
       }
     },
@@ -3047,20 +3047,20 @@
       "subtitle": "从小型工作坊到大型会议 — 专为随活动规模增长而构建。",
       "badge": "Event Benefits",
       "speed": {
-        "title": "Check-in Speed",
-        "description": "Process hundreds of attendees per minute with QR code scanning."
+        "title": "签到速度",
+        "description": "通过二维码扫描，每分钟可处理数百名参会者。"
       },
       "revenue": {
-        "title": "Revenue Increase",
-        "description": "Maximize ticket revenue with dynamic pricing and upsell capabilities."
+        "title": "收入提升",
+        "description": "通过动态定价和追加销售功能提高门票收入。"
       },
       "satisfaction": {
-        "title": "Attendee Satisfaction",
-        "description": "Smooth registration and check-in experience that attendees love."
+        "title": "参会者满意度",
+        "description": "顺畅的报名和签到流程，深受参会者喜爱。"
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Automate communications, payments, and reporting to save your team hours."
+        "title": "行政效率",
+        "description": "自动处理沟通、付款和报告，为团队节省大量时间。"
       },
       "support": "24/7 Support"
     },
@@ -3091,7 +3091,7 @@
       "stats": {
         "users": "Active Users",
         "communities": "Communities Managed",
-        "satisfaction": "Resident Satisfaction"
+        "satisfaction": "居民满意度"
       },
       "engagementBoost": "Resident Engagement"
     },
@@ -3100,57 +3100,57 @@
       "subtitle": "社区管理者运营顺畅、互联互通的住宅环境所需的一切。",
       "badge": "Habitat Features",
       "members": {
-        "title": "Member Management",
-        "description": "Manage resident profiles, unit assignments, and household data in one place.",
+        "title": "成员管理",
+        "description": "在一处管理居民档案、单元分配和住户数据。",
         "benefits": [
-          "Resident profiles",
-          "Unit management",
-          "Household data"
+          "居民档案",
+          "单元管理",
+          "住户数据"
         ]
       },
       "facilities": {
-        "title": "Facility Booking",
-        "description": "Let residents book shared facilities — pool, gym, meeting rooms — online.",
+        "title": "设施预订",
+        "description": "让居民在线预订泳池、健身房、会议室等公共设施。",
         "benefits": [
-          "Online booking",
-          "Availability calendar",
-          "Usage limits"
+          "在线预订",
+          "可用时段日历",
+          "使用限制"
         ]
       },
       "announcements": {
-        "title": "Announcements",
-        "description": "Send community-wide or targeted announcements via app, email, or SMS.",
+        "title": "公告",
+        "description": "通过应用、邮件或短信向全体或指定居民发送公告。",
         "benefits": [
-          "Push notifications",
-          "Targeted alerts",
-          "Broadcast history"
+          "推送通知",
+          "定向提醒",
+          "群发历史"
         ]
       },
       "billing": {
-        "title": "Bills & Payments",
-        "description": "Generate and collect maintenance fees, utility bills, and facility charges digitally.",
+        "title": "账单与付款",
+        "description": "以数字化方式生成并收取管理费、水电费和设施使用费。",
         "benefits": [
-          "Auto billing",
-          "Online payment",
-          "Payment history"
+          "自动出账",
+          "在线付款",
+          "付款记录"
         ]
       },
       "visitors": {
-        "title": "Visitor Management",
-        "description": "Pre-register visitors and log all gate entries and exits for security.",
+        "title": "访客管理",
+        "description": "预先登记访客，并记录所有出入情况，保障社区安全。",
         "benefits": [
-          "Visitor pre-registration",
-          "Gate log",
-          "Vehicle tracking"
+          "访客预登记",
+          "门禁记录",
+          "车辆跟踪"
         ]
       },
       "reports": {
-        "title": "Community Reports",
-        "description": "Track financial health, facility usage, and resident satisfaction with reports.",
+        "title": "社区报告",
+        "description": "通过报告跟踪财务状况、设施使用情况和居民满意度。",
         "benefits": [
-          "Financial reports",
-          "Usage analytics",
-          "Satisfaction surveys"
+          "财务报告",
+          "使用情况分析",
+          "满意度调查"
         ]
       }
     },
@@ -3160,33 +3160,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Management Dashboard",
-        "description": "Overview of community health — payments, facilities, announcements, and visitors.",
+        "title": "管理仪表板",
+        "description": "概览社区运营状况，包括付款、设施、公告和访客。",
         "features": [
-          "Payment status",
-          "Facility usage",
-          "Pending issues",
-          "Announcements"
+          "付款状态",
+          "设施使用情况",
+          "待处理事项",
+          "公告"
         ]
       },
       "resident": {
-        "title": "Resident App",
-        "description": "Mobile-friendly portal for residents to pay bills, book facilities, and stay updated.",
+        "title": "居民应用",
+        "description": "适配移动设备的门户，方便居民缴费、预订设施和了解最新动态。",
         "features": [
-          "Bill payment",
-          "Facility booking",
-          "Announcements",
-          "Visitor pass"
+          "账单缴付",
+          "设施预订",
+          "公告",
+          "访客通行证"
         ]
       },
       "reports": {
-        "title": "Community Reports",
-        "description": "Comprehensive reports on financial performance and community engagement.",
+        "title": "社区报告",
+        "description": "关于财务表现和社区参与度的全面报告。",
         "features": [
-          "Revenue report",
-          "Facility usage",
-          "Visitor logs",
-          "Satisfaction"
+          "收入报告",
+          "设施使用情况",
+          "访客记录",
+          "满意度"
         ]
       }
     },
@@ -3195,20 +3195,20 @@
       "subtitle": "适用于公寓、共管公寓、住宅小区和联合生活空间的现代社区管理。",
       "badge": "Community Benefits",
       "collection": {
-        "title": "Bill Collection Rate",
-        "description": "Digital billing and automated reminders dramatically improve on-time payment rates."
+        "title": "账单收缴率",
+        "description": "数字化账单和自动提醒可大幅提高按时付款率。"
       },
       "satisfaction": {
-        "title": "Resident Satisfaction",
-        "description": "Self-service tools and fast communication channels keep residents happy."
+        "title": "居民满意度",
+        "description": "自助工具和快捷的沟通渠道让居民更满意。"
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Eliminate paper-based processes and reduce management admin workload significantly."
+        "title": "行政效率",
+        "description": "告别纸质流程，显著减轻管理方的行政工作量。"
       },
       "security": {
-        "title": "Security Compliance",
-        "description": "Digital visitor logs and gate management improve community security standards."
+        "title": "安全合规",
+        "description": "数字化访客记录和门禁管理可提升社区安全水平。"
       },
       "support": "24/7 Support"
     },
@@ -3239,7 +3239,7 @@
       "stats": {
         "users": "Active Users",
         "tickets": "Tickets Resolved",
-        "satisfaction": "Customer Satisfaction"
+        "satisfaction": "客户满意度"
       },
       "resolutionBoost": "Resolution Speed"
     },
@@ -3248,57 +3248,57 @@
       "subtitle": "您的支持团队提供快速、一致、可衡量的客户服务所需的一切。",
       "badge": "Helpdesk Features",
       "tickets": {
-        "title": "Ticket Management",
-        "description": "Centralize all customer requests with smart routing, prioritization, and status tracking.",
+        "title": "工单管理",
+        "description": "集中处理所有客户请求，支持智能分配、优先级排序和状态跟踪。",
         "benefits": [
-          "Smart routing",
-          "Priority queues",
-          "Status tracking"
+          "智能分配",
+          "优先级队列",
+          "状态跟踪"
         ]
       },
       "multichannel": {
-        "title": "Multi-channel Support",
-        "description": "Handle tickets from email, live chat, WhatsApp, and web forms in one unified inbox.",
+        "title": "多渠道支持",
+        "description": "在统一收件箱中处理来自邮件、在线聊天、WhatsApp 和网页表单的工单。",
         "benefits": [
-          "Unified inbox",
-          "Email integration",
-          "WhatsApp support"
+          "统一收件箱",
+          "邮件集成",
+          "WhatsApp 支持"
         ]
       },
       "sla": {
-        "title": "SLA Management",
-        "description": "Define response and resolution SLAs with automated escalations and alerts.",
+        "title": "SLA 管理",
+        "description": "设定响应和解决时限的 SLA，并自动升级和提醒。",
         "benefits": [
-          "SLA policies",
-          "Auto escalation",
-          "Breach alerts"
+          "SLA 策略",
+          "自动升级",
+          "超时提醒"
         ]
       },
       "knowledge": {
-        "title": "Knowledge Base",
-        "description": "Build a searchable self-service knowledge base to deflect common support requests.",
+        "title": "知识库",
+        "description": "建立可搜索的自助知识库，减少常见的支持请求。",
         "benefits": [
-          "Article editor",
-          "Search indexing",
-          "Self-service portal"
+          "文章编辑器",
+          "搜索索引",
+          "自助门户"
         ]
       },
       "collaboration": {
-        "title": "Team Collaboration",
-        "description": "Internal notes, ticket assignment, and real-time collaboration tools for support teams.",
+        "title": "团队协作",
+        "description": "为支持团队提供内部备注、工单分配和实时协作工具。",
         "benefits": [
-          "Internal notes",
-          "Team assignments",
-          "Live collaboration"
+          "内部备注",
+          "团队分工",
+          "实时协作"
         ]
       },
       "reports": {
-        "title": "Support Analytics",
-        "description": "Track team performance, resolution rates, and customer satisfaction scores.",
+        "title": "支持分析",
+        "description": "跟踪团队表现、解决率和客户满意度评分。",
         "benefits": [
-          "CSAT scores",
-          "Resolution time",
-          "Agent performance"
+          "客户满意度评分",
+          "解决时间",
+          "客服人员表现"
         ]
       }
     },
@@ -3308,33 +3308,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Support Dashboard",
-        "description": "Real-time view of open tickets, team workload, SLA status, and key metrics.",
+        "title": "支持仪表板",
+        "description": "实时查看未结工单、团队工作量、SLA 状态和关键指标。",
         "features": [
-          "Open tickets",
-          "SLA status",
-          "Agent workload",
-          "CSAT"
+          "未结工单",
+          "SLA 状态",
+          "客服工作量",
+          "客户满意度"
         ]
       },
       "inbox": {
-        "title": "Unified Inbox",
-        "description": "All customer messages from every channel in one organized, prioritized inbox.",
+        "title": "统一收件箱",
+        "description": "所有渠道的客户消息集中在一个按优先级整理的收件箱中。",
         "features": [
-          "Email",
-          "Live chat",
+          "邮件",
+          "在线聊天",
           "WhatsApp",
-          "Web form"
+          "网页表单"
         ]
       },
       "analytics": {
-        "title": "Support Analytics",
-        "description": "Comprehensive reporting to identify bottlenecks and optimize team performance.",
+        "title": "支持分析",
+        "description": "通过全面的报告找出瓶颈，优化团队表现。",
         "features": [
-          "Volume trends",
-          "Resolution time",
-          "Agent stats",
-          "CSAT trends"
+          "工单量趋势",
+          "解决时间",
+          "客服统计",
+          "满意度趋势"
         ]
       }
     },
@@ -3343,20 +3343,20 @@
       "subtitle": "缩短响应时间、提高CSAT分数并轻松扩展您的支持运营。",
       "badge": "Support Benefits",
       "speed": {
-        "title": "Faster Resolution",
-        "description": "Smart routing and knowledge base deflection cut average resolution times significantly."
+        "title": "更快解决问题",
+        "description": "智能分配和知识库自助解答可显著缩短平均解决时间。"
       },
       "satisfaction": {
         "title": "客户满意度",
         "description": "来自各渠道的工单汇总到同一个收件箱，CSAT分数可在支持报表中跟踪。"
       },
       "deflection": {
-        "title": "Ticket Deflection",
-        "description": "Self-service knowledge base reduces inbound ticket volume automatically."
+        "title": "减少工单量",
+        "description": "自助知识库可自动减少新增工单量。"
       },
       "efficiency": {
-        "title": "Team Efficiency",
-        "description": "Automation and smart workflows help agents handle more tickets in less time."
+        "title": "团队效率",
+        "description": "自动化和智能流程帮助客服人员在更短时间内处理更多工单。"
       },
       "support": "24/7 Support"
     },
@@ -3372,13 +3372,13 @@
       },
       "stats": {
         "users": "Support Teams",
-        "reduction": "Faster Resolution"
+        "reduction": "更快解决问题"
       }
     }
   },
   "profilex": {
     "seo": {
-      "title": "Assessment Center",
+      "title": "测评中心",
       "description": "Profilex 测评软件支持测评中心和员工测评，为人力资源与招聘团队提供自动评分和报告。"
     },
     "title": "心理测评平台",
@@ -3394,57 +3394,57 @@
       "subtitle": "灵活、可扩展的平台，适用于心理或能力测评，无需每次重建引擎。",
       "badge": "Profilex Features",
       "mbti": {
-        "title": "MBTI Assessment",
-        "description": "Run standardized Myers-Briggs Type Indicator assessments with instant auto-scoring.",
+        "title": "MBTI 测评",
+        "description": "开展标准化的迈尔斯-布里格斯类型指标（MBTI）测评，并即时自动评分。",
         "benefits": [
-          "Auto-scoring",
-          "Type report",
-          "Team distribution"
+          "自动评分",
+          "类型报告",
+          "团队类型分布"
         ]
       },
       "disc": {
-        "title": "DISC Assessment",
-        "description": "Administer DISC personality assessments with detailed behavioral style reports.",
+        "title": "DISC 测评",
+        "description": "开展 DISC 性格测评，并提供详细的行为风格报告。",
         "benefits": [
-          "Auto-scoring",
-          "Style analysis",
-          "Team dynamics"
+          "自动评分",
+          "风格分析",
+          "团队互动"
         ]
       },
       "custom": {
-        "title": "Custom Assessments",
-        "description": "Build custom questionnaires with flexible scoring rules and interpretation logic.",
+        "title": "自定义测评",
+        "description": "创建自定义问卷，灵活设置评分规则和解读逻辑。",
         "benefits": [
-          "Custom questions",
-          "Flexible scoring",
-          "Custom reports"
+          "自定义问题",
+          "灵活评分",
+          "自定义报告"
         ]
       },
       "grading": {
-        "title": "Auto-grading Engine",
-        "description": "Automated scoring and interpretation for all assessment types, without manual calculation.",
+        "title": "自动评分引擎",
+        "description": "自动为所有测评类型评分和解读，无需人工计算。",
         "benefits": [
-          "Instant results",
-          "Norm-based scoring",
-          "Version management"
+          "即时结果",
+          "常模评分",
+          "版本管理"
         ]
       },
       "analytics": {
-        "title": "Team Analytics",
-        "description": "Analyze team composition, personality distribution, and culture fit across departments.",
+        "title": "团队分析",
+        "description": "分析各部门的团队构成、性格分布和文化契合度。",
         "benefits": [
-          "Team heatmaps",
-          "Culture analysis",
-          "Hiring insights"
+          "团队热力图",
+          "文化分析",
+          "招聘洞察"
         ]
       },
       "reports": {
-        "title": "Assessment Reports",
-        "description": "Generate individual and group assessment reports in PDF format automatically.",
+        "title": "测评报告",
+        "description": "自动生成 PDF 格式的个人和团体测评报告。",
         "benefits": [
-          "Individual report",
-          "Group report",
-          "PDF export"
+          "个人报告",
+          "团体报告",
+          "PDF 导出"
         ]
       }
     },
@@ -3453,33 +3453,33 @@
       "subtitle": "Assessment interfaces for HR professionals and participants.",
       "badge": "Platform Overview",
       "dashboard": {
-        "title": "HR Dashboard",
-        "description": "Overview of all assessments, completion rates, and team personality distribution.",
+        "title": "HR 仪表板",
+        "description": "概览所有测评、完成率和团队性格分布。",
         "features": [
-          "Completion rates",
-          "Type distribution",
-          "Pending assessments",
-          "Reports"
+          "完成率",
+          "类型分布",
+          "待完成测评",
+          "报告"
         ]
       },
       "assessment": {
-        "title": "Assessment Interface",
-        "description": "Clean, distraction-free assessment experience for participants on any device.",
+        "title": "测评界面",
+        "description": "参与者可在任何设备上使用简洁、无干扰的测评界面。",
         "features": [
-          "Mobile-friendly",
-          "Progress indicator",
-          "Auto-save",
-          "Instant results"
+          "适配移动设备",
+          "进度指示",
+          "自动保存",
+          "即时结果"
         ]
       },
       "reports": {
-        "title": "Individual Reports",
-        "description": "Detailed personality reports with behavioral insights and development recommendations.",
+        "title": "个人报告",
+        "description": "详细的性格报告，包含行为洞察和发展建议。",
         "features": [
-          "Type overview",
-          "Strengths",
-          "Development areas",
-          "Team fit"
+          "类型概览",
+          "优势",
+          "待发展领域",
+          "团队契合度"
         ]
       }
     },
@@ -3488,20 +3488,20 @@
       "subtitle": "用于招聘和员工发展的测评工具。",
       "badge": "HR Benefits",
       "speed": {
-        "title": "Assessment Processing",
-        "description": "Automated scoring processes results after participants complete their assessments."
+        "title": "测评处理",
+        "description": "参与者完成测评后，系统自动评分并处理结果。"
       },
       "accuracy": {
-        "title": "Scoring Consistency",
-        "description": "Norm-based scoring rules and versioned configurations help HR apply consistent calculations."
+        "title": "评分一致性",
+        "description": "常模评分规则和版本化配置帮助 HR 保持计算方式一致。"
       },
       "insights": {
-        "title": "Hiring Insights",
-        "description": "Individual reports and team analytics help HR review assessment results for recruitment and employee development."
+        "title": "招聘洞察",
+        "description": "个人报告和团队分析帮助 HR 查看测评结果，用于招聘和员工发展。"
       },
       "cost": {
-        "title": "Less Manual Work",
-        "description": "Automated scoring and digital reports reduce manual calculation and result preparation."
+        "title": "减少人工操作",
+        "description": "自动评分和数字化报告减少人工计算和整理结果的工作。"
       }
     },
     "cta": {
@@ -3525,64 +3525,64 @@
         "units": "Units Managed",
         "collection": "Rent Collection Rate"
       },
-      "collectionBoost": "Collection Rate"
+      "collectionBoost": "收缴率"
     },
     "features": {
       "title": "完整的物业管理",
       "subtitle": "从房源列表到租户管理和维护 — 一站式解决方案。",
       "badge": "PMS Features",
       "listings": {
-        "title": "Property Listings",
-        "description": "Manage your entire property portfolio with detailed unit profiles and availability tracking.",
+        "title": "房源管理",
+        "description": "通过详细的单元档案和空置情况跟踪，管理您的全部房产。",
         "benefits": [
-          "Unit profiles",
-          "Availability calendar",
-          "Photo management"
+          "单元档案",
+          "可用时段日历",
+          "照片管理"
         ]
       },
       "tenants": {
-        "title": "Tenant Management",
-        "description": "Maintain complete tenant records, screening history, and communication logs.",
+        "title": "租户管理",
+        "description": "保存完整的租户档案、资格审核历史和沟通记录。",
         "benefits": [
-          "Tenant profiles",
-          "Screening records",
-          "Communication log"
+          "租户档案",
+          "审核记录",
+          "沟通记录"
         ]
       },
       "leases": {
-        "title": "Lease Management",
-        "description": "Create, track, and renew leases digitally with automated expiry alerts.",
+        "title": "租约管理",
+        "description": "以数字化方式创建、跟踪和续签租约，并自动提醒到期时间。",
         "benefits": [
-          "Digital leases",
-          "Auto-renewal alerts",
-          "E-signatures"
+          "电子租约",
+          "自动续约提醒",
+          "电子签名"
         ]
       },
       "maintenance": {
-        "title": "Maintenance Requests",
-        "description": "Track and resolve maintenance requests with vendor management and cost tracking.",
+        "title": "维修请求",
+        "description": "跟踪并解决维修请求，同时管理供应商和费用。",
         "benefits": [
-          "Request tracking",
-          "Vendor assignment",
-          "Cost records"
+          "请求跟踪",
+          "供应商指派",
+          "费用记录"
         ]
       },
       "payments": {
-        "title": "Rent Collection",
-        "description": "Collect rent online, automate reminders, and track payment status across all units.",
+        "title": "租金收取",
+        "description": "在线收取租金、自动发送提醒，并跟踪所有单元的付款状态。",
         "benefits": [
-          "Online payment",
-          "Auto reminders",
-          "Arrears tracking"
+          "在线付款",
+          "自动提醒",
+          "欠款跟踪"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Track revenue, occupancy rates, and expenses across your entire property portfolio.",
+        "title": "财务报告",
+        "description": "跟踪全部房产的收入、出租率和支出。",
         "benefits": [
-          "Revenue reports",
-          "Occupancy analytics",
-          "Expense tracking"
+          "收入报告",
+          "出租率分析",
+          "支出跟踪"
         ]
       }
     },
@@ -3592,33 +3592,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Portfolio Dashboard",
-        "description": "Bird's eye view of all properties, occupancy, rent collection, and maintenance.",
+        "title": "房产组合仪表板",
+        "description": "总览所有房产、出租率、租金收取和维修情况。",
         "features": [
-          "Occupancy rate",
-          "Rent due",
-          "Maintenance queue",
-          "Revenue"
+          "出租率",
+          "应收租金",
+          "维修队列",
+          "收入"
         ]
       },
       "tenant": {
-        "title": "Tenant Portal",
-        "description": "Self-service tenant portal for rent payment, maintenance requests, and documents.",
+        "title": "租户门户",
+        "description": "租户自助门户，可支付租金、提交维修请求和查看文件。",
         "features": [
-          "Pay rent",
-          "Submit requests",
-          "View documents",
-          "Message manager"
+          "支付租金",
+          "提交请求",
+          "查看文件",
+          "联系物业经理"
         ]
       },
       "reports": {
-        "title": "Financial Reports",
-        "description": "Comprehensive property financial reports for owners and managers.",
+        "title": "财务报告",
+        "description": "为业主和物业经理提供全面的房产财务报告。",
         "features": [
-          "Revenue report",
-          "Expense log",
-          "Occupancy trends",
-          "Tax docs"
+          "收入报告",
+          "支出记录",
+          "出租率趋势",
+          "税务文件"
         ]
       }
     },
@@ -3627,20 +3627,20 @@
       "subtitle": "现代物业管理软件，节省时间、改善收款，并随您的投资组合扩展。",
       "badge": "Property Benefits",
       "collection": {
-        "title": "Rent Collection",
-        "description": "Digital payments and automated reminders drive higher on-time rent collection rates."
+        "title": "租金收取",
+        "description": "数字支付和自动提醒有助于提高租金按时收缴率。"
       },
       "efficiency": {
-        "title": "Admin Efficiency",
-        "description": "Automate lease tracking, reminders, and reporting to free up management time."
+        "title": "行政效率",
+        "description": "自动处理租约跟踪、提醒和报告，节省管理时间。"
       },
       "occupancy": {
-        "title": "Occupancy Rate",
-        "description": "Better unit visibility and faster tenant screening keeps occupancy rates high."
+        "title": "出租率",
+        "description": "清晰掌握单元状况并加快租户审核，有助于保持较高的出租率。"
       },
       "satisfaction": {
-        "title": "Tenant Satisfaction",
-        "description": "Self-service portals and fast maintenance resolution improve tenant retention."
+        "title": "租户满意度",
+        "description": "自助门户和快速维修有助于提高租户续租率。"
       },
       "support": "24/7 Support"
     },
@@ -3671,66 +3671,66 @@
       "stats": {
         "users": "Active Users",
         "patients": "Patients Managed",
-        "satisfaction": "Patient Satisfaction"
+        "satisfaction": "患者满意度"
       },
-      "efficiencyBoost": "Operational Efficiency"
+      "efficiencyBoost": "运营效率"
     },
     "features": {
       "title": "完整的诊所管理",
       "subtitle": "从患者登记到病历和账单 — 完全集成的诊所信息系统。",
       "badge": "SIMKlinik Features",
       "patients": {
-        "title": "Patient Management",
-        "description": "Register and manage patient records with complete medical history and contact details.",
+        "title": "患者管理",
+        "description": "登记和管理患者档案，包括完整病史和联系方式。",
         "benefits": [
-          "Patient registry",
-          "Medical history",
-          "Contact management"
+          "患者登记",
+          "病史",
+          "联系人管理"
         ]
       },
       "appointments": {
-        "title": "Appointment Scheduling",
-        "description": "Book, manage, and remind patients of appointments across multiple doctors and departments.",
+        "title": "预约排班",
+        "description": "支持多名医生和多个科室的预约管理，并提醒患者就诊。",
         "benefits": [
-          "Online booking",
-          "Doctor scheduling",
-          "Automated reminders"
+          "在线预订",
+          "医生排班",
+          "自动提醒"
         ]
       },
       "records": {
-        "title": "Medical Records",
-        "description": "Digital EMR with SOAP notes, diagnoses, prescriptions, and lab results.",
+        "title": "病历",
+        "description": "电子病历，包含 SOAP 记录、诊断、处方和化验结果。",
         "benefits": [
-          "SOAP notes",
-          "Diagnosis history",
-          "Lab results"
+          "SOAP 记录",
+          "诊断历史",
+          "化验结果"
         ]
       },
       "pharmacy": {
-        "title": "Pharmacy Module",
-        "description": "Manage drug inventory, dispense prescriptions, and track medication usage.",
+        "title": "药房模块",
+        "description": "管理药品库存、按处方发药并跟踪用药情况。",
         "benefits": [
-          "Drug inventory",
-          "Prescription dispensing",
-          "Stock alerts"
+          "药品库存",
+          "处方发药",
+          "库存提醒"
         ]
       },
       "billing": {
-        "title": "Billing & Payments",
-        "description": "Generate invoices, process insurance claims, and collect payments digitally.",
+        "title": "账单与付款",
+        "description": "以数字化方式开具账单、处理保险理赔和收取款项。",
         "benefits": [
-          "Invoice generation",
-          "Insurance claims",
-          "Payment tracking"
+          "账单生成",
+          "保险理赔",
+          "付款跟踪"
         ]
       },
       "doctors": {
-        "title": "Doctor Management",
-        "description": "Manage doctor profiles, specializations, schedules, and patient assignments.",
+        "title": "医生管理",
+        "description": "管理医生档案、专科、排班和患者分配。",
         "benefits": [
-          "Doctor profiles",
-          "Scheduling",
-          "Performance reports"
+          "医生档案",
+          "排班",
+          "绩效报告"
         ]
       }
     },
@@ -3740,33 +3740,33 @@
       "badge": "Platform Overview",
       "exploreFeature": "Explore Feature",
       "dashboard": {
-        "title": "Clinic Dashboard",
-        "description": "Real-time clinic overview — today's appointments, waiting patients, and billing status.",
+        "title": "诊所仪表板",
+        "description": "实时概览诊所情况，包括当日预约、候诊患者和账单状态。",
         "features": [
-          "Daily appointments",
-          "Queue management",
-          "Billing status",
-          "Doctor schedule"
+          "当日预约",
+          "排队管理",
+          "账单状态",
+          "医生排班表"
         ]
       },
       "emr": {
-        "title": "Electronic Medical Records",
-        "description": "Clean EMR interface for doctors to record diagnoses, prescriptions, and notes.",
+        "title": "电子病历",
+        "description": "简洁的电子病历界面，方便医生记录诊断、处方和备注。",
         "features": [
-          "SOAP notes",
-          "Diagnosis ICD-10",
-          "e-Prescription",
-          "Lab orders"
+          "SOAP 记录",
+          "ICD-10 诊断",
+          "电子处方",
+          "化验单"
         ]
       },
       "reports": {
-        "title": "Clinical Reports",
-        "description": "Comprehensive reports on patient visits, revenue, and clinical performance.",
+        "title": "临床报告",
+        "description": "关于患者就诊、收入和临床表现的全面报告。",
         "features": [
-          "Visit reports",
-          "Revenue analytics",
-          "Doctor performance",
-          "Drug usage"
+          "就诊报告",
+          "收入分析",
+          "医生绩效",
+          "药品使用情况"
         ]
       }
     },
@@ -3775,20 +3775,20 @@
       "subtitle": "专为印度尼西亚医疗机构打造 — 诊所、医院和专科实践。",
       "badge": "Healthcare Benefits",
       "efficiency": {
-        "title": "Clinical Efficiency",
-        "description": "Digital records and automated workflows reduce administrative burden significantly."
+        "title": "诊所效率",
+        "description": "数字化记录和自动化流程可显著减轻行政负担。"
       },
       "accuracy": {
-        "title": "Record Accuracy",
-        "description": "Eliminate paper records and transcription errors with digital EMR."
+        "title": "病历准确性",
+        "description": "使用电子病历，告别纸质记录和誊写错误。"
       },
       "satisfaction": {
-        "title": "Patient Satisfaction",
-        "description": "Shorter wait times and better communication improve the patient experience."
+        "title": "患者满意度",
+        "description": "缩短等候时间并改善沟通，提升患者体验。"
       },
       "revenue": {
-        "title": "Revenue Optimization",
-        "description": "Faster billing and insurance claim processing reduces revenue leakage."
+        "title": "收入优化",
+        "description": "加快账单和保险理赔处理，减少收入流失。"
       },
       "support": "24/7 Support"
     },
