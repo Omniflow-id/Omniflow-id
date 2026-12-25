@@ -1,7 +1,7 @@
 import JsonLd from "./JsonLd";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
-import { SITE_ORIGIN } from "../lib/site";
+import { OFFICE_ADDRESS, SITE_ORIGIN } from "../lib/site";
 
 interface StructuredDataProps {
 	type?:
@@ -65,13 +65,7 @@ export default function StructuredData({
 				name: "Omniflow Team",
 			},
 		],
-		address: {
-			"@type": "PostalAddress",
-			streetAddress: "Jl. Sudirman No. 123",
-			addressLocality: "Jakarta Pusat",
-			postalCode: "10220",
-			addressCountry: "ID",
-		},
+		address: OFFICE_ADDRESS,
 		contactPoint: [
 			{
 				"@type": "ContactPoint",

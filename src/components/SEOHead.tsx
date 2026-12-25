@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
-import { SITE_ORIGIN } from "../lib/site";
+import { OFFICE_ADDRESS, SITE_ORIGIN } from "../lib/site";
 import JsonLd from "./JsonLd";
 
 interface SEOHeadProps {
@@ -310,13 +310,7 @@ export default function SEOHead({
 		description: "Integrated ERP solutions for enterprise success",
 		parentOrganization: { "@id": "https://algonetwork.id/#organization" },
 		foundingDate: "2024-12-04",
-		address: {
-			"@type": "PostalAddress",
-			streetAddress: "Jl. Letjen S. Parman No. 28",
-			addressLocality: "Grogol Petamburan, Jakarta Barat",
-			postalCode: "11470",
-			addressCountry: "ID",
-		},
+		address: OFFICE_ADDRESS,
 		contactPoint: [
 			{
 				"@type": "ContactPoint",
@@ -456,13 +450,7 @@ export const organizationJsonLd = JSON.stringify({
 	logo: "https://omniflow.id/logo-blue.svg",
 	description: "Integrated ERP solutions for enterprise success",
 	foundingDate: "2024-12-04",
-	address: {
-		"@type": "PostalAddress",
-		streetAddress: "Jl. Sudirman No. 123",
-		addressLocality: "Jakarta Pusat",
-		postalCode: "10220",
-		addressCountry: "ID",
-	},
+	address: OFFICE_ADDRESS,
 	contactPoint: {
 		"@type": "ContactPoint",
 		telephone: "+62-821-2560-9413",
