@@ -27,6 +27,7 @@ import {
 	ToolPage,
 	ToolResult,
 	ToolSection,
+	ToolWhatsApp,
 	ToolWorkspace,
 } from "./ToolLayout";
 
@@ -199,6 +200,7 @@ export default function KalkulatorGajiBersihPage() {
 
 			<ToolPage
 				path={ROUTE}
+				whatsapp={null}
 				title="Kalkulator Gaji Bersih"
 				basis="PP 58/2023, PMK 168/2023, PP 45/2015, Perpres 59/2024"
 				intro="Isi gaji pokok dan tunjangan tetap. Hasilnya gaji bersih setelah BPJS dan PPh 21, plus beban iuran yang ditanggung perusahaan."
@@ -505,6 +507,12 @@ export default function KalkulatorGajiBersihPage() {
 						)}
 					</ToolResult>
 				</ToolWorkspace>
+				<div data-track-location="gaji_bersih" className="mt-4">
+					<ToolWhatsApp
+						label="Tanya Otomasi Payroll & BPJS via WhatsApp"
+						message="Halo Omniflow, saya baru mencoba Kalkulator Gaji Bersih & BPJS dan ingin tanya demo payroll."
+					/>
+				</div>
 
 				<ToolSection
 					id="gaji-bersih-lanjut"

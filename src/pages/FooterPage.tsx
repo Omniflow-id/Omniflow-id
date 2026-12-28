@@ -13,6 +13,7 @@ import { Link } from "../components/Link";
 import SEOHead from "../components/SEOHead";
 import { moduleCategories } from "../lib/modules";
 import { getCurrentLocaleFromPath, getLangPrefix } from "../lib/website";
+import { whatsappUrl } from "../lib/contactNumber";
 
 type Page = "about" | "careers" | "support" | "privacy" | "terms" | "cookies";
 type Section = { heading: string; text: string };
@@ -118,7 +119,7 @@ export default function FooterPage() {
 		{
 			key: "whatsapp",
 			icon: MessageCircle,
-			href: `https://wa.me/6282125609413?text=${encodeURIComponent(t("footerPages.whatsappMessage", { page: title }))}`,
+			href: whatsappUrl(t("footerPages.whatsappMessage", { page: title })),
 			label: "WhatsApp · +62 821 2560 9413",
 		},
 		{ key: "email", icon: Mail, href: `mailto:${email}`, label: email },

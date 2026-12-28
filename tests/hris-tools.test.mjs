@@ -144,6 +144,15 @@ test("TOOLS-006: Modul tools bebas fetch/XMLHttpRequest", () => {
 		"src/pages/tools/KalkulatorLembur.tsx",
 		"src/lib/tools/cuti.ts",
 		"src/pages/tools/KalkulatorCuti.tsx",
+		"src/lib/tools/letter-common.ts",
+		"src/lib/tools/warning-letter.ts",
+		"src/lib/tools/termination-letter.ts",
+		"src/lib/tools/quotation.ts",
+		"src/pages/tools/LetterShared.tsx",
+		"src/pages/tools/ToolLayout.tsx",
+		"src/pages/tools/SuratPeringatan.tsx",
+		"src/pages/tools/SuratPhk.tsx",
+		"src/pages/tools/SuratPenawaranHarga.tsx",
 	];
 	for (const rel of files) {
 		const content = fs.readFileSync(path.join(ROOT, rel), "utf8");

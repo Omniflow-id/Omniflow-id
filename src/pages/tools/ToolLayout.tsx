@@ -1,4 +1,10 @@
-import { ArrowDown, Minus, Plus, ShieldCheck } from "lucide-react";
+import {
+	ArrowDown,
+	MessageCircle,
+	Minus,
+	Plus,
+	ShieldCheck,
+} from "lucide-react";
 import {
 	type InputHTMLAttributes,
 	type ReactNode,
@@ -7,6 +13,7 @@ import {
 	useState,
 } from "react";
 import { Link } from "../../components/Link";
+import { whatsappUrl } from "../../lib/contactNumber";
 import { formatIdrInput } from "../../lib/tools/thr";
 
 const TOOL_LINKS = [
@@ -24,6 +31,9 @@ const TOOL_LINKS = [
 		to: "/id/tools/surat-perpanjangan-kontrak",
 		label: "Surat Perpanjangan Kontrak",
 	},
+	{ to: "/id/tools/surat-peringatan", label: "Surat Peringatan (SP)" },
+	{ to: "/id/tools/surat-phk", label: "Surat PHK" },
+	{ to: "/id/tools/surat-penawaran-harga", label: "Surat Penawaran Harga" },
 	{ to: "/id/tools/umk", label: "UMK & UMP 2027" },
 	{ to: "/id/tools/tes-disc-online", label: "Tes DISC Gratis" },
 ];
@@ -45,6 +55,29 @@ const DEFAULT_PROMO: ToolPromo = {
 	text: "Omniflow HRIS menyimpan data karyawan, absensi, dan komponen gaji untuk payroll bulanan.",
 };
 
+/** Isi pesan tidak boleh memuat data yang diketik pengunjung. */
+export function ToolWhatsApp({
+	label,
+	message,
+	className = "tool-btn",
+}: {
+	label: string;
+	message: string;
+	className?: string;
+}) {
+	return (
+		<a
+			href={whatsappUrl(message)}
+			target="_blank"
+			rel="noopener noreferrer"
+			className={`${className} print:hidden`}
+		>
+			<MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+			{label}
+		</a>
+	);
+}
+
 /** Kerangka semua halaman /id/tools: judul, isi, tools lain, lalu tautan modul. */
 export function ToolPage({
 	path,
@@ -53,6 +86,7 @@ export function ToolPage({
 	basis,
 	parent,
 	promo = DEFAULT_PROMO,
+	whatsapp,
 	printable = false,
 	children,
 	...rest
@@ -64,6 +98,8 @@ export function ToolPage({
 	basis?: string;
 	parent?: { to: string; label: string };
 	promo?: ToolPromo;
+	/** null bila halaman sudah menaruh tombol WhatsApp sendiri. */
+	whatsapp?: { label: string; message: string } | null;
 	/** Halaman surat dan slip: hanya dokumen yang ikut tercetak. */
 	printable?: boolean;
 	children: ReactNode;
@@ -97,7 +133,18 @@ export function ToolPage({
 
 				{children}
 
-				<ToolFooter current={[path, parent?.to]} promo={promo} />
+				<ToolFooter
+					current={[path, parent?.to]}
+					promo={promo}
+					whatsapp={
+						whatsapp === undefined
+							? {
+									label: "Tanya via WhatsApp",
+									message: `Halo Omniflow, saya baru membuka omniflow.id${path} dan ingin bertanya.`,
+								}
+							: whatsapp
+					}
+				/>
 			</div>
 		</div>
 	);
@@ -106,9 +153,11 @@ export function ToolPage({
 function ToolFooter({
 	current,
 	promo,
+	whatsapp,
 }: {
 	current: (string | undefined)[];
 	promo: ToolPromo;
+	whatsapp: { label: string; message: string } | null;
 }) {
 	return (
 		<div className="print:hidden">
@@ -126,12 +175,20 @@ function ToolFooter({
 					)}
 				</ul>
 			</section>
-			<ToolPromoStrip promo={promo} />
+			<ToolPromoStrip promo={promo}>
+				{whatsapp && <ToolWhatsApp {...whatsapp} />}
+			</ToolPromoStrip>
 		</div>
 	);
 }
 
-export function ToolPromoStrip({ promo }: { promo: ToolPromo }) {
+export function ToolPromoStrip({
+	promo,
+	children,
+}: {
+	promo: ToolPromo;
+	children?: ReactNode;
+}) {
 	const primary = promo.primary ?? HRIS_LINK;
 	return (
 		<aside className="tool-promo">
@@ -145,6 +202,7 @@ export function ToolPromoStrip({ promo }: { promo: ToolPromo }) {
 						{link.label}
 					</Link>
 				))}
+				{children}
 				<Link to={primary.to} className="tool-btn-primary">
 					{primary.label}
 				</Link>

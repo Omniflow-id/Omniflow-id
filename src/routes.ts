@@ -93,6 +93,13 @@ export default [
 			"/id/tools/kalkulator-kompensasi-pkwt",
 			"pages/tools/KalkulatorKompensasiPkwt.tsx"
 		),
+		route("/id/tools/surat-peringatan", "pages/tools/SuratPeringatan.tsx"),
+		route("/id/tools/surat-phk", "pages/tools/SuratPhk.tsx"),
+		route(
+			"/id/tools/surat-penawaran-harga",
+			"pages/tools/SuratPenawaranHarga.tsx"
+		),
+		route("/id/perbandingan/:slug", "pages/PriceComparison.tsx"),
 		route("/id/tools/tes-disc-online", "pages/tools/TesDiscOnline.tsx"),
 		route("/id/tools/umk", "pages/tools/UmkList.tsx"),
 		route("/id/tools/umk/:slug", "pages/tools/UmkRegion.tsx"),

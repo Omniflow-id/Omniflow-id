@@ -1,6 +1,7 @@
 import { Printer } from "lucide-react";
 import { type InputHTMLAttributes, useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
 	buildResignationLetter,
@@ -157,9 +158,9 @@ export default function SuratPengunduranDiriPage() {
 	return (
 		<>
 			<SEOHead
-				title="Surat Pengunduran Diri & Surat Resign | Generator Gratis"
-				description="Buat surat pengunduran diri kerja atau surat resign dengan contoh dan pratinjau langsung. Periksa jarak pemberitahuan, lalu cetak atau simpan PDF tanpa daftar."
-				keywords="surat pengunduran diri, contoh surat pengunduran diri, surat resign, contoh surat resign, surat pengunduran diri kerja, surat resign kerja"
+				title="Contoh Surat Resign dan Pengunduran Diri Kerja, PDF"
+				description="Contoh surat resign yang bisa langsung diisi. Tulis nama, jabatan, dan hari kerja terakhir, lalu cetak atau simpan surat pengunduran diri sebagai PDF."
+				keywords="contoh surat resign, surat resign, surat pengunduran diri, contoh surat pengunduran diri, surat pengunduran diri kerja, surat resign kerja"
 				type="website"
 			/>
 			<JsonLd
@@ -183,7 +184,7 @@ export default function SuratPengunduranDiriPage() {
 
 			<ToolPage
 				path="/id/tools/surat-pengunduran-diri"
-				title="Contoh Surat Pengunduran Diri Kerja (Surat Resign)"
+				title="Contoh Surat Resign (Surat Pengunduran Diri Kerja)"
 				printable
 				intro="Isi data Anda, periksa pratinjaunya, lalu cetak atau simpan sebagai PDF."
 			>
@@ -465,7 +466,15 @@ export default function SuratPengunduranDiriPage() {
 										Surat resign dibuat oleh karyawan untuk menyampaikan
 										pengunduran diri. Surat keterangan kerja diterbitkan oleh
 										perusahaan untuk menerangkan riwayat atau status kerja
-										karyawan. Keduanya memiliki fungsi yang berbeda.
+										karyawan. Keduanya memiliki fungsi yang berbeda. Setelah
+										berhenti, minta{" "}
+										<Link
+											to="/id/tools/surat-keterangan-kerja"
+											className="tool-link"
+										>
+											paklaring
+										</Link>{" "}
+										ke HR.
 									</>
 								),
 							},

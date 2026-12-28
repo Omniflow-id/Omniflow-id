@@ -22,9 +22,13 @@ export default function LanguageSwitcher() {
 
 	const page = pathname.replace(/^\/(en|id|zh)(?=\/|$)/, "").replace(/\/$/, "");
 	const article = page.match(/^\/blog\/([^/]+)/)?.[1];
-	// Tools exist in Indonesian only. An article has its own slug per language.
+	// Tools and price comparisons exist in Indonesian only. An article has its own slug per language.
 	const sharedPage =
-		notFound || page.startsWith("/tools") ? "" : article ? "/blog" : page;
+		notFound || /^\/(?:tools|perbandingan)(?:\/|$)/.test(page)
+			? ""
+			: article
+				? "/blog"
+				: page;
 
 	useEffect(() => {
 		if (!open) return;

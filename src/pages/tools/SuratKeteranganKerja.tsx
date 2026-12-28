@@ -1,6 +1,7 @@
 import { Printer } from "lucide-react";
 import { useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
 	buildEmploymentLetter,
@@ -9,6 +10,7 @@ import {
 } from "../../lib/tools/employment-letter";
 import {
 	LetterErrors,
+	ToolDisclosure,
 	ToolForm,
 	ToolPage,
 	ToolPeek,
@@ -16,6 +18,21 @@ import {
 } from "./ToolLayout";
 
 const TODAY = "2026-12-20";
+
+const PAKLARING_EXAMPLE = buildEmploymentLetter({
+	namaPerusahaan: "PT Contoh Maju Bersama",
+	alamatPerusahaan: "Jl. Contoh Raya No. 10",
+	kotaPerusahaan: "Jakarta Barat",
+	namaPenandatangan: "Rina Kartika",
+	jabatanPenandatangan: "Manager HRD",
+	namaKaryawan: "Budi Santoso",
+	jabatanKaryawan: "Staf Operasional",
+	tanggalMulaiKerja: "2024-02-01",
+	status: "sudah-berhenti",
+	tanggalBerhenti: "2026-11-30",
+	tempatSurat: "Jakarta",
+	tanggalSurat: TODAY,
+}).letter;
 
 function IdentityList({ rows }: { rows: LetterIdentityRow[] }) {
 	return (
@@ -118,9 +135,9 @@ export default function SuratKeteranganKerjaPage() {
 	return (
 		<>
 			<SEOHead
-				title="Surat Keterangan Kerja Online Gratis | Buat & Cetak PDF"
-				description="Buat surat keterangan kerja untuk karyawan aktif atau paklaring untuk karyawan yang sudah berhenti. Cetak atau simpan sebagai PDF tanpa login."
-				keywords="surat keterangan kerja, contoh surat keterangan kerja, paklaring"
+				title="Contoh Surat Paklaring dan Surat Keterangan Kerja"
+				description="Template surat keterangan kerja untuk karyawan aktif dan contoh surat paklaring untuk yang sudah berhenti. Isi datanya, lalu cetak atau simpan PDF."
+				keywords="contoh surat paklaring, paklaring, surat keterangan kerja, template surat keterangan kerja, contoh surat keterangan kerja"
 				type="website"
 			/>
 			<JsonLd
@@ -144,7 +161,7 @@ export default function SuratKeteranganKerjaPage() {
 
 			<ToolPage
 				path="/id/tools/surat-keterangan-kerja"
-				title="Surat Keterangan Kerja Online"
+				title="Surat Keterangan Kerja dan Paklaring"
 				printable
 				intro="Isi datanya, periksa pratinjau, lalu cetak atau simpan sebagai PDF. Untuk paklaring, ubah status karyawan menjadi sudah berhenti."
 				promo={{
@@ -462,6 +479,34 @@ export default function SuratKeteranganKerjaPage() {
 						)}
 					</div>
 				</ToolWorkspace>
+				<div className="tool-section tool-disclosures print:hidden">
+					<ToolDisclosure title="Contoh surat paklaring">
+						<p>
+							Paklaring menerangkan bahwa seseorang pernah bekerja di perusahaan
+							dan sudah berhenti. Contoh isi dengan data fiktif:
+						</p>
+						{PAKLARING_EXAMPLE && (
+							<blockquote className="border-l-2 border-slate-300 pl-4 whitespace-pre-line [overflow-wrap:anywhere]">
+								{PAKLARING_EXAMPLE.isi.slice(0, 2).join("\n\n")}
+							</blockquote>
+						)}
+						<p>
+							Untuk membuatnya, pilih status sudah berhenti di formulir, lalu isi
+							tanggal berhentinya.
+						</p>
+					</ToolDisclosure>
+					<ToolDisclosure title="Beda paklaring dan surat keterangan kerja">
+						<p>
+							Surat keterangan kerja dipakai saat karyawan masih bekerja,
+							misalnya untuk pengajuan kredit. Paklaring terbit setelah hubungan
+							kerja berakhir. Karyawan yang baru akan berhenti menulis{" "}
+							<Link to="/id/tools/surat-pengunduran-diri" className="tool-link">
+								surat resign
+							</Link>{" "}
+							lebih dulu.
+						</p>
+					</ToolDisclosure>
+				</div>
 			</ToolPage>
 		</>
 	);

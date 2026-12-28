@@ -1,5 +1,5 @@
 import { AlertTriangle, Printer } from "lucide-react";
-import { type InputHTMLAttributes, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
@@ -11,6 +11,7 @@ import {
 	type JenisSuratKontrak,
 } from "../../lib/tools/contract-extension-letter";
 import { formatTanggalIndonesia } from "../../lib/tools/employment-letter";
+import { DateField, LetterDocument, TextField } from "./LetterShared";
 import {
 	LetterErrors,
 	ToolDisclosure,
@@ -80,125 +81,6 @@ const JENIS_LABEL: Record<JenisSuratKontrak, string> = {
 	"tidak-diperpanjang": "Kontrak tidak diperpanjang",
 	lamaran: "Permohonan dari karyawan",
 };
-
-interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
-	id: string;
-	label: string;
-	optional?: boolean;
-}
-
-function TextField({ id, label, optional, ...props }: TextFieldProps) {
-	return (
-		<div>
-			<label htmlFor={id} className="tool-label">
-				{label}
-				{optional ? " (opsional)" : ""}
-			</label>
-			<input id={id} type="text" className="tool-input" {...props} />
-		</div>
-	);
-}
-
-function LetterDocument({
-	letter,
-	testId,
-	compact = false,
-}: {
-	letter: ContractExtensionLetter;
-	testId: string;
-	compact?: boolean;
-}) {
-	return (
-		<article
-			data-testid={testId}
-			className={`tool-sheet ${compact ? "tool-sheet-sm" : ""}`}
-		>
-			{letter.kopSurat && (
-				<header className="mb-6 border-b-2 border-slate-900 pb-4">
-					<p className="break-words text-lg font-bold uppercase tracking-wide [overflow-wrap:anywhere]">
-						{letter.perusahaan}
-					</p>
-					{letter.alamatPerusahaan && (
-						<p className="mt-1 break-words text-sm text-slate-600 [overflow-wrap:anywhere]">
-							{letter.alamatPerusahaan}
-						</p>
-					)}
-				</header>
-			)}
-
-			<p className="text-sm text-slate-700 sm:text-right">
-				{letter.tempatTanggalSurat}
-			</p>
-			<div className="mt-6 text-sm leading-6 print:leading-7 text-slate-800">
-				{letter.nomorSurat && <p>Nomor: {letter.nomorSurat}</p>}
-				<p className="font-semibold">Perihal: {letter.perihal}</p>
-			</div>
-
-			<div className="mt-5 break-words text-sm leading-6 print:leading-7 text-slate-800 [overflow-wrap:anywhere]">
-				<p>Kepada Yth.</p>
-				{letter.penerimaBaris.map((baris, index) => (
-					<p key={baris} className={index === 0 ? "font-semibold" : undefined}>
-						{baris}
-					</p>
-				))}
-			</div>
-
-			{letter.salamPembuka && (
-				<p className="mt-5 text-sm leading-6 print:leading-7 text-slate-800">
-					{letter.salamPembuka}
-				</p>
-			)}
-
-			{letter.isi.map((paragraph, index) => (
-				<p
-					key={paragraph}
-					className={`text-sm leading-6 print:leading-7 text-slate-800 [overflow-wrap:anywhere] ${index === 0 ? "mt-5" : "mt-3"}`}
-				>
-					{paragraph}
-				</p>
-			))}
-
-			<div className="mt-10 w-full break-words text-sm text-slate-800 sm:ml-auto sm:w-64 [overflow-wrap:anywhere]">
-				<p>{letter.salamPenutup}</p>
-				{letter.organisasiPenutup && <p>{letter.organisasiPenutup}</p>}
-				<div className="mt-16 border-t border-slate-300 pt-1">
-					<p className="font-semibold">{letter.penandatangan.nama}</p>
-					<p>{letter.penandatangan.jabatan}</p>
-				</div>
-			</div>
-		</article>
-	);
-}
-
-function DateField({
-	id,
-	label,
-	value,
-	optional,
-	onChange,
-}: {
-	id: string;
-	label: string;
-	value: string;
-	optional?: boolean;
-	onChange: (value: string) => void;
-}) {
-	return (
-		<div>
-			<label htmlFor={id} className="tool-label">
-				{label}
-				{optional ? " (opsional)" : ""}
-			</label>
-			<input
-				id={id}
-				type="date"
-				value={value}
-				onChange={(event) => onChange(event.target.value)}
-				className="tool-input"
-			/>
-		</div>
-	);
-}
 
 export default function SuratPerpanjanganKontrakPage() {
 	const [form, setForm] = useState<ContractExtensionInput>({

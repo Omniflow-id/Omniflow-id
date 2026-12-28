@@ -11,7 +11,9 @@ import type React from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
+import { track } from "../lib/pageEvents";
 import { getCurrentLocaleFromPath } from "../lib/website";
+import { whatsappUrl } from "../lib/contactNumber";
 import SEOHead from "../components/SEOHead";
 
 export default function ConsultationPage() {
@@ -26,7 +28,6 @@ export default function ConsultationPage() {
 		module: "",
 		message: "",
 	});
-	const WA_NUMBER = "6282125609413";
 
 	const generateWhatsAppLink = () => {
 		const lines = [
@@ -39,7 +40,7 @@ export default function ConsultationPage() {
 			formData.module ? `*${t("consultation.form.module")}:* ${formData.module}` : "",
 			formData.message ? `*${t("consultation.form.message")}:* ${formData.message}` : "",
 		].filter(Boolean).join("\n");
-		return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`;
+		return whatsappUrl(lines);
 	};
 
 	const handleInputChange = (
@@ -56,6 +57,7 @@ export default function ConsultationPage() {
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
+		track("form_submit", { form_name: "consultation" });
 		window.open(generateWhatsAppLink(), "_blank");
 	};
 
