@@ -6,8 +6,8 @@ type TagWindow = Window & {
 };
 
 const WHATSAPP = /^(?:wa\.me|api\.whatsapp\.com)$/;
-const COMMERCIAL =
-	/^\/(?:en|id|zh)\/(?:contact|consultation|modules\/[^/]+)\/?$/;
+const CONTACT = /^\/(?:en|id|zh)\/(?:contact|consultation)\/?$/;
+const MODULE = /^\/(?:en|id|zh)\/modules\/[^/]+\/?$/;
 
 export function track(event: string, params: Params) {
 	const page = window as TagWindow;
@@ -48,7 +48,11 @@ export function clickEvent(link: HTMLAnchorElement): [string, Params] | null {
 	}
 	const own = link.hostname === window.location.hostname;
 	const inMenu = Boolean(link.closest("nav, footer"));
-	if (own && !inMenu && COMMERCIAL.test(link.pathname)) {
+	if (
+		own &&
+		!link.hreflang &&
+		(CONTACT.test(link.pathname) || (!inMenu && MODULE.test(link.pathname)))
+	) {
 		return ["cta_click", { cta_location, destination: link.pathname }];
 	}
 	return null;
