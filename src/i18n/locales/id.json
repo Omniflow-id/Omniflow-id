@@ -327,7 +327,7 @@
   },
   "modules": {
     "title": "Modul untuk tiap tim",
-    "subtitle": "Pilih kategori untuk melihat modulnya. Buka halaman modul untuk meninjau fitur dan cara kerjanya.",
+    "subtitle": "Tim HR bisa mengelola absensi dan penggajian di HRIS. Tim gudang bisa memeriksa stok masuk dan keluar di Manajemen Stok.",
     "badge": "26 Modul Terintegrasi",
     "hris": {
       "name": "HRIS",
