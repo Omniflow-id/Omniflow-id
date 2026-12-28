@@ -613,7 +613,11 @@
     }
   },
   "hris": {
-    "title": "Kelola data karyawan dan proses HR",
+    "seo": {
+      "title": "Aplikasi HRIS untuk Data Karyawan dan Absensi",
+      "description": "Aplikasi HRIS Omniflow menyimpan data karyawan, mencatat absensi dan lembur, mengatur cuti, serta memantau rekrutmen dan KPI tim Anda."
+    },
+    "title": "Aplikasi HRIS untuk Data Karyawan dan Absensi",
     "subtitle": "Atur rekrutmen, simpan dokumen karyawan, dan pantau cuti serta kehadiran di Omniflow HRIS.",
     "badge": "Untuk tim HR dan payroll",
     "hero": {
@@ -754,6 +758,39 @@
       "stats": {
         "users": "Pengguna Aktif"
       }
+    },
+    "faq": {
+      "title": "Pertanyaan tentang aplikasi HRIS",
+      "items": [
+        {
+          "q": "Data apa saja yang dikelola di aplikasi HRIS Omniflow?",
+          "a": "Profil dan dokumen karyawan, pelamar dan jadwal wawancara, cuti, kehadiran, shift, lembur, serta KPI dan hasil evaluasi kinerja."
+        },
+        {
+          "q": "Apakah karyawan bisa mengajukan cuti sendiri?",
+          "a": "Bisa. Karyawan mengajukan cuti dan memeriksa sisa haknya dari akun masing-masing, lalu atasan menyetujui atau menolak.",
+          "link": {
+            "to": "/id/tools/kalkulator-cuti",
+            "label": "Hitung hak cuti"
+          }
+        },
+        {
+          "q": "Bagaimana menghitung lembur dan gaji bersih karyawan?",
+          "a": "HRIS mencatat jam kerja dan lembur. Untuk memeriksa angkanya, pakai kalkulator gratis kami yang mencantumkan dasar hukumnya.",
+          "link": {
+            "to": "/id/tools/kalkulator-lembur",
+            "label": "Buka Kalkulator Lembur"
+          }
+        },
+        {
+          "q": "Apa yang perlu dicek sebelum memilih aplikasi HRIS?",
+          "a": "Cocokkan fitur dengan aturan cuti, shift, dan penggajian perusahaan, lalu uji dengan contoh data karyawan sebelum memindahkan seluruh data.",
+          "link": {
+            "to": "/id/blog/memilih-aplikasi-hris-indonesia",
+            "label": "Panduan memilih aplikasi HRIS"
+          }
+        }
+      ]
     }
   },
   "commerce": {
@@ -840,7 +877,7 @@
   },
   "xrm": {
     "seo": {
-      "title": "Software CRM",
+      "title": "Software CRM: Aplikasi CRM untuk Tim B2B",
       "description": "Software CRM Omniflow untuk mengelola pengguna, hak akses, dan aktivitas tim. Lihat fitur aplikasi CRM ini melalui demo bersama tim kami."
     },
     "hero": {
@@ -914,12 +951,41 @@
       "subtitle": "Lihat cara Omniflow CRM mengelola pengguna, hak akses, dan aktivitas tim melalui demo bersama tim kami.",
       "getStarted": "Diskusikan kebutuhan CRM",
       "scheduleDemo": "Jadwalkan demo"
+    },
+    "faq": {
+      "title": "Pertanyaan tentang aplikasi CRM",
+      "items": [
+        {
+          "q": "Apakah aplikasi CRM Omniflow bisa dibuka di HP?",
+          "a": "Bisa. Selain lewat web, Omniflow CRM tersedia sebagai aplikasi mobile untuk iOS dan Android."
+        },
+        {
+          "q": "Bisakah akses tiap anggota tim dibedakan?",
+          "a": "Bisa. Hak akses diatur menurut peran, dan izin untuk pengguna tertentu bisa disesuaikan lagi."
+        },
+        {
+          "q": "Bagaimana cara melihat siapa yang mengubah data?",
+          "a": "Setiap perubahan data tersimpan di catatan aktivitas, dengan data sensitif disamarkan."
+        },
+        {
+          "q": "Apa beda software CRM dan aplikasi CRM?",
+          "a": "Keduanya merujuk ke hal yang sama: sistem untuk menyimpan data pelanggan dan mencatat hubungan tim Anda dengan mereka.",
+          "link": {
+            "to": "/id/blog/crm-adalah",
+            "label": "Pelajari CRM lebih lengkap"
+          }
+        }
+      ]
     }
   },
   "accounting": {
+    "seo": {
+      "title": "Aplikasi Akuntansi untuk Perusahaan",
+      "description": "Aplikasi akuntansi Omniflow mencatat jurnal, hutang, piutang, dan invoice, lalu menyusun neraca, laba rugi, dan arus kas di satu tempat."
+    },
     "hero": {
       "badge": "Sistem Akuntansi",
-      "title": "Software Akuntansi Terpadu",
+      "title": "Aplikasi Akuntansi untuk Perusahaan",
       "subtitle": "Kelola buku besar, pencatatan transaksi, dan laporan keuangan dalam satu platform andal.",
       "stats": {
         "users": "Pengguna Aktif",
@@ -998,6 +1064,35 @@
       "stats": {
         "users": "Pengguna Aktif"
       }
+    },
+    "faq": {
+      "title": "Pertanyaan tentang aplikasi akuntansi",
+      "items": [
+        {
+          "q": "Laporan apa saja yang tersedia di aplikasi akuntansi Omniflow?",
+          "a": "Neraca, laporan laba rugi, arus kas, neraca saldo, dan laporan keuangan kustom.",
+          "link": {
+            "to": "/id/blog/laporan-laba-rugi",
+            "label": "Cara membaca laporan laba rugi"
+          }
+        },
+        {
+          "q": "Apakah hutang dan piutang dicatat terpisah?",
+          "a": "Ya. Akun hutang memuat vendor, purchase order, dan pembayaran. Akun piutang memuat pelanggan, penagihan, dan pelacakan pembayaran."
+        },
+        {
+          "q": "Apakah bisa mencatat transaksi dalam mata uang asing?",
+          "a": "Bisa. Buku besar mendukung jurnal multi-mata uang dan rekonsiliasi akun.",
+          "link": {
+            "to": "/id/blog/jurnal-umum",
+            "label": "Pelajari jurnal umum"
+          }
+        },
+        {
+          "q": "Berapa biaya aplikasi akuntansi Omniflow?",
+          "a": "Tim kami mengonfirmasi harga setelah modul dan ruang lingkup pekerjaannya dibahas."
+        }
+      ]
     }
   },
   "urls": {
@@ -1981,8 +2076,12 @@
     }
   },
   "inventory": {
-    "title": "Sistem Manajemen Inventaris Cerdas",
-    "subtitle": "Optimalkan level stok, kurangi stockout, dan tingkatkan operasi gudang dengan inventory management yang lebih cerdas.",
+    "seo": {
+      "title": "Aplikasi Inventory Barang dan Gudang",
+      "description": "Pantau stok di semua gudang, pindai barcode, dan proses pesanan di aplikasi inventory Omniflow. Lihat fitur gudang dan laporan stoknya."
+    },
+    "title": "Aplikasi Inventory Barang dan Gudang",
+    "subtitle": "Pantau stok di semua gudang, pindai barcode, dan proses pesanan dari satu aplikasi.",
     "badge": "Untuk tim gudang dan stok",
     "hero": {
       "scheduleDemo": "Jadwalkan Demo",
@@ -2126,6 +2225,35 @@
         "users": "Pengguna Aktif",
         "reduction": "Pengurangan Biaya"
       }
+    },
+    "faq": {
+      "title": "Pertanyaan tentang aplikasi inventory",
+      "items": [
+        {
+          "q": "Bisakah satu aplikasi inventory dipakai untuk beberapa gudang?",
+          "a": "Bisa. Stok dicatat per lokasi, jadi Anda bisa melihat jumlah barang di tiap gudang dan memantau perpindahannya."
+        },
+        {
+          "q": "Apakah stock opname bisa memakai barcode?",
+          "a": "Bisa. Barang dipindai dengan barcode, lalu hasil hitung dicocokkan dengan catatan stok.",
+          "link": {
+            "to": "/id/blog/stock-opname",
+            "label": "Panduan stock opname"
+          }
+        },
+        {
+          "q": "Apakah ada peringatan saat stok hampir habis?",
+          "a": "Ada. Dashboard menampilkan stok yang menipis bersama tren pergerakan barang."
+        },
+        {
+          "q": "Apa beda aplikasi inventory dan kartu stok?",
+          "a": "Kartu stok mencatat barang masuk dan keluar satu per satu. Aplikasi inventory menyimpan catatan yang sama dari banyak lokasi, lalu menghitung sisa stok dan laporannya.",
+          "link": {
+            "to": "/id/blog/kartu-stok-barang",
+            "label": "Contoh kartu stok barang"
+          }
+        }
+      ]
     }
   },
   "footerPages": {

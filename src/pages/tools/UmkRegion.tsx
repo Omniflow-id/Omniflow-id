@@ -170,6 +170,10 @@ export default function UmkRegionPage() {
 						className="tool-link"
 					>
 						Hitung gaji bersih dari angka ini
+					</Link>{" "}
+					atau{" "}
+					<Link to="/id/tools/kalkulator-lembur" className="tool-link">
+						hitung upah lembur per jam
 					</Link>
 				</p>
 				{siblings.length > 0 && (
