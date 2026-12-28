@@ -139,7 +139,7 @@ export default function StructuredData({
 		"@type": "SoftwareApplication",
 		name: "Omniflow ERP System",
 		description: langContent.description,
-		url: `${SITE_ORIGIN}/${i18n.language}`,
+		url: `${SITE_ORIGIN}${pathname}`,
 		applicationCategory: "BusinessApplication",
 		operatingSystem: "Web Browser",
 		inLanguage: i18n.language,
@@ -154,7 +154,6 @@ export default function StructuredData({
 			"@type": "Organization",
 			name: langContent.companyName,
 		},
-		dateModified: new Date().toISOString().split("T")[0],
 		screenshot:
 			"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
 		softwareVersion: "2.0",
@@ -201,26 +200,6 @@ export default function StructuredData({
 					},
 				},
 			],
-		},
-      review: [
-        {
-          "@type": "Review",
-          reviewRating: {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          author: {
-            "@type": "Person",
-            "name": "Sarah Johnson"
-          },
-          reviewBody: "Implementing Omniflow's HRIS has transformed our HR operations. The automation and efficiency gains are remarkable."
-        }
-      ],
-		aggregateRating: {
-			"@type": "AggregateRating",
-			ratingValue: "4.8",
-			reviewCount: "1250",
 		},
 		...data,
 	});

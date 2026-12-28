@@ -28,14 +28,38 @@ export default function UmkRegionPage() {
 	const umrName = isProvince
 		? page.label
 		: page.wilayah.replace(/^(Kota|Kabupaten) /, "");
-	const umrSearchName = page.slug === "dki-jakarta" ? "Jakarta" : umrName;
-	const title = isProvince
-		? `${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`
-		: `${page.jenis} ${page.label} 2027`;
+	const umrSearchName =
+		page.slug === "dki-jakarta"
+			? "Jakarta"
+			: page.slug === "kabupaten-bekasi"
+				? "Cikarang"
+				: umrName;
+	const titleCandidates = isProvince
+		? [`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`]
+		: page.aliases.length > 0
+			? [
+					`${page.jenis} & UMR ${page.label} 2027`,
+					`${page.jenis} ${page.label} 2027`,
+				]
+			: [
+					`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`,
+					`${page.jenis} & UMR ${page.label} 2027`,
+					`${page.jenis} ${page.label} 2027`,
+				];
+	const title =
+		titleCandidates.find((candidate) => candidate.length <= 48) ??
+		titleCandidates[titleCandidates.length - 1];
 	const increase = view.kenaikan
 		? `, naik ${view.kenaikan.rupiah} (${view.kenaikan.persen}) dari 2026`
 		: "";
-	const description = `${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrSearchName}. Cek SK dan sumbernya.`;
+	const descriptionCandidates = [
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrSearchName}). Cek SK, bandingkan kota sekitar, dan hitung lembur atau PPh 21.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrSearchName}). Cek SK dan hitung lembur atau PPh 21.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrSearchName}. Cek SK dan sumbernya.`,
+	];
+	const description =
+		descriptionCandidates.find((candidate) => candidate.length <= 155) ??
+		descriptionCandidates[descriptionCandidates.length - 1];
 
 	return (
 		<>

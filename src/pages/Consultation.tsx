@@ -13,7 +13,6 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { getCurrentLocaleFromPath } from "../lib/website";
 import SEOHead from "../components/SEOHead";
-import StructuredData from "../components/StructuredData";
 
 export default function ConsultationPage() {
 	const { t } = useTranslation();
@@ -90,21 +89,6 @@ export default function ConsultationPage() {
 				description={t("consultation.subtitle")}
 				keywords="ERP consultation, free ERP demo, business software Indonesia, HRIS demo, Omniflow consultation, jadwalkan demo ERP, konsultasi ERP gratis"
 				type="website"
-			/>
-			<StructuredData
-				type="Organization"
-				data={{
-					contactPoint: [
-						{
-							"@type": "ContactPoint",
-							telephone: "+62 821 2560 9413",
-							contactType: "sales",
-							email: "contact@omniflow.id",
-							availableLanguage: ["English", "Indonesian", "Chinese"],
-							hoursAvailable: "Mo-Fr 08:00-18:00",
-						},
-					],
-				}}
 			/>
 
 			<div className="min-h-screen bg-white">

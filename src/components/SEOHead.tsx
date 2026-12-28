@@ -299,35 +299,6 @@ export default function SEOHead({
 		},
 	};
 
-	const organization = {
-		"@context": "https://schema.org",
-		"@type": "Organization",
-		"@id": `${SITE_ORIGIN}/#organization`,
-		name: "Omniflow.id",
-		alternateName: "Omniflow",
-		url: `${SITE_ORIGIN}/`,
-		logo: `${SITE_ORIGIN}/logo-blue.svg`,
-		description: "Integrated ERP solutions for enterprise success",
-		parentOrganization: { "@id": "https://algonetwork.id/#organization" },
-		foundingDate: "2024-12-04",
-		address: OFFICE_ADDRESS,
-		contactPoint: [
-			{
-				"@type": "ContactPoint",
-				telephone: "+62 821 2560 9413",
-				contactType: "customer service",
-				email: "contact@omniflow.id",
-				availableLanguage:
-					language === "en"
-						? "English"
-						: language === "id"
-							? "Indonesian"
-							: "Chinese",
-			},
-		],
-		sameAs: SOCIAL_LINKS,
-	};
-
 	// React moves title, meta and link into <head>, both in the build and when
 	// the visitor changes page.
 	return (
@@ -355,7 +326,6 @@ export default function SEOHead({
 				</>
 			)}
 			<JsonLd name="multilingual" json={JSON.stringify(webPage)} />
-			<JsonLd name="organization" json={JSON.stringify(organization)} />
 		</>
 	);
 }
