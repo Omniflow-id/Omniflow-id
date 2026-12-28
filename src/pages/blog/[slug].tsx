@@ -33,7 +33,7 @@ import {
 import type { BlogPost } from "../../types/blog";
 import NotFoundPage from "../NotFound";
 import { articleThumbnail } from "./articleThumbnail";
-import { bannerSize } from "./bannerSize";
+import { blogCover } from "./blogCover";
 
 interface BlogPostData {
 	post: BlogPost | null;
@@ -208,8 +208,14 @@ export default function BlogDetailPage() {
 		.split(",")
 		.map((word) => word.trim())
 		.filter(Boolean);
-	const banner = post.banner_url?.trim();
-	const [bannerWidth, bannerHeight] = bannerSize(banner);
+	const {
+		src: banner,
+		width: bannerWidth,
+		height: bannerHeight,
+	} = blogCover(post);
+	const shareImage = banner?.startsWith("/")
+		? new URL(banner, SITE_ORIGIN).href
+		: banner;
 	const readingMinutes = Math.ceil(post.content.split(" ").length / 200);
 	const home = `${SITE_ORIGIN}${langPrefix}`;
 	const breadcrumbs = {
@@ -235,7 +241,7 @@ export default function BlogDetailPage() {
 				title={post.meta_title || post.title}
 				description={post.meta_description}
 				keywords={post.meta_keywords}
-				image={post.banner_url || undefined}
+				image={shareImage}
 				type="article"
 				publishedTime={published}
 				modifiedTime={modified}
@@ -248,7 +254,7 @@ export default function BlogDetailPage() {
 				data={{
 					headline: post.title,
 					description: post.meta_description,
-					image: post.banner_url,
+					image: shareImage,
 					publishedTime: published,
 					modifiedTime: modified,
 					keywords: post.meta_keywords,
@@ -355,7 +361,7 @@ export default function BlogDetailPage() {
 											type="button"
 											onClick={() => handleShare(id)}
 											className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-300 text-ink hover:bg-mist focus-visible:outline-blue-700"
-											aria-label={`${t("blog.shareArticle")} · ${label}`}
+											aria-label={`${t("blog.shareArticle")} Â· ${label}`}
 										>
 											<Icon className="size-5" aria-hidden="true" />
 										</button>
