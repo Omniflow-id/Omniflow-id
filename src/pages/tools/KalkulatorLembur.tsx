@@ -1,6 +1,7 @@
 import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import {
 	hitungLembur,
@@ -18,6 +19,7 @@ import {
 	ToolForm,
 	ToolPage,
 	ToolResult,
+	ToolSection,
 	ToolWorkspace,
 } from "./ToolLayout";
 
@@ -41,6 +43,30 @@ const TABEL_LIBUR: Record<SistemKerja, string[][]> = {
 		["Jam ke-10 sampai ke-12", "4 kali upah sejam"],
 	],
 };
+
+const RUMUS_LEMBUR = [
+	[
+		"Batas di hari kerja: 4 jam sehari, 18 jam seminggu",
+		"Pasal 26 ayat 1",
+		"Pasal 116 ayat 1",
+	],
+	["Upah sejam: 1/173 upah sebulan", "Pasal 32 ayat 2", "Pasal 116 ayat 3"],
+	[
+		"Hari kerja: jam pertama 1,5 kali, berikutnya 2 kali",
+		"Pasal 31 ayat 1",
+		"Pasal 116",
+	],
+	[
+		"Hari istirahat dan libur, 6 hari kerja: 2, 3, lalu 4 kali",
+		"Pasal 31 ayat 2",
+		"Pasal 125 ayat 3",
+	],
+	[
+		"Hari istirahat dan libur, 5 hari kerja: 2, 3, lalu 4 kali",
+		"Pasal 31 ayat 3",
+		"Pasal 125 ayat 4",
+	],
+];
 
 interface BarisForm {
 	id: number;
@@ -175,8 +201,8 @@ export default function KalkulatorLemburPage() {
 	return (
 		<>
 			<SEOHead
-				title="Kalkulator Lembur: Cara Hitung Lembur per Jam sesuai UU 27/2026"
-				description="Hitung upah lembur per jam di hari kerja, hari istirahat mingguan, dan libur resmi sesuai UU 27/2026, untuk 5 atau 6 hari kerja. Gratis di browser."
+				title="Kalkulator Lembur: Rumus 1/173 dan Cara Hitung per Jam"
+				description="Hitung upah lembur per jam di hari kerja, hari istirahat, dan libur resmi. Lengkap dengan rumus PP 35/2021 dan UU 27/2026 serta contoh hitungannya."
 				keywords="kalkulator lembur, perhitungan lembur, hitung lembur, cara hitung lembur per jam, rumus lembur, lembur hari libur"
 				type="website"
 			/>
@@ -201,8 +227,8 @@ export default function KalkulatorLemburPage() {
 
 			<ToolPage
 				path={ROUTE}
-				title="Kalkulator Lembur"
-				basis="UU 27/2026 Pasal 116 dan 125"
+				title="Kalkulator Lembur per Jam"
+				basis="UU 27/2026 Pasal 116 dan 125, PP 35/2021 Pasal 31 sampai 33"
 				intro="Isi upah sebulan, lalu jam lembur di hari kerja, hari istirahat, atau libur resmi. Upah lembur langsung terhitung."
 			>
 				<ToolWorkspace>
@@ -564,6 +590,41 @@ export default function KalkulatorLemburPage() {
 					</ToolResult>
 				</ToolWorkspace>
 
+				<ToolSection
+					id="rumus-lembur"
+					title="Rumus lembur PP 35/2021 dan UU 27/2026"
+					lead="Tarif lembur di kedua aturan sama. PP 35/2021 masih dipakai untuk hal yang belum diatur ulang, seperti upah harian."
+				>
+					<div className="tool-panel mt-4 overflow-hidden">
+						<table className="tool-table tool-table-fit">
+							<thead>
+								<tr>
+									<th scope="col">Ketentuan</th>
+									<th scope="col">PP 35/2021</th>
+									<th scope="col">UU 27/2026</th>
+								</tr>
+							</thead>
+							<tbody>
+								{RUMUS_LEMBUR.map(([ketentuan, pp, uu]) => (
+									<tr key={ketentuan}>
+										<td>{ketentuan}</td>
+										<td>{pp}</td>
+										<td>{uu}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					<h3 className="mt-6 font-semibold text-slate-900">
+						Contoh lembur di hari libur
+					</h3>
+					<p className="mt-2 max-w-[65ch]">
+						Upah sebulan Rp5.190.000, jadi upah sejam Rp5.190.000 ÷ 173 =
+						Rp30.000. Pada 5 hari kerja, lembur 8 jam di hari Minggu dibayar 8 ×
+						2 × Rp30.000 = Rp480.000. Jam ke-9 dibayar 3 × Rp30.000 = Rp90.000.
+					</p>
+				</ToolSection>
+
 				<div className="tool-section tool-disclosures">
 					<ToolDisclosure title="Tarif lembur di hari istirahat dan hari libur resmi">
 						<div className="grid gap-4 md:grid-cols-2">
@@ -650,6 +711,38 @@ export default function KalkulatorLemburPage() {
 						},
 					]}
 				/>
+
+				<ToolSection
+					id="lembur-lanjut"
+					title="Lanjut dari upah lembur"
+					lead="Periksa upah minimum daerah Anda, lalu hitung gaji setelah BPJS dan pajak."
+				>
+					<ul className="tool-cells tool-quads">
+						<li>
+							<Link
+								to="/id/tools/kalkulator-gaji-bersih"
+								className="tool-cell-link"
+							>
+								Kalkulator Gaji Bersih
+							</Link>
+						</li>
+						<li>
+							<Link to="/id/tools/umk" className="tool-cell-link">
+								UMK dan UMP 2027
+							</Link>
+						</li>
+						<li>
+							<Link to="/id/tools/kalkulator-pph-21" className="tool-cell-link">
+								Kalkulator PPh 21
+							</Link>
+						</li>
+						<li>
+							<Link to="/id/tools/slip-gaji-online" className="tool-cell-link">
+								Slip Gaji Online
+							</Link>
+						</li>
+					</ul>
+				</ToolSection>
 			</ToolPage>
 		</>
 	);

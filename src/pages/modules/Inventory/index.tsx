@@ -11,8 +11,8 @@ export default function InventoryPage() {
 	return (
 		<>
 			<SEOHead
-				title={t("inventory.title")}
-				description={t("inventory.subtitle")}
+				title={t("inventory.seo.title")}
+				description={t("inventory.seo.description")}
 				keywords="Inventory Management Software, Stock Management, Warehouse Management, SKU Tracking, Inventory Control, Indonesia Inventory Software, software inventory, manajemen inventori, sistem stock management, aplikasi inventory terbaik, warehouse management system"
 				type="website"
 			/>

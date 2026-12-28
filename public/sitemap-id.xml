@@ -156,7 +156,7 @@
 
   <url>
     <loc>https://omniflow.id/id/modules/hris</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/modules/hris"/>
@@ -167,7 +167,7 @@
 
   <url>
     <loc>https://omniflow.id/id/modules/accounting</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/modules/accounting"/>
@@ -200,7 +200,7 @@
 
   <url>
     <loc>https://omniflow.id/id/modules/inventory</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/modules/inventory"/>
@@ -233,7 +233,7 @@
 
   <url>
     <loc>https://omniflow.id/id/modules/xrm</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://omniflow.id/en/modules/xrm"/>
@@ -491,7 +491,7 @@
 
   <url>
     <loc>https://omniflow.id/id/tools/kalkulator-lembur</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -519,7 +519,7 @@
 
   <url>
     <loc>https://omniflow.id/id/tools/kalkulator-kompensasi-pkwt</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

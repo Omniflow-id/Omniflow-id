@@ -605,6 +605,10 @@
     "loadingDescription": "Loading the latest articles…"
   },
   "hris": {
+    "seo": {
+      "title": "Employee records and HR operations",
+      "description": "Use Omniflow HRIS to manage hiring, store employee documents and track leave and attendance."
+    },
     "title": "Employee records and HR operations",
     "subtitle": "Use Omniflow HRIS to manage hiring, store employee documents and track leave and attendance.",
     "badge": "For HR and payroll teams",
@@ -909,6 +913,10 @@
     }
   },
   "accounting": {
+    "seo": {
+      "title": "Unified Accounting Software",
+      "description": "Manage general ledger, transactions, and financial reports in one reliable platform."
+    },
     "hero": {
       "badge": "Accounting System",
       "title": "Unified Accounting Software",
@@ -1973,6 +1981,10 @@
     }
   },
   "inventory": {
+    "seo": {
+      "title": "Intelligent Inventory Management System",
+      "description": "Optimize inventory levels, reduce stockouts, and improve warehouse operations with smart inventory management."
+    },
     "title": "Intelligent Inventory Management System",
     "subtitle": "Optimize inventory levels, reduce stockouts, and improve warehouse operations with smart inventory management.",
     "badge": "For warehouse and stock teams",

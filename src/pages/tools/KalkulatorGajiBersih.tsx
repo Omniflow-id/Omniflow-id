@@ -509,7 +509,7 @@ export default function KalkulatorGajiBersihPage() {
 				<ToolSection
 					id="gaji-bersih-lanjut"
 					title="Lanjut dari angka ini"
-					lead="Pakai hasil di atas untuk pajak, slip, atau data upah minimum."
+					lead="Pakai hasil di atas untuk pajak, slip, upah minimum, atau tambahan lembur."
 				>
 					<ul className="tool-cells tool-quads">
 						<li>
@@ -528,8 +528,8 @@ export default function KalkulatorGajiBersihPage() {
 							</Link>
 						</li>
 						<li>
-							<Link to="/id/modules/hris" className="tool-cell-link">
-								Omniflow HRIS
+							<Link to="/id/tools/kalkulator-lembur" className="tool-cell-link">
+								Kalkulator Lembur
 							</Link>
 						</li>
 					</ul>

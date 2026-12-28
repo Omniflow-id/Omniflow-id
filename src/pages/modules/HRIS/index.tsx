@@ -16,8 +16,8 @@ export default function HRISPage() {
 	return (
 		<>
 			<SEOHead
-				title={t("hris.title")}
-				description={t("hris.subtitle")}
+				title={t("hris.seo.title")}
+				description={t("hris.seo.description")}
 				keywords="HRIS Software, Human Resources Management, Employee Management, HR Automation, Payroll System, Leave Management, Performance Management, Indonesia HRIS, sistem HR payroll, software HR Indonesia, aplikasi penggajian, sistem absensi karyawan, manajemen sumber daya manusia, software payroll perusahaan, HRIS terbaik, aplikasi HR mobile"
 				type="website"
 			/>

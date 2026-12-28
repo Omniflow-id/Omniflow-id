@@ -11,8 +11,8 @@ export default function AccountingPage() {
 	return (
 		<>
 			<SEOHead
-				title={t("accounting.hero.title")}
-				description={t("accounting.hero.subtitle")}
+				title={t("accounting.seo.title")}
+				description={t("accounting.seo.description")}
 				keywords="Accounting Software, General Ledger, Accounts Payable, Accounts Receivable, Financial Reporting, Chart of Accounts, Invoicing, Financial Management, sistem akuntansi online, software akuntansi Indonesia, aplikasi pembukuan perusahaan, software pembukuan online, sistem keuangan perusahaan, aplikasi akuntansi UMKM, software laporan keuangan, akuntansi cloud Indonesia"
 				type="website"
 			/>

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { Link } from "../../components/Link";
 import { getCurrentLocaleFromPath, trackCTAEvent } from "../../lib/website";
+import ModuleFaq from "./ModuleFaq";
 
 interface ModuleDetailsProps {
 	moduleKey: string;
@@ -148,6 +149,7 @@ export default function ModuleDetails({
 					</dl>
 				</div>
 			</section>
+			<ModuleFaq moduleKey={moduleKey} />
 			<ModuleContact moduleKey={moduleKey} />
 		</>
 	);

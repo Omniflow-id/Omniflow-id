@@ -649,6 +649,31 @@ export default function KalkulatorKompensasiPkwtPage() {
 							a: "Uang kompensasi diberikan kepada pekerja PKWT saat kontraknya berakhir, sesuai masa kerjanya (UU 27/2026 Pasal 88). Pesangon adalah hak pekerja PKWTT yang mengalami pemutusan hubungan kerja dan dihitung dengan aturan lain.",
 						},
 						{
+							q: "Bolehkah kompensasi PKWT ditunda karena menunggu keputusan direksi?",
+							a: "Uang kompensasi dibayar pada saat PKWT berakhir, yaitu ketika jangka waktunya selesai (PP 35/2021 Pasal 15 ayat 2 dan penjelasannya). Pasal itu tidak memberi masa tenggang untuk persetujuan internal perusahaan. Bila kontrak diperpanjang, kompensasi periode pertama tetap dibayar saat periode itu selesai (ayat 4).",
+						},
+						{
+							q: "Apa sanksi bila perusahaan tidak membayar kompensasi PKWT?",
+							a: "UU 27/2026 Pasal 89 mengatur peringatan tertulis, denda administratif, dan/atau penghentian sementara kegiatan usaha. PP 35/2021 Pasal 61 juga memuat teguran tertulis, pembatasan kegiatan usaha, penghentian sementara alat produksi, dan pembekuan kegiatan usaha, yang dikenakan bertahap.",
+						},
+						{
+							q: "Apa status dan hak pekerja tanpa kontrak tertulis saat di-PHK?",
+							a: (
+								<>
+									PKWT yang tidak dibuat tertulis demi hukum menjadi PKWTT (UU
+									27/2026 Pasal 85). Pesangon adalah hak pekerja PKWTT yang
+									di-PHK, dan{" "}
+									<Link
+										to="/id/tools/kalkulator-pesangon"
+										className="tool-link"
+									>
+										besarnya
+									</Link>{" "}
+									tergantung alasan PHK serta masa kerja.
+								</>
+							),
+						},
+						{
 							q: "Bolehkah PKWT memakai masa percobaan?",
 							a: (
 								<>
