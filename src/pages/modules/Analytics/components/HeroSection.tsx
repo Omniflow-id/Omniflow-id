@@ -7,7 +7,7 @@ export default function HeroSection() {
 		<ModuleHero
 			title={t("analytics.hero.title")}
 			subtitle={t("analytics.hero.subtitle")}
-			image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+			illustration="analytics"
 			demoId="hero-schedule-demo-analytics"
 		/>
 	);

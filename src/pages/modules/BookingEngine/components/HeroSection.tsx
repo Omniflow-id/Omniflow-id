@@ -7,7 +7,7 @@ export default function HeroSection() {
 		<ModuleHero
 			title={t("bookingEngine.title")}
 			subtitle={t("bookingEngine.subtitle")}
-			image="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&q=80&w=800"
+			illustration="booking-engine"
 		/>
 	);
 }

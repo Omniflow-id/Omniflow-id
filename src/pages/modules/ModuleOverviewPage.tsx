@@ -40,7 +40,11 @@ export default function ModuleOverviewPage({
 				}}
 			/>
 
-			<ModuleHero title={content.title} subtitle={content.subtitle} />
+			<ModuleHero
+				illustration={moduleId}
+				title={content.title}
+				subtitle={content.subtitle}
+			/>
 			<section
 				className="container-enterprise section-enterprise grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16"
 				id="features"

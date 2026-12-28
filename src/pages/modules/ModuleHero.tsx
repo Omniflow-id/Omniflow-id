@@ -3,30 +3,29 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { Link } from "../../components/Link";
+import type { ModuleId } from "../../lib/moduleCatalog";
 import { getCurrentLocaleFromPath } from "../../lib/website";
 
 interface ModuleHeroProps {
 	title: string;
 	subtitle: string;
-	image?: string;
-	illustration?: string;
+	illustration: ModuleId;
 	demoId?: string;
 }
 
 export default function ModuleHero({
 	title,
 	subtitle,
-	image,
 	illustration,
 	demoId,
 }: ModuleHeroProps) {
 	const { t } = useTranslation();
 	const { pathname } = useLocation();
-	const [failed, setFailed] = useState(false);
-	const showImage = Boolean(illustration || image) && !failed;
+	const [failed, setFailed] = useState<ModuleId | null>(null);
+	const showImage = failed !== illustration;
 
 	return (
-		<header className={illustration ? "catalog-top bg-white" : "catalog-top"}>
+		<header className="catalog-top bg-white">
 			<div
 				className={`container-enterprise grid items-center gap-8 ${showImage ? "lg:grid-cols-[1.1fr_1fr] lg:gap-16" : ""}`}
 			>
@@ -57,26 +56,14 @@ export default function ModuleHero({
 				</div>
 				{showImage && (
 					<img
-						width={illustration ? 1344 : 800}
-						height={illustration ? 896 : 500}
-						src={illustration ? `/modules/${illustration}-1344.avif` : image}
-						srcSet={
-							illustration
-								? `/modules/${illustration}-768.avif 768w, /modules/${illustration}-1344.avif 1344w`
-								: undefined
-						}
-						sizes={
-							illustration
-								? "(min-width: 1280px) 580px, (min-width: 1024px) 45vw, 95vw"
-								: undefined
-						}
+						width={1344}
+						height={896}
+						src={`/modules/${illustration}-1344.avif`}
+						srcSet={`/modules/${illustration}-768.avif 768w, /modules/${illustration}-1344.avif 1344w`}
+						sizes="(min-width: 1280px) 580px, (min-width: 1024px) 45vw, 95vw"
 						alt=""
-						onError={() => setFailed(true)}
-						className={
-							illustration
-								? "h-auto w-full"
-								: "aspect-[16/9] h-auto w-full rounded-xl bg-slate-200 object-cover lg:aspect-[8/5]"
-						}
+						onError={() => setFailed(illustration)}
+						className="h-auto w-full"
 					/>
 				)}
 			</div>
