@@ -19,7 +19,6 @@ export default function HomePage() {
 				type="website"
 			/>
 			<StructuredData type="WebSite" />
-			<StructuredData type="Organization" />
 			<StructuredData type="SoftwareApplication" />
 
 			<Hero />

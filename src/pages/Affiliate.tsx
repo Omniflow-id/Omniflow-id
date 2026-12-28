@@ -1,7 +1,6 @@
 import { Award, BadgePercent, Globe, Infinity as InfinityIcon, Shield, Star, TrendingUp, Users, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import SEOHead from "../components/SEOHead";
-import StructuredData from "../components/StructuredData";
 
 export default function AffiliatePage() {
   const { t } = useTranslation();
@@ -31,10 +30,6 @@ export default function AffiliatePage() {
         description={t("affiliate.subtitle")}
         keywords="affiliate, reseller ERP, whitelabel, program afiliasi, komisi ERP, reseller omniflow"
         type="website"
-      />
-      <StructuredData
-        type="Organization"
-        data={{ name: "Omniflow Affiliate Program", description: t("affiliate.subtitle") }}
       />
       <div className="min-h-screen bg-white">
         {/* ── Hero ── */}
