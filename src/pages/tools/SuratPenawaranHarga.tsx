@@ -1,10 +1,16 @@
-import { Plus, Trash2 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import {
+	ItemFields,
+	ItemTable,
+	type Baris,
+	angka,
+	parseItems,
+} from "./ItemShared";
+import { useMemo, useState } from "react";
 import JsonLd from "../../components/JsonLd";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import { buildQuotation, type QuotationInput } from "../../lib/tools/quotation";
-import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
+
 import {
 	DateField,
 	LetterDocument,
@@ -12,7 +18,6 @@ import {
 	TextField,
 } from "./LetterShared";
 import {
-	RupiahInput,
 	ToolDisclosure,
 	ToolForm,
 	ToolPage,
@@ -20,14 +25,6 @@ import {
 } from "./ToolLayout";
 
 const ROUTE = "/id/tools/surat-penawaran-harga";
-
-interface Baris {
-	id: string;
-	nama: string;
-	jumlah: string;
-	satuan: string;
-	harga: string;
-}
 
 type Form = Omit<QuotationInput, "barang" | "pajakPersen" | "berlakuHari"> & {
 	barang: Baris[];
@@ -79,21 +76,14 @@ const EMPTY: Form = {
 	jabatanPenandatangan: "",
 };
 
-const angka = (value: string) =>
-	value.trim() === "" ? Number.NaN : Number(value.replace(",", "."));
-
 export default function SuratPenawaranHargaPage() {
 	const [form, setForm] = useState<Form>(EXAMPLE);
-	const nextId = useRef(3);
+
 	const result = useMemo(
 		() =>
 			buildQuotation({
 				...form,
-				barang: form.barang.map((item) => ({
-					...item,
-					jumlah: angka(item.jumlah),
-					harga: item.harga === "" ? Number.NaN : parseIdrInput(item.harga),
-				})),
+				barang: parseItems(form.barang),
 				pajakPersen: form.pajak.trim() === "" ? null : angka(form.pajak),
 				berlakuHari: angka(form.berlakuHari),
 			}),
@@ -104,14 +94,6 @@ export default function SuratPenawaranHargaPage() {
 	function update<K extends keyof Form>(key: K, value: Form[K]) {
 		setForm((current) => ({ ...current, [key]: value }));
 	}
-	const updateItem = (id: string, change: Partial<Baris>) =>
-		update(
-			"barang",
-			form.barang.map((item) =>
-				item.id === id ? { ...item, ...change } : item
-			)
-		);
-
 	return (
 		<>
 			<SEOHead
@@ -156,89 +138,10 @@ export default function SuratPenawaranHargaPage() {
 			>
 				<ToolWorkspace>
 					<ToolForm printable onClear={() => setForm(EMPTY)}>
-						<section>
-							<h2>Barang atau jasa</h2>
-							<div className="mt-2 space-y-4">
-								{form.barang.map((item, index) => (
-									<fieldset
-										key={item.id}
-										className="grid grid-cols-2 gap-3 border-b border-slate-200 pb-4 sm:grid-cols-4"
-									>
-										<legend className="sr-only">Barang {index + 1}</legend>
-										<div className="col-span-full">
-											<TextField
-												id={`${item.id}-name`}
-												label={`Nama Barang ${index + 1}`}
-												value={item.nama}
-												onChange={(event) =>
-													updateItem(item.id, { nama: event.target.value })
-												}
-											/>
-										</div>
-										<TextField
-											id={`${item.id}-qty`}
-											label="Jumlah"
-											inputMode="decimal"
-											value={item.jumlah}
-											onChange={(event) =>
-												updateItem(item.id, { jumlah: event.target.value })
-											}
-										/>
-										<TextField
-											id={`${item.id}-unit`}
-											label="Satuan"
-											value={item.satuan}
-											onChange={(event) =>
-												updateItem(item.id, { satuan: event.target.value })
-											}
-										/>
-										<div className="col-span-2">
-											<label
-												htmlFor={`${item.id}-price`}
-												className="tool-label"
-											>
-												Harga Satuan (Rp)
-											</label>
-											<RupiahInput
-												id={`${item.id}-price`}
-												value={item.harga}
-												onChange={(harga) => updateItem(item.id, { harga })}
-											/>
-										</div>
-										{form.barang.length > 1 && (
-											<button
-												type="button"
-												className="tool-btn col-span-full justify-self-start"
-												onClick={() =>
-													update(
-														"barang",
-														form.barang.filter(({ id }) => id !== item.id)
-													)
-												}
-											>
-												<Trash2 className="size-4" aria-hidden="true" />
-												Hapus barang {index + 1}
-											</button>
-										)}
-									</fieldset>
-								))}
-								<button
-									type="button"
-									className="tool-btn"
-									onClick={() => {
-										const id = `b-${nextId.current}`;
-										nextId.current += 1;
-										update("barang", [
-											...form.barang,
-											{ id, nama: "", jumlah: "1", satuan: "", harga: "" },
-										]);
-									}}
-								>
-									<Plus className="size-4" aria-hidden="true" />
-									Tambah barang
-								</button>
-							</div>
-						</section>
+						<ItemFields
+							barang={form.barang}
+							onChange={(barang) => update("barang", barang)}
+						/>
 						<section>
 							<h2>Syarat</h2>
 							<div className="tool-fields">
@@ -366,79 +269,7 @@ export default function SuratPenawaranHargaPage() {
 					<LetterResult label="Surat penawaran harga" errors={result.errors}>
 						{letter && (
 							<LetterDocument letter={letter} testId="quotation-preview">
-								<table className="mt-4 w-full border-collapse text-left text-sm text-slate-800">
-									<thead>
-										<tr className="border-y border-slate-400 align-bottom">
-											<th scope="col" className="py-2 pr-2">
-												Barang atau jasa
-											</th>
-											<th scope="col" className="py-2 pr-2 text-right">
-												Harga
-											</th>
-											<th scope="col" className="py-2 text-right">
-												Total
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										{letter.baris.map((item) => (
-											<tr
-												key={item.id}
-												className="border-b border-slate-200 align-top"
-											>
-												<td className="py-2 pr-2 [overflow-wrap:anywhere]">
-													{item.nama}
-													<span className="block text-slate-600">
-														{item.jumlah.toLocaleString("id-ID")} {item.satuan}
-													</span>
-												</td>
-												<td className="py-2 pr-2 text-right tabular-nums">
-													{formatIdr(item.harga)}
-												</td>
-												<td className="py-2 text-right tabular-nums">
-													{formatIdr(item.total)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-									<tfoot>
-										{letter.pajakPersen !== null && (
-											<>
-												<tr>
-													<th
-														scope="row"
-														colSpan={2}
-														className="pt-2 font-normal"
-													>
-														Subtotal
-													</th>
-													<td className="pt-2 text-right tabular-nums">
-														{formatIdr(letter.subtotal)}
-													</td>
-												</tr>
-												<tr>
-													<th scope="row" colSpan={2} className="font-normal">
-														Pajak {letter.pajakPersen.toLocaleString("id-ID")}%
-													</th>
-													<td className="text-right tabular-nums">
-														{formatIdr(letter.pajak)}
-													</td>
-												</tr>
-											</>
-										)}
-										<tr className="font-bold">
-											<th scope="row" colSpan={2} className="py-2">
-												Total
-											</th>
-											<td
-												className="py-2 text-right tabular-nums"
-												data-testid="quotation-total"
-											>
-												{formatIdr(letter.total)}
-											</td>
-										</tr>
-									</tfoot>
-								</table>
+								<ItemTable totals={letter} />
 							</LetterDocument>
 						)}
 					</LetterResult>
@@ -460,9 +291,12 @@ export default function SuratPenawaranHargaPage() {
 					<ToolDisclosure title="Beda penawaran harga dan invoice">
 						<p>
 							Penawaran harga dikirim sebelum pembeli setuju, jadi angkanya
-							masih bisa berubah. Invoice adalah tagihan setelah pesanan
-							disepakati atau barang dikirim. Tagihan dan pembayarannya bisa
-							dicatat di{" "}
+							masih bisa berubah.{" "}
+							<Link to="/id/tools/invoice" className="tool-link">
+								Invoice
+							</Link>{" "}
+							adalah tagihan setelah pesanan disepakati atau barang dikirim.
+							Tagihan dan pembayarannya bisa dicatat di{" "}
 							<Link to="/id/modules/accounting" className="tool-link">
 								Omniflow Accounting
 							</Link>

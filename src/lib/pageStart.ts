@@ -14,6 +14,12 @@ const ADS_OFF = {
 export function startPage() {
 	if (!HOST.test(window.location.hostname)) return;
 	const page = window as TagWindow;
+	if (
+		document.querySelector(
+			`script[src="https://www.googletagmanager.com/gtm.js?id=${CONTAINER}"]`
+		)
+	)
+		return;
 	page.dataLayer ??= [];
 	const layer = page.dataLayer;
 

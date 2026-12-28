@@ -116,6 +116,7 @@ test("WAVE2-001: halaman baru punya WhatsApp, tanpa em dash, dan tanpa lawan bah
 		"/id/tools/surat-peringatan",
 		"/id/tools/surat-phk",
 		"/id/tools/surat-penawaran-harga",
+		"/id/tools/invoice",
 		...PRICE_COMPARISONS.map(({ slug }) => `/id/perbandingan/${slug}`),
 	];
 	for (const route of routes) {

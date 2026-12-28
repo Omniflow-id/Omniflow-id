@@ -36,13 +36,14 @@ const REQUIRED: Array<{ key: keyof QuotationInput; label: string }> = [
 	{ key: "jabatanPenandatangan", label: "Jabatan penanda tangan" },
 ];
 
-export function buildQuotation(input: QuotationInput) {
-	const errors = [
-		...requireText(input, REQUIRED),
-		...invalidDate(input.tanggalSurat, "Tanggal surat"),
-	];
-	if (input.barang.length === 0) errors.push("Barang atau jasa wajib diisi.");
-	input.barang.forEach(({ nama, jumlah, harga }, index) => {
+export function calculateItems(
+	barang: QuotationItem[],
+	pajakPersen: number | null,
+	diskon = 0
+) {
+	const errors: string[] = [];
+	if (barang.length === 0) errors.push("Barang atau jasa wajib diisi.");
+	barang.forEach(({ nama, jumlah, harga }, index) => {
 		if (nama.trim() === "")
 			errors.push(`Nama barang ${index + 1} wajib diisi.`);
 		if (!Number.isFinite(jumlah) || jumlah <= 0)
@@ -50,31 +51,60 @@ export function buildQuotation(input: QuotationInput) {
 		if (!Number.isSafeInteger(harga) || harga < 0)
 			errors.push(`Harga barang ${index + 1} tidak valid.`);
 	});
-	const { pajakPersen } = input;
+
 	if (
 		pajakPersen !== null &&
 		!(Number.isFinite(pajakPersen) && pajakPersen >= 0 && pajakPersen <= 100)
 	)
 		errors.push("Pajak harus 0 sampai 100 persen.");
-	if (!Number.isInteger(input.berlakuHari) || input.berlakuHari < 1)
-		errors.push("Masa berlaku penawaran minimal 1 hari.");
-	if (errors.length > 0) return { errors, letter: null };
 
-	const text = (value?: string) => (value ?? "").trim();
-	const akhir = (value: string) => value.replace(/[.\s]+$/, "");
-	const baris = input.barang.map((item) => ({
+	if (!Number.isSafeInteger(diskon) || diskon < 0)
+		errors.push("Diskon harus berupa rupiah positif atau nol.");
+	if (errors.length) return { errors, totals: null };
+	const baris = barang.map((item) => ({
 		...item,
 		total: Math.round(item.jumlah * item.harga),
 	}));
 	const subtotal = baris.reduce((sum, item) => sum + item.total, 0);
 	const pajak =
-		pajakPersen === null ? 0 : Math.round((subtotal * pajakPersen) / 100);
+		pajakPersen === null
+			? 0
+			: Math.round(((subtotal - diskon) * pajakPersen) / 100);
+
+	const total = subtotal - diskon + pajak;
+	if (!Number.isSafeInteger(subtotal) || !Number.isSafeInteger(total))
+		errors.push("Total terlalu besar. Periksa jumlah dan harga.");
+	if (diskon > subtotal) errors.push("Diskon tidak boleh melebihi subtotal.");
+	return {
+		errors,
+		totals: errors.length
+			? null
+			: { baris, subtotal, diskon, pajakPersen, pajak, total },
+	};
+}
+
+export function buildQuotation(input: QuotationInput) {
+	const errors = [
+		...requireText(input, REQUIRED),
+		...invalidDate(input.tanggalSurat, "Tanggal surat"),
+	];
+	const { errors: itemErrors, totals } = calculateItems(
+		input.barang,
+		input.pajakPersen
+	);
+	errors.push(...itemErrors);
+	if (!Number.isInteger(input.berlakuHari) || input.berlakuHari < 1)
+		errors.push("Masa berlaku penawaran minimal 1 hari.");
+	if (!totals || errors.length > 0) return { errors, letter: null };
+
+	const text = (value?: string) => (value ?? "").trim();
+	const akhir = (value: string) => value.replace(/[.\s]+$/, "");
 	const perusahaan = text(input.namaPerusahaan);
 	const pembayaran = akhir(text(input.pembayaran));
 	const pengiriman = akhir(text(input.pengiriman));
 	const syarat = [
 		`Penawaran ini berlaku ${input.berlakuHari} hari sejak tanggal surat.`,
-		pajakPersen === null ? "Harga di atas belum termasuk pajak." : "",
+		input.pajakPersen === null ? "Harga di atas belum termasuk pajak." : "",
 		pembayaran ? `Pembayaran: ${pembayaran}.` : "",
 		pengiriman ? `Pengiriman: ${pengiriman}.` : "",
 	].filter(Boolean);
@@ -105,11 +135,7 @@ export function buildQuotation(input: QuotationInput) {
 				nama: text(input.namaPenandatangan),
 				jabatan: text(input.jabatanPenandatangan),
 			},
-			baris,
-			subtotal,
-			pajakPersen,
-			pajak,
-			total: subtotal + pajak,
+			...totals,
 		},
 	};
 }

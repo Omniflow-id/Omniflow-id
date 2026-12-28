@@ -71,7 +71,7 @@ test("Pilihan bahasa berupa tautan ke halaman yang ada", () => {
 	const shared = (page) =>
 		/^\/(?:tools|perbandingan|404)/.test(page) ? "" : page.replace(/^(\/blog)\/.+/, "$1");
 	const files = readdirSync(dist, { recursive: true })
-		.map(String)
+		.map((file) => String(file).split(path.sep).join("/"))
 		.filter((file) => /^(?:en|id|zh)\/(?:.+\/)?index\.html$/.test(file));
 	assert.ok(files.length > 0);
 	for (const file of [...files, "404.html"]) {

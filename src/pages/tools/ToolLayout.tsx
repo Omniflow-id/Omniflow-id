@@ -33,6 +33,7 @@ const TOOL_LINKS = [
 	},
 	{ to: "/id/tools/surat-peringatan", label: "Surat Peringatan (SP)" },
 	{ to: "/id/tools/surat-phk", label: "Surat PHK" },
+	{ to: "/id/tools/invoice", label: "Invoice Sederhana" },
 	{ to: "/id/tools/surat-penawaran-harga", label: "Surat Penawaran Harga" },
 	{ to: "/id/tools/umk", label: "UMK & UMP 2027" },
 	{ to: "/id/tools/tes-disc-online", label: "Tes DISC Gratis" },

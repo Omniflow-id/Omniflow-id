@@ -110,6 +110,7 @@ const ID_ONLY_PAGES = [
 	},
 	{ path: "/tools/surat-peringatan", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/surat-phk", priority: "0.8", changefreq: "monthly" },
+	{ path: "/tools/invoice", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/surat-penawaran-harga", priority: "0.8", changefreq: "monthly" },
 	{
 		path: "/perbandingan/harga-accurate-online",
