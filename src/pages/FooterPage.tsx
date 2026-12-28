@@ -16,7 +16,11 @@ import { getCurrentLocaleFromPath, getLangPrefix } from "../lib/website";
 import { whatsappUrl } from "../lib/contactNumber";
 
 type Page = "about" | "careers" | "support" | "privacy" | "terms" | "cookies";
-type Section = { heading: string; text: string };
+type Section = {
+	heading: string;
+	text: string;
+	link?: { href: string; label: string };
+};
 
 const agency = "https://algonetwork.id/unit/omniflow";
 const textLink =
@@ -85,7 +89,7 @@ function Policy({
 				))}
 			</nav>
 			<article className="max-w-3xl space-y-10 text-slate-700">
-				{sections.map(({ heading, text }, index) => (
+				{sections.map(({ heading, text, link }, index) => (
 					<section
 						key={heading}
 						id={`section-${index + 1}`}
@@ -93,6 +97,11 @@ function Policy({
 					>
 						<h2 className="mb-3 text-2xl text-slate-900">{heading}</h2>
 						<p className="leading-7">{text}</p>
+						{link && (
+							<a className={`${textLink} mt-3 inline-block`} href={link.href}>
+								{link.label}
+							</a>
+						)}
 					</section>
 				))}
 				<p className="border-t border-slate-200 pt-6">
@@ -154,10 +163,14 @@ export default function FooterPage() {
 					</p>
 					{isPolicy && (
 						<time
-							dateTime="2026-12-16"
+							dateTime={page === "terms" ? "2026-12-22" : "2026-12-28"}
 							className="mt-5 block text-sm font-medium text-slate-600"
 						>
-							{t("footerPages.updated")}
+							{t(
+								page === "terms"
+									? "footerPages.terms.updated"
+									: "footerPages.updated"
+							)}
 						</time>
 					)}
 					{page === "about" && (

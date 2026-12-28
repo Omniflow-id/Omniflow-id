@@ -128,6 +128,12 @@ const DOCUMENTS: ToolEntry[] = [
 		icon: FileX,
 	},
 	{
+		slug: "/id/tools/invoice",
+		title: "Invoice Sederhana",
+		description: "Cetak tagihan dengan diskon, pajak, dan jatuh tempo.",
+		icon: Receipt,
+	},
+	{
 		slug: "/id/tools/surat-penawaran-harga",
 		title: "Surat Penawaran Harga",
 		description: "Daftar barang atau jasa dengan total otomatis.",
@@ -190,7 +196,7 @@ export default function ToolsHubPage() {
 			<div className="tool-page tool-hub">
 				<div className="container-enterprise">
 					<header className="tool-header">
-						<h1>Tools gratis untuk tim HR</h1>
+						<h1>Tools gratis untuk HR dan keuangan</h1>
 						<p className="tool-intro mt-3 max-w-[68ch]">
 							Hitung upah atau buat dokumen tanpa daftar. Isian kalkulator dan
 							dokumen tetap di browser Anda. Tes DISC memerlukan nama dan email.
@@ -227,7 +233,7 @@ export default function ToolsHubPage() {
 
 							<section aria-labelledby="tools-dokumen">
 								<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-									<h2 id="tools-dokumen">Buat slip dan surat</h2>
+									<h2 id="tools-dokumen">Buat slip, surat, dan invoice</h2>
 									<p className="text-sm">Cetak atau simpan PDF</p>
 								</div>
 								<div className="tool-directory">

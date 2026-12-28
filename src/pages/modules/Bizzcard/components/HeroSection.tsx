@@ -7,7 +7,7 @@ export default function HeroSection() {
 		<ModuleHero
 			title={t("bizzcard.hero.title")}
 			subtitle={t("bizzcard.hero.subtitle")}
-			image="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=800"
+			illustration="bizzcard"
 		/>
 	);
 }

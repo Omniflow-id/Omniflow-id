@@ -1,6 +1,6 @@
 // Ad blockers drop files named "tracking" or "whatsapp", which would stop the whole page from loading.
 type Params = Record<string, string>;
-type TagWindow = Window & {
+export type TagWindow = Window & {
 	dataLayer?: unknown[];
 	gtag?: (...args: unknown[]) => void;
 };

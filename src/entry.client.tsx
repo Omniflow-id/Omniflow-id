@@ -4,12 +4,14 @@ import { HydratedRouter } from "react-router/dom";
 import i18n, { ready } from "./i18n";
 import { loadPageTranslations, needsPageTranslations } from "./i18n/pages";
 import { startTracking } from "./lib/pageEvents";
+import { startPage } from "./lib/pageStart";
 import { resumeNavigation } from "./lib/resumeNavigation";
 
 // The prerendered page stays visible until its translations are available.
 // Hydrating earlier would replace its text with translation keys.
 async function start() {
 	if (resumeNavigation()) return;
+	startPage();
 
 	await ready;
 	const { language } = i18n;

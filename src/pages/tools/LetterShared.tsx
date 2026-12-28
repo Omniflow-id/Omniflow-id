@@ -143,10 +143,12 @@ export function LetterDocument({
 
 export function LetterResult({
 	label,
+	documentName = "surat",
 	errors,
 	children,
 }: {
 	label: string;
+	documentName?: string;
 	errors: string[];
 	/** Pratinjau surat; kosong selama isian belum lengkap. */
 	children: ReactNode;
@@ -156,11 +158,11 @@ export function LetterResult({
 			<ToolPeek
 				label={label}
 				value={children ? "Siap dicetak" : "Belum lengkap"}
-				action="Lihat surat"
+				action={`Lihat ${documentName}`}
 			/>
 			{errors.length > 0 && <LetterErrors errors={errors} />}
 			<div className="mb-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
-				<p className="font-semibold text-slate-900">Pratinjau Surat</p>
+				<p className="font-semibold text-slate-900">Pratinjau {documentName}</p>
 				<button
 					type="button"
 					disabled={!children}
@@ -173,7 +175,7 @@ export function LetterResult({
 			</div>
 			{children || (
 				<div className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center print:hidden">
-					Pratinjau surat muncul di sini setelah isian lengkap.
+					Pratinjau {documentName} muncul di sini setelah isian lengkap.
 				</div>
 			)}
 		</div>

@@ -30,7 +30,7 @@ export default function AnalyticsPage() {
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
 					featureList: [
-						"BCA Integration",
+						"BCA KlikBisnis e-statement (PDF)",
 						"OrderOnline Integration",
 						"Majoo Integration",
 						"Moka Integration",

@@ -134,7 +134,22 @@
     "viewFeatures": "View features",
     "examples": "How teams use it",
     "demoTitle": "Talk through your team’s needs",
-    "demoIntro": "Book a demo to see how Omniflow works, or contact sales about pricing and implementation."
+    "demoIntro": "Book a demo to see how Omniflow works, or contact sales about pricing and implementation.",
+    "price": {
+      "title": "Implementation cost",
+      "view": "View cost",
+      "summary": "Implementation from Rp5,000,000 per module, for one environment, 14 working days. The license or subscription is charged separately.",
+      "module": {
+        "label": "Module implementation",
+        "from": "from Rp5,000,000 per module",
+        "scope": "For one environment, 14 working days. The license or subscription is charged separately."
+      },
+      "whatsapp": {
+        "label": "WhatsApp CRM implementation",
+        "from": "from Rp7,500,000",
+        "scope": "One service flow, one number and one agent group, 20 working days. Meta, hosting and AI model fees are charged separately."
+      }
+    }
   },
   "industriesPage": {
     "badge": "Industries We Support",
@@ -2133,7 +2148,7 @@
     }
   },
   "footerPages": {
-    "updated": "Last updated: 22 December 2026",
+    "updated": "Last updated: 28 December 2026",
     "contents": "On this page",
     "questions": "For questions, email",
     "form": "Contact form",
@@ -2187,6 +2202,14 @@
           "text": "The consultation form opens WhatsApp with a draft containing your name, email address and other entries such as company, phone number, module and message. If the contact form fails, the WhatsApp button also opens a draft using your entries. You decide whether to send it in WhatsApp. If you email us, including when you send a CV, we receive your email address, message and attachments."
         },
         {
+          "heading": "Visit measurement",
+          "text": "This site uses Google Analytics, loaded through Google Tag Manager, to count visits, clicks on contact buttons and sent forms. Form contents, WhatsApp messages and the figures you enter in a calculator are not sent to it. Google Analytics sets cookies whose names start with _ga. Event data is kept for 14 months. Advertising features are off. Visitors in the European Economic Area, the United Kingdom and Switzerland are measured without analytics cookies.",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "Opt out with Google’s browser add-on"
+          }
+        },
+        {
           "heading": "Storage and technical logs",
           "text": "Your browser saves your language choice in localStorage. Vercel and Cloudflare may log technical data such as IP address, time, requested page and response status to operate the site and investigate problems. Maps from Google Maps, photos from Unsplash and backgrounds from Transparent Textures load directly from their providers. Your browser contacts those providers when it loads that content."
         },
@@ -2198,6 +2221,7 @@
     },
     "terms": {
       "title": "Website Terms of Use",
+      "updated": "Last updated: 22 December 2026",
       "description": "These terms cover your use of omniflow.id, operated by PT. Algonacci Sobat Nusantara. Separate agreements govern Omniflow services and subscriptions.",
       "sections": [
         {
@@ -2224,15 +2248,19 @@
     },
     "cookies": {
       "title": "Cookies and Browser Storage",
-      "description": "Omniflow.id does not set tracking cookies or run third-party analytics. We use your browser’s local storage to remember your language preference.",
+      "description": "The analytics cookies and browser storage omniflow.id uses, how to opt out of visit measurement, and how to clear the site’s data.",
       "sections": [
         {
           "heading": "Language preference",
           "text": "The i18nextLng key in localStorage holds the language code id, en or zh. When you open a URL without a language prefix, the site checks this choice before using your browser language. The value remains until you change it or clear site data."
         },
         {
-          "heading": "Button clicks",
-          "text": "The site does not send button click data and no longer reads or creates the omniflow_cta_session_id session identifier. That key may still be present if you visited an earlier version."
+          "heading": "Google Analytics cookies",
+          "text": "Google Analytics, loaded through Google Tag Manager, sets cookies whose names start with _ga. They help us count visits, clicks on contact buttons and sent forms. Form contents, WhatsApp messages and calculator inputs are not sent. We do not set advertising cookies. Visitors in the European Economic Area, the United Kingdom and Switzerland are measured without the _ga cookies. The site no longer reads or creates the omniflow_cta_session_id identifier from an earlier version, but it may still be in your browser.",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "Opt out with Google’s browser add-on"
+          }
         },
         {
           "heading": "DISC test",
@@ -2292,13 +2320,13 @@
     "subtitle": "Sales, order and payment reports from your business applications.",
     "features": {
       "title": "Data sources",
-      "subtitle": "Connect your bank account, point of sale and online store."
+      "subtitle": "Connect your point of sale and online store, and read your BCA e-statements."
     },
     "integrations": {
       "bca": {
-        "desc": "Reconcile BCA account activity with your payment records.",
+        "desc": "Reconcile BCA account activity with your payment records. It currently reads BCA e-statement PDFs from KlikBisnis. BNI, BRI and Mandiri are not supported yet.",
         "b1": "Automatic reconciliation",
-        "b2": "Transaction notifications",
+        "b2": "Reads e-statement PDFs",
         "b3": "Encrypted data"
       },
       "orderonline": {

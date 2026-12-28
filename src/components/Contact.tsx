@@ -165,6 +165,11 @@ export default function Contact({
 							{t("contact.info.phone.details")}
 						</a>
 					</address>
+					{standalone && (
+						<p className="mt-5 max-w-[48ch] border-t border-slate-300 pt-5 text-slate-700">
+							{t("modulesPage.price.summary")}
+						</p>
+					)}
 				</div>
 				<div className="min-w-0 lg:col-start-2 lg:row-span-2">
 					{submitStatus === "success" && (

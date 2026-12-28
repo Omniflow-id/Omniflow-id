@@ -41,6 +41,23 @@ test("Tautan modul dari katalog sampai ke fitur dan kontak dalam bahasa yang dip
 	}
 });
 
+test("Hero modul memakai kedua ukuran ilustrasi yang sesuai di setiap bahasa", () => {
+	const dist = path.join(import.meta.dirname, "..", "dist");
+	for (const slug of routes.MODULE_SLUGS) {
+		const small = `/modules/${slug}-768.avif`;
+		const large = `/modules/${slug}-1344.avif`;
+		for (const image of [small, large]) {
+			assert.ok(existsSync(path.join(dist, image)), image);
+		}
+		for (const locale of routes.LOCALES) {
+			const route = `/${locale}/modules/${slug}`;
+			const hero = pageContent(route).match(/<header\b[\s\S]*?<\/header>/)?.[0];
+			assert.ok(hero?.includes(`src="${large}"`), route);
+			assert.ok(hero.includes(`${small} 768w, ${large} 1344w`), route);
+		}
+	}
+});
+
 test("Katalog, blog, dan halaman modul tidak menampilkan kunci terjemahan yang hilang", () => {
 	const pages = [
 		"",
@@ -71,7 +88,7 @@ test("Pilihan bahasa berupa tautan ke halaman yang ada", () => {
 	const shared = (page) =>
 		/^\/(?:tools|perbandingan|404)/.test(page) ? "" : page.replace(/^(\/blog)\/.+/, "$1");
 	const files = readdirSync(dist, { recursive: true })
-		.map(String)
+		.map((file) => String(file).split(path.sep).join("/"))
 		.filter((file) => /^(?:en|id|zh)\/(?:.+\/)?index\.html$/.test(file));
 	assert.ok(files.length > 0);
 	for (const file of [...files, "404.html"]) {

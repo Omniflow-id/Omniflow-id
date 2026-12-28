@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 import { Link } from "../../components/Link";
 import { getCurrentLocaleFromPath, trackCTAEvent } from "../../lib/website";
 import ModuleFaq from "./ModuleFaq";
+import ModulePrice from "./ModulePrice";
 
 interface ModuleDetailsProps {
 	moduleKey: string;
@@ -149,6 +150,10 @@ export default function ModuleDetails({
 					</dl>
 				</div>
 			</section>
+			<ModulePrice
+				moduleKey={moduleKey}
+				className={examples ? "bg-mist" : "bg-white"}
+			/>
 			<ModuleFaq moduleKey={moduleKey} />
 			<ModuleContact moduleKey={moduleKey} />
 		</>

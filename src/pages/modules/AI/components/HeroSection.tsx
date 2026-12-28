@@ -7,7 +7,7 @@ export default function HeroSection() {
 		<ModuleHero
 			title={t("ai.title")}
 			subtitle={t("ai.subtitle")}
-			image="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800"
+			illustration="ai"
 		/>
 	);
 }

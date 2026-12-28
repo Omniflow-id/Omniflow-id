@@ -94,6 +94,7 @@ export default [
 			"pages/tools/KalkulatorKompensasiPkwt.tsx"
 		),
 		route("/id/tools/surat-peringatan", "pages/tools/SuratPeringatan.tsx"),
+		route("/id/tools/invoice", "pages/tools/Invoice.tsx"),
 		route("/id/tools/surat-phk", "pages/tools/SuratPhk.tsx"),
 		route(
 			"/id/tools/surat-penawaran-harga",

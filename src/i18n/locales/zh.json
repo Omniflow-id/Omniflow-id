@@ -134,7 +134,22 @@
     "viewFeatures": "查看功能",
     "examples": "使用场景",
     "demoTitle": "讨论团队需求",
-    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。"
+    "demoIntro": "预约演示，了解 Omniflow 的工作流程，或联系销售咨询价格与实施方案。",
+    "price": {
+      "title": "实施费用",
+      "view": "查看费用",
+      "summary": "实施费用每个模块 Rp5,000,000 起，适用于一个环境，14 个工作日。许可或订阅费用另计。",
+      "module": {
+        "label": "模块实施",
+        "from": "每个模块 Rp5,000,000 起",
+        "scope": "适用于一个环境，14 个工作日。许可或订阅费用另计。"
+      },
+      "whatsapp": {
+        "label": "WhatsApp CRM 实施",
+        "from": "Rp7,500,000 起",
+        "scope": "包含一个服务流程、一个号码和一个客服组，20 个工作日。Meta、托管和 AI 模型费用另计。"
+      }
+    }
   },
   "industriesPage": {
     "badge": "支持的行业",
@@ -2132,7 +2147,7 @@
     }
   },
   "footerPages": {
-    "updated": "最后更新：2026年12月22日",
+    "updated": "最后更新：2026年12月28日",
     "contents": "本页目录",
     "questions": "如有疑问，请发邮件至",
     "form": "联系表单",
@@ -2186,6 +2201,14 @@
           "text": "咨询表单会打开 WhatsApp 并生成草稿，内容包括姓名、电子邮箱和您填写的其他信息，例如公司、电话、模块和留言。如果联系表单提交失败，WhatsApp 按钮也会根据您的填写内容生成草稿。您自行决定是否在 WhatsApp 中发送。如果您向我们发送电子邮件，包括投递简历，我们会收到您的邮箱地址、正文和附件。"
         },
         {
+          "heading": "访问统计",
+          "text": "本网站通过 Google Tag Manager 加载 Google Analytics，用于统计访问量、联系按钮点击和已提交的表单。表单内容、WhatsApp 消息以及您在计算器中输入的数据不会发送给 Google Analytics。Google Analytics 会设置名称以 _ga 开头的 Cookie。事件数据保存 14 个月。广告功能已关闭。对欧洲经济区、英国和瑞士的访客，统计时不使用分析 Cookie。",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "使用 Google 浏览器插件退出统计"
+          }
+        },
+        {
           "heading": "存储和技术日志",
           "text": "浏览器会在 localStorage 中保存您的语言偏好。为维护网站和排查故障，Vercel 和 Cloudflare 可能会记录 IP 地址、时间、请求页面和响应状态等技术数据。浏览器加载 Google Maps 地图、Unsplash 图片及 Transparent Textures 背景时，会直接向相应提供商发送请求。"
         },
@@ -2197,6 +2220,7 @@
     },
     "terms": {
       "title": "网站使用条款",
+      "updated": "最后更新：2026年12月22日",
       "description": "本条款适用于您使用由 PT. Algonacci Sobat Nusantara 运营的 omniflow.id 网站。Omniflow 服务及订阅另有协议约定。",
       "sections": [
         {
@@ -2223,15 +2247,19 @@
     },
     "cookies": {
       "title": "Cookie 与浏览器存储",
-      "description": "omniflow.id 不设置跟踪 Cookie，也不运行第三方分析工具。我们使用浏览器的本地存储来记住您的语言偏好。",
+      "description": "说明 omniflow.id 使用的分析 Cookie 和浏览器本地存储，以及如何退出访问统计、清除网站数据。",
       "sections": [
         {
           "heading": "语言偏好",
           "text": "localStorage 中的 i18nextLng 键保存语言代码 id、en 或 zh。打开不带语言前缀的网址时，网站会先检查此设置，再考虑浏览器的语言。该值会保留至您更改语言或清除网站数据。"
         },
         {
-          "heading": "按钮点击",
-          "text": "网站不发送按钮点击数据，也不再读取或创建 omniflow_cta_session_id 会话标识。如果您访问过旧版网站，浏览器中可能仍保留这个键。"
+          "heading": "Google Analytics Cookie",
+          "text": "通过 Google Tag Manager 加载的 Google Analytics 会设置名称以 _ga 开头的 Cookie，用于统计访问量、联系按钮点击和已提交的表单。表单内容、WhatsApp 消息和计算器输入不会被发送。我们不设置广告 Cookie。对欧洲经济区、英国和瑞士的访客，统计时不使用 _ga Cookie。网站不再读取或创建旧版的 omniflow_cta_session_id 会话标识，但它可能仍保留在您的浏览器中。",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "使用 Google 浏览器插件退出统计"
+          }
         },
         {
           "heading": "DISC 测试",
@@ -2291,13 +2319,13 @@
     "subtitle": "汇总业务应用中的销售、订单和付款报告。",
     "features": {
       "title": "数据来源",
-      "subtitle": "连接银行账户、收银系统和网店。"
+      "subtitle": "连接收银系统和网店，并读取 BCA 电子对账单。"
     },
     "integrations": {
       "bca": {
-        "desc": "核对 BCA 账户流水和付款记录。",
+        "desc": "核对 BCA 账户流水和付款记录。目前可读取 KlikBisnis 导出的 BCA 电子对账单 PDF，暂不支持 BNI、BRI 和 Mandiri。",
         "b1": "自动对账",
-        "b2": "交易通知",
+        "b2": "读取电子对账单 PDF",
         "b3": "数据加密"
       },
       "orderonline": {

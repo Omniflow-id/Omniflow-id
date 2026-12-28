@@ -177,6 +177,9 @@ export default function ConsultationPage() {
 								<p className="text-enterprise-secondary">
 									{t("consultation.form.subtitle")}
 								</p>
+								<p className="mt-4 text-slate-700">
+									{t("modulesPage.price.summary")}
+								</p>
 							</div>
 
 							<div className="card-enterprise p-10">

@@ -5,8 +5,7 @@ const modules = [
 		dir: "AI",
 		key: "ai",
 		exportName: "AIPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+		illustration: "ai",
 		featureKeys: [
 			"predictive",
 			"automation",
@@ -24,8 +23,7 @@ const modules = [
 		dir: "BookingEngine",
 		key: "bookingEngine",
 		exportName: "BookingEnginePage",
-		heroImage:
-			"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&q=80&w=800",
+		illustration: "booking-engine",
 		featureKeys: [
 			"online",
 			"calendar",
@@ -43,8 +41,7 @@ const modules = [
 		dir: "Customers",
 		key: "customers",
 		exportName: "CustomersPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800",
+		illustration: "customers",
 		featureKeys: [
 			"profiles",
 			"segmentation",
@@ -62,8 +59,7 @@ const modules = [
 		dir: "ECF",
 		key: "ecf",
 		exportName: "ECFPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800",
+		illustration: "ecf",
 		featureKeys: [
 			"projects",
 			"investors",
@@ -81,8 +77,7 @@ const modules = [
 		dir: "EventTicketing",
 		key: "eventTicketing",
 		exportName: "EventTicketingPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800",
+		illustration: "event-ticketing",
 		featureKeys: [
 			"events",
 			"checkin",
@@ -100,8 +95,7 @@ const modules = [
 		dir: "Habitat",
 		key: "habitat",
 		exportName: "HabitatPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=800",
+		illustration: "habitat",
 		featureKeys: [
 			"members",
 			"facilities",
@@ -119,8 +113,7 @@ const modules = [
 		dir: "Helpdesk",
 		key: "helpdesk",
 		exportName: "HelpdeskPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&q=80&w=800",
+		illustration: "helpdesk",
 		featureKeys: [
 			"tickets",
 			"multichannel",
@@ -139,8 +132,7 @@ const modules = [
 		customIndex: true,
 		key: "profilex",
 		exportName: "ProfilexPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=800",
+		illustration: "profilex",
 		featureKeys: ["mbti", "disc", "custom", "grading", "analytics", "reports"],
 		exampleKeys: ["dashboard", "assessment", "reports"],
 		benefitKeys: ["speed", "accuracy", "insights", "cost"],
@@ -151,8 +143,7 @@ const modules = [
 		dir: "PropertyManagement",
 		key: "propertyManagement",
 		exportName: "PropertyManagementPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800",
+		illustration: "property-management",
 		featureKeys: [
 			"listings",
 			"tenants",
@@ -170,8 +161,7 @@ const modules = [
 		dir: "SIMKlinik",
 		key: "simklinik",
 		exportName: "SIMKlinikPage",
-		heroImage:
-			"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800",
+		illustration: "simklinik",
 		featureKeys: [
 			"patients",
 			"appointments",
@@ -199,7 +189,7 @@ export default function HeroSection() {
     <ModuleHero
       title={t("${m.key}.title")}
       subtitle={t("${m.key}.subtitle")}
-      image="${m.heroImage}"
+      illustration="${m.illustration}"
     />
   );
 }
