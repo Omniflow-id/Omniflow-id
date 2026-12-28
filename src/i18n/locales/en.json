@@ -327,7 +327,7 @@
   },
   "modules": {
     "title": "Find modules by team",
-    "subtitle": "Choose a category, then select a module to see how it works.",
+    "subtitle": "HR teams can track attendance and run payroll in HRIS. Warehouse teams can check incoming and outgoing stock in Stock Management.",
     "badge": "26 Integrated Modules",
     "hris": {
       "name": "HRIS",
