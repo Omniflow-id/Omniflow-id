@@ -4,6 +4,35 @@
 	"outputDirectory": "dist",
 	"redirects": [
 		{
+			"source": "/",
+			"has": [
+				{
+					"type": "header",
+					"key": "accept-language",
+					"value": "^[iI][dD](?:$|[-_,;].*)"
+				}
+			],
+			"destination": "/id",
+			"permanent": false
+		},
+		{
+			"source": "/",
+			"has": [
+				{
+					"type": "header",
+					"key": "accept-language",
+					"value": "^[zZ][hH](?:$|[-_,;].*)"
+				}
+			],
+			"destination": "/zh",
+			"permanent": false
+		},
+		{
+			"source": "/",
+			"destination": "/en",
+			"permanent": true
+		},
+		{
 			"source": "/privacy",
 			"destination": "/en/privacy",
 			"permanent": true

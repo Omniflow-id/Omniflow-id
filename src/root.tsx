@@ -125,8 +125,11 @@ export function HydrateFallback() {
 			<noscript>
 				<div style={{ textAlign: "center", padding: 50 }}>
 					<strong>Omniflow.id</strong>
-					<p>This website requires JavaScript to function properly.</p>
-					<p>Please enable JavaScript in your browser settings.</p>
+					<p>
+						Pilih bahasa / Choose language:{" "}
+						<a href="/id">Bahasa Indonesia</a> · <a href="/en">English</a> ·{" "}
+						<a href="/zh">中文</a>
+					</p>
 					<p>
 						<a href="mailto:contact@omniflow.id">Contact us directly</a> if you
 						need assistance.
