@@ -7,14 +7,18 @@ import {
 	FileBadge,
 	FileClock,
 	FileOutput,
+	FileWarning,
+	FileX,
 	Gift,
 	type LucideIcon,
 	Receipt,
 	ScrollText,
+	Tags,
 	Wallet,
 } from "lucide-react";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
+import { PRICE_COMPARISONS } from "../../lib/priceComparisons";
 import {
 	describeNominal,
 	getRegionPage,
@@ -108,6 +112,26 @@ const DOCUMENTS: ToolEntry[] = [
 		title: "Surat Perpanjangan Kontrak Kerja",
 		description: "Perpanjangan, tidak diperpanjang, atau permohonan PKWT.",
 		icon: ScrollText,
+	},
+	{
+		slug: "/id/tools/surat-peringatan",
+		title: "Surat Peringatan (SP 1, 2, 3)",
+		description: "Masa berlaku dihitung dari tanggal surat.",
+		basis: "UU 27/2026, PP 35/2021",
+		icon: FileWarning,
+	},
+	{
+		slug: "/id/tools/surat-phk",
+		title: "Surat PHK",
+		description: "Pemberitahuan PHK dengan cek jarak 14 hari kerja.",
+		basis: "UU 27/2026, PP 35/2021",
+		icon: FileX,
+	},
+	{
+		slug: "/id/tools/surat-penawaran-harga",
+		title: "Surat Penawaran Harga",
+		description: "Daftar barang atau jasa dengan total otomatis.",
+		icon: Tags,
 	},
 ];
 
@@ -243,6 +267,21 @@ export default function ToolsHubPage() {
 								<div className="mt-3 border-y border-slate-200">
 									<ToolCell tool={DISC_TEST} />
 								</div>
+							</section>
+							<section aria-labelledby="tools-harga">
+								<h2 id="tools-harga">Bandingkan harga software</h2>
+								<ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+									{PRICE_COMPARISONS.map(({ slug, product }) => (
+										<li key={slug}>
+											<Link
+												to={`/id/perbandingan/${slug}`}
+												className="flex min-h-14 items-center py-3 text-slate-700 hover:text-blue-700"
+											>
+												Harga {product}
+											</Link>
+										</li>
+									))}
+								</ul>
 							</section>
 						</div>
 					</div>

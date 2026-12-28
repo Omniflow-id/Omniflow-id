@@ -9,13 +9,17 @@ import {
 	PTKP_STATUSES,
 	type PtkpStatus,
 	ptkpAmount,
+	type TerCategory,
+	terTable,
 } from "../../lib/tools/pph21";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
 	RupiahInput,
+	ToolDisclosure,
 	ToolForm,
 	ToolPage,
 	ToolResult,
+	ToolSection,
 	ToolWorkspace,
 } from "./ToolLayout";
 
@@ -44,6 +48,45 @@ const STATUS_LABELS: Record<PtkpStatus, string> = {
 	"K/2": "K/2 · Kawin, 2 tanggungan",
 	"K/3": "K/3 · Kawin, 3 tanggungan",
 };
+
+const TER_STATUS: Record<TerCategory, string> = {
+	A: "TK/0, TK/1, K/0",
+	B: "TK/2, TK/3, K/1, K/2",
+	C: "K/3",
+};
+
+function TerTable({ category }: { category: TerCategory }) {
+	const rows = terTable(category);
+	return (
+		<div className="overflow-x-auto">
+			<table className="tool-table tool-table-fit">
+				<caption className="sr-only">Tarif TER kategori {category}</caption>
+				<thead>
+					<tr>
+						<th scope="col">Penghasilan bruto sebulan</th>
+						<th scope="col" className="text-right">
+							Tarif
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map(([upper, rate], index) => (
+						<tr key={upper}>
+							<td>
+								{index === 0
+									? `Sampai ${formatIdr(upper)}`
+									: Number.isFinite(upper)
+										? `Di atas ${formatIdr(rows[index - 1][0])} sampai ${formatIdr(upper)}`
+										: `Di atas ${formatIdr(rows[index - 1][0])}`}
+							</td>
+							<td className="text-right">{formatTerRate(rate)}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	);
+}
 
 type Mode = "monthly" | "annual";
 
@@ -186,8 +229,8 @@ export default function Pph21CalculatorPage() {
 	return (
 		<>
 			<SEOHead
-				title="Kalkulator PPh 21 TER 2026 Online Gratis"
-				description="Hitung PPh 21 karyawan tetap dengan tarif efektif rata-rata (TER) PP 58/2023 dan perhitungan Desember sesuai PMK 168/2023. Gratis, tanpa login."
+				title="Kalkulator dan Tabel TER PPh 21 Kategori A, B, C"
+				description="Tabel TER PPh 21 lengkap dari PP 58/2023 untuk kategori A, B, dan C, dengan kalkulator potongan bulanan dan hitungan ulang Desember. Tanpa login."
 				keywords="kalkulator pph 21, hitung pph 21, kalkulator pph 21 ter, tarif ter pph 21, pph 21 desember, pmk 168 2023"
 				type="website"
 			/>
@@ -538,6 +581,25 @@ export default function Pph21CalculatorPage() {
 					mencakup pegawai tidak tetap, pensiunan, ekspatriat yang datang atau
 					pergi di tengah tahun, natura, dan PPh 21 ditanggung pemerintah.
 				</p>
+
+				<ToolSection
+					id="tabel-ter"
+					title="Tabel TER PPh 21 kategori A, B, dan C"
+					lead="Tarif efektif bulanan dari Lampiran PP 58/2023. Cari kategori dari status PTKP di awal tahun, lalu cocokkan penghasilan bruto bulan itu."
+				>
+					<div className="tool-disclosures">
+						{(["A", "B", "C"] as const).map((category) => (
+							<ToolDisclosure
+								key={category}
+								as="h3"
+								title={`TER kategori ${category}`}
+								aside={TER_STATUS[category]}
+							>
+								<TerTable category={category} />
+							</ToolDisclosure>
+						))}
+					</div>
+				</ToolSection>
 
 				{mode === "annual" && annual && annual.status === "valid" && (
 					<section className="tool-section">

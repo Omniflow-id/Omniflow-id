@@ -11,7 +11,7 @@ import {
 	UMK_LIST_PATH,
 } from "../../lib/tools/umk";
 import NotFoundPage from "../NotFound";
-import { ToolPage, ToolSection } from "./ToolLayout";
+import { ToolPage, ToolSection, ToolWhatsApp } from "./ToolLayout";
 import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
 
 const UMP_UMR_SHORT: Record<string, string> = {
@@ -123,6 +123,7 @@ export default function UmkRegionPage() {
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
 				}}
+				whatsapp={null}
 			>
 				<div className="umk-region tool-cells !mt-0 lg:auto-cols-fr lg:grid-flow-col">
 					<section
@@ -172,6 +173,12 @@ export default function UmkRegionPage() {
 						Hitung gaji bersih dari angka ini
 					</Link>
 				</p>
+				<div data-track-location="umk_region" className="mt-3">
+					<ToolWhatsApp
+						label={`Konsultasi Payroll ${page.label} via WhatsApp`}
+						message={`Halo Omniflow, saya melihat ${page.jenis} ${page.label} 2027 sebesar ${view.display2027.label} per bulan dan ingin konsultasi payroll.`}
+					/>
+				</div>
 				{siblings.length > 0 && (
 					<ToolSection
 						id="umk-provinsi-title"

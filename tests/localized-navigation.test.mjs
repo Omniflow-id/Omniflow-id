@@ -69,7 +69,7 @@ test("Katalog, blog, dan halaman modul tidak menampilkan kunci terjemahan yang h
 test("Pilihan bahasa berupa tautan ke halaman yang ada", () => {
 	const dist = path.join(import.meta.dirname, "..", "dist");
 	const shared = (page) =>
-		/^\/(?:tools|404)/.test(page) ? "" : page.replace(/^(\/blog)\/.+/, "$1");
+		/^\/(?:tools|perbandingan|404)/.test(page) ? "" : page.replace(/^(\/blog)\/.+/, "$1");
 	const files = readdirSync(dist, { recursive: true })
 		.map(String)
 		.filter((file) => /^(?:en|id|zh)\/(?:.+\/)?index\.html$/.test(file));

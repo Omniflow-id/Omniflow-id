@@ -10,6 +10,8 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
+import { WHATSAPP_NUMBER, whatsappUrl } from "../lib/contactNumber";
+import { track } from "../lib/pageEvents";
 import { getCurrentLocaleFromPath, submitContactLead } from "../lib/website";
 import { Link } from "./Link";
 
@@ -101,6 +103,7 @@ export default function Contact({
 			}
 			setFormData(emptyForm);
 			setSubmitStatus("success");
+			track("form_submit", { form_name: "contact" });
 		} catch {
 			setSubmitStatus("error");
 		} finally {
@@ -114,11 +117,11 @@ export default function Contact({
 			.filter(([, value]) => value.trim())
 			.map(([field, value]) => `*${t(`contact.form.${field}`)}:* ${value}`)
 			.join("\n");
-		window.open(
-			`https://wa.me/6282125609413?text=${encodeURIComponent(message)}`,
-			"_blank",
-			"noopener,noreferrer"
-		);
+		track("wa_click", {
+			cta_location: "contact_form",
+			cta_label: t("contact.form.whatsapp"),
+		});
+		window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
 	};
 	const companySizes = [
 		t("contact.form.companySizes.small"),
@@ -154,7 +157,7 @@ export default function Contact({
 						</a>
 						<a
 							className="directory-link"
-							href="https://api.whatsapp.com/send?phone=6282125609413"
+							href={`https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`}
 							target="_blank"
 							rel="noopener noreferrer"
 						>

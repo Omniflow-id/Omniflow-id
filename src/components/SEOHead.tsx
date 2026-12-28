@@ -238,9 +238,9 @@ export default function SEOHead({
 	const language = i18n.language;
 	const suffix = baseUrl === "/" ? "" : baseUrl;
 
-	// The CMS maps translations to different slugs, and `/tools` is Indonesian-only.
+	// The CMS maps translations to different slugs, and these sections are Indonesian-only.
 	const allowAlternates =
-		!noindex && !baseUrl.startsWith("/blog/") && !baseUrl.startsWith("/tools");
+		!noindex && !/^\/(?:blog\/|tools|perbandingan)/.test(baseUrl);
 
 	const metaByName: Record<string, string> = {
 		description: finalDescription,

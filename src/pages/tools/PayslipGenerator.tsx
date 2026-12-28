@@ -1,11 +1,13 @@
 import { Plus, Printer, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import JsonLd from "../../components/JsonLd";
+import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import { calculatePayslip } from "../../lib/tools/payslip";
 import { formatIdr, parseIdrInput } from "../../lib/tools/thr";
 import {
 	RupiahInput,
+	ToolDisclosure,
 	ToolForm,
 	ToolPage,
 	ToolPeek,
@@ -114,9 +116,9 @@ export default function PayslipGeneratorPage() {
 	return (
 		<>
 			<SEOHead
-				title="Slip Gaji Online Gratis — Buat & Cetak PDF"
-				description="Buat slip gaji karyawan rapi dan cetak ke PDF langsung di browser. Tambah komponen pendapatan dan potongan otomatis tanpa login atau menyimpan data di server."
-				keywords="slip gaji online, buat slip gaji gratis, contoh slip gaji karyawan, template slip gaji pdf, generator slip gaji"
+				title="Contoh Slip Gaji Karyawan, Isi dan Cetak PDF"
+				description="Template slip gaji dengan contoh pendapatan dan potongan. Isi data karyawan di browser, totalnya dihitung otomatis, lalu cetak atau simpan sebagai PDF."
+				keywords="contoh slip gaji karyawan, template slip gaji, slip gaji online, slip gaji pdf, buat slip gaji gratis"
 				type="website"
 			/>
 			<JsonLd
@@ -140,7 +142,7 @@ export default function PayslipGeneratorPage() {
 
 			<ToolPage
 				path="/id/tools/slip-gaji-online"
-				title="Slip Gaji Online Gratis"
+				title="Contoh Slip Gaji Karyawan"
 				printable
 				intro="Isi data karyawan, pendapatan, dan potongan. Total dihitung otomatis, lalu slip bisa dicetak atau disimpan sebagai PDF."
 				promo={{
@@ -487,6 +489,28 @@ export default function PayslipGeneratorPage() {
 						</article>
 					</div>
 				</ToolWorkspace>
+				<div className="tool-section tool-disclosures print:hidden">
+					<ToolDisclosure title="Isi slip gaji karyawan">
+						<ul className="tool-list">
+							<li>Nama perusahaan, nama karyawan, jabatan, dan periode gaji.</li>
+							<li>Gaji pokok dan tunjangan tetap.</li>
+							<li>Pendapatan lain bulan itu, seperti lembur atau komisi.</li>
+							<li>Potongan BPJS, PPh 21, dan potongan lain.</li>
+							<li>Gaji bersih yang diterima.</li>
+						</ul>
+						<p>
+							Penjelasan tiap bagian ada di artikel{" "}
+							<Link to="/id/blog/slip-gaji" className="tool-link">
+								isi slip gaji dan contoh hitungannya
+							</Link>
+							. Potongan pajaknya bisa dihitung di{" "}
+							<Link to="/id/tools/kalkulator-pph-21" className="tool-link">
+								kalkulator PPh 21
+							</Link>
+							.
+						</p>
+					</ToolDisclosure>
+				</div>
 			</ToolPage>
 		</>
 	);

@@ -3,6 +3,7 @@ import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
 import i18n, { ready } from "./i18n";
 import { loadPageTranslations, needsPageTranslations } from "./i18n/pages";
+import { startTracking } from "./lib/pageEvents";
 import { resumeNavigation } from "./lib/resumeNavigation";
 
 // The prerendered page stays visible until its translations are available.
@@ -36,4 +37,5 @@ async function start() {
 	});
 }
 
+startTracking();
 void start();
