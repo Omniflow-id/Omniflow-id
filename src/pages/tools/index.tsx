@@ -48,6 +48,13 @@ const CALCULATORS: ToolEntry[] = [
 		icon: Receipt,
 	},
 	{
+		slug: "/id/tools/kalkulator-gaji-bersih",
+		title: "Kalkulator Gaji Bersih",
+		description: "Gaji bersih setelah BPJS Kesehatan, JHT, JP, dan PPh 21.",
+		basis: "PP 58/2023, PP 45/2015, Perpres 59/2024",
+		icon: Wallet,
+	},
+	{
 		slug: "/id/tools/kalkulator-lembur",
 		title: "Kalkulator Lembur",
 		description: "Upah lembur hari kerja, hari istirahat, dan libur resmi.",

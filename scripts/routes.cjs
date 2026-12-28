@@ -69,6 +69,11 @@ const ID_ONLY_PAGES = [
 	{ path: "/tools/slip-gaji-online", priority: "0.8", changefreq: "monthly" },
 	{ path: "/tools/kalkulator-pph-21", priority: "0.8", changefreq: "monthly" },
 	{
+		path: "/tools/kalkulator-gaji-bersih",
+		priority: "0.8",
+		changefreq: "monthly",
+	},
+	{
 		path: "/tools/surat-keterangan-kerja",
 		priority: "0.8",
 		changefreq: "monthly",

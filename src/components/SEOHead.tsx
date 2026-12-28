@@ -139,6 +139,8 @@ function resolveOGImage(
 	if (first === "tools") {
 		const [, tool, region] = segments;
 		if (!tool) return `${OG_BASE}/banner_tools-id.webp`;
+		if (tool === "kalkulator-gaji-bersih")
+			return `${OG_BASE}/banner_tools-id.webp`;
 		if (tool !== "umk") return `${OG_BASE}/banner_tool-${tool}-id.webp`;
 		return `${OG_BASE}/banner_umk${region ? `-${region}` : ""}-id.webp`;
 	}
