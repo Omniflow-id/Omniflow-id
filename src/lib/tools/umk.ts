@@ -44,8 +44,6 @@ export const UMK_LIST_PATH = "/id/tools/umk";
 
 export const UMK_DATASET = rawDataset as unknown as UmkDataset;
 
-const UMP_PAGE_PROVINCES = ["DKI Jakarta", "Bali"];
-
 const PAGE_NAMES: Record<string, { label?: string; aliases: string[] }> = {
 	"kabupaten-bekasi": {
 		label: "Kabupaten Bekasi (Cikarang)",
@@ -53,6 +51,28 @@ const PAGE_NAMES: Record<string, { label?: string; aliases: string[] }> = {
 	},
 	"dki-jakarta": { aliases: ["jakarta"] },
 	bali: { aliases: ["umr bali"] },
+	"di-yogyakarta": { aliases: ["jogja", "yogya", "diy"] },
+	"jawa-barat": { aliases: ["jabar"] },
+	"jawa-tengah": { aliases: ["jateng"] },
+	"jawa-timur": { aliases: ["jatim"] },
+	"sumatera-utara": { aliases: ["sumut"] },
+	"sumatera-barat": { aliases: ["sumbar"] },
+	"sumatera-selatan": { aliases: ["sumsel"] },
+	"kepulauan-riau": { aliases: ["kepri"] },
+	"kepulauan-bangka-belitung": { aliases: ["babel"] },
+	"nusa-tenggara-barat": { aliases: ["ntb"] },
+	"nusa-tenggara-timur": { aliases: ["ntt"] },
+	"kalimantan-barat": { aliases: ["kalbar"] },
+	"kalimantan-tengah": { aliases: ["kalteng"] },
+	"kalimantan-selatan": { aliases: ["kalsel"] },
+	"kalimantan-timur": { aliases: ["kaltim"] },
+	"kalimantan-utara": { aliases: ["kaltara"] },
+	"sulawesi-utara": { aliases: ["sulut"] },
+	"sulawesi-barat": { aliases: ["sulbar"] },
+	"sulawesi-selatan": { aliases: ["sulsel"] },
+	"sulawesi-tenggara": { aliases: ["sultra"] },
+	"maluku-utara": { aliases: ["malut"] },
+	"papua-barat-daya": { aliases: ["pbd"] },
 };
 
 export function slugify(name: string): string {
@@ -64,7 +84,7 @@ export const UMK_REGION_PAGES: readonly UmkRegionPage[] = UMK_DATASET.baris
 		(row) =>
 			row.tahun === 2027 &&
 			row.verifikasi === "ok" &&
-			(row.jenis === "UMK" || UMP_PAGE_PROVINCES.includes(row.wilayah))
+			(row.jenis === "UMK" || row.jenis === "UMP")
 	)
 	.map(({ jenis, wilayah, provinsi }) => {
 		const slug = slugify(wilayah);

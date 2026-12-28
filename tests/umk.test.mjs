@@ -102,6 +102,16 @@ function extractTitle(html) {
 	return textOf(match[1]);
 }
 
+function extractDescription(html) {
+	const match =
+		/<meta[^>]*\bname="description"[^>]*>/i.exec(html) ??
+		/<meta[^>]*\bcontent="([^"]*)"[^>]*\bname="description"[^>]*>/i.exec(html);
+	assert.ok(match, "description meta missing");
+	const content = /\bcontent="([^"]*)"/i.exec(match[0]);
+	assert.ok(content, "description content missing");
+	return decodeHtml(content[1]);
+}
+
 function extractH1(html) {
 	const matches = Array.from(
 		html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi),
@@ -183,10 +193,10 @@ function hiddenFormattedValues() {
 		.map((row) => umk.formatRupiah(row.nominal));
 }
 
-test("UMK-001: daftar dan 142 halaman wilayah cocok dengan CSV", () => {
+test("UMK-001: daftar dan 174 halaman wilayah cocok dengan CSV", () => {
 	const expectedPages = umk.UMK_REGION_PAGES;
-	assert.equal(expectedPages.length, 142);
-	assert.equal(new Set(expectedPages.map((page) => page.slug)).size, 142);
+	assert.equal(expectedPages.length, 174);
+	assert.equal(new Set(expectedPages.map((page) => page.slug)).size, 174);
 	for (const page of expectedPages) {
 		assert.doesNotMatch(page.slug, /20\d{2}/);
 		const row = umk.getRegionRow(dataset, page, 2027);
@@ -198,11 +208,28 @@ test("UMK-001: daftar dan 142 halaman wilayah cocok dengan CSV", () => {
 	const expectedFromCsv = dataset.baris.filter(
 		(row) =>
 			row.tahun === 2027 &&
-			((row.jenis === "UMK" && row.verifikasi === "ok") ||
-				(row.jenis === "UMP" &&
-					(row.provinsi === "DKI Jakarta" || row.provinsi === "Bali")))
+			row.verifikasi === "ok" &&
+			(row.jenis === "UMK" || row.jenis === "UMP")
 	);
-	assert.equal(expectedFromCsv.length, 142);
+	assert.equal(expectedFromCsv.length, 174);
+	assert.equal(
+		expectedPages.filter((page) => page.jenis === "UMP").length,
+		34
+	);
+	for (const wilayah of [
+		"Sulawesi Tengah",
+		"Papua Barat",
+		"Papua Tengah",
+		"Papua Pegunungan",
+	]) {
+		assert.equal(umk.getRegionPage(umk.slugify(wilayah)), null, wilayah);
+		assert.ok(
+			!routes.ID_ONLY_PAGES.some(
+				(page) => page.path === `/tools/umk/${umk.slugify(wilayah)}`
+			),
+			wilayah
+		);
+	}
 	assert.deepEqual(
 		new Set(
 			expectedFromCsv.map(
@@ -224,7 +251,7 @@ test("UMK-001: daftar dan 142 halaman wilayah cocok dengan CSV", () => {
 		...expectedPages.map((page) => `/tools/umk/${page.slug}`),
 	];
 	assert.deepEqual(umkRoutes.slice().sort(), expectedRoutePaths.slice().sort());
-	assert.equal(umkRoutes.length, 143);
+	assert.equal(umkRoutes.length, 175);
 	const prerender = routes.getPrerenderPaths();
 	for (const routePath of expectedRoutePaths)
 		assert.ok(prerender.includes(`/id${routePath}`));
@@ -253,6 +280,16 @@ test("UMK-002: slug tanpa tahun, title dan H1 memuat nama serta 2027", () => {
 		const h1 = extractH1(html);
 		assert.ok(title.includes(page.label), `${page.slug}: title ${title}`);
 		assert.ok(title.includes("2027"), `${page.slug}: title ${title}`);
+		assert.ok(title.length <= 62, `${page.slug}: title ${title.length} ${title}`);
+		if (page.jenis === "UMP") {
+			assert.ok(title.includes("UMP"), `${page.slug}: title ${title}`);
+			assert.ok(title.includes("UMR"), `${page.slug}: title ${title}`);
+		}
+		const description = extractDescription(html);
+		assert.ok(
+			description.length >= 90 && description.length <= 155,
+			`${page.slug}: description ${description.length} ${description}`
+		);
 		assert.ok(h1.includes(page.label), `${page.slug}: H1 ${h1}`);
 		assert.ok(h1.includes("2027"), `${page.slug}: H1 ${h1}`);
 	}
@@ -422,24 +459,42 @@ test("UMK-007: pembanding 2026 hanya dari baris ok dan tampil di semua halaman w
 			2026
 		);
 		assert.ok(row2026);
-		assert.equal(row2026.verifikasi, "ok");
-		assert.equal(umk.getComparison2026(dataset, page), row2026);
-		const view = umk.buildRegionView(dataset, page);
-		assert.equal(view.row2026, row2026);
-		assert.equal(
-			view.display2026?.formatted,
-			umk.formatRupiah(row2026.nominal)
-		);
 		const html = readRouteHtml(`${listRoute}/${page.slug}`);
 		const comparison = extractBlocks(html, "section", "data-umk-comparison");
-		assert.equal(comparison.length, 1, `${page.slug}: pembanding 2026`);
-		const block = comparison[0];
-		assert.ok(textOf(block).includes(umk.formatRupiah(row2026.nominal)));
-		assert.ok(textOf(block).includes(normalize(umk.sourceText(row2026))));
-		assert.ok(hrefsIn(block).includes(row2026.url_sumber));
-		assert.ok(
-			textOf(block).includes(formatTanggalIndonesia(row2026.tanggal_akses))
-		);
+		const view = umk.buildRegionView(dataset, page);
+		if (row2026.verifikasi === "ok" && row2026.nominal) {
+			assert.equal(umk.getComparison2026(dataset, page), row2026);
+			assert.equal(view.row2026, row2026);
+			assert.equal(
+				view.display2026?.formatted,
+				umk.formatRupiah(row2026.nominal)
+			);
+			assert.equal(comparison.length, 1, `${page.slug}: pembanding 2026`);
+			const block = comparison[0];
+			assert.ok(textOf(block).includes(umk.formatRupiah(row2026.nominal)));
+			assert.ok(textOf(block).includes(normalize(umk.sourceText(row2026))));
+			assert.ok(hrefsIn(block).includes(row2026.url_sumber));
+			assert.ok(
+				textOf(block).includes(formatTanggalIndonesia(row2026.tanggal_akses))
+			);
+		} else {
+			assert.equal(umk.getComparison2026(dataset, page), null);
+			assert.equal(view.row2026, null);
+			assert.equal(view.display2026, null);
+			assert.equal(comparison.length, 0, `${page.slug}: 2026 tidak ok`);
+			assert.ok(
+				textOf(html).includes(
+					"Angka 2026 belum ditampilkan karena sumbernya belum bisa dipastikan."
+				),
+				`${page.slug}: catatan 2026`
+			);
+			if (row2026.nominal) {
+				assert.ok(
+					!textOf(html).includes(umk.formatRupiah(row2026.nominal)),
+					`${page.slug}: angka 2026 tidak final`
+				);
+			}
+		}
 	}
 	for (const row of dataset.baris.filter((item) => item.tahun === 2026)) {
 		if (row.verifikasi === "ok") {
@@ -656,7 +711,7 @@ test("UMK-012: JSON-LD valid dan tanpa klaim karangan", () => {
 	}
 });
 
-test("UMK-013: 143 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH", () => {
+test("UMK-013: 175 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH", () => {
 	const idMap = fs.readFileSync(
 		path.join(ROOT, "public/sitemap-id.xml"),
 		"utf8"
@@ -694,10 +749,10 @@ test("UMK-013: 143 URL UMK hanya di sitemap-id, routes, dan tanpa hreflang EN/ZH
 	const idOnly = routes.ID_ONLY_PAGES.filter((page) =>
 		page.path.includes("/tools/umk")
 	);
-	assert.equal(idOnly.length, 143);
+	assert.equal(idOnly.length, 175);
 });
 
-test("UMK-014: daftar memuat 188 baris 2027, 142 tautan, dan pencarian alias", () => {
+test("UMK-014: daftar memuat 188 baris 2027, 174 tautan, dan pencarian alias", () => {
 	const html = readRouteHtml(listRoute);
 	const entries = parseListEntries(html);
 	assert.equal(entries.length, 188);
@@ -716,7 +771,7 @@ test("UMK-014: daftar memuat 188 baris 2027, 142 tautan, dan pencarian alias", (
 	const linkHrefs = hrefsIn(html).filter((href) =>
 		href.startsWith(`${listRoute}/`)
 	);
-	assert.equal(new Set(linkHrefs).size, 142);
+	assert.equal(new Set(linkHrefs).size, 174);
 	assert.deepEqual(
 		new Set(linkHrefs),
 		new Set(umk.UMK_REGION_PAGES.map((page) => `${listRoute}/${page.slug}`))
@@ -732,6 +787,33 @@ test("UMK-014: daftar memuat 188 baris 2027, 142 tautan, dan pencarian alias", (
 		cari("umr jakarta").some((entry) => entry.page?.slug === "dki-jakarta")
 	);
 	assert.ok(cari("umr bali").some((entry) => entry.page?.slug === "bali"));
+	assert.ok(
+		cari("umr jogja 2027").some((entry) => entry.page?.slug === "di-yogyakarta")
+	);
+	assert.ok(
+		cari("ump jabar 2027").some((entry) => entry.page?.slug === "jawa-barat")
+	);
+	assert.ok(
+		cari("ump jateng 2027").some((entry) => entry.page?.slug === "jawa-tengah")
+	);
+	assert.ok(
+		cari("ump jatim 2027").some((entry) => entry.page?.slug === "jawa-timur")
+	);
+	assert.ok(
+		cari("ump sumut 2027").some(
+			(entry) => entry.page?.slug === "sumatera-utara"
+		)
+	);
+	assert.ok(
+		cari("ump sulsel 2027").some(
+			(entry) => entry.page?.slug === "sulawesi-selatan"
+		)
+	);
+	assert.ok(
+		cari("ump kaltim 2027").some(
+			(entry) => entry.page?.slug === "kalimantan-timur"
+		)
+	);
 	assert.ok(
 		cari("umk surabaya 2027").some(
 			(entry) => entry.page?.slug === "kota-surabaya"
@@ -763,28 +845,33 @@ test("UMK-015: teks sumber dan HTML halaman UMK bebas em dash", () => {
 test("UMK-016: kenaikan 2026 ke 2027 dihitung dari data dan tampil", () => {
 	for (const page of umk.UMK_REGION_PAGES) {
 		const view = umk.buildRegionView(dataset, page);
-		assert.ok(view.row2027 && view.row2026 && view.kenaikan);
-		const current = parseCents(view.row2027.nominal);
-		const previous = parseCents(view.row2026.nominal);
-		const difference = current - previous;
-		assert.equal(
-			parseRupiahToCents(view.kenaikan.rupiah),
-			difference,
-			page.slug
-		);
-		const expectedBp = (difference * 10000n * 2n + previous) / (previous * 2n);
-		const whole = expectedBp / 100n;
-		const decimal = String(expectedBp % 100n).padStart(2, "0");
-		assert.equal(view.kenaikan.persen, `${whole},${decimal}%`, page.slug);
 		const html = readRouteHtml(`${listRoute}/${page.slug}`);
 		const section = extractBlocks(html, "section", "data-umk-increase");
-		assert.equal(section.length, 1, `${page.slug}: bagian kenaikan`);
-		assert.ok(
-			textOf(section[0]).includes(
-				`${view.kenaikan.rupiah} (${view.kenaikan.persen})`
-			),
-			`${page.slug}: teks kenaikan`
-		);
+		if (view.row2026) {
+			assert.ok(view.row2027 && view.kenaikan);
+			const current = parseCents(view.row2027.nominal);
+			const previous = parseCents(view.row2026.nominal);
+			const difference = current - previous;
+			assert.equal(
+				parseRupiahToCents(view.kenaikan.rupiah),
+				difference,
+				page.slug
+			);
+			const expectedBp = (difference * 10000n * 2n + previous) / (previous * 2n);
+			const whole = expectedBp / 100n;
+			const decimal = String(expectedBp % 100n).padStart(2, "0");
+			assert.equal(view.kenaikan.persen, `${whole},${decimal}%`, page.slug);
+			assert.equal(section.length, 1, `${page.slug}: bagian kenaikan`);
+			assert.ok(
+				textOf(section[0]).includes(
+					`${view.kenaikan.rupiah} (${view.kenaikan.persen})`
+				),
+				`${page.slug}: teks kenaikan`
+			);
+		} else {
+			assert.equal(view.kenaikan, null, page.slug);
+			assert.equal(section.length, 0, `${page.slug}: kenaikan tanpa 2026 ok`);
+		}
 	}
 	const bekasi = umk.buildRegionView(
 		dataset,
