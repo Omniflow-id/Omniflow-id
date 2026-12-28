@@ -18,7 +18,12 @@ interface SEOHeadProps {
 	noindex?: boolean;
 }
 
-const OG_BASE = "https://omniflow.id/og";
+const OG_BASE = `${SITE_ORIGIN}/og`;
+const blogCovers = import.meta.glob<string>("../assets/blog-og/*.webp", {
+	eager: true,
+	import: "default",
+	query: "?url",
+});
 const OG_WIDTH = "1200";
 const OG_HEIGHT = "630";
 const OG_TYPE = "image/webp";
@@ -75,11 +80,14 @@ function toBannerKey(slug: string): string {
 	return `banner_${slug}`;
 }
 
-/** Crops an Unsplash cover to the size and type declared in the og:image tags. */
-function cropCover(image: string): string {
+function shareCover(image: string): string {
 	if (!URL.canParse(image)) return image;
 	const url = new URL(image);
 	if (url.hostname !== "images.unsplash.com") return image;
+	const local = blogCovers[`../assets/blog-og${url.pathname}.webp`];
+	if (local) return new URL(local, SITE_ORIGIN).href;
+
+	// New CMS posts may go live before their cover is bundled.
 	const crop = { w: OG_WIDTH, h: OG_HEIGHT, fit: "crop", fm: "webp" };
 	for (const [key, value] of Object.entries(crop))
 		url.searchParams.set(key, value);
@@ -93,7 +101,7 @@ function resolveOGImage(
 	explicitImage?: string
 ): string {
 	if (explicitImage && explicitImage !== OG_BASE)
-		return cropCover(explicitImage);
+		return shareCover(explicitImage);
 
 	// Strip lang prefix: "/en/modules/hris" → "modules/hris"
 	const normalized = baseUrl.replace(/^\/+/, "");
@@ -178,42 +186,42 @@ export default function SEOHead({
 	const currentUrl = url || `${SITE_ORIGIN}${location.pathname}`;
 
 	const defaultContent = {
-			en: {
-				title: t("hero.title"),
-				description: t("hero.subtitle"),
-				keywords:
-					"ERP Software, HRIS, Business Management, Enterprise Solutions, Omniflow, Indonesia, Human Resources, Accounting Software, CRM System, Digital Transformation, Business Automation, Inventory Management, Warehouse Software, Point of Sale, POS System, Payroll System, URL Shortener, Digital Business Card, Business Analytics, Payment Gateway Integration, Automated Telemarketing, Procurement Management, eCommerce Platform",
-				author: "Omniflow.id Team",
-				siteName: "Omniflow.id - Integrated ERP Solutions",
-				companyName: "Omniflow.id",
-				locale: "en_US",
-				direction: "ltr",
-			},
-			id: {
-				title: "Transformasi Bisnis Anda dengan Solusi ERP Terintegrasi",
-				description:
-					"Omniflow.id menghadirkan alat manajemen bisnis tingkat enterprise yang dirancang untuk menyederhanakan operasi, meningkatkan produktivitas, dan mempercepat pertumbuhan di seluruh organisasi Anda.",
-				keywords:
-					"Software ERP, HRIS, Manajemen Bisnis, Solusi Enterprise, Omniflow, Indonesia, Sistem Manajemen Bisnis, Sumber Daya Manusia, Software Akuntansi, Sistem CRM, Transformasi Digital, Otomasi Bisnis, Software Stok Barang, Aplikasi Gudang, Aplikasi Kasir, Point of Sale, Manajemen Inventory, Sistem Payroll, URL Shortener, Kartu Nama Digital, Analitik Bisnis, Payment Gateway Indonesia, Telemarketing Otomatis, Manajemen Pengadaan, Platform eCommerce",
-				author: "Tim Omniflow.id",
-				siteName: "Omniflow.id - Solusi ERP Terintegrasi",
-				companyName: "Omniflow.id",
-				locale: "id_ID",
-				direction: "ltr",
-			},
-			zh: {
-				title: "通过集成ERP解决方案转型您的业务",
-				description:
-					"Omniflow.id提供企业级业务管理工具，旨在简化运营、提高生产力，并加速整个组织的增长。",
-				keywords:
-					"ERP软件, 人力资源信息系统, 业务管理, 企业解决方案, Omniflow, 印度尼西亚, 业务管理系统, 人力资源, 会计软件, 客户关系管理系统, 数字化转型, 业务自动化, 进销存管理, 仓库软件, 收银系统, 销售终端, 薪资系统, 短链接生成器, 数字名片, 业务分析, 支付网关集成, 自动化电话营销, 采购管理, 电子商务平台",
-				author: "Omniflow.id 团队",
-				siteName: "Omniflow.id - 集成ERP解决方案",
-				companyName: "Omniflow.id",
-				locale: "zh_CN",
-				direction: "ltr",
-			},
-		};
+		en: {
+			title: t("hero.title"),
+			description: t("hero.subtitle"),
+			keywords:
+				"ERP Software, HRIS, Business Management, Enterprise Solutions, Omniflow, Indonesia, Human Resources, Accounting Software, CRM System, Digital Transformation, Business Automation, Inventory Management, Warehouse Software, Point of Sale, POS System, Payroll System, URL Shortener, Digital Business Card, Business Analytics, Payment Gateway Integration, Automated Telemarketing, Procurement Management, eCommerce Platform",
+			author: "Omniflow.id Team",
+			siteName: "Omniflow.id - Integrated ERP Solutions",
+			companyName: "Omniflow.id",
+			locale: "en_US",
+			direction: "ltr",
+		},
+		id: {
+			title: "Transformasi Bisnis Anda dengan Solusi ERP Terintegrasi",
+			description:
+				"Omniflow.id menghadirkan alat manajemen bisnis tingkat enterprise yang dirancang untuk menyederhanakan operasi, meningkatkan produktivitas, dan mempercepat pertumbuhan di seluruh organisasi Anda.",
+			keywords:
+				"Software ERP, HRIS, Manajemen Bisnis, Solusi Enterprise, Omniflow, Indonesia, Sistem Manajemen Bisnis, Sumber Daya Manusia, Software Akuntansi, Sistem CRM, Transformasi Digital, Otomasi Bisnis, Software Stok Barang, Aplikasi Gudang, Aplikasi Kasir, Point of Sale, Manajemen Inventory, Sistem Payroll, URL Shortener, Kartu Nama Digital, Analitik Bisnis, Payment Gateway Indonesia, Telemarketing Otomatis, Manajemen Pengadaan, Platform eCommerce",
+			author: "Tim Omniflow.id",
+			siteName: "Omniflow.id - Solusi ERP Terintegrasi",
+			companyName: "Omniflow.id",
+			locale: "id_ID",
+			direction: "ltr",
+		},
+		zh: {
+			title: "通过集成ERP解决方案转型您的业务",
+			description:
+				"Omniflow.id提供企业级业务管理工具，旨在简化运营、提高生产力，并加速整个组织的增长。",
+			keywords:
+				"ERP软件, 人力资源信息系统, 业务管理, 企业解决方案, Omniflow, 印度尼西亚, 业务管理系统, 人力资源, 会计软件, 客户关系管理系统, 数字化转型, 业务自动化, 进销存管理, 仓库软件, 收银系统, 销售终端, 薪资系统, 短链接生成器, 数字名片, 业务分析, 支付网关集成, 自动化电话营销, 采购管理, 电子商务平台",
+			author: "Omniflow.id 团队",
+			siteName: "Omniflow.id - 集成ERP解决方案",
+			companyName: "Omniflow.id",
+			locale: "zh_CN",
+			direction: "ltr",
+		},
+	};
 
 	const langContent =
 		defaultContent[i18n.language as keyof typeof defaultContent] ||
@@ -341,11 +349,11 @@ function MetaTags({
 }) {
 	return (
 		<>
-			{Object.entries(byName).map(([name, content]) => (
-				<meta key={name} name={name} content={content} />
-			))}
 			{Object.entries(byProperty).map(([property, content]) => (
 				<meta key={property} property={property} content={content} />
+			))}
+			{Object.entries(byName).map(([name, content]) => (
+				<meta key={name} name={name} content={content} />
 			))}
 		</>
 	);
