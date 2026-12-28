@@ -71,7 +71,7 @@ function assertShareImagesExist() {
 	for (const file of fs.globSync("**/*.html", { cwd: DIST })) {
 		const html = fs.readFileSync(path.join(DIST, file), "utf8");
 		for (const [, image] of html.matchAll(
-			/"https:\/\/omniflow\.id(\/og\/[^"]+)"/g
+			/"https:\/\/omniflow\.id(\/(?:og\/|assets\/photo-)[^"]+)"/g
 		)) {
 			if (!fs.existsSync(path.join(DIST, image))) missing.add(image);
 		}
