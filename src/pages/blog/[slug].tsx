@@ -316,6 +316,7 @@ export default function BlogDetailPage() {
 								remarkPlugins={[remarkGfm]}
 								rehypePlugins={banner ? [[articleThumbnail, banner]] : []}
 								components={{
+									pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
 									table: ({ children }) => (
 										<div
 											ref={focusScrollableTable}

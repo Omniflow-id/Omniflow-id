@@ -56,3 +56,31 @@
 		margin-top: 0.5rem;
 	}
 }
+
+.article-body pre {
+	max-width: 100%;
+	min-width: 0;
+	margin-block: 1.5rem;
+	overflow-x: auto;
+	padding: clamp(1rem, 3vw, 1.4rem);
+	border: 1px solid #d3ddec;
+	border-radius: 0.75rem;
+	background: #f4f7fc;
+	color: #142947;
+	font: 400 0.875rem/1.7 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	tab-size: 4;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.article-body pre > code {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	white-space: inherit;
+}
+.article-body pre:focus-visible {
+	outline: 2px solid #429bf5;
+	outline-offset: 3px;
+}
