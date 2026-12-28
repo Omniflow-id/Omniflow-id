@@ -397,13 +397,13 @@ export function DefaultHead() {
 					"og:image:height": OG_HEIGHT,
 					"og:image:type": OG_TYPE,
 					"og:image:alt": title,
-					"og:url": SITE_ORIGIN,
+					"og:url": `${SITE_ORIGIN}/en`,
 					"og:type": "website",
 					"og:site_name": "Omniflow.id",
 					"og:locale": "en_US",
 				}}
 			/>
-			<link rel="canonical" href={SITE_ORIGIN} />
+			<link rel="canonical" href={`${SITE_ORIGIN}/en`} />
 			<AlternateLinks suffix="" />
 		</>
 	);
