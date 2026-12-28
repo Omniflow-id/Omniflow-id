@@ -14,6 +14,21 @@ import NotFoundPage from "../NotFound";
 import { ToolPage, ToolSection } from "./ToolLayout";
 import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
 
+const UMP_UMR_SHORT: Record<string, string> = {
+	"sumatera-selatan": "Sumsel",
+	"kepulauan-bangka-belitung": "Babel",
+	"nusa-tenggara-barat": "NTB",
+	"nusa-tenggara-timur": "NTT",
+	"kalimantan-barat": "Kalbar",
+	"kalimantan-tengah": "Kalteng",
+	"kalimantan-selatan": "Kalsel",
+	"kalimantan-timur": "Kaltim",
+	"kalimantan-utara": "Kaltara",
+	"sulawesi-selatan": "Sulsel",
+	"sulawesi-tenggara": "Sultra",
+	"papua-barat-daya": "PBD",
+};
+
 export default function UmkRegionPage() {
 	const { slug } = useParams<{ slug: string }>();
 	const page = slug ? getRegionPage(slug) : null;
@@ -34,8 +49,12 @@ export default function UmkRegionPage() {
 			: page.slug === "kabupaten-bekasi"
 				? "Cikarang"
 				: umrName;
+	const umrTitleName = UMP_UMR_SHORT[page.slug] ?? umrSearchName;
 	const titleCandidates = isProvince
-		? [`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`]
+		? [
+				`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`,
+				`${page.jenis} ${page.label} 2027 dan UMR ${umrTitleName}`,
+			]
 		: page.aliases.length > 0
 			? [
 					`${page.jenis} & UMR ${page.label} 2027`,
@@ -49,13 +68,18 @@ export default function UmkRegionPage() {
 	const title =
 		titleCandidates.find((candidate) => candidate.length <= 48) ??
 		titleCandidates[titleCandidates.length - 1];
+	const umrMetaName =
+		isProvince && umrTitleName !== umrSearchName && title.includes(`UMR ${umrTitleName}`)
+			? umrTitleName
+			: umrSearchName;
 	const increase = view.kenaikan
 		? `, naik ${view.kenaikan.rupiah} (${view.kenaikan.persen}) dari 2026`
 		: "";
 	const descriptionCandidates = [
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrSearchName}). Cek SK, bandingkan kota sekitar, dan hitung lembur atau PPh 21.`,
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrSearchName}). Cek SK dan hitung lembur atau PPh 21.`,
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrSearchName}. Cek SK dan sumbernya.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrMetaName}). Cek SK, bandingkan kota sekitar, dan hitung lembur atau PPh 21.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrMetaName}). Cek SK dan hitung lembur atau PPh 21.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrMetaName}. Cek SK dan sumbernya.`,
+		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan. Cek SK dan hitung lembur atau PPh 21.`,
 	];
 	const description =
 		descriptionCandidates.find((candidate) => candidate.length <= 155) ??
@@ -66,7 +90,7 @@ export default function UmkRegionPage() {
 			<SEOHead
 				title={title}
 				description={description}
-				keywords={`umk ${umrName.toLowerCase()} 2027, umr ${umrSearchName.toLowerCase()} 2027, ${page.jenis.toLowerCase()} ${page.label.toLowerCase()} 2027, upah minimum 2027`}
+				keywords={`umk ${umrName.toLowerCase()} 2027, umr ${umrMetaName.toLowerCase()} 2027, ${page.jenis.toLowerCase()} ${page.label.toLowerCase()} 2027, upah minimum 2027`}
 				type="website"
 			/>
 			<JsonLd
@@ -90,7 +114,11 @@ export default function UmkRegionPage() {
 				parent={{ to: UMK_LIST_PATH, label: "UMK & UMP 2027" }}
 				title={`${page.jenis} ${page.label} 2027`}
 				basis={isProvince ? undefined : `Provinsi ${page.provinsi}`}
-				intro={`${page.jenis} ${page.label} 2027, nomor SK, sumbernya, dan kenaikannya dari 2026. Sering dicari sebagai UMR ${umrName}.`}
+				intro={
+					view.row2026
+						? `${page.jenis} ${page.label} 2027, nomor SK, sumbernya, dan kenaikannya dari 2026. Sering dicari sebagai UMR ${umrName}.`
+						: `${page.jenis} ${page.label} 2027, nomor SK, dan sumbernya. Sering dicari sebagai UMR ${umrName}.`
+				}
 				promo={{
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",

@@ -105,15 +105,13 @@ function generateData(csvText) {
 	};
 }
 
-const UMP_PAGE_PROVINCES = ["DKI Jakarta", "Bali"];
-
 function regionSlugs(data) {
 	return data.baris
 		.filter(
 			(row) =>
 				row.tahun === 2027 &&
 				row.verifikasi === "ok" &&
-				(row.jenis === "UMK" || UMP_PAGE_PROVINCES.includes(row.wilayah))
+				(row.jenis === "UMK" || row.jenis === "UMP")
 		)
 		.map((row) => row.wilayah.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
 }
