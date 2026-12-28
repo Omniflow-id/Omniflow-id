@@ -12,6 +12,7 @@ import { formatIdrInput } from "../../lib/tools/thr";
 const TOOL_LINKS = [
 	{ to: "/id/tools/kalkulator-thr", label: "Kalkulator THR" },
 	{ to: "/id/tools/kalkulator-pph-21", label: "Kalkulator PPh 21" },
+	{ to: "/id/tools/kalkulator-gaji-bersih", label: "Kalkulator Gaji Bersih" },
 	{ to: "/id/tools/kalkulator-lembur", label: "Kalkulator Lembur" },
 	{ to: "/id/tools/kalkulator-cuti", label: "Kalkulator Cuti" },
 	{ to: "/id/tools/kalkulator-pesangon", label: "Kalkulator Pesangon" },

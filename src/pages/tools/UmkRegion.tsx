@@ -164,6 +164,14 @@ export default function UmkRegionPage() {
 						Angka 2026 belum ditampilkan karena sumbernya belum bisa dipastikan.
 					</p>
 				)}
+				<p className="tool-lead">
+					<Link
+						to={`/id/tools/kalkulator-gaji-bersih?umk=${page.slug}`}
+						className="tool-link"
+					>
+						Hitung gaji bersih dari angka ini
+					</Link>
+				</p>
 				{siblings.length > 0 && (
 					<ToolSection
 						id="umk-provinsi-title"

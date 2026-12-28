@@ -68,6 +68,10 @@ export default [
 		route("/id/tools/slip-gaji-online", "pages/tools/PayslipGenerator.tsx"),
 		route("/id/tools/kalkulator-pph-21", "pages/tools/Pph21Calculator.tsx"),
 		route(
+			"/id/tools/kalkulator-gaji-bersih",
+			"pages/tools/KalkulatorGajiBersih.tsx"
+		),
+		route(
 			"/id/tools/surat-keterangan-kerja",
 			"pages/tools/SuratKeteranganKerja.tsx"
 		),
