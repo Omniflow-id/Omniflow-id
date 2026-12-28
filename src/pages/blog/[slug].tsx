@@ -33,6 +33,7 @@ import {
 import type { BlogPost } from "../../types/blog";
 import NotFoundPage from "../NotFound";
 import { articleThumbnail } from "./articleThumbnail";
+import { bannerSize } from "./bannerSize";
 
 interface BlogPostData {
 	post: BlogPost | null;
@@ -208,6 +209,7 @@ export default function BlogDetailPage() {
 		.map((word) => word.trim())
 		.filter(Boolean);
 	const banner = post.banner_url?.trim();
+	const [bannerWidth, bannerHeight] = bannerSize(banner);
 	const readingMinutes = Math.ceil(post.content.split(" ").length / 200);
 	const home = `${SITE_ORIGIN}${langPrefix}`;
 	const breadcrumbs = {
@@ -262,6 +264,8 @@ export default function BlogDetailPage() {
 					{banner && (
 						<img
 							src={banner}
+							width={bannerWidth}
+							height={bannerHeight}
 							alt=""
 							fetchPriority="high"
 							className="absolute inset-0 -z-10 size-full object-cover opacity-35 print:hidden"
