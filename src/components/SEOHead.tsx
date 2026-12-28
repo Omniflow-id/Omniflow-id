@@ -19,11 +19,6 @@ interface SEOHeadProps {
 }
 
 const OG_BASE = `${SITE_ORIGIN}/og`;
-const blogCovers = import.meta.glob<string>("../assets/blog-og/*.webp", {
-	eager: true,
-	import: "default",
-	query: "?url",
-});
 const OG_WIDTH = "1200";
 const OG_HEIGHT = "630";
 const OG_TYPE = "image/webp";
@@ -84,10 +79,6 @@ function shareCover(image: string): string {
 	if (!URL.canParse(image)) return image;
 	const url = new URL(image);
 	if (url.hostname !== "images.unsplash.com") return image;
-	const local = blogCovers[`../assets/blog-og${url.pathname}.webp`];
-	if (local) return new URL(local, SITE_ORIGIN).href;
-
-	// New CMS posts may go live before their cover is bundled.
 	const crop = { w: OG_WIDTH, h: OG_HEIGHT, fit: "crop", fm: "webp" };
 	for (const [key, value] of Object.entries(crop))
 		url.searchParams.set(key, value);

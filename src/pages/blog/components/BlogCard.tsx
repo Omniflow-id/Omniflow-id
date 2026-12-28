@@ -4,6 +4,7 @@ import { useLocation } from "react-router";
 import { Link } from "../../../components/Link";
 import { blogDate, getCurrentLocaleFromPath } from "../../../lib/website";
 import type { BlogSummary } from "../../../types/blog";
+import { blogCover } from "../blogCover";
 
 export default function BlogCard({
 	post,
@@ -16,6 +17,7 @@ export default function BlogCard({
 	const { pathname } = useLocation();
 	const locale = getCurrentLocaleFromPath(pathname);
 	const published = blogDate(post.published_at) || blogDate(post.created_at);
+	const cover = blogCover(post);
 	const tag = post.meta_keywords?.split(",")[0]?.trim();
 
 	return (
@@ -27,17 +29,17 @@ export default function BlogCard({
 			<article
 				className={`grid gap-5 ${featured ? "items-center md:grid-cols-2 md:gap-10" : ""}`}
 			>
-				{post.banner_url && (
+				{cover.src && (
 					<img
-						src={post.banner_url}
+						src={cover.src}
 						alt=""
 						loading={featured ? "eager" : "lazy"}
-						width="800"
-						height="450"
+						width={cover.width}
+						height={cover.height}
 						className="aspect-video h-auto w-full rounded-xl bg-mist object-cover"
 					/>
 				)}
-				<div className={featured && !post.banner_url ? "md:col-span-full" : ""}>
+				<div className={featured && !cover.src ? "md:col-span-full" : ""}>
 					<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-slate-600">
 						{published && (
 							<time dateTime={published}>
