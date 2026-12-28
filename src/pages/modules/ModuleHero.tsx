@@ -45,6 +45,10 @@ export default function ModuleHero({
 							{t("modulesPage.viewFeatures")}
 							<ArrowDown aria-hidden="true" className="size-4" />
 						</a>
+						<a className="directory-link" href="#price">
+							{t("modulesPage.price.view")}
+							<ArrowDown aria-hidden="true" className="size-4" />
+						</a>
 					</div>
 				</div>
 				{showImage && (

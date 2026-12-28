@@ -9,6 +9,7 @@ import { getModuleOverviewContent } from "../../lib/moduleOverviewContent";
 import { getCurrentLocaleFromPath } from "../../lib/website";
 import { ModuleContact } from "./ModuleDetails";
 import ModuleHero from "./ModuleHero";
+import ModulePrice from "./ModulePrice";
 
 export default function ModuleOverviewPage({
 	moduleId,
@@ -74,6 +75,7 @@ export default function ModuleOverviewPage({
 					</ul>
 				</div>
 			</section>
+			<ModulePrice moduleKey={moduleId} className="bg-white" />
 			<ModuleContact moduleKey={moduleId} />
 		</>
 	);

@@ -134,7 +134,22 @@
     "viewFeatures": "Lihat fitur",
     "examples": "Contoh penggunaan",
     "demoTitle": "Bahas kebutuhan tim Anda",
-    "demoIntro": "Pilih demo untuk melihat alur kerja di Omniflow atau hubungi tim sales untuk membahas biaya dan implementasi."
+    "demoIntro": "Pilih demo untuk melihat alur kerja di Omniflow atau hubungi tim sales untuk membahas biaya dan implementasi.",
+    "price": {
+      "title": "Biaya implementasi",
+      "view": "Lihat biaya",
+      "summary": "Implementasi mulai dari Rp5.000.000 per modul, untuk satu lingkungan, 14 hari kerja. Lisensi atau langganan dihitung terpisah.",
+      "module": {
+        "label": "Implementasi modul",
+        "from": "mulai dari Rp5.000.000 per modul",
+        "scope": "Untuk satu lingkungan, 14 hari kerja. Lisensi atau langganan dihitung terpisah."
+      },
+      "whatsapp": {
+        "label": "Implementasi WhatsApp CRM",
+        "from": "mulai dari Rp7.500.000",
+        "scope": "Satu alur layanan, satu nomor, dan satu grup agen, 20 hari kerja. Biaya Meta, hosting, dan model AI dihitung terpisah."
+      }
+    }
   },
   "industriesPage": {
     "badge": "Industri yang Didukung",
@@ -1090,7 +1105,7 @@
         },
         {
           "q": "Berapa biaya aplikasi akuntansi Omniflow?",
-          "a": "Tim kami mengonfirmasi harga setelah modul dan ruang lingkup pekerjaannya dibahas."
+          "a": "Implementasi mulai dari Rp5.000.000 per modul, untuk satu lingkungan, 14 hari kerja. Lisensi atau langganan dihitung terpisah."
         }
       ]
     }
@@ -2257,7 +2272,7 @@
     }
   },
   "footerPages": {
-    "updated": "Terakhir diperbarui: 22 Desember 2026",
+    "updated": "Terakhir diperbarui: 28 Desember 2026",
     "contents": "Di halaman ini",
     "questions": "Jika ada pertanyaan, tulis ke",
     "form": "Formulir kontak",
@@ -2311,6 +2326,14 @@
           "text": "Formulir konsultasi membuka WhatsApp dengan draf berisi nama, email, dan isian lain seperti perusahaan, telepon, modul, dan pesan. Jika pengiriman formulir kontak gagal, tombol WhatsApp juga membuka draf dari isian Anda. Anda sendiri yang memutuskan apakah akan mengirimnya di WhatsApp. Jika Anda mengirim email, termasuk CV untuk lamaran, kami menerima alamat pengirim, isi email, dan lampirannya."
         },
         {
+          "heading": "Pengukuran kunjungan",
+          "text": "Situs ini memakai Google Analytics, yang dimuat lewat Google Tag Manager, untuk menghitung kunjungan, klik pada tombol kontak, dan formulir yang terkirim. Isi formulir, pesan WhatsApp, dan angka yang Anda masukkan di kalkulator tidak dikirim ke sana. Google Analytics memasang cookie dengan nama berawalan _ga. Data peristiwa disimpan selama 14 bulan. Fitur iklan dimatikan. Pengunjung di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss diukur tanpa cookie analitik.",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "Tolak lewat add-on browser dari Google"
+          }
+        },
+        {
           "heading": "Penyimpanan dan log teknis",
           "text": "Browser menyimpan pilihan bahasa dalam localStorage. Vercel dan Cloudflare dapat mencatat data teknis seperti alamat IP, waktu, halaman yang diminta, dan status respons untuk menjalankan situs dan memeriksa gangguan. Peta Google Maps, gambar Unsplash, dan pola latar Transparent Textures dimuat dari penyedianya. Saat dimuat, browser mengirim permintaan langsung ke penyedia tersebut."
         },
@@ -2322,6 +2345,7 @@
     },
     "terms": {
       "title": "Ketentuan Penggunaan Situs",
+      "updated": "Terakhir diperbarui: 22 Desember 2026",
       "description": "Ketentuan ini mengatur penggunaan omniflow.id, situs yang dikelola PT. Algonacci Sobat Nusantara. Ketentuan layanan dan langganan Omniflow diatur secara terpisah.",
       "sections": [
         {
@@ -2348,15 +2372,19 @@
     },
     "cookies": {
       "title": "Cookie dan Penyimpanan Browser",
-      "description": "Situs omniflow.id tidak memasang cookie pelacak atau menjalankan analitik pihak ketiga. Kami memakai penyimpanan lokal browser untuk mengingat bahasa pilihan Anda.",
+      "description": "Cookie analitik dan penyimpanan lokal browser yang dipakai omniflow.id, serta cara menolak pengukuran kunjungan dan menghapus data situs.",
       "sections": [
         {
           "heading": "Pilihan bahasa",
           "text": "Kunci i18nextLng di localStorage menyimpan kode bahasa id, en, atau zh. Saat Anda membuka alamat tanpa awalan bahasa, situs memeriksa pilihan ini sebelum memakai bahasa browser. Nilai ini tetap ada sampai Anda menggantinya atau menghapus data situs."
         },
         {
-          "heading": "Klik tombol",
-          "text": "Situs tidak mengirim data klik tombol dan tidak lagi membaca atau membuat ID sesi omniflow_cta_session_id. Jika Anda pernah membuka versi lama, kunci tersebut mungkin masih ada di browser."
+          "heading": "Cookie Google Analytics",
+          "text": "Google Analytics, yang dimuat lewat Google Tag Manager, memasang cookie dengan nama berawalan _ga. Cookie ini membantu kami menghitung kunjungan, klik pada tombol kontak, dan formulir yang terkirim. Isi formulir, pesan WhatsApp, dan isian kalkulator tidak ikut dikirim. Kami tidak memasang cookie iklan. Pengunjung di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss diukur tanpa cookie _ga. ID sesi omniflow_cta_session_id dari versi lama situs tidak lagi dibaca atau dibuat, tetapi mungkin masih ada di browser Anda.",
+          "link": {
+            "href": "https://tools.google.com/dlpage/gaoptout",
+            "label": "Tolak lewat add-on browser dari Google"
+          }
         },
         {
           "heading": "Tes DISC",
@@ -2412,13 +2440,13 @@
     "features": {
       "badge": "Integrasi Mendalam",
       "title": "Sumber data",
-      "subtitle": "Hubungkan rekening bank, aplikasi kasir, dan toko online Anda."
+      "subtitle": "Hubungkan aplikasi kasir dan toko online, lalu baca e-statement BCA Anda."
     },
     "integrations": {
       "bca": {
-        "desc": "Cocokkan mutasi rekening BCA dengan catatan pembayaran.",
+        "desc": "Cocokkan mutasi rekening BCA dengan catatan pembayaran. Saat ini yang dibaca adalah e-statement PDF BCA dari KlikBisnis. BNI, BRI, dan Mandiri belum didukung.",
         "b1": "Rekonsiliasi otomatis",
-        "b2": "Notifikasi transaksi",
+        "b2": "Baca e-statement PDF",
         "b3": "Data terenkripsi"
       },
       "orderonline": {

@@ -21,7 +21,7 @@ export interface PriceComparison {
 export const PRICE_CHECKED_AT = "28 Desember 2026";
 
 const OMNIFLOW_PRICE =
-	"Tidak dicantumkan di situs. Disampaikan setelah kebutuhan modul dibahas.";
+	"Implementasi mulai dari Rp5.000.000 per modul, untuk satu lingkungan, 14 hari kerja. Lisensi atau langganan dihitung terpisah dan belum termasuk di angka ini.";
 
 export const PRICE_COMPARISONS: PriceComparison[] = [
 	{
@@ -107,7 +107,7 @@ export const PRICE_COMPARISONS: PriceComparison[] = [
 		],
 		fit: {
 			competitor:
-				"Anda butuh pembukuan dulu, ingin tahu biayanya hari ini, dan ingin mencoba sendiri tanpa bertemu sales.",
+				"Anda butuh pembukuan dulu, ingin tahu biaya bulanannya hari ini, dan ingin mencoba sendiri tanpa bertemu sales.",
 			omniflow:
 				"Pembukuan perlu berjalan bersama stok, kasir, penjualan, atau data karyawan, dan Anda ingin membahas modulnya dalam satu penawaran.",
 		},
@@ -126,7 +126,7 @@ export const PRICE_COMPARISONS: PriceComparison[] = [
 			{
 				slug: "analytics",
 				label: "Analytics",
-				text: "Mencocokkan mutasi rekening BCA dengan catatan pembayaran.",
+				text: "Mencocokkan e-statement PDF BCA dari KlikBisnis dengan catatan pembayaran.",
 			},
 		],
 		whatsapp: {
