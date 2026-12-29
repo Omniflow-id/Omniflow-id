@@ -307,14 +307,14 @@ export function describeNominal(
 			const formatted = formatRupiah(ump.nominal);
 			return {
 				kind: "ikut-ump",
-				label: `Berlaku UMP ${row.provinsi} ${formatted}`,
+				label: `Ikut UMP ${formatted}`,
 				formatted,
 				referencedRow: ump,
 			};
 		}
 		return {
 			kind: "ikut-ump",
-			label: `Berlaku UMP ${row.provinsi} (nominal belum tersedia)`,
+			label: "Ikut UMP, belum final",
 			formatted: null,
 			referencedRow: null,
 		};

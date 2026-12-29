@@ -406,7 +406,9 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 		const ump = umk.findUmpRow(dataset, row.provinsi, 2027);
 		const umpFinal = ump.verifikasi === "ok";
 		const nominal = umpFinal ? umk.formatRupiah(ump.nominal) : null;
-		const expected = `Berlaku UMP ${row.provinsi} ${nominal ?? "(nominal belum tersedia)"}`;
+		const expected = nominal
+			? `Ikut UMP ${nominal}`
+			: "Ikut UMP, belum final";
 		assert.equal(display.label, expected);
 		assert.equal(display.formatted, nominal);
 		assert.equal(display.referencedRow, umpFinal ? ump : null);

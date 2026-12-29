@@ -11,6 +11,7 @@ import {
 	UMK_DATASET,
 	UMK_LIST_PATH,
 	type UmkDirectoryEntry,
+	type UmkNominalKind,
 	type UmkProvinceGroup,
 } from "../../lib/tools/umk";
 import { ToolDisclosure, ToolPage, ToolSection } from "./ToolLayout";
@@ -38,16 +39,33 @@ function EntryName({ entry }: { entry: UmkDirectoryEntry }) {
 	);
 }
 
+const NOMINAL_NOTES: Partial<Record<UmkNominalKind, string>> = {
+	estimasi: "Estimasi",
+	"ikut-ump": "Ikut UMP",
+};
+
 function EntryNominal({ entry }: { entry: UmkDirectoryEntry }) {
+	const { kind, label, formatted } = entry.display;
+	const note = NOMINAL_NOTES[kind];
+	if (!formatted) {
+		return (
+			<span className="shrink-0 text-right text-[0.8125rem] text-slate-600">
+				{label}
+			</span>
+		);
+	}
 	return (
-		<span
-			className={
-				entry.display.kind === "nominal" || entry.display.kind === "estimasi"
-					? "ml-auto py-1.5 font-medium whitespace-nowrap text-slate-900 tabular-nums"
-					: "pb-2 text-[0.8125rem] text-slate-600 md:py-1.5"
-			}
-		>
-			{entry.display.label}
+		<span className="flex shrink-0 flex-col-reverse text-right leading-snug">
+			{note && (
+				<span className="text-[0.8125rem] text-slate-600">{note} </span>
+			)}
+			<span
+				className={`whitespace-nowrap tabular-nums ${
+					note ? "text-slate-600" : "font-medium text-slate-900"
+				}`}
+			>
+				{formatted}
+			</span>
 		</span>
 	);
 }
@@ -62,7 +80,7 @@ function UmpRow({ entry }: { entry: UmkDirectoryEntry }) {
 			data-tahun={entry.row.tahun}
 			className="bg-white px-4 pt-1 pb-3"
 		>
-			<div className="flex flex-wrap items-center justify-between gap-x-4">
+			<div className="flex items-center justify-between gap-x-4">
 				<EntryName entry={entry} />
 				<EntryNominal entry={entry} />
 			</div>
@@ -96,7 +114,7 @@ function ProvinceGroup({
 							data-wilayah={entry.row.wilayah}
 							data-provinsi={entry.row.provinsi}
 							data-tahun={entry.row.tahun}
-							className="flex flex-wrap items-center justify-between gap-x-4 bg-white px-4 py-1"
+							className="flex min-h-14 items-center justify-between gap-x-4 bg-white px-4 py-1.5"
 						>
 							<EntryName entry={entry} />
 							<EntryNominal entry={entry} />
