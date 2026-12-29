@@ -18,6 +18,9 @@ import { UmkLegalNote, UmkSourceInfo } from "./UmkShared";
 
 const ENTRIES = getDirectoryEntries(UMK_DATASET);
 const UMK_TOTAL = ENTRIES.filter((entry) => entry.row.jenis === "UMK").length;
+const UMK_ESTIMATES = ENTRIES.filter(
+	(entry) => entry.display.kind === "estimasi"
+).length;
 
 function EntryName({ entry }: { entry: UmkDirectoryEntry }) {
 	return entry.page ? (
@@ -39,7 +42,7 @@ function EntryNominal({ entry }: { entry: UmkDirectoryEntry }) {
 	return (
 		<span
 			className={
-				entry.display.kind === "nominal"
+				entry.display.kind === "nominal" || entry.display.kind === "estimasi"
 					? "ml-auto py-1.5 font-medium whitespace-nowrap text-slate-900 tabular-nums"
 					: "pb-2 text-[0.8125rem] text-slate-600 md:py-1.5"
 			}
@@ -138,7 +141,7 @@ export default function UmkListPage() {
 		<>
 			<SEOHead
 				title="UMK & UMP 2027 per Kota dan Provinsi"
-				description={`UMK 2027 di ${UMK_TOTAL} kota dan kabupaten serta UMP 2027 di 38 provinsi, lengkap dengan nomor SK dan sumbernya. Cari UMR kota Anda.`}
+				description={`UMK 2027 di ${UMK_TOTAL} kota dan kabupaten serta UMP di 38 provinsi, lengkap dengan dasar penetapan dan sumbernya. Cari UMR kota Anda.`}
 				keywords="umk 2027, umr 2027, umr jakarta, umr bali, umr cikarang, upah minimum 2027, ump 2027"
 				type="website"
 			/>
@@ -149,7 +152,7 @@ export default function UmkListPage() {
 					name: "Daftar UMK & UMP 2027 Omniflow",
 					url: `https://omniflow.id${UMK_LIST_PATH}`,
 					inLanguage: "id",
-					description: `Daftar UMP 2027 semua provinsi dan UMK 2027 di ${UMK_TOTAL} kota dan kabupaten beserta nomor SK, sumber, dan tanggal data.`,
+					description: `Daftar UMP 2027 semua provinsi dan UMK 2027 di ${UMK_TOTAL} kota dan kabupaten beserta dasar penetapan, sumber, dan tanggal data.`,
 					applicationCategory: "BusinessApplication",
 					operatingSystem: "Web Browser",
 					offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
@@ -160,8 +163,8 @@ export default function UmkListPage() {
 				data-umk-page="list"
 				path={UMK_LIST_PATH}
 				title="UMK & UMP 2027 per Kota dan Provinsi"
-				basis="Data 22 Desember 2026"
-				intro={`Cari UMK 2027 di ${UMK_TOTAL} kota dan kabupaten atau UMP 2027 di semua provinsi, lengkap dengan nomor SK dan sumbernya. UMR adalah sebutan populer untuk angka yang sama.`}
+				basis="Data 30 Desember 2026"
+				intro={`Cari UMK 2027 di ${UMK_TOTAL} kota dan kabupaten atau UMP 2027 di semua provinsi, lengkap dengan dasar penetapan dan sumbernya. UMR adalah sebutan populer untuk angka yang sama.`}
 				promo={{
 					title: "Hitung komponen gaji dan administrasi karyawan",
 					text: "Pakai angka upah minimum ini untuk PPh 21, THR, dan slip gaji, atau kelola payroll di Omniflow HRIS.",
@@ -208,7 +211,7 @@ export default function UmkListPage() {
 						lead={
 							searching
 								? undefined
-								: "Buka provinsi untuk melihat angkanya, urut dari yang tertinggi. Wilayah yang belum bisa dicek ke sumbernya tidak dimuat."
+								: `Buka provinsi untuk melihat angkanya, urut dari yang tertinggi. ${UMK_ESTIMATES} wilayah masih berlabel estimasi karena SK gubernurnya belum ditemukan, jadi jangan dipakai sebagai acuan membayar upah. DKI Jakarta hanya memakai UMP.`
 						}
 					>
 						<div className="tool-disclosures">

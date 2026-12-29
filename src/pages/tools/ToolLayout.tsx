@@ -15,8 +15,9 @@ import {
 import { Link } from "../../components/Link";
 import { whatsappUrl } from "../../lib/contactNumber";
 import { formatIdrInput } from "../../lib/tools/thr";
+import { TOOL_ICONS } from "./toolIcons";
 
-const TOOL_LINKS = [
+const TOOL_LINKS: { to: keyof typeof TOOL_ICONS; label: string }[] = [
 	{ to: "/id/tools/kalkulator-thr", label: "Kalkulator THR" },
 	{ to: "/id/tools/kalkulator-pph-21", label: "Kalkulator PPh 21" },
 	{ to: "/id/tools/kalkulator-gaji-bersih", label: "Kalkulator Gaji Bersih" },
@@ -166,13 +167,20 @@ function ToolFooter({
 				<h2 id="tools-lain">Tools lain</h2>
 				<ul className="tool-cells tool-quads">
 					{TOOL_LINKS.filter((link) => !current.includes(link.to)).map(
-						(link) => (
-							<li key={link.to}>
-								<Link to={link.to} className="tool-cell-link">
-									{link.label}
-								</Link>
-							</li>
-						)
+						(link) => {
+							const Icon = TOOL_ICONS[link.to];
+							return (
+								<li key={link.to}>
+									<Link to={link.to} className="tool-cell-link gap-3">
+										<Icon
+											className="size-5 shrink-0 text-blue-700"
+											aria-hidden="true"
+										/>
+										{link.label}
+									</Link>
+								</li>
+							);
+						}
 					)}
 				</ul>
 			</section>
