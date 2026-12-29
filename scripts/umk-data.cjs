@@ -100,7 +100,7 @@ function generateData(csvText) {
 			csv_lokal: "src/data/upah-minimum/2027.csv",
 			tanggal_akses: "2026-12-22",
 		},
-		tanggal_data: "2026-12-22",
+		tanggal_data: "2026-12-30",
 		baris,
 	};
 }

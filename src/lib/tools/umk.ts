@@ -3,7 +3,12 @@ import rawDataset from "../../data/upah-minimum/2027.json" with {
 };
 
 export type UmkJenis = "UMP" | "UMK";
-export type UmkVerifikasi = "ok" | "konflik_sumber" | "diragukan" | "ikut_ump";
+export type UmkVerifikasi = 
+	| "ok"
+	| "konflik_sumber"
+	| "diragukan"
+	| "ikut_ump"
+	| "estimasi";
 
 export interface UmkRow {
 	jenis: UmkJenis;
@@ -228,6 +233,7 @@ export function hitungKenaikan(
 
 export type UmkNominalKind =
 	| "nominal"
+	| "estimasi"
 	| "belum-ada-sk"
 	| "belum-final"
 	| "ikut-ump"
@@ -262,6 +268,15 @@ export function describeNominal(
 			referencedRow: null,
 		};
 	}
+	if (row.verifikasi === "estimasi") {
+		const formatted = formatRupiah(row.nominal);
+		return {
+			kind: "estimasi",
+			label: `Estimasi ${formatted}`,
+			formatted,
+			referencedRow: null,
+		};
+	}
 	if (row.verifikasi === "diragukan") {
 		return {
 			kind: "belum-ada-sk",
@@ -292,14 +307,14 @@ export function describeNominal(
 			const formatted = formatRupiah(ump.nominal);
 			return {
 				kind: "ikut-ump",
-				label: `Tidak menetapkan UMK, berlaku UMP ${row.provinsi} ${formatted}`,
+				label: `Ikut UMP ${formatted}`,
 				formatted,
 				referencedRow: ump,
 			};
 		}
 		return {
 			kind: "ikut-ump",
-			label: `Tidak menetapkan UMK, berlaku UMP ${row.provinsi} (nominal belum tersedia)`,
+			label: "Ikut UMP, belum final",
 			formatted: null,
 			referencedRow: null,
 		};

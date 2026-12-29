@@ -1,21 +1,4 @@
-import {
-	ArrowRight,
-	Briefcase,
-	CalendarDays,
-	ClipboardCheck,
-	Clock,
-	FileBadge,
-	FileClock,
-	FileOutput,
-	FileWarning,
-	FileX,
-	Gift,
-	type LucideIcon,
-	Receipt,
-	ScrollText,
-	Tags,
-	Wallet,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "../../components/Link";
 import SEOHead from "../../components/SEOHead";
 import { PRICE_COMPARISONS } from "../../lib/priceComparisons";
@@ -27,13 +10,13 @@ import {
 	UMK_LIST_PATH,
 } from "../../lib/tools/umk";
 import { ToolPromoStrip } from "./ToolLayout";
+import { TOOL_ICONS } from "./toolIcons";
 
 interface ToolEntry {
-	slug: string;
+	slug: keyof typeof TOOL_ICONS;
 	title: string;
 	description: string;
 	basis?: string;
-	icon: LucideIcon;
 }
 
 const CALCULATORS: ToolEntry[] = [
@@ -42,49 +25,42 @@ const CALCULATORS: ToolEntry[] = [
 		title: "Kalkulator THR",
 		description: "THR penuh dan proporsional, lengkap dengan rumusnya.",
 		basis: "Permenaker 6/2016",
-		icon: Gift,
 	},
 	{
 		slug: "/id/tools/kalkulator-pph-21",
 		title: "Kalkulator PPh 21",
 		description: "Potongan bulanan tarif TER dan hitungan ulang Desember.",
 		basis: "PP 58/2023, PMK 168/2023",
-		icon: Receipt,
 	},
 	{
 		slug: "/id/tools/kalkulator-gaji-bersih",
 		title: "Kalkulator Gaji Bersih",
 		description: "Gaji bersih setelah BPJS Kesehatan, JHT, JP, dan PPh 21.",
 		basis: "PP 58/2023, PP 45/2015, Perpres 59/2024",
-		icon: Wallet,
 	},
 	{
 		slug: "/id/tools/kalkulator-lembur",
 		title: "Kalkulator Lembur",
 		description: "Upah lembur hari kerja, hari istirahat, dan libur resmi.",
 		basis: "UU 27/2026",
-		icon: Clock,
 	},
 	{
 		slug: "/id/tools/kalkulator-cuti",
 		title: "Kalkulator Cuti Karyawan",
 		description: "Sisa cuti tahunan, istirahat panjang, dan cuti melahirkan.",
 		basis: "UU 27/2026",
-		icon: CalendarDays,
 	},
 	{
 		slug: "/id/tools/kalkulator-pesangon",
 		title: "Kalkulator Pesangon",
 		description: "Pesangon, penghargaan masa kerja, dan uang pisah.",
 		basis: "UU 27/2026",
-		icon: Briefcase,
 	},
 	{
 		slug: "/id/tools/kalkulator-kompensasi-pkwt",
 		title: "Kalkulator Kompensasi PKWT",
 		description: "Uang kompensasi per periode kontrak dan cek batas PKWT.",
 		basis: "UU 27/2026, PP 35/2021",
-		icon: FileClock,
 	},
 ];
 
@@ -93,51 +69,43 @@ const DOCUMENTS: ToolEntry[] = [
 		slug: "/id/tools/slip-gaji-online",
 		title: "Slip Gaji Online",
 		description: "Rincian pendapatan dan potongan dengan total otomatis.",
-		icon: Wallet,
 	},
 	{
 		slug: "/id/tools/surat-keterangan-kerja",
 		title: "Surat Keterangan Kerja",
 		description: "Untuk karyawan aktif, atau paklaring setelah berhenti.",
-		icon: FileBadge,
 	},
 	{
 		slug: "/id/tools/surat-pengunduran-diri",
 		title: "Surat Pengunduran Diri",
 		description: "Surat resign formal dengan contoh dan pratinjau langsung.",
-		icon: FileOutput,
 	},
 	{
 		slug: "/id/tools/surat-perpanjangan-kontrak",
 		title: "Surat Perpanjangan Kontrak Kerja",
 		description: "Perpanjangan, tidak diperpanjang, atau permohonan PKWT.",
-		icon: ScrollText,
 	},
 	{
 		slug: "/id/tools/surat-peringatan",
 		title: "Surat Peringatan (SP 1, 2, 3)",
 		description: "Masa berlaku dihitung dari tanggal surat.",
 		basis: "UU 27/2026, PP 35/2021",
-		icon: FileWarning,
 	},
 	{
 		slug: "/id/tools/surat-phk",
 		title: "Surat PHK",
 		description: "Pemberitahuan PHK dengan cek jarak 14 hari kerja.",
 		basis: "UU 27/2026, PP 35/2021",
-		icon: FileX,
 	},
 	{
 		slug: "/id/tools/invoice",
 		title: "Invoice Sederhana",
 		description: "Cetak tagihan dengan diskon, pajak, dan jatuh tempo.",
-		icon: Receipt,
 	},
 	{
 		slug: "/id/tools/surat-penawaran-harga",
 		title: "Surat Penawaran Harga",
 		description: "Daftar barang atau jasa dengan total otomatis.",
-		icon: Tags,
 	},
 ];
 
@@ -147,7 +115,6 @@ const DISC_TEST: ToolEntry = {
 	description:
 		"Kenali gaya kerja dominan Anda dari 24 soal. Hasil tampil setelah jawaban dikirim.",
 	basis: "30 menit, perlu nama dan email",
-	icon: ClipboardCheck,
 };
 
 const WAGE_PREVIEW = [
@@ -164,7 +131,7 @@ const WAGE_PREVIEW = [
 });
 
 function ToolCell({ tool }: { tool: ToolEntry }) {
-	const Icon = tool.icon;
+	const Icon = TOOL_ICONS[tool.slug];
 
 	return (
 		<Link to={tool.slug} className="tool-hub-cell group">
