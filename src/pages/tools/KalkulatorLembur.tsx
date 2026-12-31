@@ -229,6 +229,11 @@ export default function KalkulatorLemburPage() {
 				path={ROUTE}
 				title="Kalkulator Lembur per Jam"
 				basis="UU 27/2026 Pasal 116 dan 125, PP 35/2021 Pasal 31 sampai 33"
+				art={{
+					name: "kalkulator-lembur",
+					alt: "Dua pekerja toko roti lembur di malam hari",
+					compact: true,
+				}}
 				intro="Isi upah sebulan, lalu jam lembur di hari kerja, hari istirahat, atau libur resmi. Upah lembur langsung terhitung."
 			>
 				<ToolWorkspace>

@@ -364,6 +364,10 @@
 		@apply mx-auto h-auto w-72 mix-blend-multiply lg:w-full;
 	}
 
+	.tool-art-compact {
+		@apply max-lg:hidden lg:mr-0 lg:w-75;
+	}
+
 	.tool-basis {
 		@apply mt-2 text-[0.8125rem] text-slate-600;
 	}
