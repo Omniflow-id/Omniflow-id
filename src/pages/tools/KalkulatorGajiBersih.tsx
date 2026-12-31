@@ -32,7 +32,7 @@ import {
 } from "./ToolLayout";
 
 const ROUTE = "/id/tools/kalkulator-gaji-bersih";
-const OG_IMAGE = "https://omniflow.id/og/banner_tools-id.webp";
+const OG_IMAGE = "https://omniflow.id/og/banner_tool-kalkulator-gaji-bersih-id.webp";
 
 const STATUS_LABELS: Record<PtkpStatus, string> = {
 	"TK/0": "TK/0, tidak kawin, 0 tanggungan",
@@ -203,6 +203,11 @@ export default function KalkulatorGajiBersihPage() {
 				whatsapp={null}
 				title="Kalkulator Gaji Bersih"
 				basis="PP 58/2023, PMK 168/2023, PP 45/2015, Perpres 59/2024"
+				art={{
+					name: "kalkulator-gaji-bersih",
+					alt: "Pasangan mengatur gaji bulanan di meja makan",
+					compact: true,
+				}}
 				intro="Isi gaji pokok dan tunjangan tetap. Hasilnya gaji bersih setelah BPJS dan PPh 21, plus beban iuran yang ditanggung perusahaan."
 				promo={{
 					title: "Hitung gaji bersih untuk banyak karyawan?",

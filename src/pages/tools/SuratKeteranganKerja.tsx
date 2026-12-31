@@ -163,6 +163,11 @@ export default function SuratKeteranganKerjaPage() {
 				path="/id/tools/surat-keterangan-kerja"
 				title="Surat Keterangan Kerja dan Paklaring"
 				printable
+				art={{
+					name: "surat-serah-terima",
+					alt: "Staf HR menyerahkan surat kerja kepada karyawan",
+					compact: true,
+				}}
 				intro="Isi datanya, periksa pratinjau, lalu cetak atau simpan sebagai PDF. Untuk paklaring, ubah status karyawan menjadi sudah berhenti."
 				promo={{
 					title: "Butuh data karyawan rapi untuk menerbitkan surat?",

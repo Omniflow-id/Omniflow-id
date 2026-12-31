@@ -161,7 +161,7 @@ test("GAJI-008: sumber bebas fetch dan em dash, JSON-LD bersih, rute di sitemap-
 	const page = read("src/pages/tools/KalkulatorGajiBersih.tsx");
 	assert.match(page, /resolveUmkPrefill/);
 	assert.match(page, /searchParams.get\("umk"\)/);
-	assert.match(page, /banner_tools-id\.webp/);
+	assert.match(page, /banner_tool-kalkulator-gaji-bersih-id\.webp/);
 	assert.match(page, /offers: \{ "@type": "Offer", price: "0"/);
 	assert.doesNotMatch(page, /aggregateRating|"review"|Person/);
 
@@ -187,7 +187,7 @@ test("GAJI-008: sumber bebas fetch dan em dash, JSON-LD bersih, rute di sitemap-
 		const html = fs.readFileSync(prerenderPath, "utf8");
 		assert.equal(html.includes("\u2014"), false);
 		assert.match(html, /Kalkulator Gaji Bersih/);
-		assert.match(html, /banner_tools-id\.webp/);
+		assert.match(html, /banner_tool-kalkulator-gaji-bersih-id\.webp/);
 		assert.match(html, /"price":"0"/);
 		assert.doesNotMatch(html, /aggregateRating|"review"|Person/);
 		assert.match(html, /11\.086\.300|Rp11\.086\.300|Rp 11\.086\.300/);

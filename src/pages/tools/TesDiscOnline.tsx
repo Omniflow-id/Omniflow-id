@@ -34,6 +34,11 @@ export default function TesDiscOnlinePage() {
 				path={ROUTE}
 				title="Tes DISC Gratis"
 				basis="24 soal, 30 menit"
+				art={{
+					name: "tes-disc-online",
+					alt: "Empat rekan kerja dengan gaya kerja berbeda di satu meja",
+					compact: true,
+				}}
 				intro="Pilih pernyataan yang paling dan kurang sesuai dengan diri Anda, lalu lihat gaya kerja yang paling menonjol."
 				promo={{
 					title: "Butuh tes DISC untuk pelamar atau karyawan?",

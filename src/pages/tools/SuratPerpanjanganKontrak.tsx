@@ -148,6 +148,11 @@ export default function SuratPerpanjanganKontrakPage() {
 				title="Surat Perpanjangan Kontrak Kerja (PKWT)"
 				basis="UU 27/2026 Pasal 82"
 				printable
+				art={{
+					name: "surat-kontrak",
+					alt: "Karyawan menandatangani perpanjangan kontrak bersama atasannya",
+					compact: true,
+				}}
 				intro="Pilih jenis surat, isi datanya, lalu cetak atau simpan sebagai PDF. Batas pemberitahuan 7 hari dan batas 1 tahun per perpanjangan ikut dicek."
 				promo={{
 					title: "Lanjutkan kebutuhan HR Anda",

@@ -121,6 +121,11 @@ export default function SuratPenawaranHargaPage() {
 				path={ROUTE}
 				title="Contoh Surat Penawaran Harga"
 				printable
+				art={{
+					name: "surat-penawaran-harga",
+					alt: "Staf penjualan menunjukkan penawaran harga kepada pemilik kafe",
+					compact: true,
+				}}
 				intro="Isi barang atau jasa, jumlah, dan harganya. Total dihitung otomatis, lalu surat bisa dicetak atau disimpan sebagai PDF."
 				promo={{
 					title: "Lacak penawaran sampai menjadi pesanan",
