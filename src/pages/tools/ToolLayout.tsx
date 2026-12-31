@@ -86,6 +86,7 @@ export function ToolPage({
 	title,
 	intro,
 	basis,
+	art,
 	parent,
 	promo = DEFAULT_PROMO,
 	whatsapp,
@@ -98,6 +99,7 @@ export function ToolPage({
 	title: ReactNode;
 	intro: ReactNode;
 	basis?: string;
+	art?: { name: string; alt: string };
 	parent?: { to: string; label: string };
 	promo?: ToolPromo;
 	/** null bila halaman sudah menaruh tombol WhatsApp sendiri. */
@@ -124,12 +126,13 @@ export function ToolPage({
 							</>
 						)}
 					</nav>
-					<div className="tool-header-grid">
+					<div className={`tool-header-grid ${art ? "tool-header-art" : ""}`}>
 						<div>
 							<h1>{title}</h1>
 							{basis && <p className="tool-basis">{basis}</p>}
+							{art && <p className="tool-intro mt-3">{intro}</p>}
 						</div>
-						<p className="tool-intro">{intro}</p>
+						{art ? <ToolArt {...art} /> : <p className="tool-intro">{intro}</p>}
 					</div>
 				</header>
 
@@ -149,6 +152,21 @@ export function ToolPage({
 				/>
 			</div>
 		</div>
+	);
+}
+
+export function ToolArt({ name, alt }: { name: string; alt: string }) {
+	return (
+		<img
+			src={`/ilustrasi/${name}-1024.avif`}
+			srcSet={`/ilustrasi/${name}-640.avif 640w, /ilustrasi/${name}-1024.avif 1024w`}
+			sizes="(min-width: 1024px) 420px, 288px"
+			width={1024}
+			height={683}
+			alt={alt}
+			fetchPriority="high"
+			className="tool-art print:hidden"
+		/>
 	);
 }
 

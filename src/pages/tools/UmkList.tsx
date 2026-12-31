@@ -14,6 +14,7 @@ import {
 	type UmkNominalKind,
 	type UmkProvinceGroup,
 } from "../../lib/tools/umk";
+import { REGION_ART } from "../../lib/tools/umk-art";
 import { ToolDisclosure, ToolPage, ToolSection } from "./ToolLayout";
 import { UmkLegalNote, UmkSourceInfo } from "./UmkShared";
 
@@ -181,6 +182,7 @@ export default function UmkListPage() {
 				data-umk-page="list"
 				path={UMK_LIST_PATH}
 				title="UMK & UMP 2027 per Kota dan Provinsi"
+				art={{ name: "umk", alt: REGION_ART.umk }}
 				basis="Data 30 Desember 2026"
 				intro={`Cari UMK 2027 di ${UMK_TOTAL} kota dan kabupaten atau UMP 2027 di semua provinsi, lengkap dengan dasar penetapan dan sumbernya. UMR adalah sebutan populer untuk angka yang sama.`}
 				promo={{
