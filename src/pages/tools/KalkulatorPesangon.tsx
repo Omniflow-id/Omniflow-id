@@ -243,6 +243,11 @@ export default function KalkulatorPesangonPage() {
 				path={ROUTE}
 				title="Kalkulator Pesangon UU 27/2026"
 				basis="UU 27/2026 Pasal 232 sampai 250"
+				art={{
+					name: "kalkulator-pesangon",
+					alt: "Staf HR menyerahkan amplop pesangon kepada karyawan yang membawa kardus barangnya",
+					compact: true,
+				}}
 				intro="Pilih alasan PHK, lalu isi masa kerja dan upah. Uang pesangon, penghargaan masa kerja, dan hak lainnya langsung terhitung."
 			>
 				<ToolWorkspace>

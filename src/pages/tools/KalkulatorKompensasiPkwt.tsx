@@ -247,6 +247,11 @@ export default function KalkulatorKompensasiPkwtPage() {
 				path="/id/tools/kalkulator-kompensasi-pkwt"
 				title="Kalkulator Kompensasi PKWT"
 				basis="UU 27/2026 dan PP 35/2021"
+				art={{
+					name: "kalkulator-kompensasi-pkwt",
+					alt: "Pekerja kontrak menandatangani dokumen saat menerima uang kompensasi",
+					compact: true,
+				}}
 				intro="Isi tanggal dan upah tiap periode kontrak. Uang kompensasi langsung terhitung, dan kontrak yang melewati batas 2 tahun atau 2 kali perpanjangan ditandai."
 				promo={{
 					title: "Pantau tanggal kontrak di satu tempat",

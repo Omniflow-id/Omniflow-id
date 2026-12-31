@@ -217,6 +217,11 @@ export default function KalkulatorCutiPage() {
 				path={ROUTE}
 				title="Kalkulator Cuti Karyawan"
 				basis="UU 27/2026"
+				art={{
+					name: "kalkulator-cuti",
+					alt: "Karyawan membawa koper untuk cuti sambil berpamitan kepada rekannya",
+					compact: true,
+				}}
 				intro="Cek kapan karyawan berhak cuti tahunan, berapa sisanya, kapan istirahat panjang jatuh, dan sampai kapan cuti melahirkan berjalan."
 			>
 				<ToolWorkspace>

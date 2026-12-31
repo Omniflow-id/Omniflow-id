@@ -99,7 +99,7 @@ export function ToolPage({
 	title: ReactNode;
 	intro: ReactNode;
 	basis?: string;
-	art?: { name: string; alt: string };
+	art?: ToolArtProps;
 	parent?: { to: string; label: string };
 	promo?: ToolPromo;
 	/** null bila halaman sudah menaruh tombol WhatsApp sendiri. */
@@ -155,17 +155,25 @@ export function ToolPage({
 	);
 }
 
-export function ToolArt({ name, alt }: { name: string; alt: string }) {
+type ToolArtProps = {
+	name: string;
+	alt: string;
+	/** Kalkulator: gambar kecil, disembunyikan di ponsel supaya form tetap di atas. */
+	compact?: boolean;
+};
+
+export function ToolArt({ name, alt, compact = false }: ToolArtProps) {
 	return (
 		<img
 			src={`/ilustrasi/${name}-1024.avif`}
 			srcSet={`/ilustrasi/${name}-640.avif 640w, /ilustrasi/${name}-1024.avif 1024w`}
-			sizes="(min-width: 1024px) 420px, 288px"
+			sizes={compact ? "300px" : "(min-width: 1024px) 420px, 288px"}
 			width={1024}
 			height={683}
 			alt={alt}
-			fetchPriority="high"
-			className="tool-art print:hidden"
+			loading={compact ? "lazy" : "eager"}
+			fetchPriority={compact ? "auto" : "high"}
+			className={`tool-art print:hidden ${compact ? "tool-art-compact" : ""}`}
 		/>
 	);
 }
