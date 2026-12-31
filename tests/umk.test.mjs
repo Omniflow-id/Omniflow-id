@@ -293,6 +293,14 @@ test("UMK-002: slug tanpa tahun, title dan H1 memuat nama serta 2027", () => {
 		assert.ok(h1.includes(page.label), `${page.slug}: H1 ${h1}`);
 		assert.ok(h1.includes("2027"), `${page.slug}: H1 ${h1}`);
 	}
+	for (const page of umk.UMK_REGION_PAGES) {
+		const html = readRouteHtml(`${listRoute}/${page.slug}`);
+		const { row2027 } = umk.buildRegionView(umk.UMK_DATASET, page);
+		const sk = umk.getSkNumber(row2027);
+		const promised = extractTitle(html).includes("Nomor SK");
+		assert.ok(!promised || sk, `${page.slug}: judul menjanjikan nomor SK`);
+		if (sk) assert.ok(extractDescription(html).includes(sk), page.slug);
+	}
 	const bekasiHtml = readRouteHtml(`${listRoute}/kabupaten-bekasi`);
 	assert.ok(extractTitle(bekasiHtml).includes("Kabupaten Bekasi (Cikarang)"));
 	assert.ok(extractH1(bekasiHtml).includes("Kabupaten Bekasi (Cikarang)"));

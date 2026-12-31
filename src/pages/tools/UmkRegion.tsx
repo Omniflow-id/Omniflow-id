@@ -6,6 +6,7 @@ import {
 	buildRegionView,
 	getRegionPage,
 	getSiblingPages,
+	getSkNumber,
 	provinceAnchor,
 	UMK_DATASET,
 	UMK_LIST_PATH,
@@ -30,6 +31,14 @@ const UMP_UMR_SHORT: Record<string, string> = {
 	"papua-barat-daya": "PBD",
 };
 
+const BRAND_SUFFIX_LENGTH = " | Omniflow.id".length;
+
+// SEOHead menambahkan nama merek hanya jika totalnya paling banyak 65 karakter.
+function fitsTitle(title: string): boolean {
+	const branded = title.length + BRAND_SUFFIX_LENGTH;
+	return branded <= 62 || (branded > 65 && title.length <= 62);
+}
+
 export default function UmkRegionPage() {
 	const { slug } = useParams<{ slug: string }>();
 	const page = slug ? getRegionPage(slug) : null;
@@ -51,37 +60,28 @@ export default function UmkRegionPage() {
 			: page.slug === "kabupaten-bekasi"
 				? "Cikarang"
 				: umrName;
-	const umrTitleName = UMP_UMR_SHORT[page.slug] ?? umrSearchName;
-	const titleCandidates = isProvince
-		? [
-				`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`,
-				`${page.jenis} ${page.label} 2027 dan UMR ${umrTitleName}`,
-			]
-		: page.aliases.length > 0
-			? [
-					`${page.jenis} & UMR ${page.label} 2027`,
-					`${page.jenis} ${page.label} 2027`,
-				]
-			: [
-					`${page.jenis} ${page.label} 2027 dan UMR ${umrSearchName}`,
-					`${page.jenis} & UMR ${page.label} 2027`,
-					`${page.jenis} ${page.label} 2027`,
-				];
-	const title =
-		titleCandidates.find((candidate) => candidate.length <= 48) ??
-		titleCandidates[titleCandidates.length - 1];
-	const umrMetaName =
-		isProvince && umrTitleName !== umrSearchName && title.includes(`UMR ${umrTitleName}`)
-			? umrTitleName
-			: umrSearchName;
-	const increase = view.kenaikan
-		? `, naik ${view.kenaikan.rupiah} (${view.kenaikan.persen}) dari 2026`
-		: "";
+	const umrMetaName = UMP_UMR_SHORT[page.slug] ?? umrSearchName;
+	const skNumber = getSkNumber(view.row2027);
+	const highlights = [
+		skNumber ? "Nomor SK" : "Besaran",
+		view.kenaikan ? "Kenaikan" : null,
+	].filter(Boolean);
+	const titleName = `${page.label} 2027`;
+	const title = [
+		`${page.jenis} & UMR ${titleName}: ${highlights.join(" dan ")}`,
+		`${page.jenis} & UMR ${titleName}: ${highlights[0]}`,
+		`${page.jenis} & UMR ${titleName}`,
+		`${page.jenis} ${titleName}`,
+	].find(fitsTitle);
+	const amount = `${page.jenis} ${titleName} (UMR ${umrMetaName}) ${view.display2027.label}/bln`;
+	const increase = view.kenaikan ? `, naik ${view.kenaikan.persen}` : "";
+	const sk = skNumber ? ` ${skNumber}.` : "";
 	const descriptionCandidates = [
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrMetaName}). Cek SK, bandingkan kota sekitar, dan hitung lembur atau PPh 21.`,
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label}/bln${increase} (UMR ${umrMetaName}). Cek SK dan hitung lembur atau PPh 21.`,
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan${increase}. Sering dicari sebagai UMR ${umrMetaName}. Cek SK dan sumbernya.`,
-		`${page.jenis} ${page.label} 2027: ${view.display2027.label} per bulan. Cek SK dan hitung lembur atau PPh 21.`,
+		`${amount}${increase}.${sk} Cek sumbernya, lalu hitung gaji bersih, lembur, dan PPh 21.`,
+		`${amount}${increase}.${sk} Hitung gaji bersih, lembur, dan PPh 21.`,
+		`${amount}${increase}.${sk} Hitung gaji bersih dan lembur.`,
+		`${amount}${increase}.${sk} Hitung gaji bersih.`,
+		`${amount}${increase}.${sk}`,
 	];
 	const description =
 		descriptionCandidates.find((candidate) => candidate.length <= 155) ??
