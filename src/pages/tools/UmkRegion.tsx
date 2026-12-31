@@ -14,6 +14,7 @@ import {
 import { getRegionArt, REGION_ART } from "../../lib/tools/umk-art";
 import NotFoundPage from "../NotFound";
 import { ToolPage, ToolSection, ToolWhatsApp } from "./ToolLayout";
+import { UmkPay } from "./UmkPay";
 import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
 
 const UMP_UMR_SHORT: Record<string, string> = {
@@ -168,18 +169,7 @@ export default function UmkRegionPage() {
 						Angka 2026 belum ditampilkan karena sumbernya belum bisa dipastikan.
 					</p>
 				)}
-				<p className="tool-lead">
-					<Link
-						to={`/id/tools/kalkulator-gaji-bersih?umk=${page.slug}`}
-						className="tool-link"
-					>
-						Hitung gaji bersih dari angka ini
-					</Link>{" "}
-					atau{" "}
-					<Link to="/id/tools/kalkulator-lembur" className="tool-link">
-						hitung upah lembur per jam
-					</Link>
-				</p>
+				<UmkPay slug={page.slug} name={`${page.jenis} ${page.label} 2027`} />
 				<div data-track-location="umk_region" className="mt-3">
 					<ToolWhatsApp
 						label={`Konsultasi Payroll ${page.label} via WhatsApp`}

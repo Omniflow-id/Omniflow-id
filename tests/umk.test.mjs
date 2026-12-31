@@ -212,10 +212,7 @@ test("UMK-001: daftar dan 270 halaman wilayah cocok dengan CSV", () => {
 			(row.jenis === "UMK" || row.jenis === "UMP")
 	);
 	assert.equal(expectedFromCsv.length, 270);
-	assert.equal(
-		expectedPages.filter((page) => page.jenis === "UMP").length,
-		34
-	);
+	assert.equal(expectedPages.filter((page) => page.jenis === "UMP").length, 34);
 	for (const wilayah of [
 		"Sulawesi Tengah",
 		"Papua Barat",
@@ -280,7 +277,10 @@ test("UMK-002: slug tanpa tahun, title dan H1 memuat nama serta 2027", () => {
 		const h1 = extractH1(html);
 		assert.ok(title.includes(page.label), `${page.slug}: title ${title}`);
 		assert.ok(title.includes("2027"), `${page.slug}: title ${title}`);
-		assert.ok(title.length <= 62, `${page.slug}: title ${title.length} ${title}`);
+		assert.ok(
+			title.length <= 62,
+			`${page.slug}: title ${title.length} ${title}`
+		);
 		if (page.jenis === "UMP") {
 			assert.ok(title.includes("UMP"), `${page.slug}: title ${title}`);
 			assert.ok(title.includes("UMR"), `${page.slug}: title ${title}`);
@@ -414,9 +414,7 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 		const ump = umk.findUmpRow(dataset, row.provinsi, 2027);
 		const umpFinal = ump.verifikasi === "ok";
 		const nominal = umpFinal ? umk.formatRupiah(ump.nominal) : null;
-		const expected = nominal
-			? `Ikut UMP ${nominal}`
-			: "Ikut UMP, belum final";
+		const expected = nominal ? `Ikut UMP ${nominal}` : "Ikut UMP, belum final";
 		assert.equal(display.label, expected);
 		assert.equal(display.formatted, nominal);
 		assert.equal(display.referencedRow, umpFinal ? ump : null);
@@ -460,6 +458,35 @@ test("UMK-006: ikut_ump menampilkan pesan UMP provinsi dan hanya di daftar", () 
 	assert.ok(ikut2026);
 	assert.equal(umk.describeNominal(dataset, ikut2026).kind, "tidak-tampil");
 	assert.equal(umk.describeNominal(dataset, ikut2026).formatted, null);
+});
+
+test("UMK-018: gaji bersih dan lembur tiap halaman dihitung dari nominal halamannya", () => {
+	const rupiah = (value) =>
+		`Rp${String(value).replace(/\B(?=(\d{3})+$)/g, ".")}`;
+	for (const page of umk.UMK_REGION_PAGES) {
+		const { row2027 } = umk.buildRegionView(dataset, page);
+		const upah = Math.round(Number(row2027.nominal));
+		const html = readRouteHtml(`${listRoute}/${page.slug}`);
+		const text = textOf(html);
+		const iuran = [
+			Math.round(upah * 0.01),
+			Math.round(upah * 0.02),
+			Math.round(upah * 0.01),
+		];
+		const pph = /PPh 21, TER [\d,]+% ?Rp([\d.]+)/.exec(text);
+		assert.ok(pph, `${page.slug}: PPh 21`);
+		const pajak = Number(pph[1].replaceAll(".", ""));
+		const bersih = upah - iuran[0] - iuran[1] - iuran[2] - pajak;
+		assert.ok(
+			text.includes(`Gaji bersih per bulan ${rupiah(bersih)}`) ||
+				text.includes(`Gaji bersih per bulan${rupiah(bersih)}`),
+			`${page.slug}: gaji bersih ${rupiah(bersih)}`
+		);
+		for (const kali of [1.5, 3.5, 5.5]) {
+			const nilai = rupiah(Math.round((upah / 173) * kali));
+			assert.ok(text.includes(nilai), `${page.slug}: lembur ${kali}x`);
+		}
+	}
 });
 
 test("UMK-017: estimasi selalu berlabel, tanpa halaman, dan tidak di bawah UMP", () => {
@@ -889,7 +916,8 @@ test("UMK-016: kenaikan 2026 ke 2027 dihitung dari data dan tampil", () => {
 				difference,
 				page.slug
 			);
-			const expectedBp = (difference * 10000n * 2n + previous) / (previous * 2n);
+			const expectedBp =
+				(difference * 10000n * 2n + previous) / (previous * 2n);
 			const whole = expectedBp / 100n;
 			const decimal = String(expectedBp % 100n).padStart(2, "0");
 			assert.equal(view.kenaikan.persen, `${whole},${decimal}%`, page.slug);

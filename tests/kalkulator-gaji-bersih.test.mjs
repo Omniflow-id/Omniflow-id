@@ -148,6 +148,7 @@ test("GAJI-008: sumber bebas fetch dan em dash, JSON-LD bersih, rute di sitemap-
 		"src/lib/tools/take-home-pay.ts",
 		"src/pages/tools/KalkulatorGajiBersih.tsx",
 		"src/pages/tools/UmkRegion.tsx",
+		"src/pages/tools/UmkPay.tsx",
 	];
 	for (const rel of files) {
 		const content = read(rel);
@@ -165,11 +166,8 @@ test("GAJI-008: sumber bebas fetch dan em dash, JSON-LD bersih, rute di sitemap-
 	assert.match(page, /offers: \{ "@type": "Offer", price: "0"/);
 	assert.doesNotMatch(page, /aggregateRating|"review"|Person/);
 
-	const region = read("src/pages/tools/UmkRegion.tsx");
-	assert.match(
-		region,
-		/\/id\/tools\/kalkulator-gaji-bersih\?umk=\$\{page\.slug\}/
-	);
+	const region = read("src/pages/tools/UmkPay.tsx");
+	assert.match(region, /\/id\/tools\/kalkulator-gaji-bersih\?umk=\$\{slug\}/);
 
 	const idMap = read("public/sitemap-id.xml");
 	const enMap = read("public/sitemap-en.xml");
