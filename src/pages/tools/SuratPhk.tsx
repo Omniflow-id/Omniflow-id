@@ -93,6 +93,11 @@ export default function SuratPhkPage() {
 				title="Contoh Surat PHK Karyawan"
 				basis="UU 27/2026 Pasal 228 sampai 247 dan PP 35/2021 Pasal 37"
 				printable
+				art={{
+					name: "surat-peringatan",
+					alt: "Staf HR dan karyawan berbicara di meja dengan surat di antara mereka",
+					compact: true,
+				}}
 				intro="Surat pemberitahuan berakhirnya hubungan kerja untuk karyawan tetap. Pilih alasan, isi tanggalnya, lalu cetak atau simpan sebagai PDF."
 				promo={{
 					title: "Data masa kerja dan upah di satu tempat",

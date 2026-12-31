@@ -144,6 +144,11 @@ export default function PayslipGeneratorPage() {
 				path="/id/tools/slip-gaji-online"
 				title="Contoh Slip Gaji Karyawan"
 				printable
+				art={{
+					name: "slip-gaji-online",
+					alt: "Staf payroll memberikan slip gaji kepada karyawan",
+					compact: true,
+				}}
 				intro="Isi data karyawan, pendapatan, dan potongan. Total dihitung otomatis, lalu slip bisa dicetak atau disimpan sebagai PDF."
 				promo={{
 					title: "Ingin slip gaji terkirim otomatis tiap bulan?",

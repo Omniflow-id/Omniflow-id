@@ -60,6 +60,11 @@ export default function Invoice() {
 				path="/id/tools/invoice"
 				title="Contoh Invoice Sederhana"
 				printable
+				art={{
+					name: "invoice",
+					alt: "Pemilik bengkel mebel menulis invoice untuk pelanggan",
+					compact: true,
+				}}
 				intro="Ganti data contoh dengan rincian tagihan Anda. Template gratis ini menghasilkan invoice komersial, bukan faktur pajak."
 				promo={{
 					title: "Pantau tagihan yang belum dibayar",

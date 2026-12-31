@@ -124,6 +124,11 @@ export default function SuratPeringatanPage() {
 				title="Contoh Surat Peringatan Kerja (SP 1, 2, 3)"
 				basis="UU 27/2026 Pasal 231 dan PP 35/2021 Pasal 52"
 				printable
+				art={{
+					name: "surat-peringatan",
+					alt: "Staf HR dan karyawan berbicara di meja dengan surat di antara mereka",
+					compact: true,
+				}}
 				intro="Pilih tingkat peringatan, isi pelanggarannya, lalu cetak atau simpan sebagai PDF. Tanggal akhir masa berlaku dihitung dari tanggal surat."
 				promo={{
 					title: "Simpan riwayat surat di profil karyawan",

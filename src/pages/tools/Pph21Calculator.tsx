@@ -253,6 +253,11 @@ export default function Pph21CalculatorPage() {
 				path="/id/tools/kalkulator-pph-21"
 				title="Kalkulator PPh 21"
 				basis="PP 58/2023 dan PMK 168/2023"
+				art={{
+					name: "kalkulator-pph-21",
+					alt: "Staf keuangan menghitung pajak penghasilan dengan kalkulator",
+					compact: true,
+				}}
 				intro="Hitung potongan pajak karyawan tetap untuk satu bulan, atau setahun penuh termasuk Desember. Tarif bulanan memakai tarif efektif rata-rata (TER)."
 				promo={{
 					title: "Hitung PPh 21 untuk semua karyawan sekaligus?",

@@ -186,6 +186,11 @@ export default function SuratPengunduranDiriPage() {
 				path="/id/tools/surat-pengunduran-diri"
 				title="Contoh Surat Resign (Surat Pengunduran Diri Kerja)"
 				printable
+				art={{
+					name: "surat-serah-terima",
+					alt: "Karyawan dan staf HR melakukan serah terima surat",
+					compact: true,
+				}}
 				intro="Isi data Anda, periksa pratinjaunya, lalu cetak atau simpan sebagai PDF."
 			>
 				<ToolWorkspace>

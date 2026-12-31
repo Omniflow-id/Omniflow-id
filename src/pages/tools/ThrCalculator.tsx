@@ -75,6 +75,11 @@ export default function ThrCalculatorPage() {
 				path="/id/tools/kalkulator-thr"
 				title="Kalkulator THR Online"
 				basis="Permenaker No. 6 Tahun 2016"
+				art={{
+					name: "kalkulator-thr",
+					alt: "Staf HR memberikan amplop THR kepada karyawan menjelang Lebaran",
+					compact: true,
+				}}
 				intro="Isi gaji pokok, tunjangan tetap, dan masa kerja. Tunjangan Hari Raya (THR) penuh atau proporsional langsung terhitung."
 				promo={{
 					title: "Perlu hitung THR untuk puluhan karyawan sekaligus?",
