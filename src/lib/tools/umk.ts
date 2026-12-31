@@ -3,7 +3,7 @@ import rawDataset from "../../data/upah-minimum/2027.json" with {
 };
 
 export type UmkJenis = "UMP" | "UMK";
-export type UmkVerifikasi = 
+export type UmkVerifikasi =
 	| "ok"
 	| "konflik_sumber"
 	| "diragukan"
@@ -506,4 +506,13 @@ export function searchDirectory(
 
 export function sourceText(row: UmkRow): string {
 	return row.dasar_hukum.trim() || "Nomor SK belum tersedia";
+}
+
+export function getSkNumber(row: UmkRow): string | null {
+	const text = row.dasar_hukum
+		.split(/ tgl |[,;(]/)[0]
+		.replace(/^(?:Keputusan|SK) Gubernur/, "Kepgub")
+		.replace(" Nomor ", " No. ")
+		.trim();
+	return / No\. \S*\d/.test(text) ? text : null;
 }
