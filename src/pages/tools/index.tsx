@@ -9,7 +9,7 @@ import {
 	UMK_DATASET,
 	UMK_LIST_PATH,
 } from "../../lib/tools/umk";
-import { ToolPromoStrip } from "./ToolLayout";
+import { ToolArt, ToolPromoStrip } from "./ToolLayout";
 import { TOOL_ICONS } from "./toolIcons";
 
 interface ToolEntry {
@@ -163,6 +163,8 @@ export default function ToolsHubPage() {
 			<div className="tool-page tool-hub">
 				<div className="container-enterprise">
 					<header className="tool-header">
+						<div className="tool-header-grid tool-header-art">
+							<div>
 						<h1>Tools gratis untuk HR dan keuangan</h1>
 						<p className="tool-intro mt-3 max-w-[68ch]">
 							Hitung upah atau buat dokumen tanpa daftar. Isian kalkulator dan
@@ -185,6 +187,12 @@ export default function ToolsHubPage() {
 								Tes DISC
 							</a>
 						</nav>
+							</div>
+							<ToolArt
+								name="tools"
+								alt="Dua staf HR dan keuangan menghitung gaji dan menandatangani surat"
+							/>
+						</div>
 					</header>
 
 					<div className="grid items-start gap-9 lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] xl:gap-14">

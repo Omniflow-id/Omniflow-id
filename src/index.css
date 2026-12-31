@@ -355,6 +355,15 @@
 		@apply grid items-start gap-x-12 gap-y-3 lg:grid-cols-2;
 	}
 
+	.tool-header-art {
+		@apply items-center lg:grid-cols-[minmax(0,1fr)_26.25rem];
+	}
+
+	/* Latar putih gambar menyatu dengan latar halaman */
+	.tool-art {
+		@apply mx-auto h-auto w-72 mix-blend-multiply lg:w-full;
+	}
+
 	.tool-basis {
 		@apply mt-2 text-[0.8125rem] text-slate-600;
 	}

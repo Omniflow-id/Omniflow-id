@@ -10,6 +10,7 @@ import {
 	UMK_DATASET,
 	UMK_LIST_PATH,
 } from "../../lib/tools/umk";
+import { getRegionArt, REGION_ART } from "../../lib/tools/umk-art";
 import NotFoundPage from "../NotFound";
 import { ToolPage, ToolSection, ToolWhatsApp } from "./ToolLayout";
 import { UmkLegalNote, UmkNominalCard } from "./UmkShared";
@@ -39,6 +40,7 @@ export default function UmkRegionPage() {
 	if (!view.row2027 || !view.display2027) return <NotFoundPage />;
 
 	const siblings = getSiblingPages(page);
+	const art = getRegionArt(page);
 	const isProvince = page.jenis === "UMP";
 	const umrName = isProvince
 		? page.label
@@ -114,6 +116,7 @@ export default function UmkRegionPage() {
 				parent={{ to: UMK_LIST_PATH, label: "UMK & UMP 2027" }}
 				title={`${page.jenis} ${page.label} 2027`}
 				basis={isProvince ? undefined : `Provinsi ${page.provinsi}`}
+				art={{ name: art, alt: REGION_ART[art] }}
 				intro={
 					view.row2026
 						? `${page.jenis} ${page.label} 2027, nomor SK, sumbernya, dan kenaikannya dari 2026. Sering dicari sebagai UMR ${umrName}.`
